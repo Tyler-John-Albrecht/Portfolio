@@ -735,6 +735,64 @@ html.fx .in .stars i,html.fx .stars.in i{opacity:1;transform:none}
 }
 /* Motion off on small laptops and tablets: the hero photo fills the screen. */
 @media (min-width:821px) and (max-width:1099px){html:not(.split) #hero{padding:0;align-items:stretch}html:not(.split) #hero .stage{min-height:100svh;display:flex;align-items:flex-end;padding:150px 0 130px}}
+/* ── Sideways: this section holds still while you travel across it. Only when motion is on. ── */
+html.fx #services.trip{display:block;position:relative;padding:0;margin:0;clip-path:none;overflow:visible;background:#07080C}
+html.fx .ride{position:sticky;top:0;height:var(--fh,100svh);min-height:0;padding:0;margin:0;clip-path:none;overflow:hidden;overflow:clip;touch-action:pan-y;background:#07080C;--nt:78px;--sb:0px}
+html.fx .ride img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+html.fx .ride .track{pointer-events:auto;opacity:1;position:absolute;left:0;top:0;height:100%;width:max-content;display:flex;will-change:transform}
+html.fx .ride .btn{min-height:46px}
+/* Signature: a neon tube drops, turns the corner, and strikes each sign as you drive past. Red side high, blue side low. */
+html.fx .ride{--pw:min(46vw,calc(var(--fh)*.8));--ph:calc(var(--pw)*.75);--gut:max(40px,calc((100vw - 1480px)/2))}
+html.fx .ride .track{gap:clamp(70px,7vw,130px);padding:0 9vw 0 var(--gut)}
+html.fx .ride .open{flex:none;width:min(66vw,1080px);display:flex;align-items:center;padding:var(--nt) 0 40px}
+html.fx .ride .head{display:block;margin:0;max-width:none}
+html.fx .ride h2.disp{font-size:clamp(54px,min(6.7vw,13vh),124px);line-height:1;max-width:none;margin:18px 0 28px}
+html.fx .ride .sub{font-size:clamp(18px,1.4vw,22px);font-weight:400;color:#C7CCD6;max-width:34em}
+html.fx .ride .bay{--c:#FF2A45;--g:rgba(255,42,69,.26);position:relative;flex:none;height:100%;width:calc(var(--pw) + 44px + clamp(330px,27vw,440px))}
+html.fx .ride .bay.bl{--c:#2E7CFF;--g:rgba(46,124,255,.28)}
+html.fx .ride .bay::before{content:'';position:absolute;left:-14vw;right:-6vw;top:0;bottom:0;background:radial-gradient(52% 62% at 42% 62%,var(--g),transparent 72%);opacity:0;transition:opacity .9s .1s}
+html.fx .ride .bay.lit::before{opacity:1}
+html.fx .ride .pic,html.fx .ride .neon{position:absolute;top:calc(var(--nt) + var(--fh)*.035);height:var(--ph)}
+html.fx .ride .bl .pic,html.fx .ride .bl .neon{top:calc(var(--fh) - var(--ph) - var(--fh)*.085)}
+html.fx .ride .pic{left:0;width:var(--pw);overflow:hidden;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}
+html.fx .ride .pic>img,html.fx .ride .pic>video{position:absolute;left:-7%;top:0;width:114%;max-width:none;height:100%;object-fit:cover;opacity:1;will-change:transform}
+html.fx .ride .night{position:absolute;inset:0;background:#040508;opacity:.93}
+html.fx .ride .lit .night{animation:strike .95s .06s linear both}
+html.fx .ride .neon{width:5px;border-radius:3px;transform:skewX(-6.84deg);background:#23262F}
+html.fx .ride .neon::after{content:'';position:absolute;inset:0;border-radius:3px;background:#fff;box-shadow:0 0 8px 1px var(--c),0 0 30px 5px var(--c);opacity:0}
+html.fx .ride .lit .neon::after{animation:tubeon .95s linear both}
+html.fx .ride .neon.a{left:calc(var(--pw)*.045 - 12px)}html.fx .ride .neon.b{left:calc(var(--pw)*.955 + 7px)}
+@keyframes tubeon{0%{opacity:0}9%{opacity:.8}14%{opacity:.05}30%{opacity:.05}36%{opacity:.7}42%{opacity:.2}52%{opacity:.25}60%,100%{opacity:1}}
+html.fx .ride .txt{position:absolute;left:calc(var(--pw) + 44px);right:0;top:calc(var(--nt) + var(--fh)*.035);height:var(--ph);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+html.fx .ride .bl .txt{top:calc(var(--fh) - var(--ph) - var(--fh)*.085)}
+html.fx .ride .num{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:.14em;color:var(--c);margin-bottom:12px}
+html.fx .ride .bl .num{color:#7FB0FF}html.fx .ride .rd .num{color:#FF6E82}
+html.fx .ride h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(32px,2.9vw,50px);line-height:1.04;letter-spacing:-.02em;margin:0 0 14px}
+html.fx .ride .txt p{font-size:17px;line-height:1.5;color:#C7CCD6;font-weight:400;margin:0 0 16px;max-width:27em}
+html.fx .ride .pts{display:flex;flex-direction:column;gap:7px;margin:0 0 24px}html.fx .ride .pts li{display:flex;gap:10px;font-size:16px;color:#E3E7EE}html.fx .ride .pts li::before{content:'—';color:var(--c)}
+html.fx .ride .drop,html.fx .ride .wire{position:absolute;z-index:3;pointer-events:none;border-radius:3px}
+html.fx .ride .drop{left:calc(var(--gut)*.45);top:0;bottom:calc(var(--sb) + 14px);width:4px;background:#FFD5DB;box-shadow:0 0 8px 1px #FF2A45,0 0 26px 3px #FF2A45;transform:scaleY(0);transform-origin:50% 0}
+html.fx .ride .wirebox{position:absolute;z-index:3;left:0;right:0;bottom:calc(var(--sb) + 14px);height:4px;pointer-events:none}
+html.fx .ride .wire{inset:0;background:linear-gradient(90deg,#FFD5DB,#DDE8FF);transform:scaleX(0);transform-origin:0 50%}
+html.fx .ride .wire::after{content:'';position:absolute;inset:0;border-radius:3px;box-shadow:0 0 8px 1px #FF2A45,0 0 24px 3px #FF2A45}
+html.fx .ride .wire::before{content:'';position:absolute;inset:0;border-radius:3px;box-shadow:0 0 8px 1px #2E7CFF,0 0 24px 3px #2E7CFF;opacity:var(--b,0)}
+@media (max-width:1099px) and (min-width:768px){html.fx .ride{--pw:min(54vw,calc(var(--fh)*.7))}}
+@media (max-width:1099px) and (min-width:768px) and (min-height:521px){html.fx .ride .rd .txt{justify-content:flex-start}}
+@media (min-width:768px) and (max-height:700px){html.fx .ride .pts{display:none}html.fx .ride{--pw:min(46vw,calc(var(--fh)*.74))}}
+@media (min-width:640px) and (max-height:520px){html.fx .ride{--nt:58px;--pw:calc(var(--fh)*.86)}html.fx .ride .txt p{font-size:15px;line-height:1.4;margin-bottom:12px}html.fx .ride h3{font-size:27px;margin-bottom:8px}html.fx .ride .num{margin-bottom:6px;font-size:13px}html.fx .ride h2.disp{font-size:48px;margin:8px 0 12px}html.fx .ride .open{padding-bottom:16px}}
+@media (max-width:767px){
+  html.fx .ride{--nt:68px;--sb:68px;--gut:30px;--pw:min(calc(100vw - 64px),calc(var(--fh)*.44));--ph:calc(var(--pw)*.75)}
+  html.fx .ride .track{gap:34px;padding:0 24px 0 var(--gut)}
+  html.fx .ride .open{width:calc(100vw - 84px)}html.fx .ride h2.disp{font-size:clamp(46px,14.6vw,84px);margin:14px 0 20px}html.fx .ride .sub{font-size:18px}
+  html.fx .ride .bay{width:calc(100vw - 64px)}
+  html.fx .ride .pic,html.fx .ride .neon,html.fx .ride .bl .pic,html.fx .ride .bl .neon{top:calc(var(--nt) + var(--fh)*.02)}
+  html.fx .ride .txt,html.fx .ride .bl .txt{left:0;top:calc(var(--nt) + var(--ph) + var(--fh)*.045);height:auto;bottom:calc(var(--sb) + 34px);justify-content:flex-start}
+  html.fx .ride h3{font-size:clamp(30px,8.6vw,44px);margin-bottom:10px}html.fx .ride .num{margin-bottom:6px;font-size:13px}html.fx .ride .txt p{margin-bottom:12px;line-height:1.45}html.fx .ride .pts{display:none}html.fx .ride .txt .btn{margin-top:auto;width:100%}
+}
+@media (max-width:767px) and (min-height:800px){html.fx .ride .pts{display:flex;gap:4px;margin-bottom:14px}html.fx .ride .pts li{font-size:15.5px;line-height:1.35}html.fx .ride .txt p{font-size:16px;line-height:1.42}}
+@media (max-width:767px) and (max-height:700px){html.fx .ride{--pw:calc(100vw - 64px);--ph:calc(var(--fh)*.27)}html.fx .ride .neon{transform:skewX(-9.5deg)}html.fx .ride .txt p{font-size:16px}}
+@media (max-width:767px) and (max-height:620px){html.fx .ride{--ph:calc(var(--fh)*.2)}html.fx .ride .neon{transform:skewX(-12.5deg)}html.fx .ride .num{display:none}html.fx .ride h3{font-size:27px;margin-bottom:8px}html.fx .ride .txt p{font-size:16px;line-height:1.35;margin-bottom:8px}html.fx .ride .txt,html.fx .ride .bl .txt{bottom:calc(var(--sb) + 24px);top:calc(var(--nt) + var(--ph) + 22px)}html.fx .ride h2.disp{font-size:42px;margin:8px 0 12px}html.fx .ride .sub{font-size:16px}}
+@media (min-width:768px) and (max-width:1099px) and (orientation:portrait){html.fx .ride{--pw:46vw}html.fx .ride .bl .txt{justify-content:flex-end}html.fx .ride .track{padding-right:32px}}
 </style>
 </head>
 <body>
@@ -1239,6 +1297,51 @@ const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
 const resize = () => { onSize.forEach(f => f()); ask(); };
 addEventListener('resize', resize);
 addEventListener('load', resize);
+
+// ── Sideways: scroll down and this section holds still while you travel across it. ──
+// Built only when motion is on. Inside Studio, and with motion turned off, the page keeps its plain layout.
+const ride = FX && (function(){
+  const sec = $id('services'); if(!sec) return null;
+  const mid = (a, b, k) => a + (b - a) * k, part = (v, a, b) => clamp((v - a) / (b - a), 0, 1), glide = k => k * k * (3 - 2 * k), touch = matchMedia('(pointer:coarse)').matches;
+  const div = (to, cls, html) => { const e = document.createElement('div'); e.className = cls; if(html !== undefined) e.setAttribute('aria-hidden', 'true'); if(html) e.innerHTML = html; to.append(e); return e; };
+  const trip = document.createElement('div'); trip.id = sec.id; trip.className = 'trip'; sec.removeAttribute('id'); sec.classList.add('ride'); sec.before(trip); trip.append(sec);
+  const row = div(sec, 'track'); let W = 1, H = 1, A = 0, T = 1, REST = .16;
+  // The neon tube: it drops as the section arrives, turns the corner, and runs along with you. Each sign strikes on as you reach it.
+  const open = div(row, 'open'); open.append(sec.querySelector('.head'));
+  const stops = Array.from(sec.querySelectorAll('.svc')).map((c, i) => { const m = c.querySelector('.media'); c.className = 'bay ' + (i % 2 ? 'bl' : 'rd'); c.lastElementChild.className = 'txt'; m.className = 'pic'; div(m, 'night', ''); div(c, 'neon a', ''); div(c, 'neon b', ''); row.append(c); return {c, m, im: m.firstElementChild, lit: false}; });
+  sec.querySelector('.wrap').remove(); const down = div(row, 'drop', ''), wb = div(sec, 'wirebox', ''), along = div(wb, 'wire', ''), PULL = 1, api = {};
+  const size = () => { down._x = down.offsetLeft; T = Math.max(1, row.offsetWidth - W); stops.forEach(s => { s.x = s.c.offsetLeft; s.w = s.m.offsetWidth; s.cw = s.c.offsetWidth; }); }, lead0 = () => 0, where = i => clamp(stops[i].x + stops[i].cw / 2 - W / 2, 0, T);
+  const draw = (p, x) => {
+    down.style.transform = 'scaleY(' + part(p, -H * .72, 0).toFixed(4) + ')'; row.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+    const k = part(p, 0, T); along.style.transform = 'scaleX(' + k.toFixed(4) + ')';
+    wb.style.transform = 'translate3d(' + Math.max(0, down._x - x).toFixed(1) + 'px,0,0)'; let blue = 0; stops.forEach((s, i) => { const u = (s.x + s.w / 2 - x) / W; if(!s.lit && p > -H * .3 && u < (small() ? .95 : .9)){ s.lit = true; s.c.classList.add('lit'); } if(u < .55) blue = i % 2; if(u > -.8 && u < 1.6) s.im.style.transform = 'translate3d(' + (clamp(u - .5, -1, 1) * -5.5).toFixed(2) + '%,0,0)'; });
+    if(blue !== along._b){ along._b = blue; along.style.setProperty('--b', blue); }
+  };
+  // On a phone the ride eases a little slower as each stop fills the screen, so there is time to read it. It never halts.
+  const SOFT = .6; let road2 = null, TS = 1; const N = 240;
+  const lay = () => { road2 = null; TS = T; if(!SOFT || !small()) return; const at = stops.map((s, i) => where(i)), sg = W * .17, dx = T / N; road2 = [0]; for(let i = 0; i < N; i++){ const x = (i + .5) * dx; let v = 1; for(const c of at) v = Math.min(v, 1 - SOFT * Math.exp(-(((x - c) / sg) ** 2))); road2.push(road2[i] + dx / v); } TS = road2[N]; };
+  const toX = s => { if(!road2) return clamp(s, 0, T); if(s <= 0) return 0; if(s >= TS) return T; let a = 0, b = N; while(b - a > 1){ const m = (a + b) >> 1; if(road2[m] <= s) a = m; else b = m; } return (a + (s - road2[a]) / (road2[b] - road2[a])) * T / N; };
+  const toS = x => { if(!road2 || x <= 0) return x; if(x >= T) return TS + x - T; const k = x / T * N, a = Math.floor(k); return road2[a] + (road2[Math.min(N, a + 1)] - road2[a]) * (k - a); };
+  let cur = null, goal = 0, raf = 0, last = 0, fly = 0, chat = null, hid = false;
+  onSize.push(() => { W = port.clientWidth; H = port.clientHeight; sec.style.setProperty('--fh', H + 'px'); size(); lay(); trip.style.height = Math.round(A + TS + H * (1 + REST)) + 'px'; trip._lead = A + toS(lead0() - A); cur = null; });
+  // A mouse wheel moves in clicks, so the ride glides after it. A thumb is followed exactly.
+  const step = n => { raf = 0; const dt = Math.min(.05, (n - last) / 1000 || .016); last = n; if(cur === null || touch || Math.abs(goal - cur) > H * 3) cur = goal; else { const d = goal - cur; cur = Math.abs(d) < .4 ? goal : cur + d * (1 - Math.exp(-dt * 10)); } const x = toX(cur - A); draw(cur <= A ? cur : cur >= A + TS ? cur - TS + T : A + x, x); if(cur !== goal) raf = requestAnimationFrame(step); };
+  onFrame.push(y => { const start = topOf(trip), g = clamp(y - start, -H * 1.05, A + TS + H * (REST + 1)); if(chat || (chat = document.querySelector('[data-brechtland-advisor]'))){ const h = small() && y > start - H * .4 && y < start + A + TS + H * (REST + .1); if(h ? chat.style.visibility !== 'hidden' : hid) chat.style.visibility = h ? 'hidden' : ''; hid = h; }
+    if(g !== goal || cur === null){ goal = g; if(cur === null || touch){ cancelAnimationFrame(raf); step(performance.now()); } else if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } } });
+  // Sideways with a thumb works too, and keeps its speed when let go.
+  let d = null, moved = false; addEventListener('pointerdown', () => cancelAnimationFrame(fly), true);
+  sec.addEventListener('pointerdown', e => { moved = false; if(e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('.hl,.ba')) d = {id: e.pointerId, x: e.clientX, y: e.clientY, s: 0, v: 0, lx: e.clientX, t: e.timeStamp, on: false}; });
+  sec.addEventListener('pointermove', e => { if(!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if(!d.on){ if(Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.on = moved = true; d.x = e.clientX; d.s = port.scrollTop; try{ sec.setPointerCapture(d.id); }catch(_){} return; } const dt = Math.max(1, e.timeStamp - d.t); d.v = d.v * .6 + (d.lx - e.clientX) / dt * .4; d.lx = e.clientX; d.t = e.timeStamp; port.scrollTop = d.s - dx * PULL * TS / T; });
+  const drop = e => { if(!d || e.pointerId !== d.id) return; let v = d.on && e.type === 'pointerup' && e.timeStamp - d.t < 80 ? d.v * PULL * TS / T : 0, then = performance.now(), at = port.scrollTop; d = null; if(Math.abs(v) < .05) return; const go = n => { const dt = Math.min(40, n - then); then = n; at += v * dt; v *= Math.pow(.9975, dt); port.scrollTop = at; if(Math.abs(v) > .03) fly = requestAnimationFrame(go); }; fly = requestAnimationFrame(go); };
+  sec.addEventListener('pointerup', drop); sec.addEventListener('pointercancel', drop);
+  sec.addEventListener('click', e => { if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  sec.addEventListener('wheel', e => { if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){ e.preventDefault(); port.scrollTop += e.deltaX; } }, {passive: false});
+  // Tabbing to something in here travels to it.
+  sec.addEventListener('scroll', () => { sec.scrollLeft = sec.scrollTop = 0; });
+  sec.addEventListener('focusin', e => { if(!e.target.matches(':focus-visible')) return; const i = stops.findIndex(s => s.c.contains(e.target)); sec.scrollLeft = 0; if(i >= 0) port.scrollTop = topOf(trip) + A + toS(where(i)); });
+  return {trip, sec, api};
+})();
+
 
 // ── Mobile menu ──
 function toggleMenu(){
@@ -1880,7 +1983,7 @@ window.BRECHTLAND_ADVISOR = {
     '  .wrap.open.hidden{transform:none;opacity:1;pointer-events:auto;}',
     '}',
     '@media (max-width:520px){',
-    '  .wrap{right:14px;left:14px;align-items:flex-end;}',
+    '  .wrap{right:14px;left:14px;align-items:flex-end;pointer-events:none;}.wrap>*{pointer-events:auto;}.wrap.hidden:not(.open)>*{pointer-events:none;}',
     '  .panel{width:100%;height:min(74vh,540px);}',
     '  .tease{max-width:100%;}',
     '}',

@@ -346,6 +346,27 @@ html.fx #start.go h2{color:#fff;-webkit-text-stroke:0;animation:launch .6s cubic
   .run{width:auto;flex-wrap:wrap;justify-content:center;gap:12px clamp(18px,1.9vw,44px);padding:0 20px}.run .stat{padding:0;gap:9px}
   .strip .stat b{font-size:clamp(18px,1.45vw,34px)}.strip .stat span{font-size:clamp(12.5px,.76vw,16px)}.run .stat:nth-child(n+6){display:none}
 }
+/* ── Sideways: this section holds still while you travel across it. Only when motion is on. ── */
+html.fx #gallery.trip{display:block;position:relative;padding:0;margin:0;clip-path:none;overflow:visible;background:#060608}
+html.fx .ride{position:sticky;top:0;height:var(--fh,100svh);min-height:0;padding:0;margin:0;clip-path:none;overflow:hidden;overflow:clip;touch-action:pan-y;background:#060608;--nt:78px;--sb:0px}
+html.fx .ride img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+html.fx .ride .track{pointer-events:auto;opacity:1;position:absolute;left:0;top:0;height:100%;width:max-content;display:flex;will-change:transform}
+html.fx .ride .btn{min-height:46px}
+/* Fast Exotic: a night gallery. Each photo turns to face you as you pass, the way the car turned in the opening. */
+html.fx #gallery.trip{height:auto}
+html.fx .ride .track{gap:0;padding:0;perspective:none}
+html.fx #gallery .ride .head{position:absolute;z-index:0;left:0;right:0;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;margin:0;max-width:none;padding:0 max(5vw,24px);text-align:left;will-change:transform,opacity}
+html.fx .ride h2{font-size:clamp(76px,min(14.6vw,34vh),300px);line-height:.84;max-width:5.4em}
+html.fx .ride .show{position:absolute;z-index:1;left:0;top:0;width:var(--w);height:var(--h);margin:0;overflow:hidden;background:#111;will-change:transform;backface-visibility:hidden}
+html.fx .ride .show img{position:absolute;left:-9%;top:0;width:118%;max-width:none;height:100%;object-fit:cover;will-change:transform}
+html.fx .ride .show .dusk{position:absolute;inset:0;background:#060608;will-change:opacity}
+html.fx .ride .show .rim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,163,77,.85),rgba(255,122,28,.3) 5%,rgba(255,122,28,0) 26%);will-change:opacity}
+html.fx .ride .last{position:absolute;z-index:3;left:0;top:0;width:100%;height:100%;margin:0;overflow:hidden;background:#060608;will-change:transform}
+html.fx .ride .last img{width:100%;height:100%;object-fit:cover;will-change:transform}
+html.fx .ride .last::before{content:'';position:absolute;z-index:1;inset:0;background:#060608;opacity:.88;transition:opacity .2s}html.fx .ride .last.lit::before{animation:tube .85s steps(1) both}
+html.fx .ride .last::after{content:'';position:absolute;inset:0;background:linear-gradient(#060608,rgba(6,6,8,0) 22%,rgba(6,6,8,0) 80%,#060608)}
+@media (max-width:767px){html.fx .ride{--nt:62px;--sb:66px}html.fx .ride h2{font-size:clamp(70px,26vw,150px)}html.fx #gallery .ride .head{padding-bottom:9vh}html.fx .ride .last img{position:absolute;top:50%;height:auto;aspect-ratio:8/7;translate:0 -54%}html.fx .ride .last::after{background:none}}
+@media (min-width:768px) and (max-width:1199px) and (orientation:portrait){html.fx .ride h2{font-size:21vw}html.fx .ride .last img{position:absolute;top:50%;height:auto;aspect-ratio:8/7;translate:0 -50%}html.fx .ride .last::after{background:none}}
 </style>
 </head>
 
@@ -677,6 +698,54 @@ port.addEventListener('scroll', ask, {passive:true});
 const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
 const resize = () => { onSize.forEach(f => f()); ask(); };
 addEventListener('resize', resize); addEventListener('load', resize);
+
+// ── Sideways: scroll down and this section holds still while you travel across it. ──
+// Built only when motion is on. Inside Studio, and with motion turned off, the page keeps its plain layout.
+const ride = FX && (function(){
+  const sec = $id('gallery'); if(!sec) return null;
+  const mid = (a, b, k) => a + (b - a) * k, part = (v, a, b) => clamp((v - a) / (b - a), 0, 1), glide = k => k * k * (3 - 2 * k), touch = matchMedia('(pointer:coarse)').matches;
+  const div = (to, cls, html) => { const e = document.createElement('div'); e.className = cls; if(html !== undefined) e.setAttribute('aria-hidden', 'true'); if(html) e.innerHTML = html; to.append(e); return e; };
+  const trip = document.createElement('div'); trip.id = sec.id; trip.className = 'trip'; sec.removeAttribute('id'); sec.classList.add('ride'); sec.before(trip); trip.append(sec);
+  const row = div(sec, 'track'); let W = 1, H = 1, A = 0, T = 1, REST = .16;
+  // A night gallery: photos come in edge on, turn to face you with a warm light down the side, and turn away again. The last one takes over the whole screen.
+  const head = sec.querySelector('.head'), old = sec.querySelector('.stage2'), figs = Array.from(sec.querySelectorAll('.fly figure')), big = figs.find(f => f.classList.contains('big')) || figs[figs.length - 1]; sec.prepend(head);
+  const stops = figs.filter(f => f !== big).map(c => { c.className = 'show'; row.append(c); return {c, im: c.querySelector('img'), dusk: div(c, 'dusk', ''), rim: div(c, 'rim', '')}; });
+  big.className = 'last'; sec.append(big); old.remove(); const PULL = 1.1, api = {}, bim = big.querySelector('img'); let gap = 1, pw = 1, ph = 1, lit = false;
+  const size = () => { const s = small() || H > W * 1.1; pw = s ? Math.min(W * .84, H * .52) : Math.min(W * .56, H * .98); ph = pw * (s ? 1.08 : .62); gap = pw * (s ? .98 : .9); sec.style.setProperty('--w', pw + 'px'); sec.style.setProperty('--h', ph + 'px'); T = gap * (stops.length - 1) + W * 1.78; REST = .3; }, lead0 = () => 0, where = i => clamp(W * .98 + gap * i - W * .5, 0, T);
+  const draw = (p, x) => {
+    const s = small() || H > W * 1.1, end = T - W * 1.02, e = glide(part(x, end, T)); head.style.transform = 'translate3d(' + (-x * .2).toFixed(1) + 'px,0,0)'; head.style.opacity = (1 - part(x, W * .5, W * 1.7) * .82).toFixed(3); head.style.visibility = e >= 1 ? 'hidden' : 'visible';
+    stops.forEach((o, i) => { const u = (W * .98 + pw * .5 + gap * i - x - W * .5) / W, near = u > -1.35 && u < 1.35 && e < 1; if(near !== o.near){ o.near = near; o.c.style.visibility = near ? 'visible' : 'hidden'; } if(!near) return;
+      // straight on in the middle, up to a 62 degree turn at the sides
+      const t = clamp(u * (s ? 1.25 : 1.5), -1, 1), a = Math.abs(t), f = t * a, lift = (i % 2 ? 1 : -1) * H * (s ? .018 : .03);
+      o.c.style.transform = 'translate3d(' + (W * .5 + u * W * (1 - a * .1) - pw / 2).toFixed(1) + 'px,' + (H * (s ? .47 : .53) - ph / 2 + lift).toFixed(1) + 'px,0) perspective(' + Math.round(pw * 1.7) + 'px) rotateY(' + (f * -62).toFixed(2) + 'deg) scale(' + (1.02 - a * .1).toFixed(4) + ')'; o.c.style.zIndex = 20 - Math.round(a * 10);
+      o.im.style.transform = 'translate3d(' + (t * -7).toFixed(2) + '%,0,0)'; o.dusk.style.opacity = (Math.pow(a, 1.6) * .72).toFixed(3); o.rim.style.opacity = (Math.sin(Math.min(1, a) * Math.PI) * (u > 0 ? 1 : .25)).toFixed(3); });
+    big.style.visibility = e > 0 ? 'visible' : 'hidden'; big.style.zIndex = 30; big.style.transform = 'translate3d(' + ((1 - e) * W * 1.02).toFixed(1) + 'px,0,0)'; bim.style.transform = 'translate3d(' + ((1 - e) * -24).toFixed(2) + '%,0,0) scale(' + mid(1.16, 1, e).toFixed(4) + ')'; const on = e > .97; if(on !== lit){ lit = on; big.classList.toggle('lit', on); }
+  };
+  // On a phone the ride eases a little slower as each stop fills the screen, so there is time to read it. It never halts.
+  const SOFT = 0; let road2 = null, TS = 1; const N = 240;
+  const lay = () => { road2 = null; TS = T; if(!SOFT || !small()) return; const at = stops.map((s, i) => where(i)), sg = W * .17, dx = T / N; road2 = [0]; for(let i = 0; i < N; i++){ const x = (i + .5) * dx; let v = 1; for(const c of at) v = Math.min(v, 1 - SOFT * Math.exp(-(((x - c) / sg) ** 2))); road2.push(road2[i] + dx / v); } TS = road2[N]; };
+  const toX = s => { if(!road2) return clamp(s, 0, T); if(s <= 0) return 0; if(s >= TS) return T; let a = 0, b = N; while(b - a > 1){ const m = (a + b) >> 1; if(road2[m] <= s) a = m; else b = m; } return (a + (s - road2[a]) / (road2[b] - road2[a])) * T / N; };
+  const toS = x => { if(!road2 || x <= 0) return x; if(x >= T) return TS + x - T; const k = x / T * N, a = Math.floor(k); return road2[a] + (road2[Math.min(N, a + 1)] - road2[a]) * (k - a); };
+  let cur = null, goal = 0, raf = 0, last = 0, fly = 0, chat = null, hid = false;
+  onSize.push(() => { W = port.clientWidth; H = port.clientHeight; sec.style.setProperty('--fh', H + 'px'); size(); lay(); trip.style.height = Math.round(A + TS + H * (1 + REST)) + 'px'; trip._lead = A + toS(lead0() - A); cur = null; });
+  // A mouse wheel moves in clicks, so the ride glides after it. A thumb is followed exactly.
+  const step = n => { raf = 0; const dt = Math.min(.05, (n - last) / 1000 || .016); last = n; if(cur === null || touch || Math.abs(goal - cur) > H * 3) cur = goal; else { const d = goal - cur; cur = Math.abs(d) < .4 ? goal : cur + d * (1 - Math.exp(-dt * 10)); } const x = toX(cur - A); draw(cur <= A ? cur : cur >= A + TS ? cur - TS + T : A + x, x); if(cur !== goal) raf = requestAnimationFrame(step); };
+  onFrame.push(y => { const start = topOf(trip), g = clamp(y - start, -H * 1.05, A + TS + H * (REST + 1)); if(chat || (chat = document.querySelector('[data-brechtland-advisor]'))){ const h = small() && y > start - H * .4 && y < start + A + TS + H * (REST + .1); if(h ? chat.style.visibility !== 'hidden' : hid) chat.style.visibility = h ? 'hidden' : ''; hid = h; }
+    if(g !== goal || cur === null){ goal = g; if(cur === null || touch){ cancelAnimationFrame(raf); step(performance.now()); } else if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } } });
+  // Sideways with a thumb works too, and keeps its speed when let go.
+  let d = null, moved = false; addEventListener('pointerdown', () => cancelAnimationFrame(fly), true);
+  sec.addEventListener('pointerdown', e => { moved = false; if(e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('.hl,.ba')) d = {id: e.pointerId, x: e.clientX, y: e.clientY, s: 0, v: 0, lx: e.clientX, t: e.timeStamp, on: false}; });
+  sec.addEventListener('pointermove', e => { if(!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if(!d.on){ if(Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.on = moved = true; d.x = e.clientX; d.s = port.scrollTop; try{ sec.setPointerCapture(d.id); }catch(_){} return; } const dt = Math.max(1, e.timeStamp - d.t); d.v = d.v * .6 + (d.lx - e.clientX) / dt * .4; d.lx = e.clientX; d.t = e.timeStamp; port.scrollTop = d.s - dx * PULL * TS / T; });
+  const drop = e => { if(!d || e.pointerId !== d.id) return; let v = d.on && e.type === 'pointerup' && e.timeStamp - d.t < 80 ? d.v * PULL * TS / T : 0, then = performance.now(), at = port.scrollTop; d = null; if(Math.abs(v) < .05) return; const go = n => { const dt = Math.min(40, n - then); then = n; at += v * dt; v *= Math.pow(.9975, dt); port.scrollTop = at; if(Math.abs(v) > .03) fly = requestAnimationFrame(go); }; fly = requestAnimationFrame(go); };
+  sec.addEventListener('pointerup', drop); sec.addEventListener('pointercancel', drop);
+  sec.addEventListener('click', e => { if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  sec.addEventListener('wheel', e => { if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){ e.preventDefault(); port.scrollTop += e.deltaX; } }, {passive: false});
+  // Tabbing to something in here travels to it.
+  sec.addEventListener('scroll', () => { sec.scrollLeft = sec.scrollTop = 0; });
+  sec.addEventListener('focusin', e => { if(!e.target.matches(':focus-visible')) return; const i = stops.findIndex(s => s.c.contains(e.target)); sec.scrollLeft = 0; if(i >= 0) port.scrollTop = topOf(trip) + A + toS(where(i)); });
+  return {trip, sec, api};
+})();
+
 
 // ── Menu, nav, call and book bar ──
 const nav = $id('nav'), burger = $id('burger'), mm = $id('menu'), stickyBar = $id('sticky-bar');
@@ -1183,7 +1252,7 @@ window.BRECHTLAND_ADVISOR = {
     '  .wrap.open.hidden{transform:none;opacity:1;pointer-events:auto;}',
     '}',
     '@media (max-width:520px){',
-    '  .wrap{right:14px;left:14px;align-items:flex-end;}',
+    '  .wrap{right:14px;left:14px;align-items:flex-end;pointer-events:none;}.wrap>*{pointer-events:auto;}.wrap.hidden:not(.open)>*{pointer-events:none;}',
     '  .panel{width:100%;height:min(74vh,540px);}',
     '  .tease{max-width:100%;}',
     '}',
