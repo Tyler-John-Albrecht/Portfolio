@@ -903,6 +903,39 @@ html.fx .ride .vanbox{position:absolute;z-index:4;left:0;bottom:calc(var(--sb) +
 @media (max-width:767px) and (max-height:760px){html.fx .ride{--ph:calc(var(--fh)*.29);--rd:46px}html.fx .ride .pts li:nth-child(n+3){display:none}html.fx .ride .txt{bottom:calc(var(--sb) + var(--rd) + 52px);top:calc(var(--nt) + var(--ph) + 20px)}html.fx .ride .vanbox{width:112px}}
 @media (max-width:767px) and (max-height:620px){html.fx .ride .num{display:none}html.fx .ride .pts li:nth-child(n+2){display:none}}
 @media (min-width:768px) and (max-width:1099px) and (orientation:portrait){html.fx .ride{--pw:50vw;--ph:53vw}html.fx .ride .track{padding-right:28px}html.fx .ride .shot,html.fx .ride .txt{top:calc(var(--nt) + (var(--fh) - var(--nt) - var(--rd) - 70px - var(--ph))/2)}}
+
+html.fx #process.trip{display:block;position:relative;padding:0;margin:0;clip-path:none;overflow:visible;background:#EFF3F6}
+html.fx .ride2{position:sticky;top:0;height:var(--fh,100svh);min-height:0;padding:0;margin:0;clip-path:none;overflow:hidden;overflow:clip;touch-action:pan-y;background:#EFF3F6;--nt:78px;--sb:0px}
+html.fx .ride2 img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+html.fx .ride2 .track{pointer-events:auto;opacity:1;position:absolute;left:0;top:0;height:100%;width:max-content;display:flex;will-change:transform}
+html.fx .ride2 .btn{min-height:46px}
+/* Spot On, three steps: a map seen from above, with the van on the road. */
+html.fx .ride2{--gut:max(5vw,calc((100vw - 1440px)/2))}
+html.fx .ride2 .track{gap:clamp(110px,11vw,200px);padding:0 0 0 var(--gut)}
+html.fx .ride2 .map{position:absolute;left:0;top:0;pointer-events:none}
+html.fx .ride2 .lot{fill:#E3EAEE}html.fx .ride2 .roof{fill:#D3DDE3}html.fx .ride2 .slope{fill:#C6D2D9}
+html.fx .ride2 .map>path{fill:none;stroke-linejoin:round}html.fx .ride2 .kerb{stroke:#fff}html.fx .ride2 .bed{stroke:#23323C}html.fx .ride2 .done{stroke:#12A5DE}html.fx .ride2 .dash{stroke:#fff;stroke-dasharray:18 20;opacity:.9}
+html.fx .ride2 .open{position:relative;flex:none;width:min(58vw,940px);display:flex;align-items:flex-start;padding:calc(var(--nt) + var(--fh)*.09) 0 0}
+html.fx #process .ride2 .head{text-align:left;margin:0;max-width:none;position:relative}html.fx #process .ride2 .head::before{content:'';position:absolute;inset:-40px -60px;background:radial-gradient(closest-side,#EFF3F6 62%,rgba(239,243,246,0));z-index:-1}
+html.fx #process .ride2 h2.display{font-size:clamp(54px,min(6.4vw,12.4vh),118px)!important;line-height:1.04;margin-top:16px}
+html.fx .ride2 .stop{position:relative;flex:none;height:100%;width:clamp(400px,33vw,540px)}
+html.fx .ride2 .pstep{position:absolute;left:0;right:0;top:calc(var(--nt) + var(--fh)*.05);padding:clamp(30px,5vh,56px) clamp(28px,2.6vw,44px) 20px;border:0;border-radius:4px;opacity:1;transform:none;cursor:default;box-shadow:0 18px 44px rgba(11,31,42,.16)}
+html.fx .ride2 .lo .pstep{top:auto;bottom:calc(var(--sb) + var(--fh)*.07)}
+html.fx .ride2 .pstep::after{display:none}
+html.fx .ride2 .pstep h3{font-size:clamp(28px,2.4vw,42px);line-height:1.1;max-width:74%;margin-bottom:12px}html.fx .ride2 .pstep p{font-size:17px;line-height:1.5;margin:0 0 8px}
+html.fx .ride2 .pstep .pcta{position:static;font-size:16px;min-height:46px;padding-right:12px}
+html.fx .ride2 .pstep .ghost{font-size:clamp(110px,10vw,170px);top:-14px}
+html.fx .ride2 .house{position:relative;flex:none;width:min(46vw,620px);height:100%}html.fx .ride2 .house svg{position:absolute;overflow:visible;height:auto}html.fx .ride2 .house b{position:absolute;background:#C3CED5;box-shadow:inset 0 0 0 3px #fff;border-radius:0 6px 6px 0}
+html.fx .ride2 .tv{position:absolute;z-index:3;left:0;top:0;width:60px;pointer-events:none;transform-origin:50% 50%;will-change:transform}html.fx .ride2 .tv svg{display:block;width:100%;height:auto;overflow:visible}
+@media (min-width:640px) and (max-height:520px){html.fx .ride2{--nt:56px;--sb:58px}html.fx .ride2 .stop{width:430px}html.fx .ride2 .pstep{top:calc(var(--nt) + 8px);padding:12px 20px 2px}html.fx .ride2 .lo .pstep{bottom:calc(var(--sb) + 8px)}html.fx .ride2 .pstep h3{font-size:22px;margin-bottom:4px}html.fx .ride2 .pstep p{font-size:15.5px;line-height:1.35;margin:0}html.fx .ride2 .pstep .ghost{font-size:76px;top:-8px}html.fx #process .ride2 h2.display{font-size:44px!important;margin-top:8px}html.fx .ride2 .open{padding-top:calc(var(--nt) + 14px)}}
+@media (max-width:767px){
+  html.fx .ride2{--nt:64px;--sb:60px;--gut:24px}
+  html.fx .ride2 .track{gap:clamp(104px,31vw,150px)}
+  html.fx .ride2 .open{width:calc(100vw - 48px);padding-top:calc(var(--nt) + var(--fh)*.07)}html.fx #process .ride2 h2.display{font-size:clamp(46px,14.4vw,86px)!important}
+  html.fx .ride2 .stop{width:calc(100vw - 48px)}html.fx .ride2 .pstep{top:calc(var(--nt) + var(--fh)*.035);padding:26px 22px 10px}html.fx .ride2 .lo .pstep{bottom:calc(var(--sb) + var(--fh)*.035)}
+  html.fx .ride2 .pstep h3{font-size:clamp(27px,7.8vw,38px)}html.fx .ride2 .house{width:calc(100vw - 40px)}
+}
+@media (max-width:767px) and (max-height:620px){html.fx .ride2 .pstep{padding:18px 18px 4px}html.fx .ride2 .pstep p{font-size:16px;line-height:1.4}html.fx .ride2 .pstep h3{font-size:25px;margin-bottom:8px}html.fx #process .ride2 h2.display{font-size:44px!important}}
 </style>
 </head>
 <body>
@@ -1633,6 +1666,67 @@ const ride = FX && (function(){
   return {trip, sec, api};
 })();
 
+// ── A second sideways stretch, further down. Same rules as the first. ──
+const ride2 = FX && (function(){
+  const sec = $id('process'); if(!sec) return null;
+  const mid = (a, b, k) => a + (b - a) * k, part = (v, a, b) => clamp((v - a) / (b - a), 0, 1), glide = k => k * k * (3 - 2 * k), touch = matchMedia('(pointer:coarse)').matches;
+  const div = (to, cls, html) => { const e = document.createElement('div'); e.className = cls; if(html !== undefined) e.setAttribute('aria-hidden', 'true'); if(html) e.innerHTML = html; to.append(e); return e; };
+  const trip = document.createElement('div'); trip.id = sec.id; trip.className = 'trip t2'; sec.removeAttribute('id'); sec.classList.add('ride2'); sec.before(trip); trip.append(sec);
+  const row = div(sec, 'track'); let W = 1, H = 1, A = 0, T = 1, REST = .16;
+  // Seen from above, like the map on a phone. The van follows the road round each step and pulls into the driveway at the end.
+  const NS = 'http://www.w3.org/2000/svg', el = (n, c, to) => { const e = document.createElementNS(NS, n); if(c) e.setAttribute('class', c); to.append(e); return e; };
+  const map = el('svg', 'map', row); map.setAttribute('aria-hidden', 'true'); const town = el('g', 'town', map), way = ['kerb','bed','done','dash'].map(c => el('path', c, map));
+  const open = div(row, 'open'), old = sec.querySelector('.wrap'); open.append(old.querySelector('.head'));
+  const stops = Array.from(old.querySelectorAll('.pstep')).map((s, i) => { const c = div(row, 'stop ' + (i % 2 ? 'lo' : 'hi')); s.className = 'pstep'; s.style.transitionDelay = ''; c.append(s); return {c, s, at: false}; });
+  const home = div(row, 'house', ''); old.remove(); const tv = div(sec, 'tv', ''), PULL = 1, api = {top: h => { tv.innerHTML = h; cur = null; }}; let tab = [], len = 1, vw = 60, hx = 0, rd = 80;
+  const size = () => {
+    T = Math.max(1, row.offsetWidth - W); A = H * .1; REST = .3; const L = row.offsetWidth, s = small(), top = s ? 66 : 92, bot = H - (s ? 60 : 0); rd = s ? clamp(W * .2, 62, 96) : clamp(H * .115, 58, 112); vw = rd * .6; const edge = rd * .5 + (s ? 16 : H * .035);
+    map.setAttribute('width', L + W); map.setAttribute('height', H); const f = n => n.toFixed(1);
+    stops.forEach(q => { q.x = q.c.offsetLeft; q.cw = q.c.offsetWidth; q.t = q.s.offsetTop; q.b = q.t + q.s.offsetHeight; });
+    // The road runs under a high card and over a low one, through the middle of the space that is left.
+    const lane = i => i % 2 ? Math.max(top + edge * .8, (top + stops[i].t) / 2) : Math.min(bot - edge * .8, (bot + stops[i].b) / 2), y0 = s ? bot - edge * 1.1 : H * .8; hx = home.offsetLeft + home.offsetWidth * (s ? .16 : .36);
+    let x = -W * .6, y = y0, d = 'M' + f(x) + ' ' + f(y); const to = (nx, ny) => { const m = (x + nx) / 2; d += ' C' + f(m) + ' ' + f(y) + ' ' + f(m) + ' ' + f(ny) + ' ' + f(nx) + ' ' + f(ny); x = nx; y = ny; }, flat = nx => { d += ' L' + f(nx) + ' ' + f(y); x = nx; };
+    flat(open.offsetLeft + open.offsetWidth * .8); stops.forEach((q, i) => { const g = i ? (q.x - stops[i - 1].x - stops[i - 1].cw) / 2 : 0, a = i ? q.x + g * .15 : q.x; to(a, lane(i)); flat(q.x + q.cw - g * .15); }); const hy = s ? H * .56 : H * .56; to(home.offsetLeft + home.offsetWidth * .1, hy); flat(hx + rd * 2.4);
+    way.forEach(p => p.setAttribute('d', d)); way[0].style.strokeWidth = rd + 7; way[1].style.strokeWidth = rd; way[2].style.strokeWidth = rd * .085; way[3].style.strokeWidth = rd * .045;
+    len = way[0].getTotalLength(); way[2].style.strokeDasharray = len; tab = []; const N = 480; for(let i = 0; i <= N; i++){ const q = way[0].getPointAtLength(len * i / N); tab.push([q.x, q.y]); }
+    // The town: streets, blocks and roofs, all quieter than the road. Same layout every time.
+    let r = 11, h = ''; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, gx = s ? 150 : 210, gy = s ? 128 : 170;
+    for(let a = -1; a * gx < L + W; a++) for(let b = 0; b * gy < H; b++){ const px = a * gx + 9, py = b * gy + 9, w = gx - 18, t = gy - 18, rw = w * (.34 + rnd() * .16), rh = t * (.36 + rnd() * .14), ox = px + w * (.12 + rnd() * .3), oy = py + t * (.14 + rnd() * .3); h += '<rect class="lot" x="' + f(px) + '" y="' + f(py) + '" width="' + f(w) + '" height="' + f(t) + '" rx="8"/>'; if(rnd() > .3){ const v = rnd() > .5; h += '<path class="roof" d="M' + f(ox) + ' ' + f(oy) + 'h' + f(rw) + 'v' + f(rh) + 'h' + f(-rw) + 'z"/><path class="slope" d="M' + f(ox) + ' ' + f(oy) + (v ? 'h' + f(rw / 2) + 'v' + f(rh) + 'h' + f(-rw / 2) : 'h' + f(rw) + 'v' + f(rh / 2) + 'h' + f(-rw)) + 'z"/>'; } }
+    town.innerHTML = h;
+    const u = rd * 1.25, hw = s ? 2.5 : 3.1, X = hx + rd * .2, Y = hy; home.innerHTML = '<svg viewBox="0 0 300 220" style="left:' + f(X - home.offsetLeft - rd * .2) + 'px;top:' + f(Y - u * hw * .733 - rd * .56) + 'px;width:' + f(u * hw) + 'px"><path d="M6 6H294V214H6Z" style="fill:#0B1F2A" opacity=".16" transform="translate(9 11)"/><path d="M6 6H294V214H6Z" style="fill:#3C4F5C"/><path d="M6 6 110 110 6 214Z" style="fill:#4C6170"/><path d="M294 6 190 110 294 214Z" style="fill:#2C3D48"/><path d="M6 6H294L190 110H110Z" style="fill:#566D7D"/><path d="M6 6 110 110 6 214M294 6 190 110 294 214M110 110H190" style="fill:none" stroke="#8AA0AE" stroke-width="3"/></svg><b style="left:' + f(X - home.offsetLeft) + 'px;top:' + f(Y - rd * .5 - 4) + 'px;width:' + f(rd * 2.86) + 'px;height:' + f(rd + 8) + 'px"></b>';
+    tv.style.width = vw + 'px';
+  }, lead0 = () => 0, where = i => clamp(stops[i].x + stops[i].cw / 2 - W / 2, 0, T);
+  const draw = (p, x) => {
+    const inn = part(p, -H * .75, A), vx = Math.min(hx + rd * 1.95, x + W * mid(-.25, small() ? .44 : .4, 1 - Math.pow(1 - inn, 2)) + W * .5 * glide(part(x, T - W * .6, T))); let a = 0, b = tab.length - 1; while(b - a > 1){ const m = (a + b) >> 1; if(tab[m][0] <= vx) a = m; else b = m; }
+    const P = tab[a], Q = tab[b], k = Q[0] > P[0] ? clamp((vx - P[0]) / (Q[0] - P[0]), 0, 1) : 0, y = mid(P[1], Q[1], k), g = tab[Math.max(0, a - 5)], h = tab[Math.min(tab.length - 1, b + 5)], r = Math.atan2(h[1] - g[1], h[0] - g[0]) * 57.296 - 90;
+    row.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)'; tv.style.transform = 'translate3d(' + (vx - x - vw / 2).toFixed(1) + 'px,' + (y - vw * .96).toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)'; way[2].style.strokeDashoffset = (len - len * (a + k) / (tab.length - 1)).toFixed(1);
+    stops.forEach(s => { const at = vx > s.x + s.cw * .12; if(at !== s.at){ s.at = at; s.s.classList.toggle('at', at); } });
+  };
+  // On a phone the ride eases a little slower as each stop fills the screen, so there is time to read it. It never halts.
+  const SOFT = .6; let road2 = null, TS = 1; const N = 240;
+  const lay = () => { road2 = null; TS = T; if(!SOFT || !small()) return; const at = stops.map((s, i) => where(i)), sg = W * .17, dx = T / N; road2 = [0]; for(let i = 0; i < N; i++){ const x = (i + .5) * dx; let v = 1; for(const c of at) v = Math.min(v, 1 - SOFT * Math.exp(-(((x - c) / sg) ** 2))); road2.push(road2[i] + dx / v); } TS = road2[N]; };
+  const toX = s => { if(!road2) return clamp(s, 0, T); if(s <= 0) return 0; if(s >= TS) return T; let a = 0, b = N; while(b - a > 1){ const m = (a + b) >> 1; if(road2[m] <= s) a = m; else b = m; } return (a + (s - road2[a]) / (road2[b] - road2[a])) * T / N; };
+  const toS = x => { if(!road2 || x <= 0) return x; if(x >= T) return TS + x - T; const k = x / T * N, a = Math.floor(k); return road2[a] + (road2[Math.min(N, a + 1)] - road2[a]) * (k - a); };
+  let cur = null, goal = 0, raf = 0, last = 0, fly = 0, chat = null, hid = false;
+  onSize.push(() => { W = port.clientWidth; H = port.clientHeight; sec.style.setProperty('--fh', H + 'px'); size(); lay(); trip.style.height = Math.round(A + TS + H * (1 + REST)) + 'px'; trip._lead = A + toS(lead0() - A); cur = null; });
+  // A mouse wheel moves in clicks, so the ride glides after it. A thumb is followed exactly.
+  const step = n => { raf = 0; const dt = Math.min(.05, (n - last) / 1000 || .016); last = n; if(cur === null || touch || Math.abs(goal - cur) > H * 3) cur = goal; else { const d = goal - cur; cur = Math.abs(d) < .4 ? goal : cur + d * (1 - Math.exp(-dt * 10)); } const x = toX(cur - A); draw(cur <= A ? cur : cur >= A + TS ? cur - TS + T : A + x, x); if(cur !== goal) raf = requestAnimationFrame(step); };
+  onFrame.push(y => { const start = topOf(trip), g = clamp(y - start, -H * 1.05, A + TS + H * (REST + 1)); if(chat || (chat = document.querySelector('[data-brechtland-advisor]'))){ const h = small() && y > start - H * .4 && y < start + A + TS + H * (REST + .1); if(h ? chat.style.visibility !== 'hidden' : hid) chat.style.visibility = h ? 'hidden' : ''; hid = h; }
+    if(g !== goal || cur === null){ goal = g; if(cur === null || touch){ cancelAnimationFrame(raf); step(performance.now()); } else if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } } });
+  // Sideways with a thumb works too, and keeps its speed when let go.
+  let d = null, moved = false; addEventListener('pointerdown', () => cancelAnimationFrame(fly), true);
+  sec.addEventListener('pointerdown', e => { moved = false; if(e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('.hl,.ba')) d = {id: e.pointerId, x: e.clientX, y: e.clientY, s: 0, v: 0, lx: e.clientX, t: e.timeStamp, on: false}; });
+  sec.addEventListener('pointermove', e => { if(!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if(!d.on){ if(Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.on = moved = true; d.x = e.clientX; d.s = port.scrollTop; try{ sec.setPointerCapture(d.id); }catch(_){} return; } const dt = Math.max(1, e.timeStamp - d.t); d.v = d.v * .6 + (d.lx - e.clientX) / dt * .4; d.lx = e.clientX; d.t = e.timeStamp; port.scrollTop = d.s - dx * PULL * TS / T; });
+  const drop = e => { if(!d || e.pointerId !== d.id) return; let v = d.on && e.type === 'pointerup' && e.timeStamp - d.t < 80 ? d.v * PULL * TS / T : 0, then = performance.now(), at = port.scrollTop; d = null; if(Math.abs(v) < .05) return; const go = n => { const dt = Math.min(40, n - then); then = n; at += v * dt; v *= Math.pow(.9975, dt); port.scrollTop = at; if(Math.abs(v) > .03) fly = requestAnimationFrame(go); }; fly = requestAnimationFrame(go); };
+  sec.addEventListener('pointerup', drop); sec.addEventListener('pointercancel', drop);
+  sec.addEventListener('click', e => { if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  sec.addEventListener('wheel', e => { if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){ e.preventDefault(); port.scrollTop += e.deltaX; } }, {passive: false});
+  // Tabbing to something in here travels to it.
+  sec.addEventListener('scroll', () => { sec.scrollLeft = sec.scrollTop = 0; });
+  sec.addEventListener('focusin', e => { if(!e.target.matches(':focus-visible')) return; const i = stops.findIndex(s => s.c.contains(e.target)); sec.scrollLeft = 0; if(i >= 0) port.scrollTop = topOf(trip) + A + toS(where(i)); });
+  return {trip, sec, api};
+})();
+
 
 // ── Menu ──
 const nav = $id('nav'), burger = $id('burger'), mm = $id('mobileMenu'), stickyBar = $id('stickyBar');
@@ -1801,6 +1895,7 @@ if(FX){
   };
 
   if(ride) ride.api.van(newVan(true));
+  if(ride2) ride2.api.top(VAN.top());
 
   // ── Opening: the van tows the headline in, parks, then tows the next scene across ──
   (function(){

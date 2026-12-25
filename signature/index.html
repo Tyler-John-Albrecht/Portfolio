@@ -793,6 +793,56 @@ html.fx .ride .wire::before{content:'';position:absolute;inset:0;border-radius:3
 @media (max-width:767px) and (max-height:700px){html.fx .ride{--pw:calc(100vw - 64px);--ph:calc(var(--fh)*.27)}html.fx .ride .neon{transform:skewX(-9.5deg)}html.fx .ride .txt p{font-size:16px}}
 @media (max-width:767px) and (max-height:620px){html.fx .ride{--ph:calc(var(--fh)*.2)}html.fx .ride .neon{transform:skewX(-12.5deg)}html.fx .ride .num{display:none}html.fx .ride h3{font-size:27px;margin-bottom:8px}html.fx .ride .txt p{font-size:16px;line-height:1.35;margin-bottom:8px}html.fx .ride .txt,html.fx .ride .bl .txt{bottom:calc(var(--sb) + 24px);top:calc(var(--nt) + var(--ph) + 22px)}html.fx .ride h2.disp{font-size:42px;margin:8px 0 12px}html.fx .ride .sub{font-size:16px}}
 @media (min-width:768px) and (max-width:1099px) and (orientation:portrait){html.fx .ride{--pw:46vw}html.fx .ride .bl .txt{justify-content:flex-end}html.fx .ride .track{padding-right:32px}}
+
+html.fx #hishers.trip{display:block;position:relative;padding:0;margin:0;clip-path:none;overflow:visible;background:#07080C}
+html.fx .ride2{position:sticky;top:0;height:var(--fh,100svh);min-height:0;padding:0;margin:0;clip-path:none;overflow:hidden;overflow:clip;touch-action:pan-y;background:#07080C;--nt:78px;--sb:0px}
+html.fx .ride2 img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+html.fx .ride2 .track{pointer-events:auto;opacity:1;position:absolute;left:0;top:0;height:100%;width:max-content;display:flex;will-change:transform}
+html.fx .ride2 .btn{min-height:46px}
+/* Signature, his and hers: the light tunnel. */
+html.fx .ride2{--gut:max(40px,calc((100vw - 1480px)/2));--cw:min(66vw,calc(var(--fh)*1.02));--fl:calc(var(--sb) + var(--fh)*.13)}
+html.fx .ride2::before{content:'';position:absolute;left:0;right:0;bottom:0;height:calc(var(--fl) + var(--fh)*.1);background:linear-gradient(rgba(20,23,34,0),#10131D 40%,#07080C)}
+html.fx .ride2 .back,html.fx .ride2 .front{position:absolute;inset:0;pointer-events:none}
+html.fx .ride2 .rig{position:absolute;left:calc(50% - var(--cw)/2);bottom:calc(var(--fl) - var(--cw)*.3);width:var(--cw);height:calc(var(--cw)*.7793);pointer-events:none;will-change:transform}
+html.fx .ride2 .veh{position:absolute;left:0;top:0;width:100%;height:100%;overflow:hidden;will-change:transform}
+html.fx .ride2 .veh img{position:absolute;left:0;top:0;width:var(--cw);max-width:none;height:100%;will-change:transform}
+html.fx .ride2 .dim img{opacity:.36;filter:saturate(.45)}
+html.fx .ride2 .sheen{-webkit-mask-image:linear-gradient(90deg,#000,transparent);mask-image:linear-gradient(90deg,#000,transparent)}html.fx .ride2 .sheen img{filter:brightness(2.1) contrast(1.05)}
+html.fx .ride2 .lamp{position:absolute;left:78%;top:34%;width:0;height:0}
+html.fx .ride2 .lamp::before{content:'';position:absolute;left:calc(var(--cw)*-.09);top:calc(var(--cw)*-.09);width:calc(var(--cw)*.18);height:calc(var(--cw)*.18);background:radial-gradient(closest-side,#fff,rgba(255,238,210,.42) 16%,rgba(255,226,190,.1) 45%,rgba(255,226,190,0));opacity:0}
+html.fx .ride2 .lamp::after{content:'';position:absolute;left:calc(var(--cw)*.13);top:calc(var(--cw)*-.13);width:calc(var(--cw)*.62);height:calc(var(--cw)*.3);background:radial-gradient(100% 46% at 0 46%,rgba(255,240,216,.2),rgba(255,240,216,.06) 50%,rgba(255,240,216,0));-webkit-mask:linear-gradient(90deg,transparent,#000 22%);mask:linear-gradient(90deg,transparent,#000 22%);opacity:0}
+html.fx .ride2 .lamp.on::before,html.fx .ride2 .lamp.on::after{animation:tubeon .7s linear both}
+html.fx .ride2 .post,html.fx .ride2 .beam{position:absolute;left:0;border-radius:4px;background:#fff;will-change:transform}
+html.fx .ride2 .g0{--c:#FF2A45}html.fx .ride2 .g1{--c:#2E7CFF}
+html.fx .ride2 .post,html.fx .ride2 .beam{box-shadow:0 0 10px 2px var(--c),0 0 44px 8px var(--c)}
+html.fx .ride2 .near{width:8px;margin-left:-4px;top:calc(var(--nt) + var(--fh)*.02);bottom:calc(var(--fl) - var(--cw)*.075)}
+html.fx .ride2 .far{width:5px;margin-left:-2.5px;top:calc(var(--nt) + var(--fh)*.11);bottom:calc(var(--fl) + var(--cw)*.06)}
+html.fx .ride2 .beam{height:6px;margin-top:-1px;transform-origin:0 50%}
+html.fx .ride2 .pool{position:absolute;left:calc(var(--cw)*-.4);bottom:calc(var(--fl) - var(--cw)*.2);width:var(--cw);height:calc(var(--cw)*.3);background:radial-gradient(closest-side,var(--c),transparent);opacity:.34;will-change:transform}
+html.fx .ride2 .track{gap:clamp(200px,24vw,420px);padding:0 0 0 var(--gut);z-index:4}
+html.fx .ride2 .open{flex:none;width:min(78vw,1240px);padding-top:calc(var(--nt) + var(--fh)*.025)}
+html.fx .ride2 .head{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:end;margin:0;max-width:none}
+html.fx .ride2 h2.disp{font-size:clamp(40px,min(4.5vw,8.4vh),84px);line-height:1.02;max-width:none;margin:12px 0 0}html.fx .ride2 .sub{font-size:18px;color:#C7CCD6;font-weight:400}
+html.fx .ride2 .stop{position:relative;flex:none;height:100%;width:min(56vw,820px)}
+html.fx .ride2 .card{position:absolute;left:0;right:0;top:calc(var(--nt) + var(--fh)*.035);padding:0}
+html.fx .ride2 .card h4{font-size:clamp(34px,min(4vw,7.4vh),72px);line-height:1.04;letter-spacing:-.02em;margin:0 0 12px}html.fx .ride2 .card p{font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:#D5D9E2;font-weight:400;max-width:38em}
+html.fx .ride2 .rd h4 span{color:#FF2A45}html.fx .ride2 .bl h4 span{color:#5B98FF}
+html.fx .ride2 .fin{width:100vw}html.fx .ride2 .fin::before{content:'';opacity:var(--e,1);position:absolute;z-index:2;left:-4px;top:0;bottom:0;width:8px;background:linear-gradient(#fff,#fff);box-shadow:-10px 0 40px 6px #FF2A45,10px 0 40px 6px #2E7CFF}
+html.fx .ride2 .both{position:absolute;inset:0;background:#07080C;overflow:hidden}
+html.fx .ride2 .half{position:absolute;top:0;height:100%;width:50.05%;overflow:hidden}html.fx .ride2 .half.l{left:0}html.fx .ride2 .half.r{right:0}
+html.fx .ride2 .half img{position:absolute;top:0;width:200%;max-width:none;height:100%;object-fit:cover}html.fx .ride2 .half.l img{left:0}html.fx .ride2 .half.r img{right:0}
+html.fx .ride2 .fin .btn{position:absolute;z-index:3;left:50%;translate:-50% 0;bottom:calc(var(--sb) + var(--fh)*.07);white-space:nowrap}
+@media (min-width:640px) and (max-height:520px){html.fx .ride2 .open{padding-top:calc(var(--nt) + 24px)}html.fx .ride2{--nt:56px;--sb:66px;--cw:min(56vw,calc(var(--fh)*.8));--fl:calc(var(--sb) + 26px)}html.fx .ride2 h2.disp{font-size:30px;margin-top:4px}html.fx .ride2 .kick{font-size:12px}html.fx .ride2 .sub{font-size:15.5px;line-height:1.4}html.fx .ride2 .head{gap:20px}html.fx .ride2 .card{top:calc(var(--nt) + 24px)}html.fx .ride2 .card h4{font-size:26px;margin-bottom:4px}html.fx .ride2 .card p{font-size:16px;line-height:1.35}html.fx .ride2 .stop{width:64vw}html.fx .ride2 .fin{width:100vw}html.fx .ride2 .fin .btn{bottom:calc(var(--sb) + 14px)}}
+@media (max-width:767px),(min-width:768px) and (max-width:1099px) and (orientation:portrait){
+  html.fx .ride2{--gut:24px;--cw:min(108vw,calc(var(--fh)*.68));--fl:calc(var(--sb) + var(--fh)*.13)}
+  html.fx .ride2 .track{gap:clamp(130px,41vw,340px)}
+  html.fx .ride2 .open{width:calc(100vw - 48px)}html.fx .ride2 .head{display:block}html.fx .ride2 h2.disp{font-size:clamp(38px,11.6vw,88px);line-height:1.02;margin:10px 0 14px}html.fx .ride2 .sub{font-size:clamp(17px,2.6vw,22px)}
+  html.fx .ride2 .stop{width:calc(100vw - 48px)}html.fx .ride2 .card h4{font-size:clamp(38px,11.4vw,88px)}html.fx .ride2 .card p{font-size:clamp(17px,2.6vw,22px)}
+  html.fx .ride2 .fin{width:100vw}html.fx .ride2 .half{width:100%;height:calc((100% - var(--nt) - var(--sb) - 96px)/2)}html.fx .ride2 .half.l{top:var(--nt)}html.fx .ride2 .half.r{top:auto;bottom:calc(var(--sb) + 96px)}
+  html.fx .ride2 .half img{object-position:50% 58%}html.fx .ride2 .fin .btn{bottom:calc(var(--sb) + 24px)}
+}
+@media (max-width:767px){html.fx .ride2{--nt:68px;--sb:68px}}
+@media (max-width:767px) and (max-height:700px){html.fx .ride2{--cw:min(94vw,calc(var(--fh)*.58));--fl:calc(var(--sb) + var(--fh)*.08)}html.fx .ride2 h2.disp{font-size:clamp(32px,9.6vw,40px);margin:6px 0 8px}html.fx .ride2 .sub,html.fx .ride2 .card p{font-size:16px;line-height:1.42}html.fx .ride2 .card h4{font-size:32px;margin-bottom:6px}}
 </style>
 </head>
 <body>
@@ -1316,6 +1366,59 @@ const ride = FX && (function(){
     const k = part(p, 0, T); along.style.transform = 'scaleX(' + k.toFixed(4) + ')';
     wb.style.transform = 'translate3d(' + Math.max(0, down._x - x).toFixed(1) + 'px,0,0)'; let blue = 0; stops.forEach((s, i) => { const u = (s.x + s.w / 2 - x) / W; if(!s.lit && p > -H * .3 && u < (small() ? .95 : .9)){ s.lit = true; s.c.classList.add('lit'); } if(u < .55) blue = i % 2; if(u > -.8 && u < 1.6) s.im.style.transform = 'translate3d(' + (clamp(u - .5, -1, 1) * -5.5).toFixed(2) + '%,0,0)'; });
     if(blue !== along._b){ along._b = blue; along.style.setProperty('--b', blue); }
+  };
+  // On a phone the ride eases a little slower as each stop fills the screen, so there is time to read it. It never halts.
+  const SOFT = .6; let road2 = null, TS = 1; const N = 240;
+  const lay = () => { road2 = null; TS = T; if(!SOFT || !small()) return; const at = stops.map((s, i) => where(i)), sg = W * .17, dx = T / N; road2 = [0]; for(let i = 0; i < N; i++){ const x = (i + .5) * dx; let v = 1; for(const c of at) v = Math.min(v, 1 - SOFT * Math.exp(-(((x - c) / sg) ** 2))); road2.push(road2[i] + dx / v); } TS = road2[N]; };
+  const toX = s => { if(!road2) return clamp(s, 0, T); if(s <= 0) return 0; if(s >= TS) return T; let a = 0, b = N; while(b - a > 1){ const m = (a + b) >> 1; if(road2[m] <= s) a = m; else b = m; } return (a + (s - road2[a]) / (road2[b] - road2[a])) * T / N; };
+  const toS = x => { if(!road2 || x <= 0) return x; if(x >= T) return TS + x - T; const k = x / T * N, a = Math.floor(k); return road2[a] + (road2[Math.min(N, a + 1)] - road2[a]) * (k - a); };
+  let cur = null, goal = 0, raf = 0, last = 0, fly = 0, chat = null, hid = false;
+  onSize.push(() => { W = port.clientWidth; H = port.clientHeight; sec.style.setProperty('--fh', H + 'px'); size(); lay(); trip.style.height = Math.round(A + TS + H * (1 + REST)) + 'px'; trip._lead = A + toS(lead0() - A); cur = null; });
+  // A mouse wheel moves in clicks, so the ride glides after it. A thumb is followed exactly.
+  const step = n => { raf = 0; const dt = Math.min(.05, (n - last) / 1000 || .016); last = n; if(cur === null || touch || Math.abs(goal - cur) > H * 3) cur = goal; else { const d = goal - cur; cur = Math.abs(d) < .4 ? goal : cur + d * (1 - Math.exp(-dt * 10)); } const x = toX(cur - A); draw(cur <= A ? cur : cur >= A + TS ? cur - TS + T : A + x, x); if(cur !== goal) raf = requestAnimationFrame(step); };
+  onFrame.push(y => { const start = topOf(trip), g = clamp(y - start, -H * 1.05, A + TS + H * (REST + 1)); if(chat || (chat = document.querySelector('[data-brechtland-advisor]'))){ const h = small() && y > start - H * .4 && y < start + A + TS + H * (REST + .1); if(h ? chat.style.visibility !== 'hidden' : hid) chat.style.visibility = h ? 'hidden' : ''; hid = h; }
+    if(g !== goal || cur === null){ goal = g; if(cur === null || touch){ cancelAnimationFrame(raf); step(performance.now()); } else if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } } });
+  // Sideways with a thumb works too, and keeps its speed when let go.
+  let d = null, moved = false; addEventListener('pointerdown', () => cancelAnimationFrame(fly), true);
+  sec.addEventListener('pointerdown', e => { moved = false; if(e.pointerType !== 'mouse' && e.isPrimary && !e.target.closest('.hl,.ba')) d = {id: e.pointerId, x: e.clientX, y: e.clientY, s: 0, v: 0, lx: e.clientX, t: e.timeStamp, on: false}; });
+  sec.addEventListener('pointermove', e => { if(!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if(!d.on){ if(Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.on = moved = true; d.x = e.clientX; d.s = port.scrollTop; try{ sec.setPointerCapture(d.id); }catch(_){} return; } const dt = Math.max(1, e.timeStamp - d.t); d.v = d.v * .6 + (d.lx - e.clientX) / dt * .4; d.lx = e.clientX; d.t = e.timeStamp; port.scrollTop = d.s - dx * PULL * TS / T; });
+  const drop = e => { if(!d || e.pointerId !== d.id) return; let v = d.on && e.type === 'pointerup' && e.timeStamp - d.t < 80 ? d.v * PULL * TS / T : 0, then = performance.now(), at = port.scrollTop; d = null; if(Math.abs(v) < .05) return; const go = n => { const dt = Math.min(40, n - then); then = n; at += v * dt; v *= Math.pow(.9975, dt); port.scrollTop = at; if(Math.abs(v) > .03) fly = requestAnimationFrame(go); }; fly = requestAnimationFrame(go); };
+  sec.addEventListener('pointerup', drop); sec.addEventListener('pointercancel', drop);
+  sec.addEventListener('click', e => { if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  sec.addEventListener('wheel', e => { if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){ e.preventDefault(); port.scrollTop += e.deltaX; } }, {passive: false});
+  // Tabbing to something in here travels to it.
+  sec.addEventListener('scroll', () => { sec.scrollLeft = sec.scrollTop = 0; });
+  sec.addEventListener('focusin', e => { if(!e.target.matches(':focus-visible')) return; const i = stops.findIndex(s => s.c.contains(e.target)); sec.scrollLeft = 0; if(i >= 0) port.scrollTop = topOf(trip) + A + toS(where(i)); });
+  return {trip, sec, api};
+})();
+
+// ── A second sideways stretch, further down. Same rules as the first. ──
+const ride2 = FX && (function(){
+  const sec = $id('hishers'); if(!sec) return null;
+  const mid = (a, b, k) => a + (b - a) * k, part = (v, a, b) => clamp((v - a) / (b - a), 0, 1), glide = k => k * k * (3 - 2 * k), touch = matchMedia('(pointer:coarse)').matches;
+  const div = (to, cls, html) => { const e = document.createElement('div'); e.className = cls; if(html !== undefined) e.setAttribute('aria-hidden', 'true'); if(html) e.innerHTML = html; to.append(e); return e; };
+  const trip = document.createElement('div'); trip.id = sec.id; trip.className = 'trip t2'; sec.removeAttribute('id'); sec.classList.add('ride2'); sec.before(trip); trip.append(sec);
+  const row = div(sec, 'track'); let W = 1, H = 1, A = 0, T = 1, REST = .16;
+  // The light tunnel. The truck stands still while neon gates slide over it: the first cleans the red one, the second turns it into the blue one, the third opens onto both.
+  const open = div(row, 'open'), old = sec.querySelector('.wrap'); open.append(old.querySelector('.head'));
+  const back = div(sec, 'back', ''), rig = div(sec, 'rig'), front = div(sec, 'front', ''); sec.append(row);
+  const pic = (c, src, alt) => { const w = div(rig, 'veh ' + c), i = document.createElement('img'); i.width = 1296; i.height = 1010; i.loading = 'lazy'; i.alt = alt || ''; i.src = 'photos/' + src + '.webp'; w.append(i); return {w, i}; };
+  const car = [pic('dim', 'sig-tunnel-red'), pic('lit', 'sig-tunnel-red', 'Cherry red SUV, clean and shining under neon light'), pic('blu', 'sig-tunnel-blue', 'Baby blue SUV, clean and shining under neon light')], sheen = [pic('sheen', 'sig-tunnel-red'), pic('sheen', 'sig-tunnel-blue')], lamp = div(rig, 'lamp', '');
+  const cards = Array.from(old.querySelectorAll('.hh')).map((h, i) => { const c = div(row, 'stop ' + (i % 2 ? 'bl' : 'rd')); c.append(h.querySelector('.card')); return {c}; });
+  const fin = div(row, 'stop fin'), both = div(fin, 'both'), src = old.querySelector('.duo img'); ['l', 'r'].forEach((s, i) => { const h = div(both, 'half ' + s), im = src.cloneNode(); im.src = 'photos/sig-garage.webp'; im.loading = 'lazy'; if(i) im.alt = ''; h.append(im); }); fin.append(old.querySelector('.btn')); const stops = cards.concat({c: fin}); old.remove();
+  // A gate is a near post in front of the truck and a far post behind it, joined over the roof.
+  const gates = [0, 1].map(i => ({far: div(back, 'post far g' + i, ''), beam: div(back, 'beam g' + i, ''), near: div(front, 'post near g' + i, ''), glow: div(back, 'pool g' + i, '')})), PULL = 1, api = {}; let cw = 1, cx = 0, dx = 0;
+  const size = () => { T = Math.max(1, row.offsetWidth - W); A = H * .06; REST = .2; cw = rig.offsetWidth; cx = rig.offsetLeft; dx = cw * .2; stops.forEach(s => { s.x = s.c.offsetLeft; s.cw = s.c.offsetWidth; });
+    // Each gate is centred in the gap before its words.
+    gates.forEach((g, i) => { const a = i ? stops[0].x + stops[0].cw : open.offsetLeft + open.offsetWidth; g.x = Math.min((a + stops[i].x) / 2, stops[i].x - dx - (small() ? 22 : 40)); const y = gates[0].near, t = y.offsetTop, f = gates[0].far.offsetTop, L = Math.hypot(dx, f - t); g.beam.style.width = L + 'px'; g.tilt = Math.atan2(f - t, dx) * 57.296; g.beam.style.top = t + 'px'; }); }, lead0 = () => 0, where = i => clamp(stops[i].x + stops[i].cw / 2 - W / 2, 0, T);
+  const wipe = (o, a, w) => { const l = clamp(a, -4, cw + 4); o.w.style.transform = 'translate3d(' + l.toFixed(1) + 'px,0,0)'; o.i.style.transform = 'translate3d(' + (-l).toFixed(1) + 'px,0,0)'; o.w.style.visibility = a > cw || (w && a + w < 0) ? 'hidden' : ''; };
+  const draw = (p, x) => {
+    row.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)'; const inn = 1 - Math.pow(1 - part(p, -H * .7, A * .5), 2.4); rig.style.transform = 'translate3d(' + (-(1 - inn) * W * .42).toFixed(1) + 'px,0,0)'; const rx = cx - (1 - inn) * W * .42;
+    const at = gates.map(g => g.x - x); gates.forEach((g, i) => { const on = at[i] > -dx - 90 && at[i] < W + 90; [g.near, g.far, g.beam, g.glow].forEach(e => { e.style.visibility = on ? '' : 'hidden'; }); if(!on) return; g.near.style.transform = 'translate3d(' + at[i].toFixed(1) + 'px,0,0)'; g.far.style.transform = 'translate3d(' + (at[i] + dx).toFixed(1) + 'px,0,0)'; g.beam.style.transform = 'translate3d(' + at[i].toFixed(1) + 'px,0,0) rotate(' + g.tilt.toFixed(2) + 'deg)'; g.glow.style.transform = 'translate3d(' + at[i].toFixed(1) + 'px,0,0)'; });
+    wipe(car[1], at[0] - rx); wipe(car[2], at[1] - rx); car[0].w.style.visibility = at[0] - rx < 0 ? 'hidden' : ''; car[1].w.style.visibility = at[0] - rx > cw || at[1] - rx < 0 ? 'hidden' : '';
+    const sw = cw * .3; sheen.forEach((s, i) => { s.w.style.width = sw + 'px'; const a = at[i] - rx; s.w.style.transform = 'translate3d(' + a.toFixed(1) + 'px,0,0)'; s.i.style.transform = 'translate3d(' + (-a).toFixed(1) + 'px,0,0)'; s.w.style.visibility = a > cw || a < -sw ? 'hidden' : ''; });
+    const hot = at[0] - rx < cw * .78; if(hot !== lamp._on){ lamp._on = hot; lamp.classList.toggle('on', hot); }
+    fin.style.setProperty('--e', part(stops[2].x - x, 0, W * .14).toFixed(3)); const full = stops[2].x - x < -2 && W < 768; rig.style.visibility = full ? 'hidden' : '';
   };
   // On a phone the ride eases a little slower as each stop fills the screen, so there is time to read it. It never halts.
   const SOFT = .6; let road2 = null, TS = 1; const N = 240;
