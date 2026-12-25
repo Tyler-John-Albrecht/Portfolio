@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spot On Mobile Detailing | Mobile Auto, Boat &amp; RV Detailing in Central Florida</title>
 <meta name="description" content="Central Florida's mobile detailing crew. Full details, paint correction, ceramic coating, window tint and interior deep-cleans — at your home or office. Cars, boats, RVs and motorcycles. We bring our own water and power.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Spot On Mobile Detailing | Central Florida">
 <meta property="og:description" content="We bring the detail shop to your driveway. Cars, boats, RVs and bikes — corrected, protected and finished by hand while you get on with your day.">
-<meta property="og:image" content="photos/spoton-hero.jpg">
+<meta property="og:image" content="photos/spoton-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230B1F2A'/%3E%3Cpath d='M16 62c16-19 30-28 34-28s18 9 34 28' stroke='%230091C6' stroke-width='10' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='74' r='6.5' fill='%230091C6'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -122,7 +122,7 @@ ul{list-style:none}
 
 /* ── HERO ── */
 #hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:140px 0 120px;color:#fff}
-#hero .bg{position:absolute;inset:0;background:url('photos/spoton-hero.jpg') center center/cover no-repeat}
+#hero .bg{position:absolute;inset:0;background:url('photos/spoton-hero.webp') center center/cover no-repeat}
 /* Hero video sits inside .bg so the gradient below still darkens it for text
    contrast. The still stays as the underlying fallback: if the video is blocked,
    hidden, or still loading, the hero looks exactly as it always did. */
@@ -310,7 +310,7 @@ ul{list-style:none}
 }
 .mapside .pin b{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:14px;display:block;margin-bottom:4px}
 .mapside .pin p{font-size:13px;color:#5A6670}
-.apptside{background:linear-gradient(135deg,rgba(0,94,130,.80) 0%,rgba(0,74,102,.86) 100%),linear-gradient(0deg,rgba(11,31,42,.15),rgba(11,31,42,.15)),url('photos/spoton-appt-bg.jpg') center right/cover no-repeat #0091C6;padding:80px 8% 80px 70px;clip-path:polygon(46px 0,100% 0,100% 100%,0 100%);display:flex;flex-direction:column;justify-content:center}
+.apptside{background:linear-gradient(135deg,rgba(0,94,130,.80) 0%,rgba(0,74,102,.86) 100%),linear-gradient(0deg,rgba(11,31,42,.15),rgba(11,31,42,.15)),url('photos/spoton-appt-bg.webp') center right/cover no-repeat #0091C6;padding:80px 8% 80px 70px;clip-path:polygon(46px 0,100% 0,100% 100%,0 100%);display:flex;flex-direction:column;justify-content:center}
 .apptside .aic{width:58px;height:58px;border:2px solid rgba(255,255,255,.55);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:25px;margin-bottom:22px}
 .apptside h2{font-size:clamp(24px,3vw,36px);margin-bottom:16px}
 .apptside p{font-size:14.5px;color:#fff;max-width:48ch;font-weight:300;margin-bottom:12px}
@@ -415,7 +415,7 @@ footer{background:#0B1F2A;color:#fff;padding:84px 0 0}
 
 /* guarantee */
 #guarantee{padding:0 0 120px}
-.gwrap{display:flex;gap:30px;align-items:center;color:#fff;background:linear-gradient(100deg,rgba(11,31,42,.975) 34%,rgba(11,31,42,.66) 100%),url('photos/spoton-guarantee-bg.jpg') center/cover no-repeat #0B1F2A;padding:46px 50px;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%);position:relative;overflow:hidden}
+.gwrap{display:flex;gap:30px;align-items:center;color:#fff;background:linear-gradient(100deg,rgba(11,31,42,.975) 34%,rgba(11,31,42,.66) 100%),url('photos/spoton-guarantee-bg.webp') center/cover no-repeat #0B1F2A;padding:46px 50px;clip-path:polygon(0 0,100% 0,calc(100% - 34px) 100%,0 100%);position:relative;overflow:hidden}
 .gwrap::before{content:'';position:absolute;top:-70px;right:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(53,195,240,.16),transparent 70%)}
 .gseal{width:82px;height:82px;flex-shrink:0;border:3px solid #35C3F0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#35C3F0}
 .gwrap h2{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(19px,2.4vw,26px);margin-bottom:8px}
@@ -521,6 +521,317 @@ html,body{height:100%;overflow:hidden;background:#071720;}
 #bkOverlay{overscroll-behavior:contain;}
 #bkOverlay > div{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 </style>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   SPOT ON 2 · same look, new order, and the van does the driving.
+   Everything under html.fx is motion. The class is added by script, never inside
+   Studio and never for visitors who asked their phone for less motion, so the plain
+   page underneath always works on its own.
+   ═══════════════════════════════════════════════════════════════ */
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button,.btn{touch-action:manipulation}
+.btn,.gbtn,#stickyBar a{user-select:none;-webkit-user-select:none}
+.btn{font-size:15px;transition:transform .16s var(--out),box-shadow .2s,background .2s,color .2s}
+.btn:active{transform:skewX(-10deg) scale(.96)}
+.gbtn:active{transform:scale(.97)}
+@media (hover:none){.btn:hover{transform:skewX(-10deg)}.btn:active{transform:skewX(-10deg) scale(.96)}.btn::after{display:none}.gbtn:hover{transform:none}.gbtn:active{transform:scale(.97)}}
+#nav{padding-top:calc(16px + env(safe-area-inset-top))}#nav.scrolled{padding-top:calc(10px + env(safe-area-inset-top))}
+#nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:#0091C6;transform:scaleX(var(--read,0));transform-origin:0 50%}
+#burger{width:44px;height:44px;margin-right:-7px}
+#burger i{left:7px}#burger i:nth-child(1){top:11px;width:24px}#burger i:nth-child(2){top:21px;width:30px}#burger i:nth-child(3){top:31px;width:17px}
+#burger:hover i{width:30px}#burger.open i:nth-child(1),#burger.open i:nth-child(3){width:30px}
+
+/* Hero */
+#hero{display:block;min-height:0;padding:0}
+#hero .stage{position:relative;width:100%;min-height:92vh;display:flex;align-items:center;padding:140px 0 120px}
+#beforeafter{clip-path:none}
+#hero .bg{background-image:none!important}
+#hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+#hero .bg::after{z-index:1}
+video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
+#hero p.lead{font-weight:400}
+
+@media (min-width:821px){#hero .inner{margin-left:max(4%,calc((100% - 1180px)/2))}}
+
+@property --pos{syntax:'<percentage>';inherits:true;initial-value:50%}
+.van{pointer-events:none}.van svg{display:block;width:100%;height:auto;overflow:visible}
+.van .whl{transform-box:fill-box;transform-origin:center}
+.van .bdy{transform-origin:50% 90%;transition:transform .32s var(--out)}
+.van.flip svg{transform:scaleX(-1)}.van.flip .nm{transform:translateX(404px) scaleX(-1)}
+.tarmac{background:linear-gradient(180deg,#2C3E49 0,#1B2A33 12%,#16232B);overflow:hidden}
+.tarmac::before{content:'';position:absolute;left:-60px;right:-60px;top:50%;height:4px;margin-top:-2px;background:repeating-linear-gradient(90deg,#F4F8FA 0 26px,transparent 26px 52px);opacity:.75}
+
+/* Before / after: the line is a water jet, and the van drives it */
+.ba{touch-action:pan-y;cursor:ew-resize}
+.ba .before-img{filter:none}
+.ba .after-wrap{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{left:var(--pos,50%);width:4px;margin-left:-2px;background:#35C3F0}
+.ba .knob{transition:scale .2s var(--out)}
+.ba .knob svg{width:46%;height:46%}
+#baSlider .knob{width:58px;height:58px}
+#baSlider.drag .knob,.svc .ba.drag .knob{scale:1.12}
+.svc .media .ba .knob{width:46px;height:46px}
+.svc .ba{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.svc .ba input[type=range]{pointer-events:none}
+html .svc .media .ba.mine{transition:none}html .svc .media .ba.mine.glide{transition:--pos .4s var(--out)}
+#baSlider input[type=range]{pointer-events:none}
+.ba:has(input:focus-visible) .knob{outline:3px solid #fff;outline-offset:3px}
+#baSlider .road,#baSlider .van,#baSlider .mist{display:none}
+
+/* Services */
+.svc .pts li::before{content:'✓';font-weight:900}
+.svc p,.svc .pts li{font-size:15.5px;font-weight:400;color:#C4CED6}
+.svc .from{font-size:13px;opacity:.85}
+.svc.acc-a .num{color:#35C3F0}
+.svc .num{font-size:13px;letter-spacing:.08em}
+#services .sub,#beforeafter .sub{font-size:15.5px;font-weight:400;color:#A9B7C1}
+.dots,.lane{display:none}
+
+/* Everything else */
+.tier .tsub{font-size:13px;letter-spacing:.02em;text-transform:none}
+.tier li{font-size:15px}.tier h3{font-size:22px}
+.tier .price{font-size:46px}.tier .price em,.tier .ptime{font-size:13px;letter-spacing:0;color:#5A6670;text-transform:none}
+.tier .gauge{display:none}
+.focuscard p,.why p,.pstep p,.qa .a,.rev p,.pricenote,.gwrap p,.apptside p,.ribbon p{font-size:15.5px;font-weight:400}
+.kick{letter-spacing:.2em;font-size:13px}
+.why .wic svg{width:32px;height:32px}.ribbon .ric svg{width:28px;height:28px}.apptside .aic svg{width:27px;height:27px}.gseal svg{width:42px;height:42px}
+.ribbon a{font-size:14px}.apptside .fine{font-size:13.5px}.apptside .hours{font-size:14px}
+.rev .who span,.gbadge span{font-size:13.5px;color:#5A6670}.fgrid p,.fgrid li{color:#A9B7C1}.fbar{font-size:13px;color:#A9B7C1}
+.ba-note{font-size:13px;color:#A9B7C1}
+.pstep .pcta{opacity:1;transform:none;font-size:14px}.pstep:hover h3,.pstep:hover p{transform:none}
+.psteps{position:relative}
+#reviews{padding:120px 0 40px}
+.revticker{touch-action:pan-y;cursor:grab}.revticker.held{cursor:grabbing}.rev{user-select:none;-webkit-user-select:none}
+.areachips span{font-size:13.5px;font-family:'Inter',sans-serif;font-weight:500;padding:10px 14px}
+.areachips span[role=button]{cursor:pointer;transition:background .2s,color .2s,transform .16s var(--out)}
+.areachips span[role=button]:active{transform:scale(.95)}
+.areachips span.sel{background:#fff;color:#0B1F2A;border-color:#fff}
+.send{position:relative;margin-bottom:24px;max-width:520px}
+.send .strip{position:relative;height:74px}
+.send .tarmac{position:absolute;left:0;right:0;bottom:0;height:30px;border-radius:4px}
+.send .van{position:absolute;left:0;bottom:9px;width:104px}
+.send .home{position:absolute;right:10px;bottom:28px;width:44px;height:44px;color:#fff;transform-origin:50% 100%}
+.send .home svg{width:100%;height:100%}
+.send .say{font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:19px;min-height:30px;margin-bottom:4px}
+
+/* Menu drops down */
+#mobileMenu{display:flex;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .28s var(--inout),visibility 0s .28s;position:absolute;left:0;right:0;top:100%;background:#0B1F2A}
+#mobileMenu.open{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s var(--drawer)}
+#mobileMenu a{font-size:22px;padding:15px 0;opacity:0;transform:translateY(-14px);transition:opacity .1s,transform .1s}
+#mobileMenu.open a{opacity:1;transform:none;transition:opacity .3s,transform .45s var(--out)}
+#mobileMenu.open a:nth-child(2){transition-delay:.05s}#mobileMenu.open a:nth-child(3){transition-delay:.09s}#mobileMenu.open a:nth-child(4){transition-delay:.125s}#mobileMenu.open a:nth-child(n+5){transition-delay:.155s}
+@media (min-width:961px){#mobileMenu{display:none}}
+#nav.menu{background:#0B1F2A}#nav.sudsy{background:rgba(26,29,27,.97)}
+
+/* Booking */
+#bkOverlay{display:flex;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .32s}
+#bkOverlay.open{opacity:1;visibility:visible;transition:opacity .22s}
+.bk-card{transform:translateY(24px) scale(.97);transition:transform .3s var(--out)}
+#bkOverlay.open .bk-card{transform:none}
+#bkForm input,#bkForm select,#bkForm textarea{font-size:16px}
+.bk-close{width:44px;height:44px}
+.bk-card .grab{display:none}
+
+
+
+/* ── Phones ── */
+@media (max-width:820px){
+  #hero{background:#071720}
+  #hero .stage{display:flex;align-items:flex-end;min-height:100svh;padding:84px 0 24px;background:#071720}
+  #hero .bg{inset:0;background-color:#071720}
+  #hero .bg img{height:50svh;object-position:44% 60%}
+  #hero .bg::after{background:linear-gradient(180deg,rgba(7,23,32,.66) 0,rgba(7,23,32,.05) 15svh,rgba(7,23,32,0) 28svh,rgba(7,23,32,.86) 43svh,#071720 50svh)}
+  #hero .inner{max-width:none}
+  #hero .kick,#hero .lead .more{display:none}
+  #hero h1{font-size:clamp(33px,9.9vw,48px);line-height:1.08;letter-spacing:0;margin:0;text-wrap:wrap}
+  #hero .tagline{font-size:13px;letter-spacing:.05em;margin:8px 0 9px}
+  #hero p.lead{font-size:15px;line-height:1.5;margin-bottom:16px;font-weight:400}
+  .heroCtas{flex-wrap:nowrap;gap:12px;margin:0 4px 16px}.heroCtas .btn{flex:1 1 auto;justify-content:center;padding:15px 8px;white-space:nowrap}
+  .ecochips{gap:0;flex-wrap:nowrap;justify-content:space-between;font-family:'Inter',sans-serif;font-size:12.5px;color:#A9B7C1}.ecochips b{font-size:17px;font-family:'Oswald',sans-serif}
+  .ecochips>div:last-child{max-width:118px}
+}
+@media (max-width:374px){.heroCtas{gap:10px;margin-left:3px;margin-right:3px}.heroCtas .btn{font-size:12.5px;letter-spacing:.03em;padding:14px 3px}.ecochips{font-size:11.5px}.ecochips b{font-size:15px}}
+@media (max-width:820px) and (max-height:600px){#hero p.lead{display:none}}
+@media (max-width:767px){
+  .wrap{width:auto;padding:0 20px}
+  h2.display{font-size:clamp(31px,8.8vw,42px)!important}
+  #beforeafter{padding:70px 0 96px}#beforeafter .wrap{padding:0}#beforeafter .head{padding:0 20px;margin:0 0 20px}
+  #baSlider{height:min(56svh,480px)}#baSlider .lab{font-size:20px;top:16px}#baSlider .lab.b{left:20px}#baSlider .lab.a{right:20px}
+  .ba-note{padding:0 20px;margin-top:14px}
+
+  #services{padding:80px 0 60px;overflow:hidden}#services .head{margin:20px 0 26px}
+  .rail{display:flex;gap:12px;margin:0 -20px;padding:0 8vw;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .rail::-webkit-scrollbar{display:none}
+  .rail .svc,.rail .svc.rev-o{display:flex;flex-direction:column;align-items:stretch;flex:0 0 84vw;margin:0;scroll-snap-align:center;scroll-snap-stop:always}
+  .rail .svc .media,.rail .svc.rev-o .media{order:0;height:min(35svh,250px);margin:0 0 -22px;flex:none;box-shadow:none}
+  .rail .svc .copy,.rail .svc.rev-o .copy{flex:1;display:flex;flex-direction:column;padding:42px 20px 24px}
+  .svc .copy p{display:none}.svc .copy h3{font-size:26px;margin-bottom:12px}.svc .copy .num{margin-bottom:6px}
+  .svc .copy .pts{margin-bottom:20px}.svc .copy .btn{margin:auto 5px 0;justify-content:center}
+  .rail .ba{--pos:86%;transition:--pos 1.3s .25s var(--inout)}.rail .on .ba{--pos:42%}
+  .rail .svc .btn{white-space:nowrap;letter-spacing:.05em;padding:16px 12px}
+  .dots{display:flex;position:relative;margin:22px -20px 0;height:112px;padding:0 20px}
+  .dots .tarmac{position:absolute;left:0;right:0;bottom:12px;height:46px}
+  .dots button{flex:1;position:relative;z-index:1;border:0;background:none;padding:0;color:#A9B7C1;font:600 14px 'Oswald',sans-serif}
+  .dots button::before{content:'';position:absolute;left:50%;bottom:58px;width:2px;height:20px;margin-left:-1px;background:#4A5D69}
+  .dots button i{position:absolute;left:50%;bottom:78px;width:26px;height:26px;margin-left:-13px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#4A5D69;transition:background .25s,scale .4s var(--pop);transform-origin:50% 50%}
+  .dots button i::after{content:'';position:absolute;inset:8px;border-radius:50%;background:#0B1F2A}
+  .dots .on i{background:#35C3F0;scale:1.25}
+  .dots .van{position:absolute;z-index:2;left:0;bottom:24px;width:92px;margin-left:-46px}
+
+  #packages{padding:80px 0}#packages .head,#why .head,#process .head{margin-bottom:44px}
+  .tiers{gap:30px}.tier{padding:32px 24px 26px}.tier .btn{width:auto;margin:auto 6px 0}
+  #reviews{padding:80px 0 20px}#reviews .head{margin-bottom:26px}#reviews .gbtn{width:100%;justify-content:center;padding:15px 22px;font-size:15px}
+  .gbadge{padding:13px 18px;gap:10px;white-space:nowrap}
+  .revticker{margin:0 -20px}.revticker::before,.revticker::after{width:26px}.revtrack .rev{width:300px}
+  #focus{padding:104px 0 80px}#focus .head{margin-bottom:34px}.focusgrid .ph img{height:300px}.focuscard{padding:104px 24px 34px}
+  #why{padding:0 0 80px}.whygrid{gap:30px}
+  .why{display:grid;grid-template-columns:62px 1fr;column-gap:18px;row-gap:4px;text-align:left}.why .wic{width:62px;height:62px;grid-row:1/3}.why h3{font-size:19px;align-self:end}.why p{max-width:none}
+  #process{padding:0 0 80px}.psteps{gap:22px}.pstep .ghost{font-size:96px;top:-12px}.pstep{padding:26px 22px 60px}.pstep h3{font-size:21px;max-width:72%}.pcta{left:22px;bottom:18px}
+  #guarantee{padding-bottom:80px}#faq{padding-bottom:80px}#faq .head{margin-bottom:30px}.qa summary{font-size:16.5px;padding:18px 20px}.qa .a{padding:0 20px 20px}
+  .apptside{padding:60px 20px}.apptside .btn{flex:1 1 100%;justify-content:center;margin:0 6px}
+  footer{padding:60px 0 70px;overflow-x:clip}.fgrid>*{min-width:0}.fgrid{grid-template-columns:1fr 1fr;gap:34px 24px}.fgrid>div:first-child,.fgrid>div:last-child{grid-column:1/-1}.fgrid li a{display:inline-block;padding:4px 0}.fbar{margin-top:40px}
+  #stickyBar:not(.sb-show)~[data-brechtland-advisor]{visibility:hidden}
+  .bk-card h3{padding-right:44px}
+  #bkOverlay{align-items:flex-end;padding:0;backdrop-filter:none}
+  .bk-card{width:100%;max-height:92%!important;border-radius:16px 16px 0 0;padding:36px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .42s var(--drawer);overscroll-behavior:contain}
+  .bk-card.pull{transition:none!important}
+  .bk-card .grab{display:block;position:absolute;top:0;left:0;right:56px;height:40px;touch-action:none}
+  .bk-card .grab::after{content:'';position:absolute;top:12px;left:50%;width:44px;height:5px;margin-left:6px;border-radius:9px;background:#C4CED6}
+  #bkForm .btn{width:auto;margin:0 6px}
+}
+
+/* ═══════════════════════════ MOTION ═══════════════════════════ */
+/* 1. The van tows the headline in, parks, then tows the next scene across when you scroll. */
+#hero .haul,#hero .park{display:none}
+html.haul #hero{height:210svh;pointer-events:none;z-index:3;background:none}
+html.haul #hero .stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;padding:0;pointer-events:auto;background:none;display:block}
+html.haul #hero .scene{position:absolute;inset:0;display:flex;align-items:center;padding:80px 0 70px;background:#071720}
+html.haul #hero .stage.under{pointer-events:none}html.haul #hero .stage.gone{visibility:hidden}
+html.haul #hero .haul{display:block;position:absolute;inset:0;z-index:5;pointer-events:none;visibility:hidden}
+html.haul #hero .haul.on{visibility:visible}
+html.haul #hero .tow{position:absolute;top:-4%;bottom:-4%;left:0;width:var(--bw);transform-origin:50% 50%;background:linear-gradient(90deg,#fff 0 5px,#0B1F2A 5px 13px,#0091C6 13px,#35C3F0);box-shadow:0 0 50px rgba(0,0,0,.4)}
+html.haul #hero .tow i{position:absolute;right:100%;height:5px;background:linear-gradient(270deg,#35C3F0,transparent);opacity:.75}
+html.haul #hero .haul .van{position:absolute;left:0;bottom:20px;width:var(--vw)}
+html.haul #hero .park{display:block;position:absolute;left:0;right:0;bottom:0;height:62px;z-index:2}
+html.haul #hero .park .van{position:absolute;left:0;bottom:12px;width:118px}
+html.haul #hero .park b{position:absolute;left:var(--sx,160px);top:50%;translate:0 -50%;font:600 15px 'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:#0091C6;padding:8px 14px;opacity:0;transform:translateX(-20px) skewX(-10deg);transition:opacity .3s,transform .5s var(--out)}
+html.haul #hero .park.in b{opacity:1;transform:skewX(-10deg)}
+html.haul #hero .park.in .hz{animation:hz .8s steps(1) infinite}
+@keyframes hz{50%{opacity:.15}}
+html.haul #beforeafter{margin-top:-210svh;padding:0;z-index:1;position:relative}
+html.haul #beforeafter::after{content:'';display:block;height:110svh}
+html.haul #beforeafter .pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 40px}
+html.haul #beforeafter .pin>.wrap{width:min(1180px,92%)}
+html.haul #advantage{z-index:4}
+@media (min-width:768px){html.haul #baSlider{height:min(58svh,580px)}html.haul #beforeafter .head{margin:0 0 24px}}
+@media (max-width:820px){html.haul #hero .scene{align-items:flex-end;padding:84px 0 76px}}
+@media (max-width:767px){html.haul #beforeafter .pin{justify-content:flex-start;padding-bottom:92px}html.haul #beforeafter .pin>.wrap{width:auto}html.haul #beforeafter .head .sub{display:none}html.haul #baSlider{height:min(calc(100svh - 270px),520px);min-height:300px}}
+html.fx #baSlider .road{display:block;position:absolute;left:0;right:0;bottom:0;height:42px;z-index:3}
+html.fx #baSlider .van{display:block;position:absolute;left:var(--pos,50%);bottom:9px;width:150px;margin-left:-75px;z-index:4}
+html.fx #baSlider .handle{bottom:70px;width:12px;margin-left:-6px;background:none;box-shadow:none;overflow:visible}
+html.fx #baSlider .handle::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.2),#fff 40%,#BDEBFF 60%,rgba(53,195,240,.35));clip-path:polygon(0 0,100% 0,62% 100%,38% 100%)}
+html.fx #baSlider .mist{display:block;position:absolute;top:0;bottom:60px;left:var(--pos,50%);width:110px;margin-left:-104px;z-index:2;opacity:.0;transition:opacity .3s;background:linear-gradient(90deg,transparent,rgba(225,246,255,.75));-webkit-mask:repeating-linear-gradient(83deg,#000 0 3px,rgba(0,0,0,.25) 3px 9px);mask:repeating-linear-gradient(83deg,#000 0 3px,rgba(0,0,0,.25) 3px 9px)}
+html.fx #baSlider.spray .mist{opacity:1}
+@media (max-width:767px){html.fx #baSlider .van{width:124px;margin-left:-62px}html.fx #baSlider .handle{bottom:60px}}
+
+/* 2. Everything arrives like a vehicle: in fast, on the brakes, settle. */
+@keyframes brake{0%{transform:translateX(-70vw) skewX(-20deg);opacity:0}12%{opacity:1}58%{transform:translateX(0) skewX(-13deg)}74%{transform:translateX(9px) skewX(5deg)}88%{transform:translateX(-2px) skewX(-1.5deg)}100%{transform:none;opacity:1}}
+@keyframes brakeR{0%{transform:translateX(70vw) skewX(20deg);opacity:0}12%{opacity:1}58%{transform:translateX(0) skewX(13deg)}74%{transform:translateX(-9px) skewX(-5deg)}88%{transform:translateX(2px) skewX(1.5deg)}100%{transform:none;opacity:1}}
+html.fx #scrollport>section{overflow-x:clip}
+html.fx h2.display,html.fx .ribbon{opacity:0;transform:none;transition:none}
+html.fx h2.display.in,html.fx .ribbon.in{animation:brake .95s cubic-bezier(.2,.7,.3,1) both}
+html.fx .ribbon.in{animation-duration:1.1s}
+html.fx #focus .ph{opacity:0;transform:none;transition:none}html.fx #focus .ph.in{animation:brake 1.1s cubic-bezier(.2,.7,.3,1) both}
+html.fx .rv{transition-timing-function:var(--out)}
+
+/* 3. Services. Phones: swipe and the van drives the road under the cards. */
+@media (max-width:767px){
+  html.fx .rail .svc{opacity:1;transform:none;transition:none;will-change:transform}
+  html.fx .rail .svc .copy>*{transition:transform .5s var(--out),opacity .35s;opacity:.4;transform:translateX(18px)}
+  html.fx .rail .svc.on .copy>*{opacity:1;transform:none}html.fx .rail .svc.on .btn{transform:skewX(-10deg)}
+  html.fx .rail .svc .btn{transform:translateX(18px) skewX(-10deg)}
+}
+@media (min-width:768px){
+  html.fx .svc.rv{opacity:1;transform:none}
+  html.fx .svc .media,html.fx .svc .copy{opacity:0}
+  html.fx .svc.in .media,html.fx .svc.rev-o.in .copy{animation:brake 1s cubic-bezier(.2,.7,.3,1) both}
+  html.fx .svc.in .copy,html.fx .svc.rev-o.in .media{animation:brakeR 1s .08s cubic-bezier(.2,.7,.3,1) both}
+  html.fx .svc .ba{--pos:92%;transition:--pos 1.5s .7s var(--inout)}html.fx .svc.in .ba{--pos:42%}@media (min-width:1100px){html.fx .svc .ba{transition-delay:0s}html.fx .svc.in:not(.served) .ba{--pos:92%}html.fx .svc.served .ba{--pos:42%}}
+}
+/* Big screens: the road winds between the rows and the van drives it as you scroll. */
+.track{display:none}
+html.fx .track{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}
+html.fx .track path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+html.fx .track .kerb{stroke:#3A4F5B}html.fx .track .bed{stroke:#1D2D37}html.fx .track .done{stroke:#0091C6}html.fx .track .dash{stroke:#F4F8FA;stroke-dasharray:15 17}
+html.fx .track .stop circle{fill:#1D2D37;stroke:#8FA0AA;stroke-width:3;transition:fill .3s,stroke .3s}
+html.fx .track .stop text{fill:#A9B7C1;font:600 15px 'Oswald',sans-serif;text-anchor:middle;transition:fill .3s}
+html.fx .track .stop g{transform:scale(.8);transition:transform .5s var(--pop)}
+html.fx .track .stop.here g{transform:scale(1.18)}html.fx .track .stop.here circle{fill:#0091C6;stroke:#fff}html.fx .track .stop.here text{fill:#fff}
+html.fx .tv{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+html.fx .tv svg{display:block;width:100%;overflow:visible}
+@media (min-width:1100px){
+  html.fx .rail{position:relative}
+  html.fx .rail .svc{position:relative;z-index:1;margin:0 0 150px 130px}
+  html.fx .rail .svc.rev-o{margin:0 130px 150px 0}
+  html.fx .rail .svc:last-child{margin-bottom:30px}
+}
+@media (max-width:1099px){html.fx .rail .track,html.fx .rail .tv{display:none}}
+
+/* 4. Packages read like a dashboard. */
+html.fx .tier .gauge{display:block;position:absolute;right:20px;top:26px;width:92px}
+html.fx .tier .gauge .arc{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s .35s cubic-bezier(.3,1.2,.4,1)}
+html.fx .tier.in .gauge .arc{stroke-dashoffset:calc(1 - var(--g))}
+html.fx .tier .gauge .needle{transform-origin:50px 50px;transform:rotate(-90deg);transition:transform 1.5s .35s cubic-bezier(.3,1.45,.4,1)}
+html.fx .tier.in .gauge .needle{transform:rotate(calc(-90deg + var(--g)*180deg))}
+html.fx .tier h3{max-width:calc(100% - 100px)}
+html.fx .odo{display:inline-flex;height:1em;overflow:hidden}
+html.fx .odo i{font-style:normal;display:block}
+html.fx .odo .d{display:block;transform:translateY(0);transition:transform 1.5s calc(var(--n)*130ms + .25s) var(--inout)}
+html.fx .odo .d u{display:block;height:1em;line-height:1em;text-decoration:none}
+html.fx .tier.in .odo .d{transform:translateY(calc(var(--d)*-1em))}
+html.fx .tier li::before{transform:scale(0) rotate(-50deg);transition:transform .5s var(--pop);transition-delay:calc(var(--n)*80ms + .6s)}
+html.fx .tier.in li::before{transform:none}
+html.fx .tier .badge{transform:translateX(-50%) skewX(-10deg) translateY(-34px);opacity:0;transition:transform .7s .5s var(--pop),opacity .2s .5s}
+html.fx .tier.in .badge{transform:translateX(-50%) skewX(-10deg);opacity:1}
+
+/* Last stop: the van drives home at night. */
+html.fx .drivehome{position:relative;height:96px;margin-top:44px;overflow:hidden}
+html.fx .drivehome .tarmac{position:absolute;left:0;right:0;bottom:0;height:34px}
+html.fx .drivehome .van{position:absolute;left:0;bottom:10px;width:132px}
+html.fx .drivehome .glow{position:absolute;left:96%;bottom:2px;width:190px;height:46px;background:linear-gradient(90deg,rgba(255,244,205,.6),rgba(255,244,205,0));clip-path:polygon(0 38%,100% 0,100% 100%,0 62%)}
+html.fx .drivehome .home{position:absolute;right:18px;bottom:33px;width:58px;height:58px;color:#4A5D69;transition:color .5s}
+html.fx .drivehome .home svg{width:100%;height:100%}html.fx .drivehome .home .win{fill:#F5C95B;stroke:none;opacity:0;transition:opacity .4s}
+html.fx .drivehome.in .home{color:#fff}html.fx .drivehome.in .home .win{opacity:1}html.fx .drivehome~.fbar,html.fx .drivehome+.fbar{margin-top:0;border-top:0}
+
+/* Photos far down the page wait until someone scrolls. */
+html.fx:not(.rolling) .gwrap,html.fx:not(.rolling) .apptside{background-image:none!important}
+
+/* 5. Small arrivals. */
+html.fx .why .wic{transform:scale(0) rotate(-120deg);transition:transform .9s var(--pop),background .3s,color .3s}html.fx .why.in .wic{transform:none}
+html.fx .why .wic svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s .35s var(--inout)}html.fx .why.in .wic svg *{stroke-dashoffset:0}
+html.fx .pstep{z-index:1}
+html.fx .pstep .ghost{transition:color .5s,transform .8s var(--pop)}html.fx .pstep.at .ghost{color:rgba(0,145,198,.2);transform:scale(1.06)}
+html.fx .pstep:first-of-type::after{content:'';position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:3}
+html.fx .pstep.at:first-of-type::after{animation:flash .7s .1s}
+@keyframes flash{0%{opacity:0}8%{opacity:1}30%{opacity:.15}38%{opacity:.9}100%{opacity:0}}
+@media (min-width:768px){html.fx .psteps{padding-top:96px}}
+@media (max-width:767px){html.fx .psteps{padding-left:58px}}
+html.fx .gseal{position:relative}
+html.fx .gseal::after{content:'';position:absolute;inset:-11px;border-radius:50%;background:radial-gradient(circle at 50% 5px,#fff 0 4px,#35C3F0 4px 6px,transparent 7px);opacity:0}
+html.fx .gwrap.in .gseal::after{animation:walk 1.9s .4s var(--inout) both}
+@keyframes walk{0%{opacity:1;transform:none}96%{opacity:1}100%{opacity:0;transform:rotate(360deg)}}
+html.fx .gwrap .gseal svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .4s 2.1s var(--out)}html.fx .gwrap.in .gseal svg *{stroke-dashoffset:0}
+html.fx .mapside .pin{transform:translateY(-90px);opacity:0;transition:transform .8s .2s var(--pop),opacity .25s .2s}html.fx .mapside.in .pin{transform:none;opacity:1}
+html.fx .stars i{display:inline-block;font-style:normal;opacity:0;transform:scale(.4) rotate(-40deg);transition:opacity .2s,transform .5s var(--pop);transition-delay:calc(var(--n)*90ms + .2s)}html.fx .in .stars i{opacity:1;transform:none}
+html.fx .send.there .home{animation:hop .5s var(--out)}
+@keyframes hop{40%{transform:scale(1.25,.85)}}
+
+@media (prefers-reduced-motion:reduce){.revticker{overflow-x:auto}.bk-card,#mobileMenu,#mobileMenu a{transition-duration:.01s!important}}
+
+@media (min-width:821px){.ecochips{color:#C4CED6;font-family:'Inter',sans-serif;font-size:13px}}
+</style>
+<script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 </head>
 <body>
 
@@ -528,7 +839,7 @@ html,body{height:100%;overflow:hidden;background:#071720;}
 <header id="nav">
   <nav data-label="Navigation">
     <div class="wrap row">
-      <a href="#hero" class="logo"><img src="photos/spoton-logo.png" alt="Spot On Mobile Detailing"></a>
+      <a href="#hero" class="logo"><img src="photos/spoton-logo.webp" alt="Spot On Mobile Detailing"></a>
       <div class="navlinks">
         <a href="#focus">About</a>
         <a href="#services">Services</a>
@@ -557,17 +868,19 @@ html,body{height:100%;overflow:hidden;background:#071720;}
 <!-- ═══ HERO ═══ -->
 <div id="scrollport">
 <section id="hero" data-label="Hero">
+  <div class="stage"><div class="scene">
   <div class="bg" role="img" aria-label="Gloss-black Shelby Cobra roadster detailed to a mirror finish on a paver driveway at golden hour">
-    <video class="bgvid" autoplay muted loop playsinline preload="auto" poster="photos/spoton-hero.jpg" aria-hidden="true">
+    <img src="photos/spoton-hero.webp" alt="" fetchpriority="high">
+    <video class="bgvid" data-play="wide" muted loop playsinline preload="none" aria-hidden="true">
       <source src="photos/spoton-hero-video.mp4" type="video/mp4">
     </video>
   </div>
   <div class="wrap inner">
-    <div class="kick rv" style="color:#35C3F0">Mobile auto detailing</div>
-    <h1 class="display rv" style="transition-delay:.07s">We bring the detail shop <span class="blu">to your driveway</span></h1>
-    <div class="tagline rv" style="transition-delay:.14s">Central Florida &middot; cars, boats, RVs &amp; bikes</div>
-    <p class="lead rv" style="transition-delay:.21s">Swirl marks in the paint. A stain in the back seat. That smell you stopped noticing months ago. We pull up with our own water, power and lighting, and hand it back looking better than the day you bought it — without you moving the car once.</p>
-    <div class="heroCtas rv" style="transition-delay:.28s">
+    <div class="kick" style="color:#35C3F0">Mobile auto detailing</div>
+    <h1 class="display">We bring the detail shop <span class="blu">to your driveway</span></h1>
+    <div class="tagline">Central Florida &middot; cars, boats, RVs &amp; bikes</div>
+    <p class="lead"><span class="more">Swirl marks in the paint. A stain in the back seat. That smell you stopped noticing months ago.</span> We pull up with our own water, power and lighting, and hand it back looking better than the day you bought it — without you moving the car once.</p>
+    <div class="heroCtas">
       <a href="#" class="btn btn-blue" data-book><span>Get My Free Quote
         <span class="arr" aria-hidden="true">
           <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -576,49 +889,48 @@ html,body{height:100%;overflow:hidden;background:#071720;}
       </span></a>
       <a href="#services" class="btn btn-line"><span>View Services</span></a>
     </div>
-    <div class="ecochips rv" style="transition-delay:.35s">
+    <div class="ecochips">
       <div class="blu"><b><span data-count="100">0</span>%</b>finished by hand</div>
       <div><b>4.9 &#9733; &middot; <span data-count="112">0</span></b>Google reviews</div>
       <div><b>Licensed</b>&amp; insured &middot; we come to you</div>
     </div>
   </div>
+  </div></div>
+</section>
+
+<!-- ═══ BEFORE / AFTER ═══ -->
+<section id="beforeafter" data-label="Before &amp; After Slider">
+  <div class="pin"><div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kick" style="color:#35C3F0">Proof, not promises</span>
+        <h2 class="display rv">Drag to see the <span class="blu">difference</span></h2>
+      </div>
+      <p class="sub">Two seasons of Florida road film baked into a motorhome front cap. Same day, same driveway, one decontamination and polish.</p>
+    </div>
+    <div class="ba" id="baSlider">
+      <img class="before-img" src="photos/spoton-ba-rv-before.webp" alt="Motorhome front cap covered in road film and oxidation before detailing">
+      <div class="after-wrap" id="baAfter">
+        <img src="photos/spoton-ba-rv-after.webp" alt="The same motorhome front cap polished back to a gloss finish">
+      </div>
+      <span class="lab b" aria-hidden="true">Before</span>
+      <span class="lab a" aria-hidden="true">After</span>
+      <div class="handle" id="baHandle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after comparison slider">
+    </div>
+    <p class="ba-note">One motorhome, one visit, zero trips for the owner. <b>Drag the handle</b> and judge for yourself.</p>
+  </div></div>
 </section>
 
 <!-- ═══ STANDARD RIBBON ═══ -->
 <section id="advantage" data-label="The Spot On Standard">
   <div class="wrap">
     <div class="ribbon rv">
-      <div class="ric" aria-hidden="true">&#10022;</div>
+      <div class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 5.200 3.800 8.400 9 9-5.200.6-8.400 3.800-9 9-.6-5.200-3.800-8.400-9-9 5.200-.6 8.400-3.800 9-9z"/></svg></div>
       <div>
         <h2>The Spot On Standard</h2>
         <p>Mobile shouldn't mean watered-down. We arrive fully self-contained — our own water, our own power, proper lighting — so the detail done in your driveway is the same detail you'd get in a shop, minus the drop-off, the shuttle and the wasted afternoon. Anything you're not happy with gets fixed before we pack up.</p>
         <a href="#focus">Learn more &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOCUS ═══ -->
-<section id="focus" data-label="About / Our Focus">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="display rv">Built around the one thing a shop can't give you</h2>
-    </div>
-    <div class="focusgrid">
-      <div class="ph rv">
-        <img src="photos/spoton-cometoyou.jpg" loading="lazy" alt="Black Lamborghini being detailed in a customer driveway with the Spot On work truck parked behind it">
-      </div>
-      <div class="focuscard rv" style="transition-delay:.1s">
-        <span class="kick">Mobile detailing in Central Florida</span>
-        <h3>We come to you. Nothing else changes.</h3>
-        <p>Every vehicle gets the detail its owner would give it if they had the time, the tools and the training. We correct paint, revive interiors and protect finishes — by hand, under proper lighting, without the shortcuts a volume shop takes.</p>
-        <p>The only difference is where it happens. Your driveway, your office lot, your storage yard, the marina slip. You keep your keys, keep working, and walk out to a vehicle that looks new.</p>
-        <a href="#" class="btn btn-line blu" style="margin-top:12px" data-book><span>Get My Free Quote
-          <span class="arr" aria-hidden="true">
-            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-          </span>
-        </span></a>
       </div>
     </div>
   </div>
@@ -635,14 +947,15 @@ html,body{height:100%;overflow:hidden;background:#071720;}
       <p class="sub rv">Every service below happens wherever the vehicle already sits &mdash; your driveway, your office lot, the storage yard, the marina. We turn up self-contained with our own water, power and lighting.</p>
     </div>
 
+    <div class="rail" id="rail">
     <div class="svc acc-a rv">
       <div class="media">
         <div class="ba">
-          <img class="before-img" src="photos/spoton-ba-suv-before.jpg" loading="lazy" alt="Black SUV under snow foam mid-wash in a customer driveway">
-          <div class="after-wrap"><img src="photos/spoton-ba-suv-after.jpg" loading="lazy" alt="The same SUV polished to a mirror finish in the driveway"></div>
+          <img class="before-img" src="photos/spoton-ba-suv-before.webp" loading="lazy" alt="Black SUV under snow foam mid-wash in a customer driveway">
+          <div class="after-wrap"><img src="photos/spoton-ba-suv-after.webp" loading="lazy" alt="The same SUV polished to a mirror finish in the driveway"></div>
           <span class="lab b" aria-hidden="true">Before</span>
           <span class="lab a" aria-hidden="true">After</span>
-          <div class="handle"><div class="knob">&#9666;&#9656;</div></div>
+          <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         </div>
       </div>
@@ -655,18 +968,18 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Full interior extraction, leather cleaned and conditioned</li>
           <li>Wheels, arches, door jambs and engine bay</li>
         </ul>
-        <a href="#" class="btn btn-blue" data-book><span>Book Full Detail <em class="from">from $299</em></span></a>
+        <a href="#" class="btn btn-blue" data-book="The Full Detail"><span>Book Full Detail <em class="from">from $299</em></span></a>
       </div>
     </div>
 
     <div class="svc rev-o acc-b rv">
       <div class="media">
         <div class="ba">
-          <img class="before-img" src="photos/spoton-ba-interior-before.jpg" loading="lazy" alt="Minivan third row buried under a school year of kids&#39; clutter">
-          <div class="after-wrap"><img src="photos/spoton-ba-interior-after.jpg" loading="lazy" alt="The same minivan interior stripped back to spotless"></div>
+          <img class="before-img" src="photos/spoton-ba-interior-before.webp" loading="lazy" alt="Minivan third row buried under a school year of kids&#39; clutter">
+          <div class="after-wrap"><img src="photos/spoton-ba-interior-after.webp" loading="lazy" alt="The same minivan interior stripped back to spotless"></div>
           <span class="lab b" aria-hidden="true">Before</span>
           <span class="lab a" aria-hidden="true">After</span>
-          <div class="handle"><div class="knob">&#9666;&#9656;</div></div>
+          <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         </div>
       </div>
@@ -679,13 +992,13 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Pet hair, spills, smoke and mildew</li>
           <li>Leather cleaned, conditioned and UV-protected</li>
         </ul>
-        <a href="#" class="btn btn-sky" data-book><span>Book Interior <em class="from">from $199</em></span></a>
+        <a href="#" class="btn btn-sky" data-book="The Full Detail"><span>Book Interior <em class="from">from $199</em></span></a>
       </div>
     </div>
 
     <div class="svc acc-a rv">
       <div class="media">
-        <img src="photos/spoton-ceramic-cybertruck.jpg" loading="lazy" alt="Matte black truck after a ceramic coating">
+        <img src="photos/spoton-ceramic-cybertruck.webp" loading="lazy" alt="Matte black truck after a ceramic coating">
       </div>
       <div class="copy">
         <div class="num">/ 03 &mdash; PAINT PROTECTION</div>
@@ -697,13 +1010,13 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Wheels, glass and trim coated as add-ons</li>
           <li>Window tint cut and installed on site</li>
         </ul>
-        <a href="#" class="btn btn-blue" data-book><span>Ask About Ceramic <em class="from">from $899</em></span></a>
+        <a href="#" class="btn btn-blue" data-book="Correction"><span>Ask About Ceramic <em class="from">from $899</em></span></a>
       </div>
     </div>
 
     <div class="svc rev-o acc-b rv">
       <div class="media">
-        <img src="photos/spoton-boat-hull.jpg" loading="lazy" alt="Black boat hull polished to a mirror finish on its trailer">
+        <img src="photos/spoton-boat-hull.webp" loading="lazy" alt="Black boat hull polished to a mirror finish on its trailer">
       </div>
       <div class="copy">
         <div class="num">/ 04 &mdash; ON THE WATER</div>
@@ -714,18 +1027,18 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Non-skid deck cleaning and vinyl deep-clean</li>
           <li>Metal polish, teak and canvas care</li>
         </ul>
-        <a href="#" class="btn btn-sky" data-book><span>Quote My Boat <em class="from">from $12 / ft</em></span></a>
+        <a href="#" class="btn btn-sky" data-book="Boat"><span>Quote My Boat <em class="from">from $12 / ft</em></span></a>
       </div>
     </div>
 
     <div class="svc acc-a rv">
       <div class="media">
         <div class="ba">
-          <img class="before-img" src="photos/spoton-ba-tractor-before.jpg" loading="lazy" alt="John Deere tractor covered in snow foam on a farm wash pad">
-          <div class="after-wrap"><img src="photos/spoton-ba-tractor-after.jpg" loading="lazy" alt="The same tractor back to delivery condition under the equipment shed"></div>
+          <img class="before-img" src="photos/spoton-ba-tractor-before.webp" loading="lazy" alt="John Deere tractor covered in snow foam on a farm wash pad">
+          <div class="after-wrap"><img src="photos/spoton-ba-tractor-after.webp" loading="lazy" alt="The same tractor back to delivery condition under the equipment shed"></div>
           <span class="lab b" aria-hidden="true">Before</span>
           <span class="lab a" aria-hidden="true">After</span>
-          <div class="handle"><div class="knob">&#9666;&#9656;</div></div>
+          <div class="handle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
         </div>
       </div>
@@ -738,13 +1051,13 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Cab glass, steps, floor and interior</li>
           <li>Tractors, mowers, skid steers and trailers</li>
         </ul>
-        <a href="#" class="btn btn-blue" data-book><span>Get A Quote <em class="from">priced per machine</em></span></a>
+        <a href="#" class="btn btn-blue" data-book="Not sure"><span>Get A Quote <em class="from">priced per machine</em></span></a>
       </div>
     </div>
 
     <div class="svc rev-o acc-b rv">
       <div class="media">
-        <img src="photos/spoton-moto-chopper.jpg" loading="lazy" alt="Custom chopper with hand-polished chrome on a driveway">
+        <img src="photos/spoton-moto-chopper.webp" loading="lazy" alt="Custom chopper with hand-polished chrome on a driveway">
       </div>
       <div class="copy">
         <div class="num">/ 06 &mdash; TWO WHEELS</div>
@@ -755,10 +1068,12 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Chrome and alloy polished, spokes done individually</li>
           <li>Leather and vinyl cleaned and conditioned</li>
         </ul>
-        <a href="#" class="btn btn-sky" data-book><span>Book My Bike <em class="from">from $149</em></span></a>
+        <a href="#" class="btn btn-sky" data-book="Motorcycle"><span>Book My Bike <em class="from">from $149</em></span></a>
       </div>
     </div>
 
+    </div>
+    <div class="dots"><button type="button"><i></i></button><button type="button"><i></i></button><button type="button"><i></i></button><button type="button"><i></i></button><button type="button"><i></i></button><button type="button"><i></i></button></div>
   </div>
 </section>
 
@@ -782,7 +1097,7 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Dash, console and doors wiped down</li>
           <li>Streak-free glass, inside and out</li>
         </ul>
-        <a href="#" class="btn btn-line blu" data-book><span>Book This Package</span></a>
+        <a href="#" class="btn btn-line blu" data-book="The Reset"><span>Book This Package</span></a>
       </div>
       <div class="tier pop rv" style="transition-delay:.08s">
         <span class="badge">Most Booked</span>
@@ -798,7 +1113,7 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Leather cleaned and conditioned</li>
           <li>Engine bay cleaned and dressed</li>
         </ul>
-        <a href="#" class="btn btn-blue" data-book><span>Book This Package</span></a>
+        <a href="#" class="btn btn-blue" data-book="The Full Detail"><span>Book This Package</span></a>
       </div>
       <div class="tier rv" style="transition-delay:.16s">
         <h3>Correction + Ceramic</h3>
@@ -812,150 +1127,10 @@ html,body{height:100%;overflow:hidden;background:#071720;}
           <li>Wheels, glass and trim coated too</li>
           <li>Written care plan and wash schedule</li>
         </ul>
-        <a href="#" class="btn btn-line blu" data-book><span>Ask About Ceramic</span></a>
+        <a href="#" class="btn btn-line blu" data-book="Correction"><span>Ask About Ceramic</span></a>
       </div>
     </div>
     <p class="pricenote rv"><b>Every price above is a starting point.</b> A work van carrying three years of job-site dust and a garaged weekend car are not the same afternoon. Text us one photo and you'll have the exact number before anything is booked &mdash; boats are quoted by the foot, RVs and bikes by the job.</p>
-  </div>
-</section>
-
-<!-- ═══ WHY ═══ -->
-<section id="why" data-label="Why Trust Us">
-  <div class="wrap">
-    <div class="head">
-      <span class="kick rv">The Spot On difference</span>
-      <h2 class="display rv">Why people stop shopping around</h2>
-    </div>
-    <div class="whygrid">
-      <div class="why rv">
-        <div class="wic" aria-hidden="true">&#128663;</div>
-        <h3>We Come To You</h3>
-        <p>No drop-off, no shuttle, no half-day gone. Home, office, storage lot or marina &mdash; if we can park beside it, we can detail it.</p>
-      </div>
-      <div class="why rv" style="transition-delay:.07s">
-        <div class="wic" aria-hidden="true">&#9211;</div>
-        <h3>Fully Self-Contained</h3>
-        <p>Our own water tank, our own power, proper lighting on board. We never need your spigot, your outlet or your garage.</p>
-      </div>
-      <div class="why rv" style="transition-delay:.14s">
-        <div class="wic" aria-hidden="true">&#128400;</div>
-        <h3>Finished By Hand</h3>
-        <p>No conveyor tunnels, no rushed volume work. Every vehicle is washed, corrected and finished by hand &mdash; the only route to a true swirl-free gloss.</p>
-      </div>
-      <div class="why rv" style="transition-delay:.21s">
-        <div class="wic" aria-hidden="true">&#10004;</div>
-        <h3>Nothing Hidden</h3>
-        <p>A locked price before we book the slot, and no surprise upsells in your driveway. If a panel isn't right, we redo it before you pay.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PROCESS ═══ -->
-<section id="process" data-label="3-Step Process">
-  <div class="wrap">
-    <div class="head">
-      <span class="kick rv">Zero effort on your part</span>
-      <h2 class="display rv">Three steps, and only one is yours</h2>
-    </div>
-    <div class="psteps">
-      <div class="pstep rv">
-        <span class="ghost" aria-hidden="true">01</span>
-        <h3>Send One Photo</h3>
-        <p>Text or call with a picture of the vehicle and where it's parked. You'll get an exact price and the next two openings &mdash; not a "we'll see when we get there."</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.08s">
-        <span class="ghost" aria-hidden="true">02</span>
-        <h3>Stay Exactly Where You Are</h3>
-        <p>We show up on time with everything on board. Take your calls, keep the kids inside, go to work. You don't need to be home, and you never move the car.</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.16s">
-        <span class="ghost" aria-hidden="true">03</span>
-        <h3>Walk Around It</h3>
-        <p>We finish with a walk-around, panel by panel. Point at anything and it gets fixed on the spot &mdash; before we load up, and before you pay a dime.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ BEFORE / AFTER ═══ -->
-<section id="beforeafter" data-label="Before &amp; After Slider">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <span class="kick rv" style="color:#35C3F0">Proof, not promises</span>
-        <h2 class="display rv">Drag to see the <span class="blu">difference</span></h2>
-      </div>
-      <p class="sub rv">Two seasons of Florida road film baked into a motorhome front cap. Same day, same driveway, one decontamination and polish.</p>
-    </div>
-    <div class="ba rv" id="baSlider">
-      <img class="before-img" src="photos/spoton-ba-rv-before.jpg" loading="lazy" alt="Motorhome front cap covered in road film and oxidation before detailing">
-      <div class="after-wrap" id="baAfter">
-        <img src="photos/spoton-ba-rv-after.jpg" loading="lazy" alt="The same motorhome front cap polished back to a gloss finish">
-      </div>
-      <span class="lab b" aria-hidden="true">Before</span>
-      <span class="lab a" aria-hidden="true">After</span>
-      <div class="handle" id="baHandle"><div class="knob">&#9666;&#9656;</div></div>
-      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after comparison slider">
-    </div>
-    <p class="ba-note">One motorhome, one visit, zero trips for the owner. <b>Drag the handle</b> and judge for yourself.</p>
-  </div>
-</section>
-
-<!-- ═══ GUARANTEE ═══ -->
-<section id="guarantee" data-label="Guarantee">
-  <div class="wrap">
-    <div class="gwrap rv">
-      <div class="gseal" aria-hidden="true">&#10003;</div>
-      <div>
-        <h2>The <span>Walk-Around Guarantee</span></h2>
-        <p>Every job ends with a walk-around before you pay. Spot something we missed &mdash; a streak, a crumb, a smudge &mdash; and it gets fixed right then, free. That's the one real advantage of working in your driveway instead of a shop across town: we're already standing there.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FAQ ═══ -->
-<section id="faq" data-label="FAQs">
-  <div class="wrap">
-    <div class="head">
-      <span class="kick rv">Honest answers</span>
-      <h2 class="display rv">What people ask before booking</h2>
-    </div>
-    <div class="qa">
-      <details class="rv">
-        <summary>Do you need to use my water and electricity?</summary>
-        <div class="a">No. The truck carries its own water tank and power, so nothing runs off your house. That's exactly why we can work at offices, apartment complexes and storage lots where there's no spigot in sight.</div>
-      </details>
-      <details class="rv">
-        <summary>Do I have to be home while you work?</summary>
-        <div class="a">Not at all, and plenty of customers aren't. Leave it unlocked or leave a key and we'll text you photos when it's done. If you'd rather do the walk-around in person, we'll book a time you're around.</div>
-      </details>
-      <details class="rv">
-        <summary>What happens if it rains?</summary>
-        <div class="a">This is Florida, so it comes up. If there's covered parking — a garage, a carport, a covered space at your building — we usually work straight through. If not, we move you to the next opening at no charge and you keep your place in line.</div>
-      </details>
-      <details class="rv">
-        <summary>How long does it take?</summary>
-        <div class="a">The Reset runs about two hours. The Full Detail is four to five. Correction with a ceramic coating is a one-to-two day job, because the coating cures on its own clock. You get a real window when you book, not "sometime Tuesday."</div>
-      </details>
-      <details class="rv">
-        <summary>Can you come to my office or apartment complex?</summary>
-        <div class="a">Yes, as long as we can park next to the vehicle for the duration. Office lots are some of our busiest bookings — you go to work dirty and drive home clean. For apartments and HOAs, just check that on-site washing is allowed.</div>
-      </details>
-      <details class="rv">
-        <summary>Do you really do boats, RVs and motorcycles?</summary>
-        <div class="a">We do, and it's a real part of the business rather than a line on a menu. Boats on the trailer or in the slip, motorhomes wherever they're stored, bikes done entirely by hand with no pressure washer near the chrome. Send a photo and the length and we'll price it.</div>
-      </details>
-      <details class="rv">
-        <summary>What's the difference between this and a $30 car wash?</summary>
-        <div class="a">Everything. A wash rinses the surface. A detail is decontamination, machine correction, interior extraction and protection — done by hand, under lighting that shows every flaw. A wash lasts a week. A detail you feel for months.</div>
-      </details>
-      <details class="rv">
-        <summary>How do I pay?</summary>
-        <div class="a">Card, tap, cash or Zelle — after the walk-around, once you've seen the work. Nothing up front and no deposit on standard details.</div>
-      </details>
-    </div>
   </div>
 </section>
 
@@ -1032,6 +1207,151 @@ html,body{height:100%;overflow:hidden;background:#071720;}
   </div>
 </section>
 
+<!-- ═══ FOCUS ═══ -->
+<section id="focus" data-label="About / Our Focus">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display rv">Built around the one thing a shop can't give you</h2>
+    </div>
+    <div class="focusgrid">
+      <div class="ph rv">
+        <img src="photos/spoton-cometoyou.webp" loading="lazy" alt="Black Lamborghini being detailed in a customer driveway with the Spot On work truck parked behind it">
+      </div>
+      <div class="focuscard rv" style="transition-delay:.1s">
+        <span class="kick">Mobile detailing in Central Florida</span>
+        <h3>We come to you. Nothing else changes.</h3>
+        <p>Every vehicle gets the detail its owner would give it if they had the time, the tools and the training. We correct paint, revive interiors and protect finishes — by hand, under proper lighting, without the shortcuts a volume shop takes.</p>
+        <p>The only difference is where it happens. Your driveway, your office lot, your storage yard, the marina slip. You keep your keys, keep working, and walk out to a vehicle that looks new.</p>
+        <a href="#" class="btn btn-line blu" style="margin-top:12px" data-book><span>Get My Free Quote
+          <span class="arr" aria-hidden="true">
+            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY ═══ -->
+<section id="why" data-label="Why Trust Us">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick rv">The Spot On difference</span>
+      <h2 class="display rv">Why people stop shopping around</h2>
+    </div>
+    <div class="whygrid">
+      <div class="why rv">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8h11v8M14 11h4l3 3v2M3 16h2M10 16h5M20 16h1"/><circle cx="7.500" cy="17" r="2"/><circle cx="17.500" cy="17" r="2"/></svg></div>
+        <h3>We Come To You</h3>
+        <p>No drop-off, no shuttle, no half-day gone. Home, office, storage lot or marina &mdash; if we can park beside it, we can detail it.</p>
+      </div>
+      <div class="why rv" style="transition-delay:.07s">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.500 6.800 6.500 11.300A6.500 6.500 0 0 1 12 21a6.500 6.500 0 0 1-6.500-6.700C5.500 9.800 12 3 12 3z"/><path d="m12.500 9-2.500 4.500h4L11.500 18"/></svg></div>
+        <h3>Fully Self-Contained</h3>
+        <p>Our own water tank, our own power, proper lighting on board. We never need your spigot, your outlet or your garage.</p>
+      </div>
+      <div class="why rv" style="transition-delay:.14s">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.500a1.500 1.500 0 0 1 3 0V11V4a1.500 1.500 0 0 1 3 0v7V5.500a1.500 1.500 0 0 1 3 0V14c0 4-2.500 7-6 7-2.600 0-4-1.200-5.300-3.300L3.300 14a1.500 1.500 0 0 1 2.500-1.600L8 15"/></svg></div>
+        <h3>Finished By Hand</h3>
+        <p>No conveyor tunnels, no rushed volume work. Every vehicle is washed, corrected and finished by hand &mdash; the only route to a true swirl-free gloss.</p>
+      </div>
+      <div class="why rv" style="transition-delay:.21s">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 2.800V11c0 5-3.200 8.400-7.500 10-4.300-1.600-7.500-5-7.500-10V5.800z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></div>
+        <h3>Nothing Hidden</h3>
+        <p>A locked price before we book the slot, and no surprise upsells in your driveway. If a panel isn't right, we redo it before you pay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process" data-label="3-Step Process">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick rv">Zero effort on your part</span>
+      <h2 class="display rv">Three steps, and only one is yours</h2>
+    </div>
+    <div class="psteps">
+      <div class="pstep rv">
+        <span class="ghost" aria-hidden="true">01</span>
+        <h3>Send One Photo</h3>
+        <p>Text or call with a picture of the vehicle and where it's parked. You'll get an exact price and the next two openings &mdash; not a "we'll see when we get there."</p>
+        <a href="#" class="pcta" data-book>Book it now <i>→</i></a>
+      </div>
+      <div class="pstep rv" style="transition-delay:.08s">
+        <span class="ghost" aria-hidden="true">02</span>
+        <h3>Stay Exactly Where You Are</h3>
+        <p>We show up on time with everything on board. Take your calls, keep the kids inside, go to work. You don't need to be home, and you never move the car.</p>
+        <a href="#" class="pcta" data-book>Book it now <i>→</i></a>
+      </div>
+      <div class="pstep rv" style="transition-delay:.16s">
+        <span class="ghost" aria-hidden="true">03</span>
+        <h3>Walk Around It</h3>
+        <p>We finish with a walk-around, panel by panel. Point at anything and it gets fixed on the spot &mdash; before we load up, and before you pay a dime.</p>
+        <a href="#" class="pcta" data-book>Book it now <i>→</i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GUARANTEE ═══ -->
+<section id="guarantee" data-label="Guarantee">
+  <div class="wrap">
+    <div class="gwrap rv">
+      <div class="gseal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div>
+      <div>
+        <h2>The <span>Walk-Around Guarantee</span></h2>
+        <p>Every job ends with a walk-around before you pay. Spot something we missed &mdash; a streak, a crumb, a smudge &mdash; and it gets fixed right then, free. That's the one real advantage of working in your driveway instead of a shop across town: we're already standing there.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" data-label="FAQs">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick rv">Honest answers</span>
+      <h2 class="display rv">What people ask before booking</h2>
+    </div>
+    <div class="qa">
+      <details class="rv">
+        <summary>Do you need to use my water and electricity?</summary>
+        <div class="a">No. The truck carries its own water tank and power, so nothing runs off your house. That's exactly why we can work at offices, apartment complexes and storage lots where there's no spigot in sight.</div>
+      </details>
+      <details class="rv">
+        <summary>Do I have to be home while you work?</summary>
+        <div class="a">Not at all, and plenty of customers aren't. Leave it unlocked or leave a key and we'll text you photos when it's done. If you'd rather do the walk-around in person, we'll book a time you're around.</div>
+      </details>
+      <details class="rv">
+        <summary>What happens if it rains?</summary>
+        <div class="a">This is Florida, so it comes up. If there's covered parking — a garage, a carport, a covered space at your building — we usually work straight through. If not, we move you to the next opening at no charge and you keep your place in line.</div>
+      </details>
+      <details class="rv">
+        <summary>How long does it take?</summary>
+        <div class="a">The Reset runs about two hours. The Full Detail is four to five. Correction with a ceramic coating is a one-to-two day job, because the coating cures on its own clock. You get a real window when you book, not "sometime Tuesday."</div>
+      </details>
+      <details class="rv">
+        <summary>Can you come to my office or apartment complex?</summary>
+        <div class="a">Yes, as long as we can park next to the vehicle for the duration. Office lots are some of our busiest bookings — you go to work dirty and drive home clean. For apartments and HOAs, just check that on-site washing is allowed.</div>
+      </details>
+      <details class="rv">
+        <summary>Do you really do boats, RVs and motorcycles?</summary>
+        <div class="a">We do, and it's a real part of the business rather than a line on a menu. Boats on the trailer or in the slip, motorhomes wherever they're stored, bikes done entirely by hand with no pressure washer near the chrome. Send a photo and the length and we'll price it.</div>
+      </details>
+      <details class="rv">
+        <summary>What's the difference between this and a $30 car wash?</summary>
+        <div class="a">Everything. A wash rinses the surface. A detail is decontamination, machine correction, interior extraction and protection — done by hand, under lighting that shows every flaw. A wash lasts a week. A detail you feel for months.</div>
+      </details>
+      <details class="rv">
+        <summary>How do I pay?</summary>
+        <div class="a">Card, tap, cash or Zelle — after the walk-around, once you've seen the work. Nothing up front and no deposit on standard details.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ SERVICE AREA / APPOINTMENT ═══ -->
 <section id="visit" data-label="Service Area &amp; Appointment">
   <div class="visitgrid">
@@ -1043,7 +1363,7 @@ html,body{height:100%;overflow:hidden;background:#071720;}
       </div>
     </div>
     <div class="apptside">
-      <div class="aic" aria-hidden="true">&#128197;</div>
+      <div class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.300 7-11.500A7 7 0 0 0 5 9.500C5 14.700 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></div>
       <h2 class="display">Book your slot</h2>
       <p>Tell us what you drive and where it's parked. You'll get an exact price and the next two openings, usually the same day — and we come to whichever address suits you.</p>
       <div class="areachips">
@@ -1125,14 +1445,15 @@ html,body{height:100%;overflow:hidden;background:#071720;}
 <!-- ═══ BOOKING MODAL ═══ -->
 <div id="bkOverlay" role="dialog" aria-modal="true" aria-label="Booking request" data-label="Booking Modal">
   <div class="bk-card">
+    <div class="grab" aria-hidden="true"></div>
     <button class="bk-close" id="bkClose" type="button" aria-label="Close">&times;</button>
     <h3>Book with <span>Spot On Mobile Detailing</span></h3>
     <p class="bk-sub">Tell us what you drive and where it sits — we'll confirm your slot and a locked price, usually the same day.</p>
     <form id="bkForm">
-      <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
-      <input type="tel" name="phone" placeholder="Mobile number" autocomplete="tel" required>
-      <input type="email" name="email" class="full" placeholder="Email address" autocomplete="email" required>
-      <select name="service" class="full" required>
+      <input type="text" name="name" aria-label="Your name" placeholder="Your name" autocomplete="name" required>
+      <input type="tel" name="phone" inputmode="tel" aria-label="Mobile number" placeholder="Mobile number" autocomplete="tel" required>
+      <input type="email" name="email" class="full" aria-label="Email address" placeholder="Email address" autocomplete="email" required>
+      <select name="service" aria-label="What do you need" class="full" required>
         <option value="" disabled selected hidden>What do you need?</option>
         <option>The Reset &mdash; wash &amp; interior</option>
         <option>The Full Detail &mdash; signature detail</option>
@@ -1143,7 +1464,7 @@ html,body{height:100%;overflow:hidden;background:#071720;}
         <option>Window tint</option>
         <option>Not sure &mdash; need advice</option>
       </select>
-      <textarea name="details" class="full" placeholder="Year, make &amp; model — and where it'll be parked (home, office, storage yard…)"></textarea>
+      <textarea name="details" aria-label="Vehicle details" class="full" placeholder="Year, make &amp; model — and where it'll be parked (home, office, storage yard…)"></textarea>
       <div id="bkErr">Something went wrong — please try again or call us directly.</div>
       <button type="submit" class="btn btn-blue full" id="bkSubmit"><span>Send Booking Request</span></button>
     </form>
@@ -1169,124 +1490,419 @@ html,body{height:100%;overflow:hidden;background:#071720;}
       '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>');
   }
 
-  // stay out of the way over the hero, slide up once they start reading
-  function update(){
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var trigger = Math.max(320, window.innerHeight * 0.7);
-    if (y >= trigger) bar.classList.add('sb-show');
-    else bar.classList.remove('sb-show');
-  }
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
 })();
 </script>
 
 <script>
-// sticky nav + scrollspy
-const nav = document.getElementById('nav');
-/* The nav also carries <a href="#" data-book> for the Book button. Leaving it in
-   the spy list makes querySelector('#') throw a SyntaxError on every scroll,
-   which aborts the handler and freezes the active-link underline. */
-const spyLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"]'))
-  .filter(a => (a.getAttribute('href') || '').length > 1);
-addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', (window.pageYOffset || 0) > 40);
-  let cur = null;
-  spyLinks.forEach(a => {
-    const sec = document.querySelector(a.getAttribute('href'));
-    if(sec && sec.getBoundingClientRect().top < innerHeight * .4) cur = a;
-  });
+const $id = id => document.getElementById(id);
+// Inside Studio the page must hold still: what is on screen there is what gets exported.
+const inStudio = (() => { try { return !!(window.frameElement && window.frameElement.id === 'preview'); } catch(e){ return false; } })();
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+const FX = !inStudio && !calm;
+const port = $id('scrollport');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const small = () => innerWidth < 768;
+const make = (cls, tag) => { const e = document.createElement(tag || 'div'); e.className = cls; e.setAttribute('aria-hidden', 'true'); return e; };
+const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+document.documentElement.classList.toggle('fx', FX);
+
+// ── One frame loop for everything tied to scrolling. Nothing runs while the page is still. ──
+const onFrame = [], onSize = [];
+let queued = false;
+const frame = () => { queued = false; const y = port.scrollTop; onFrame.forEach(f => f(y)); };
+const ask = () => { if(!queued){ queued = true; requestAnimationFrame(frame); } };
+port.addEventListener('scroll', ask, {passive:true});
+const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
+const resize = () => { onSize.forEach(f => f()); ask(); };
+addEventListener('resize', resize);
+addEventListener('load', resize);
+
+// ── Menu ──
+const nav = $id('nav'), burger = $id('burger'), mm = $id('mobileMenu'), stickyBar = $id('stickyBar');
+const menu = open => { mm.classList.toggle('open', open); nav.classList.toggle('menu', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.addEventListener('click', () => menu(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+port.addEventListener('pointerdown', () => menu(false), {passive:true});
+
+// ── Nav, progress line, sticky call/book bar ──
+let lead = 0, town = '';                      // extra scroll the opening hero takes up
+const spyLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"]')).filter(a => a.getAttribute('href').length > 1);
+if(!inStudio) onFrame.push(y => {
+  nav.classList.toggle('scrolled', y > 40 + lead * .5);
+  stickyBar.classList.toggle('sb-show', y > innerHeight * .7 + lead * .3);
+  nav.style.setProperty('--read', (y / Math.max(1, port.scrollHeight - innerHeight)).toFixed(4));
+  let cur = null, best = -1e9;
+  spyLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if(!s) return; const t = s.getBoundingClientRect().top + (s._lead || 0); if(t < innerHeight * .4 && t > best){ best = t; cur = a; } });
   spyLinks.forEach(a => a.classList.toggle('active', a === cur));
-}, {passive:true});
-// make nav readable over white sections from the start
-nav.classList.toggle('scrolled', (window.pageYOffset || 0) > 40);
-
-// burger
-const burger = document.getElementById('burger');
-const mm = document.getElementById('mobileMenu');
-burger.addEventListener('click', () => {
-  const open = mm.classList.toggle('open');
-  burger.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', open);
 });
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); burger.classList.remove('open'); }));
 
-// reveals — observed inside #scrollport, which is the real scroller here
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {root: document.getElementById('scrollport'), threshold:.12});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-setTimeout(() => {
-  if(!document.querySelector('.rv.in')) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-}, 1500);
-
-// counters
-function runCounter(el){
-  const target = +el.dataset.count, dur = 1200, t0 = performance.now();
-  const step = now => {
-    const p = Math.min((now - t0) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-    if(p < 1) requestAnimationFrame(step);
+// ── Before / after: drag sideways drives the van, swipe up or down still scrolls ──
+const squeegee = (function(){
+  const ba = $id('baSlider'), range = $id('baRange');
+  if(!ba || !range) return null;
+  let pos = 50, raf = 0, down = null, touched = false; const api = {ba, van: null}; onSize.push(() => { ba._w = 0; if(api.van) api.van.resized(); });
+  const labB = ba.querySelector('.lab.b'), labA = ba.querySelector('.lab.a');
+  const set = p => { pos = clamp(p, 0, 100); ba.style.setProperty('--pos', pos + '%'); range.value = pos; labB.style.opacity = pos < 22 ? 0 : ''; labA.style.opacity = pos > 78 ? 0 : ''; if(api.van) api.van.drive(pos / 100 * (ba._w || (ba._w = ba.offsetWidth))); };
+  const at = ev => { const b = ba.getBoundingClientRect(); return (ev.clientX - b.left) / b.width * 100; };
+  const glide = (to, ms, then) => {
+    cancelAnimationFrame(raf);
+    const from = pos, t0 = performance.now();
+    const step = t => { const k = clamp((t - t0) / ms, 0, 1); set(from + (to - from) * ease(k)); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); };
+    raf = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
-}
-const cio = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ runCounter(e.target); cio.unobserve(e.target); } });
-}, {root: document.getElementById('scrollport'), threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
-setTimeout(() => {
-  document.querySelectorAll('[data-count]').forEach(el => {
-    if(el.textContent === '0' && el.dataset.count !== '0') el.textContent = el.dataset.count;
+  ba.addEventListener('pointerdown', ev => {
+    if(ev.button) return;
+    cancelAnimationFrame(raf); touched = true; ba.classList.remove('spray');
+    down = {x: ev.clientX, off: at(ev) - pos, moved: false};
+    if(Math.abs(down.off) > 14) down.off = 0;
+    ba.classList.add('drag');
+    try{ ba.setPointerCapture(ev.pointerId); }catch(e){}
   });
-}, 2500);
-
-
-
-// before/after curtain sliders — one initialiser for every .ba on the page,
-// so the services rows and the big slider below all share the same component
-document.querySelectorAll('.ba').forEach(function(ba){
-  const range  = ba.querySelector('input[type=range]');
-  const after  = ba.querySelector('.after-wrap');
-  const handle = ba.querySelector('.handle');
-  if(!range || !after || !handle) return;
-  const labB = ba.querySelector('.lab.b');
-  const labA = ba.querySelector('.lab.a');
-  // A caption only earns its corner while that side is wide enough to hold it.
-  // Drag fully one way and the other side's label gets out of the picture
-  // instead of floating over a sliver that isn't there any more.
-  const fade = w => Math.max(0, Math.min(1, (w - 10) / 14));
-  const set = v => {
-    v = +v;
-    after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
-    handle.style.left = v + '%';
-    if(labB) labB.style.opacity = fade(v);        // before occupies the left v%
-    if(labA) labA.style.opacity = fade(100 - v);  // after occupies the rest
+  ba.addEventListener('pointermove', ev => {
+    if(!down || (!down.moved && Math.abs(ev.clientX - down.x) < 4)) return;
+    down.moved = true; set(at(ev) - down.off); ba.classList.add('spray'); clearTimeout(ba._t); ba._t = setTimeout(() => ba.classList.remove('spray'), 160);
+  });
+  ba.addEventListener('pointerup', ev => { if(down && !down.moved) glide(at(ev), 280); down = null; ba.classList.remove('drag'); });
+  ba.addEventListener('pointercancel', () => { down = null; ba.classList.remove('drag'); });
+  range.addEventListener('input', () => { touched = true; set(+range.value); });
+  let shown = false;
+  // Out to the far edge, then one long pull that leaves it clean.
+  const show = () => {
+    if(shown || touched) return; shown = true;
+    glide(94, 560, () => { ba.classList.add('spray'); glide(24, 1500, () => ba.classList.remove('spray')); });
   };
-  range.addEventListener('input', () => set(range.value));
-  set(range.value);
+  api.show = show; return api;
+})();
+
+// The sliders inside the service rows: put a thumb or the mouse anywhere on the photo and the line follows it.
+// Up and down still scrolls the page. On phones the cards change by swiping the words, or tapping a pin.
+document.querySelectorAll('.svc .ba').forEach(b => {
+  const r = b.querySelector('input[type=range]'); if(!r) return;
+  let d = null, t = null;
+  const at = ev => { const q = b.getBoundingClientRect(); return (ev.clientX - q.left) / q.width * 100; };
+  const now = () => parseFloat(getComputedStyle(b).getPropertyValue('--pos')) || 50;
+  const set = p => { p = clamp(p, 0, 100); b.classList.add('mine'); b.style.setProperty('--pos', p + '%'); r.value = p; };
+  const end = () => { d = null; b.classList.remove('drag'); };
+  b.addEventListener('pointerdown', ev => {
+    if(ev.button || !ev.isPrimary) return;
+    d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false};
+    try{ b.setPointerCapture(ev.pointerId); }catch(e){}
+  });
+  b.addEventListener('pointermove', ev => {
+    if(!d) return;
+    if(!d.moved){
+      const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y);
+      if(x < 3 || (ev.pointerType === 'touch' && y > x)) return;
+      const p = now(); d.moved = true; b.classList.remove('glide'); set(p); b.classList.add('drag'); d.off = at(ev) - p;
+    }
+    // the line catches up with the thumb in the first few moves, so it never jumps
+    d.off *= .72; set(at(ev) - d.off);
+  });
+  b.addEventListener('pointerup', ev => {
+    if(d && !d.moved && Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 8){ set(now()); b.offsetWidth; b.classList.add('glide'); set(at(ev)); }
+    end();
+  });
+  b.addEventListener('pointercancel', end);
+  // iPhones: once the thumb moves sideways, keep the card row from taking the gesture
+  b.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
+  b.addEventListener('touchmove', ev => {
+    if(!t) return;
+    if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; }
+    if(t.side && ev.cancelable) ev.preventDefault();
+  }, {passive:false});
+  r.addEventListener('input', () => { b.classList.remove('glide'); set(+r.value); });
 });
 
-// booking modal + sticky bar
-const bkOv = document.getElementById('bkOverlay');
-const stickyBar = document.getElementById('stickyBar');
-const scrollport = document.getElementById('scrollport');
-function openBk(){
-  mm.classList.remove('open'); burger.classList.remove('open');
-  bkOv.classList.add('open');
-  // #scrollport is the scroller, not <body> — lock that instead
-  if(scrollport) scrollport.style.overflowY = 'hidden';
-  stickyBar.style.display = 'none';
+// ── Services: stops to tap on a phone (works with motion off too) ──
+const rail = $id('rail');
+(function(){
+  if(!rail) return;
+  const bar = document.querySelector('.dots'); if(!bar || inStudio) return;
+  const cards = Array.from(rail.querySelectorAll('.svc'));
+  const btns = () => Array.from(bar.querySelectorAll('button'));
+  while(btns().length < cards.length) btns()[0].after(btns()[0].cloneNode(true));
+  while(btns().length > cards.length) btns()[0].remove();
+  const at = i => cards[i].offsetLeft + cards[i].offsetWidth / 2 - rail.offsetLeft - rail.clientWidth / 2;
+  const draw = () => { if(!small()) return; let n = 0, best = 1e9; cards.forEach((c, i) => { const d = Math.abs(at(i) - rail.scrollLeft); if(d < best){ best = d; n = i; } }); btns().forEach((b, i) => b.classList.toggle('on', i === n)); if(!FX) cards.forEach((c, i) => c.classList.toggle('on', i === n)); };
+  rail.addEventListener('scroll', draw, {passive:true}); onSize.push(draw); draw();
+  btns().forEach((b, i) => { const t = cards[i].querySelector('h3'); b.setAttribute('aria-label', 'Show ' + (t ? t.textContent : 'service ' + (i + 1))); b.addEventListener('click', () => rail.scrollTo({left: at(i), behavior: calm ? 'auto' : 'smooth'})); });
+})();
+
+// ── The van. Drawn in code, so it wears the client's own name and colours. ──
+const VAN = (() => {
+  let n = 0;
+  const wheel = (cx, id) => '<g transform="translate(' + cx + ' 262)"><circle r="43" fill="#0E1417"/><circle r="39" fill="none" stroke="#2A343A" stroke-width="3"/><g class="whl"><circle r="27" fill="url(#rim' + id + ')"/>' +
+    [0,72,144,216,288].map(a => '<path d="M-5 -6 L-7.500 -25 L7.500 -25 L5 -6 Z" fill="#46535B" transform="rotate(' + (a + 36) + ')"/>').join('') + '<circle r="27" fill="none" stroke="#F4F8FA" stroke-width="2.500"/><circle r="7" fill="#0091C6"/></g></g>';
+  const side = (w1, w2) => { const id = ++n; const txt = w2 ? w1 + ' ' + w2 : w1, fs = Math.min(50, 520 / Math.max(6, txt.length));
+    return '<svg viewBox="0 0 640 310" aria-hidden="true"><defs>' +
+    '<linearGradient id="bd' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#F3F7F9"/><stop offset=".56" stop-color="#DDE6EB"/><stop offset=".82" stop-color="#C6D2D9"/><stop offset="1" stop-color="#8FA0AA"/></linearGradient>' +
+    '<linearGradient id="gl' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E8093"/><stop offset=".45" stop-color="#1B2F3A"/><stop offset="1" stop-color="#0C1A22"/></linearGradient>' +
+    '<linearGradient id="bl' + id + '" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0091C6"/><stop offset="1" stop-color="#35C3F0"/></linearGradient>' +
+    '<radialGradient id="rim' + id + '"><stop offset="0" stop-color="#DCE5EA"/><stop offset="1" stop-color="#93A2AB"/></radialGradient>' +
+    '<clipPath id="cp' + id + '"><path d="M22 254 V56 Q22 30 50 28 L392 24 Q440 24 466 52 L520 128 Q596 138 612 166 Q622 186 622 236 Q622 256 604 256 Z"/></clipPath></defs>' +
+    '<ellipse cx="322" cy="302" rx="306" ry="8" fill="#000" opacity=".34"/>' +
+    '<g class="bdy">' +
+      // roof rack: hose reel, tank, ladder
+      '<g stroke="#26343C" stroke-width="5" stroke-linecap="round"><path d="M70 14H372M92 14V28M180 14V26M270 14V26M356 14V25"/></g><rect x="96" y="-4" width="92" height="18" rx="8" fill="#0091C6"/><circle cx="228" cy="3" r="13" fill="#26343C"/><circle cx="228" cy="3" r="7" fill="#35C3F0"/><path d="M270 6H364" stroke="#AEBCC4" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M22 254 V56 Q22 30 50 28 L392 24 Q440 24 466 52 L520 128 Q596 138 612 166 Q622 186 622 236 Q622 256 604 256 Z" fill="url(#bd' + id + ')"/>' +
+      '<g clip-path="url(#cp' + id + ')">' +
+        '<path d="M0 206 C150 206 250 150 400 158 C500 163 560 172 640 168 V194 C560 190 500 190 410 188 C270 184 190 244 0 244 Z" fill="url(#bl' + id + ')"/><path d="M0 250 C200 250 270 200 410 198 C500 197 570 200 640 200 V206 C560 205 500 204 412 206 C290 208 210 262 0 262 Z" fill="#0B1F2A"/>' +
+        '<rect x="0" y="240" width="640" height="20" fill="#1C2A32"/><path d="M40 34 H400" stroke="#fff" stroke-width="5" opacity=".9"/>' +
+      '</g>' +
+      // windows
+      '<path d="M404 52 H424 Q440 52 450 66 L492 126 Q494 134 486 134 H404 Q396 134 396 126 V60 Q396 52 404 52Z" fill="url(#gl' + id + ')"/><path d="M414 58 L436 128" stroke="#fff" stroke-width="7" opacity=".16"/><path d="M430 58 L456 128" stroke="#fff" stroke-width="3" opacity=".16"/><path d="M462 56 L516 128 L506 128 L456 60Z" fill="#0C1A22"/>' +
+      '<g fill="none" stroke="#8FA0AA" stroke-width="2"><path d="M382 40 V238M504 138 V200 Q504 238 470 238"/><path d="M206 40 V238"/></g><rect x="396" y="150" width="22" height="6" rx="3" fill="#26343C"/><rect x="354" y="150" width="20" height="6" rx="3" fill="#8FA0AA"/>' +
+      '<path d="M494 112 h14 q8 0 8 9 v14 q0 7 -8 7 h-8 z" fill="#1C2A32"/>' +
+      '<g class="nm"><text x="202" y="' + (92 + fs * .36) + '" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="700" font-size="' + fs + '" letter-spacing="1" fill="#0B1F2A" transform="skewX(-10) translate(16 0)">' + w1 + (w2 ? ' <tspan fill="#0091C6">' + w2 + '</tspan>' : '') + '</text><text x="202" y="146" text-anchor="middle" font-family="Oswald,sans-serif" font-weight="600" font-size="17" letter-spacing="5" fill="#46535B">WE COME TO YOU</text></g>' +
+      // lights
+      '<path d="M584 152 Q612 160 614 188 L590 184 Q578 170 584 152Z" fill="#F6FCFF" stroke="#8FA0AA" stroke-width="2"/><rect x="20" y="150" width="9" height="42" rx="3" fill="#E0342B"/><rect class="hz" x="20" y="194" width="9" height="16" rx="3" fill="#F5B301"/><rect class="hz" x="572" y="190" width="16" height="7" rx="3" fill="#F5B301"/><path d="M592 222 h30 v14 h-30z" fill="#26343C"/>' +
+      '<path d="M88 262 a52 52 0 0 1 104 0zM452 262 a52 52 0 0 1 104 0z" fill="#0A1216"/>' +
+    '</g>' + wheel(140, id) + wheel(504, id) + '</svg>'; };
+  const top = () => { const id = ++n; return '<svg viewBox="0 0 110 212" aria-hidden="true"><defs><linearGradient id="tb' + id + '" x1="0" x2="1"><stop offset="0" stop-color="#B9C7CF"/><stop offset=".14" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#B9C7CF"/></linearGradient></defs>' +
+    '<path class="beam" d="M28 206 L0 300 H52 L40 206ZM82 206 L110 300 H58 L70 206Z" fill="#CFF1FF" opacity=".25"/><rect x="9" y="8" width="96" height="202" rx="20" fill="#000" opacity=".28" transform="translate(5 5)"/><rect x="8" y="4" width="94" height="204" rx="19" fill="url(#tb' + id + ')"/>' +
+    '<path d="M2 150h9v18h-9zM99 150h9v18h-9z" fill="#1C2A32"/><path d="M17 148 Q55 138 93 148 L88 172 Q55 180 22 172Z" fill="#14252F"/><path d="M34 146 L46 176" stroke="#fff" stroke-width="5" opacity=".2"/><path d="M20 182 Q55 192 90 182 L86 203 Q55 210 24 203Z" fill="#E9F0F3"/>' +
+    '<rect x="46" y="6" width="18" height="134" fill="#0091C6"/><rect x="68" y="6" width="5" height="134" fill="#0B1F2A"/><g stroke="#26343C" stroke-width="4"><path d="M18 26H92M18 74H92M18 122H92"/></g><rect x="20" y="34" width="20" height="50" rx="8" fill="#35C3F0" stroke="#0B1F2A" stroke-width="2"/><circle cx="82" cy="98" r="11" fill="#26343C"/><circle cx="82" cy="98" r="5" fill="#35C3F0"/><path d="M14 200h16v6h-16zM80 200h16v6h-16z" fill="#F6FCFF"/><path d="M14 4h14v5h-14zM82 4h14v5h-14z" fill="#E0342B"/></svg>'; };
+  return {side, top};
+})();
+
+if(FX){
+  onFrame.push(y => { if(y > 40) document.documentElement.classList.add('rolling'); });
+  const nm = document.querySelector('#stickyBar .sb-name'), nb = nm && nm.querySelector('b');
+  const W1 = nm ? (nb ? nm.textContent.slice(0, nm.textContent.length - nb.textContent.length) : nm.textContent).trim() : '', W2 = nb ? nb.textContent.trim() : '';
+  const esc = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+  // A van that knows how to drive: wheels turn with the distance covered, the nose dips on the brakes.
+  const newVan = (flips, x0) => {
+    const el = make('van'); el.innerHTML = VAN.side(esc(W1), esc(W2)); 
+    const wh = el.querySelectorAll('.whl'), body = el.querySelector('.bdy'); let x = x0, rot = 0, was = 0, w = 0, calmT = 0;
+    el.drive = (nx, still) => { if(x === undefined || still){ x = nx; return; } const dx = nx - x; if(!dx) return; x = nx; w = w || el.offsetWidth || 120;
+      if(flips && Math.abs(dx) > .4) el.classList.toggle('flip', dx < 0);
+      rot += (flips ? Math.abs(dx) : dx) / (w * .067) * 57.3; wh.forEach(k => { k.style.transform = 'rotate(' + rot.toFixed(1) + 'deg)'; });
+      const v = flips ? Math.abs(dx) : dx; body.style.transform = 'rotate(' + clamp((was - v) * .22, -2.4, 2.4).toFixed(2) + 'deg)'; was = v;
+      clearTimeout(calmT); calmT = setTimeout(() => { was = 0; body.style.transform = ''; }, 90); };
+    el.resized = () => { w = 0; };
+    return el;
+  };
+
+  // ── Opening: the van tows the headline in, parks, then tows the next scene across ──
+  (function(){
+    const hero = $id('hero'), next = $id('beforeafter');
+    const stage = hero && hero.querySelector('.stage'), pin = next && next.querySelector('.pin');
+    const plain = () => { if(squeegee) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); squeegee.show(); } }), {threshold:.5}).observe(squeegee.ba); };
+    if(!stage || !pin || !squeegee || hero.nextElementSibling !== next) return plain();
+    document.documentElement.classList.add('haul');
+    const scene = stage.querySelector('.scene'), inner = stage.querySelector('.inner'), vid = stage.querySelector('video');
+    const haul = make('haul'), tow = make('tow'), big = newVan(false), park = make('park'), road = make('tarmac'), little = newVan(false), sign = document.createElement('b');
+    [[8,46],[22,120],[41,70],[63,150],[80,60]].forEach(a => { const i = document.createElement('i'); i.style.cssText = 'top:' + a[0] + '%;width:' + a[1] + 'px'; tow.append(i); });
+    road.style.cssText = 'position:absolute;inset:14px 0 0'; sign.textContent = 'Scroll to roll';
+    haul.append(tow, big); park.append(road, little, sign); scene.append(park); stage.append(haul);
+    let W, H, VW, BW, T, y = port.scrollTop, phase = 'wait', parkX = 20, cover = 0;
+    const size = () => { W = stage.offsetWidth; H = stage.offsetHeight; VW = W < 768 ? W * 1.12 : Math.min(860, W * .56); BW = W < 768 ? 92 : 170; T = H * .1; lead = H * 1.1; next._lead = lead;
+      stage.style.setProperty('--vw', VW + 'px'); stage.style.setProperty('--bw', BW + 'px'); parkX = W < 768 ? 20 : Math.max(W * .04, (W - 1180) / 2) + 60; stage.style.setProperty('--sx', (parkX + 138) + 'px'); big.resized(); little.resized(); if(phase === 'done') draw(); };
+    // x = where the back bumper is. Everything the van has passed belongs to the new scene.
+    const place = (x, still) => { big.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; big.drive(x, still); tow.style.transform = 'translate3d(' + (x - BW + 22).toFixed(1) + 'px,0,0) skewX(-10deg)'; };
+    const cut = x => { const a = x - BW / 2 + H * .088, b = x - BW / 2 - H * .088; return 'polygon(' + a.toFixed(1) + 'px 0,' + (W + 400) + 'px 0,' + (W + 400) + 'px 100%,' + b.toFixed(1) + 'px 100%)'; };
+    const draw = () => {
+      const p = clamp(y / lead, 0, 1), off = p >= .999;
+      const k = clamp((p - .1) / .84, 0, 1), x = -VW - 60 + (W + VW + BW + 90 + T * 2) * (k * .75 + k * k * .25);
+      const run = clamp(p / .16, 0, 1); const lx = parkX + (W + 160) * run * run; little.style.transform = 'translate3d(' + lx.toFixed(1) + 'px,0,0)'; little.drive(lx); park.classList.toggle('in', run < .04 && phase === 'done');
+      haul.classList.toggle('on', k > 0 && k < 1); if(k > 0) place(x);
+      scene.style.clipPath = k > 0 ? cut(x) : ''; cover = (x - BW) / W;
+      stage.classList.toggle('under', cover > .5); stage.classList.toggle('gone', off);
+      if(p > .86) squeegee.show();
+      if(vid && vid.classList.contains('on')){ if(p > .6 && !vid.paused) vid.pause(); else if(p < .5 && vid.paused) vid.play().catch(() => {}); }
+    };
+    const arrive = () => { phase = 'park'; const t0 = performance.now(); const go = t => { if(phase !== 'park') return; const k = clamp((t - t0) / 1150, 0, 1), e = 1 - Math.pow(1 - k, 3), x = -140 + (parkX + 140) * e; little.style.transform = 'translate3d(' + x + 'px,0,0)'; little.drive(x); if(k < 1) requestAnimationFrame(go); else { phase = 'done'; draw(); } }; requestAnimationFrame(go); };
+    const intro = () => { if(phase !== 'wait') return; inner.style.visibility = '';
+      if(port.scrollTop > 30){ phase = 'done'; inner.style.clipPath = ''; draw(); return; }
+      phase = 'tow'; haul.classList.add('on'); const t0 = performance.now(), L = inner.getBoundingClientRect().left - stage.getBoundingClientRect().left, wide = inner.offsetWidth, tall = inner.offsetHeight, topp = inner.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+      const a = -VW * .35, b = W + BW + T * 2 + 40; place(a, true);
+      const go = t => { if(phase !== 'tow') return; const k = clamp((t - t0) / 1500, 0, 1), x = a + (b - a) * (k < .5 ? k * (.7 + .6 * k) : 1 - (1 - k) * (.7 + .6 * (1 - k))); place(x);
+        const edge = q => x - BW / 2 + (H / 2 - q) * .176 - L; inner.style.clipPath = 'polygon(-60px -20px,' + Math.min(wide + 60, edge(topp - 20)).toFixed(1) + 'px -20px,' + Math.min(wide + 60, edge(topp + tall + 20)).toFixed(1) + 'px ' + (tall + 20) + 'px,-60px ' + (tall + 20) + 'px)';
+        if(k < 1) requestAnimationFrame(go); else { inner.style.clipPath = ''; haul.classList.remove('on'); arrive(); } };
+      requestAnimationFrame(go); };
+    onSize.push(size); size(); little.style.transform = 'translate3d(-160px,0,0)'; little.drive(-160, true); inner.style.visibility = 'hidden';
+    onFrame.push(v => { y = v; if(phase !== 'done'){ if(v < 24 || phase === 'wait') return; phase = 'done'; inner.style.clipPath = ''; } draw(); });
+    // If the van stops halfway across, it finishes the trip on its own.
+    let still = 0, fingers = false;
+    const settle = () => { clearTimeout(still); still = setTimeout(() => {
+      const p = port.scrollTop / lead; if(fingers || p < .06 || p > .97) return;
+      const a = port.scrollTop, b = p < .3 ? 0 : lead, s = performance.now(), ms = 500 + 900 * Math.abs(b - a) / lead; let stop = false;
+      ['touchstart','wheel','keydown'].forEach(n => addEventListener(n, () => { stop = true; }, {once:true, passive:true}));
+      const go = t => { if(stop) return; const k = clamp((t - s) / ms, 0, 1); port.scrollTop = a + (b - a) * ease(k); if(k < 1) requestAnimationFrame(go); };
+      requestAnimationFrame(go); }, 300); };
+    port.addEventListener('scroll', settle, {passive:true});
+    addEventListener('touchstart', () => { fingers = true; }, {passive:true});
+    ['touchend','touchcancel'].forEach(n => addEventListener(n, () => { fingers = false; settle(); }, {passive:true}));
+    const pic = scene.querySelector('.bg img');
+    if(pic && !pic.complete){ pic.addEventListener('load', () => setTimeout(intro, 150)); setTimeout(intro, 1400); } else setTimeout(intro, 220);
+  })();
+
+  // ── The slider's own road and van ──
+  if(squeegee){ const r = make('road'), v = newVan(true); r.classList.add('tarmac'); squeegee.ba.append(make('mist'), r, v); squeegee.van = v; }
+
+  // ── Services on a phone: your thumb drives the van to the next stop ──
+  (function(){
+    const rail = $id('rail'), bar = document.querySelector('.dots'); if(!rail || !bar) return;
+    const cards = Array.from(rail.querySelectorAll('.svc')); const van = newVan(true); bar.prepend(make('tarmac')); bar.append(van); let geo = [], stops = [];
+    cards.forEach(c => { c.style.transitionDelay = ''; });
+    const draw = () => { if(!small() || !geo.length) return; const mid = rail.scrollLeft + rail.clientWidth / 2; let i = 0; while(i < geo.length - 2 && mid > geo[i + 1]) i++;
+      const f = clamp((mid - geo[i]) / (geo[i + 1] - geo[i]), 0, 1), e = f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2, x = stops[i] + (stops[i + 1] - stops[i]) * e;
+      van.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; van.drive(x);
+      cards.forEach((c, n) => { const a = Math.min(1, Math.abs(geo[n] - mid) / (geo[1] - geo[0])); c.style.transform = 'scale(' + (1 - a * .06).toFixed(4) + ')'; c.classList.toggle('on', a < .5); }); };
+    let q = 0; const wake = () => { if(!q) q = requestAnimationFrame(() => { q = 0; draw(); }); };
+    const size = () => { if(!small()){ cards.forEach(c => { c.style.transform = ''; c.classList.remove('on'); }); return; }
+      geo = cards.map(c => c.offsetLeft - rail.offsetLeft + c.offsetWidth / 2); stops = Array.from(bar.querySelectorAll('button')).map(b => b.offsetLeft + b.offsetWidth / 2); van.resized(); wake(); };
+    onSize.push(size); setTimeout(size, 0); rail.addEventListener('scroll', wake, {passive:true});
+    new IntersectionObserver((es, o) => es.forEach(e => { if(!e.isIntersecting || !small()) return; o.disconnect();
+      cards.slice(0, 2).forEach((c, i) => c.animate([{translate:'90vw 0', opacity:0}, {translate:'-10px 0', opacity:1, offset:.7}, {translate:'0 0', opacity:1}], {duration:900, delay:i * 90, fill:'backwards', easing:'cubic-bezier(.2,.7,.3,1)'})); }), {threshold:.15}).observe(rail);
+  })();
+
+  // ── A road the van drives as you scroll ──
+  const drivePath = (box, on, shape, wide, goal, hit) => {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'track'); svg.setAttribute('aria-hidden', 'true');
+    const ps = ['kerb','bed','done','dash'].map(c => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', c); svg.append(p); return p; });
+    const van = make('tv'); van.innerHTML = VAN.top(); box.prepend(svg); box.append(van);
+    let len = 0, y0 = 0, tab = [], cur = null, to = 0, run = false, vw = 40;
+    const size = () => { if(!on()){ len = 0; return; } const w = wide(); vw = w * .66; svg.setAttribute('width', box.offsetWidth); svg.setAttribute('height', box.offsetHeight); const d = shape(box.offsetWidth, box.offsetHeight); ps.forEach(p => p.setAttribute('d', d));
+      ps[0].style.strokeWidth = w + 5; ps[1].style.strokeWidth = w; ps[2].style.strokeWidth = 5; ps[3].style.strokeWidth = 3; van.style.width = vw + 'px';
+      len = ps[0].getTotalLength(); ps[2].style.strokeDasharray = len; tab = []; for(let i = 0; i <= 240; i++){ const q = ps[0].getPointAtLength(len * i / 240); tab.push([q.x, q.y]); } y0 = topOf(box); cur = null; };
+    const put = () => { const f = clamp(cur / len, 0, 1) * 240, i = Math.min(239, Math.floor(f)), a = tab[i], b = tab[i + 1], k = f - i, i2 = Math.min(236, Math.max(3, i)), p = tab[i2 - 3], q = tab[i2 + 4];
+      const x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k, r = Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.296 - 90;
+      van.style.transform = 'translate3d(' + (x - vw / 2).toFixed(1) + 'px,' + (y - vw * .96).toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)'; ps[2].style.strokeDashoffset = (len - cur).toFixed(1); hit(cur / len, y); };
+    const step = () => { cur += (to - cur) * .13; if(Math.abs(to - cur) < .5){ cur = to; run = false; } put(); if(run) requestAnimationFrame(step); };
+    onSize.push(size); size();
+    onFrame.push(y => { if(!len) return; to = goal(y, y0, tab, len); if(cur === null){ cur = to; put(); return; } if(!run && Math.abs(to - cur) > .5){ run = true; requestAnimationFrame(step); } });
+  };
+  const byY = (y, y0, tab, len) => { const t = y + innerHeight * .56 - y0; if(t <= tab[0][1]) return 0; let a = 0, b = 240; while(b - a > 1){ const m = (a + b) >> 1; if(tab[m][1] < t) a = m; else b = m; } return len * b / 240; };
+  (function(){ const box = $id('rail'); if(!box) return; const rows = Array.from(box.querySelectorAll('.svc')); let pins = [], mids = [];
+    drivePath(box, () => innerWidth >= 1100, w => { let d = '', px = 0, py = -70; const L = 52, R = w - 52;
+      rows.forEach((s, i) => { const x = i % 2 ? R : L, t = s.offsetTop, b = t + s.offsetHeight; if(!i) d = 'M' + L + ' ' + (t - 40) + ' L' + L + ' ' + (b - 10); else { const m = (py + t) / 2; d += ' C' + px + ' ' + (m + 20) + ' ' + x + ' ' + (m - 20) + ' ' + x + ' ' + (t + 20) + ' L' + x + ' ' + (b - (i < rows.length - 1 ? 10 : 70)); } px = x; py = b - 10; }); if(!pins.length) pins = rows.map((s, i) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'stop'); g.innerHTML = '<g><circle r="19"/><text y="5.500">' + (i + 1) + '</text></g>'; box.querySelector('.track').append(g); return g; });
+      mids = rows.map(s => s.offsetTop + s.offsetHeight / 2); pins.forEach((g, i) => g.setAttribute('transform', 'translate(' + (i % 2 ? R + 48 : L - 48) + ' ' + mids[i] + ')')); return d; }, () => 62,
+      // the van waits at each service while you read it, then catches up
+      (y, y0, tab, len) => { let t = y + innerHeight * .56 - y0; for(const m of mids){ const d = t - m, a = Math.abs(d); if(a < 230){ t = m + Math.sign(d) * (a < 130 ? a * .1 : 13 + (a - 130) * 2.17); break; } } return Math.max(64, byY(t - innerHeight * .56 + y0, y0, tab, len)); },
+      (k, vy) => rows.forEach((s, i) => { pins[i].classList.toggle('here', Math.abs(vy - mids[i]) < 60); if(vy > mids[i] - 60) s.classList.add('served'); })); })();
+  (function(){ const box = document.querySelector('.psteps'); if(!box) return; const st = Array.from(box.querySelectorAll('.pstep')), sm = () => innerWidth <= 960;
+    drivePath(box, () => small() || innerWidth > 960, (w, h) => { if(sm()){ let d = 'M22 -14 L22 20'; st.forEach((s, i) => { const a = s.offsetTop, b = a + s.offsetHeight, m = (a + b) / 2, z = i % 2 ? 14 : 30; d += ' S' + z + ' ' + (m - 40) + ' ' + z + ' ' + m + ' S22 ' + (b - 20) + ' 22 ' + (b + 6); }); return d; }
+        let d = 'M-60 44'; st.forEach((s, i) => { const a = s.offsetLeft, m = a + s.offsetWidth / 2, b = a + s.offsetWidth + 12, z = i % 2 ? 30 : 58; d += ' S' + (m - 90) + ' ' + z + ' ' + m + ' ' + z + ' S' + (b - 60) + ' 44 ' + b + ' 44'; }); return d; }, () => sm() ? 34 : 54,
+      (y, y0, tab, len) => sm() ? byY(y + innerHeight * .1, y0, tab, len) : len * clamp((y + innerHeight * .92 - y0) / (innerHeight * .62), 0, .96),
+      (k, vy) => st.forEach((s, i) => s.classList.toggle('at', sm() ? vy > s.offsetTop + 40 : k > (i + .42) / st.length))); })();
+
+  // ── Packages: a gauge for how deep the clean goes, and prices that roll like an odometer ──
+  (function(){
+    const tiers = Array.from(document.querySelectorAll('.tier'));
+    tiers.forEach((t, i) => {
+      const g = make('gauge'); t.style.setProperty('--g', [.28, .62, .97][Math.round(i / Math.max(1, tiers.length - 1) * 2)]);
+      let tick = ''; for(let a = 0; a <= 180; a += 22.5) tick += '<path d="M9 50h6" stroke="#8A99A5" stroke-width="1.500" transform="rotate(' + a + ' 50 50)"/>';
+      g.innerHTML = '<svg viewBox="0 0 100 62"><path d="M4 50a46 46 0 0 1 92 0" fill="none" stroke="#E4E9ED" stroke-width="7"/><path class="arc" pathLength="1" d="M4 50a46 46 0 0 1 92 0" fill="none" stroke="#0091C6" stroke-width="7"/>' + tick + '<g class="needle"><path d="M47.500 50 L50 12 L52.500 50Z" fill="#23303A"/></g><circle cx="50" cy="50" r="6" fill="#23303A"/></svg>';
+      t.append(g); t.querySelectorAll('li').forEach((l, n) => l.style.setProperty('--n', n));
+      const p = t.querySelector('.price span'); if(!p) return; const txt = p.textContent; let n = 0;
+      p.innerHTML = '<span class="odo" aria-hidden="true">' + Array.from(txt).map(c => /\d/.test(c) ? '<i><span class="d" style="--d:' + (10 + +c) + ';--n:' + (n++) + '">' + Array.from({length: 11 + +c}, (_, q) => '<u>' + q % 10 + '</u>').join('') + '</span></i>' : '<i>' + esc(c) + '</i>').join('') + '</span>';
+      p.setAttribute('role', 'img'); p.setAttribute('aria-label', txt);
+    });
+  })();
+
+  document.querySelectorAll('.gbadge .stars,.rev .stars').forEach(s => { const t = Array.from(s.textContent); s.textContent = ''; t.forEach((c, n) => { const i = document.createElement('i'); i.textContent = c; i.style.setProperty('--n', n); s.append(i); }); });
+  document.querySelectorAll('.why .wic svg *,.gseal svg *').forEach(e => e.setAttribute('pathLength', '1'));
+  const ms = document.querySelector('.mapside'); if(ms) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ ms.classList.add('in'); o.disconnect(); } }), {threshold:.5}).observe(ms);
+
+  // ── Reviews drift on their own and can be thrown ──
+  (function(){
+    const track = $id('revTrack'); if(!track) return; const box = track.parentNode;
+    if(!track.dataset.cloned){ track.innerHTML += track.innerHTML; track.dataset.cloned = '1'; }
+    let x = 0, half = 0, v = 0, on = false, last = 0, held = null;
+    const size = () => { half = track.scrollWidth / 2 + 10; }; size(); onSize.push(size);
+    const tick = t => {
+      if(!on) return; const dt = Math.min(48, t - last || 16) / 1000; last = t;
+      if(!held){ x -= 34 * dt; x += v * dt; v *= Math.pow(.04, dt); if(Math.abs(v) < 8) v = 0; }
+      if(half){ while(x <= -half) x += half; while(x > 0) x -= half; }
+      track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(es => es.forEach(e => { const was = on; on = e.isIntersecting; if(on && !was){ last = 0; requestAnimationFrame(tick); } })).observe(box);
+    box.addEventListener('pointerdown', ev => { held = {x: ev.clientX, t: performance.now()}; v = 0; });
+    box.addEventListener('pointermove', ev => {
+      if(!held) return; const n = performance.now(), dx = ev.clientX - held.x;
+      if(!box.classList.contains('held')){ if(Math.abs(dx) < 5) return; box.classList.add('held'); try{ box.setPointerCapture(ev.pointerId); }catch(e){} }
+      x += dx; v = .7 * (dx / Math.max(1, n - held.t) * 1000) + .3 * v; held = {x: ev.clientX, t: n};
+    });
+    const drop = () => { if(held && performance.now() - held.t > 90) v = 0; held = null; box.classList.remove('held'); v = clamp(v, -2600, 2600); };
+    box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', () => { v = 0; drop(); }); box.addEventListener('pointerleave', () => { if(held && !box.classList.contains('held')) drop(); });
+  })();
+
+
+  // ── Tap your town and the van drives over. The booking form remembers where. ──
+  (function(){
+    const chips = document.querySelector('.areachips'); if(!chips) return;
+    const box = make('send'); box.removeAttribute('aria-hidden'); box.innerHTML = '<div class="say" aria-live="polite">Tap your town</div><div class="strip" aria-hidden="true"><div class="tarmac"></div><div class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.500 12 4l9 7.500M5.500 10v10h13V10M10 20v-5.500h4V20"/></svg></div></div>';
+    const van = newVan(true), say = box.querySelector('.say'), strip = box.querySelector('.strip'); strip.append(van); chips.after(box); let raf = 0, x = 0;
+    const book = box.closest('.apptside').querySelector('[data-book]');
+    chips.querySelectorAll('span').forEach(s => { s.setAttribute('role', 'button'); s.tabIndex = 0;
+      const go = () => { chips.querySelectorAll('.sel').forEach(e => e.classList.remove('sel')); s.classList.add('sel'); town = s.textContent.trim(); say.textContent = 'On our way to ' + town; box.classList.remove('there');
+        cancelAnimationFrame(raf); const end = strip.offsetWidth - 104 - 60, t0 = performance.now(); van.drive(-120, true);
+        const step = t => { const k = clamp((t - t0) / 1300, 0, 1); x = -120 + (end + 120) * (1 - Math.pow(1 - k, 3)); van.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; van.drive(x); if(k < 1) raf = requestAnimationFrame(step); else { box.classList.add('there'); say.textContent = 'We come to ' + town; if(book) book.dataset.town = town; } };
+        raf = requestAnimationFrame(step); };
+      s.addEventListener('click', go); s.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }); });
+  })();
+
+  // ── Last stop: home, lights on ──
+  (function(){
+    const bar = document.querySelector('footer .fbar'); if(!bar) return;
+    const box = make('drivehome'), van = newVan(true); box.innerHTML = '<div class="tarmac"></div><div class="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"><path class="win" d="M7.500 11.500h3v3h-3zM13.500 11.500h3v3h-3z"/><path d="M3 11.500 12 4l9 7.500M5.500 10v10.500h13V10"/></svg></div>';
+    van.append(make('glow')); box.append(van); bar.before(box); let w = 0; onSize.push(() => { w = 0; });
+    onFrame.push(y => { const left = port.scrollHeight - port.clientHeight - y, k = 1 - clamp(left / (innerHeight * .55), 0, 1); if(k <= 0 && !w) return; w = w || box.offsetWidth; const x = -340 + (w - 132 - 92 + 340) * (1 - Math.pow(1 - k, 1.6)); van.style.transform = 'translate3d(' + x.toFixed(1) + 'px,0,0)'; van.drive(x); box.classList.toggle('in', k > .9); });
+  })();
+}
+// ── Everything that appears as you reach it ──
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.16});
+if(!inStudio) document.querySelectorAll('.rv').forEach(el => io.observe(el));
+if(FX){
+  // These drive in from off screen, so their resting place is measured instead.
+  let left = Array.from(document.querySelectorAll('h2.display,.ribbon,#focus .ph')); left.forEach(el => io.unobserve(el));
+  onFrame.push(() => { if(left.length) left = left.filter(el => { const on = el.getBoundingClientRect().top < innerHeight * .84; if(on) el.classList.add('in'); return !on; }); });
+}
+
+// ── Numbers ──
+document.querySelectorAll('[data-count]').forEach(el => {
+  const to = +el.dataset.count;
+  if(!FX){ el.textContent = to; return; }
+  new IntersectionObserver((es, o) => es.forEach(e => { if(!e.isIntersecting) return; o.disconnect();
+    setTimeout(() => { const t0 = performance.now(); const step = t => { const k = clamp((t - t0) / 1300, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, el.closest('#hero') ? 1900 : 0); }), {threshold:.5}).observe(el);
+});
+
+// ── Video: big screens only, and only once the page has loaded ──
+(function(){
+  const c = navigator.connection || {};
+  if(calm || c.saveData || !matchMedia('(min-width:821px)').matches) return;
+  const start = () => document.querySelectorAll('video[data-play]').forEach(v => { v.muted = true; v.addEventListener('playing', () => v.classList.add('on'), {once:true}); v.play().catch(() => {}); });
+  document.readyState === 'complete' ? start() : addEventListener('load', start);
+})();
+
+// ── Booking ──
+const bkOv = $id('bkOverlay'), bkCard = bkOv.querySelector('.bk-card');
+let bkFrom = null;
+function openBk(service){
+  bkFrom = document.activeElement; menu(false);
+  const sel = bkOv.querySelector('select');
+  if(service) Array.from(sel.options).forEach(o => { if(o.text.indexOf(service) === 0) sel.value = o.value; });
+  bkCard.style.transform = ''; bkOv.classList.add('open'); document.body.style.overflow = 'hidden';
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => bkOv.querySelector('input').focus(), 60);
 }
 function closeBk(){
-  bkOv.classList.remove('open');
-  if(scrollport) scrollport.style.overflowY = '';
-  stickyBar.style.display = '';
+  if(!bkOv.classList.contains('open')) return;
+  bkOv.classList.remove('open'); bkCard.style.transform = ''; document.body.style.overflow = '';
+  if(bkFrom && bkFrom.focus) bkFrom.focus({preventScroll:true});
 }
-document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(); }));
-document.getElementById('bkClose').addEventListener('click', closeBk);
+document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(el.dataset.book); if(el.dataset.town){ const d = bkOv.querySelector('textarea'); if(!d.value) d.value = 'Parked in ' + el.dataset.town + '. '; } }));
+$id('bkClose').addEventListener('click', closeBk);
 bkOv.addEventListener('click', e => { if(e.target === bkOv) closeBk(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && bkOv.classList.contains('open')) closeBk(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeBk(); menu(false); } });
+// Pull the sheet down by its grip to put it away; a quick flick counts.
+(function(){
+  const m = bkCard, g = m.querySelector('.grab'); let d = null; if(!g) return;
+  g.addEventListener('pointerdown', ev => { d = {y: ev.clientY, t: performance.now(), n: 0}; m.classList.add('pull'); try{ g.setPointerCapture(ev.pointerId); }catch(e){} });
+  g.addEventListener('pointermove', ev => { if(!d) return; const n = ev.clientY - d.y; d.n = n > 0 ? n : n * .18; m.style.transform = 'translateY(' + d.n + 'px)'; });
+  const up = () => { if(!d) return; const fast = d.n / Math.max(1, performance.now() - d.t) > .5, far = d.n > m.offsetHeight * .3; d = null; m.classList.remove('pull'); m.offsetHeight; m.style.transform = ''; if(fast || far) closeBk(); };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+})();
 
 const bkForm = document.getElementById('bkForm');
 bkForm.addEventListener('submit', e => {
@@ -1309,46 +1925,6 @@ bkForm.addEventListener('submit', e => {
     }, done);
   } else { done(); }
 });
-
-// process steps: hover-reveal booking CTA (bento pattern)
-document.querySelectorAll('.pstep').forEach(s => {
-  if(s.querySelector('.pcta')) return;
-  const a = document.createElement('a');
-  a.href = '#'; a.className = 'pcta';
-  a.innerHTML = 'Book it now <i>&rarr;</i>';
-  a.addEventListener('click', e => { e.preventDefault(); openBk(); });
-  s.appendChild(a);
-});
-
-// review ticker — deltaTime marquee, pause on hover
-(function(){
-  const wrap = document.querySelector('.revticker');
-  const track = document.getElementById('revTrack');
-  if(!wrap || !track) return;
-  if(!track.querySelector('[data-clone]')){
-    const clone = document.createElement('div');
-    clone.setAttribute('data-clone', '');
-    clone.setAttribute('aria-hidden', 'true');
-    clone.style.display = 'contents';
-    clone.innerHTML = track.innerHTML;
-    track.appendChild(clone);
-  }
-  let x = 0, last = performance.now(), paused = false;
-  wrap.addEventListener('mouseenter', () => paused = true);
-  wrap.addEventListener('mouseleave', () => paused = false);
-  function tick(now){
-    const dt = Math.min((now - last) / 1000, .1);
-    last = now;
-    if(!paused){
-      x -= 42 * dt;
-      const half = track.scrollWidth / 2;
-      if(half > 0 && -x >= half) x += half;
-      track.style.transform = 'translateX(' + x + 'px)';
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
 
 // year
 (function(){ const y = document.getElementById('yr'); if(y) y.textContent = new Date().getFullYear(); })();
@@ -1379,6 +1955,7 @@ document.querySelectorAll('.pstep').forEach(s => {
     Object.defineProperty(document.documentElement,'scrollTop',{
       get:function(){return sp.scrollTop;},set:function(v){sp.scrollTop=v;},configurable:true});
   }catch(e){}
+  resize();
   window.scrollTo=function(x,y){
     if(typeof x==='object'&&x){sp.scrollTo(x);return;}
     sp.scrollTop=(y===undefined?x:y)||0;
@@ -1387,7 +1964,7 @@ document.querySelectorAll('.pstep').forEach(s => {
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
     var id=a.getAttribute('href').slice(1); if(!id) return;
     var el=document.getElementById(id); if(!el) return;
-    e.preventDefault(); sp.scrollTo({top:el.offsetTop,behavior:'smooth'});
+    e.preventDefault(); sp.scrollTo({top:el.offsetTop+(el._lead||0),behavior:'smooth'});
   },true);
 })();
 </script>
@@ -2199,6 +2776,7 @@ window.BRECHTLAND_ADVISOR = {
 #bl-demo-box .primary{background:#00E5FF;color:#04212A}
 #bl-demo-box .ghost{background:transparent;color:#C9D1DD;border:1px solid rgba(255,255,255,.22)}
 #bl-demo-box .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#00E5FF;margin-bottom:12px;display:block;font-weight:700}
+@media (max-width:767px){#bl-bar{display:none}}
 </style>
 <div id="bl-bar">
   <a id="bl-back" href="/">&larr; All templates</a>
@@ -2233,6 +2811,13 @@ window.BRECHTLAND_ADVISOR = {
   });
   var ov = document.getElementById('bl-demo-ov');
   if(ov) ov.addEventListener('click', function(ev){ if(ev.target === ov) ov.classList.remove('show'); });
+})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById('mobileMenu'),f=document.querySelector('.fbar .legal');
+  if(m) m.insertAdjacentHTML('beforeend','<a href="/" style="font-size:16px;border:0;color:#C4CED6">\u2190 All templates</a>');
+  if(f && innerWidth<768) f.insertAdjacentHTML('beforeend','<a href="/">\u2190 All templates</a>');
 })();
 </script>
 </body>
