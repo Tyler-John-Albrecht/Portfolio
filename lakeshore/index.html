@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Lakeshore Auto Pros | Ceramic Coating, PPF & Window Tint in River City</title>
 <meta name="description" content="River City's vehicle protection studio: ceramic coatings, paint protection film, window tinting and detailing across two locations. Schedule online.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Lakeshore Auto Pros | Ceramic Coating, PPF & Window Tint in River City">
 <meta property="og:description" content="Ceramic coating, PPF, and window tint from one studio — two locations, certified installers, one standard.">
-<meta property="og:image" content="photos/lakeshore-hero.jpg">
+<meta property="og:image" content="photos/lakeshore-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2314213A'/%3E%3Cpath d='M22 62l28-30 28 30H62v16H38V62z' fill='%232958A7'/%3E%3Cpath d='M22 62l28-30 28 30' fill='none' stroke='%236FA8FF' stroke-width='4'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -40,556 +40,371 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jura:wght@400;500;600;700&family=Bai+Jamjuree:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jura:wght@700&family=Bai+Jamjuree:wght@400;500;600&display=swap" rel="stylesheet">
 
+<meta name="theme-color" content="#0E1830">
+<link rel="preload" as="image" href="photos/lakeshore-hero.webp" fetchpriority="high">
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   LAKESHORE AUTO PROS — protection-studio template
-   DNA: Jura technical display · navy + dot
-   texture · zig-zag overlapping service cards · dual locations
-   Palette: blue #2958A7 · navy #14213A · light #F4F6F9
+   LAKESHORE 2 · water beads on the paint, clear film that peels.
+   Everything under html.fx is motion. The class is added by script, never inside
+   Studio and never for visitors who asked their phone for less motion, so the plain
+   page underneath always works on its own.
    ═══════════════════════════════════════════════════════════════ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Bai Jamjuree',sans-serif;background:#14213A;color:#EAEEF5;-webkit-font-smoothing:antialiased;line-height:1.65;
-overflow-x:hidden;}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-ul{list-style:none}
-::selection{background:#2958A7;color:#fff}
-::-webkit-scrollbar{width:9px}
-::-webkit-scrollbar-track{background:#14213A}
-::-webkit-scrollbar-thumb{background:#2958A7;border-radius:99px;border:2px solid #14213A}
-:focus-visible{outline:2px solid #6FA8FF;outline-offset:3px;border-radius:4px}
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:#0E1830}
+#scrollport{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+#scrollport>section{overflow-x:clip}
+body{font-family:"Bai Jamjuree",sans-serif;font-size:17px;line-height:1.6;color:#EAEEF5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}p{margin:0}a{color:inherit;text-decoration:none}figure{margin:0}
+a,button,summary{touch-action:manipulation}button{font:inherit;color:inherit}
+h1,h2,h3{font-family:"Jura",sans-serif;font-weight:700;margin:0;color:#FFFFFF;text-wrap:balance}
+h1{font-size:clamp(3.4rem,7.2vw,6.6rem);line-height:.98;letter-spacing:.01em;text-transform:uppercase}
+h2{font-size:clamp(2.1rem,4.3vw,3.7rem);line-height:1.1;letter-spacing:-.01em}h2 b{color:#6FA8FF;font-weight:700}#proof h2 b,#cta h2 b{display:block}
+h3{font-size:1.6rem;line-height:1.15}
+.wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+.head{max-width:760px;margin:0 auto 56px;text-align:center}.head p{margin-top:18px;font-size:18px;color:#C7D3E8;text-wrap:balance}
+.kick{font-weight:500;font-size:17px;color:#C7D3E8}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#2958A7;color:#FFFFFF;border:0;border-radius:10px;cursor:pointer;font-family:"Jura",sans-serif;font-weight:700;font-size:16px;line-height:1.15;letter-spacing:.02em;padding:18px 28px;transition:transform .16s var(--out),background .25s,box-shadow .25s;user-select:none;-webkit-user-select:none}
+.btn.small{font-size:15px;padding:12px 20px}.btn.wide{display:flex;width:100%}
+.btn.line{background:none;box-shadow:inset 0 0 0 1.5px #6FA8FF99}.btn.line.dark{color:#2958A7;box-shadow:inset 0 0 0 1.5px #2958A7}
+.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#3267C2;box-shadow:0 12px 30px #2958A766}.btn.line:hover{background:#6FA8FF26;box-shadow:inset 0 0 0 1.5px #6FA8FF}.btn.line.dark:hover{background:#2958A7;color:#FFFFFF}}
+:focus-visible{outline:3px solid #6FA8FF;outline-offset:3px}
 
-.wrap{width:min(1160px,92%);margin:0 auto}
-.display{font-family:'Jura',sans-serif;font-weight:700;line-height:1.16;letter-spacing:.04em;text-wrap:balance}
-.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
-.kick{font-family:'Jura',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.32em;font-size:11.5px;color:#6FA8FF}
+/* Nav */
+#nav{position:fixed;left:0;right:0;top:0;z-index:60;background:#0E1830EB;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding-top:env(safe-area-inset-top)}
+#nav .bar{max-width:1440px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:"Jura",sans-serif;font-weight:700;text-transform:uppercase;font-size:23px;line-height:1;letter-spacing:.14em;color:#FFFFFF}
+.logo b{color:#6FA8FF}.logo small{display:block;font-size:10px;font-weight:700;letter-spacing:.42em;color:#B9C7DF;margin-top:6px}
+.links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:16px;color:#C7D3E8}.links a{transition:color .2s}.links a:hover,.links a.active{color:#FFFFFF}.links .num{color:#6FA8FF}
+#burger{display:none;width:46px;height:46px;margin-right:-9px;border:0;background:none;position:relative;cursor:pointer}
+#burger i{position:absolute;left:9px;width:28px;height:2.5px;border-radius:2px;background:#6FA8FF;transition:transform .3s var(--out),width .3s var(--out)}
+#burger i:nth-child(1){top:17px}#burger i:nth-child(2){top:26px;width:19px}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(4.5px) rotate(45deg)}#burger[aria-expanded=true] i:nth-child(2){width:28px;transform:translateY(-4.5px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:50;background:#14213A;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;padding:90px 24px 40px;visibility:hidden;clip-path:circle(0 at calc(100% - 38px) 34px);transition:clip-path .32s var(--inout),visibility 0s .32s}
+#menu.open{visibility:visible;clip-path:circle(150% at calc(100% - 38px) 34px);transition:clip-path .55s var(--drawer)}
+#menu a{font-family:"Jura",sans-serif;font-weight:700;font-size:clamp(38px,11vw,56px);line-height:1.32;color:#FFFFFF}#menu .num{font-size:24px;color:#6FA8FF;margin-top:14px}#menu .btn{margin-top:18px}
+@media (min-width:900px){#menu{display:none}}
 
-/* dotted texture for dark sections */
-.dotted{background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px}
+/* Hero */
+.hero{position:relative;background:#0E1830}
+.hero .stage{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden}
+.hero .car{position:absolute;left:0;right:0;top:-6%;width:100%;height:94%;max-width:none;object-fit:cover;object-position:50% 40%}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#0E1830CC 0,#0E183000 20%,#0E183000 44%,#0E1830E6 76%,#0E1830 90%)}
+.hero .words{position:absolute;left:0;right:0;bottom:max(10vh,92px);padding:0 max(32px,calc((100% - 1376px)/2))}
+.hero h1{display:flex;justify-content:space-between;white-space:nowrap;margin:8px 0 24px}.hero .w2{color:#6FA8FF}
+.under{display:flex;justify-content:space-between;align-items:flex-start;gap:60px}.under p{max-width:33em;font-size:19px;line-height:1.55;color:#DCE4F1}
+.act{display:flex;flex-direction:column-reverse;gap:14px;align-items:flex-end}.ctas{display:flex;gap:12px}
+.act .btn,.act .trust{white-space:nowrap}.trust{font-size:16px;color:#C7D3E8}.trust i{font-style:normal;color:#6FA8FF;letter-spacing:.06em}.trust b{color:#FFFFFF}
 
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.rv.in{opacity:1;transform:none}
+/* Before / after: the handle is a drop of water */
+@property --pos{syntax:'<percentage>';inherits:true;initial-value:50%}
+#proof{padding:110px 0 90px;background:#14213A;position:relative}
+#proof .head{padding:0 20px;margin-bottom:34px}
+.ba{position:relative;overflow:hidden;max-width:1180px;margin:0 auto;border-radius:16px;height:min(60svh,600px);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#0E1830}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 60%;pointer-events:none}
+.ba .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba .line{position:absolute;z-index:2;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#FFFFFFD9;box-shadow:0 0 14px #6FA8FF;pointer-events:none}
+.drop{position:absolute;left:50%;top:58%;width:70px;height:70px;margin:-35px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 26%,#FFFFFF 0 7%,#FFFFFF00 13%),radial-gradient(circle at 62% 82%,#BFD8FF 0,#6FA8FFB3 26%,#2958A7B3 58%,#0E1830CC 100%);box-shadow:inset 0 -6px 14px #BFD8FF80,inset 0 6px 14px #0E183099,0 10px 22px #0008;transition:scale .3s var(--out)}
+.ba.drag .drop{scale:1.14 1.06}
+.ba .tag{position:absolute;z-index:3;top:16px;font-family:"Jura",sans-serif;font-weight:700;font-size:16px;padding:8px 14px;border-radius:8px;background:#0E1830D9;transition:opacity .2s}.tag.b{left:16px}.tag.a{right:16px;color:#6FA8FF}
+.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}.ba:has(input:focus-visible){outline:3px solid #6FA8FF;outline-offset:3px}
 
-/* ── BUTTONS ── */
-.btn{
-  display:inline-flex;align-items:center;gap:11px;font-family:'Jura',sans-serif;font-weight:700;
-  text-transform:uppercase;font-size:13px;letter-spacing:.12em;padding:15px 28px;border-radius:6px;
-  border:0;cursor:pointer;transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .25s,background .25s,color .25s;
-}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:scale(.98)}
-.btn{position:relative;overflow:hidden}
-.btn::after{content:'';position:absolute;top:-12%;bottom:-12%;left:-85%;width:55%;background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.38) 50%,transparent 88%);transform:skewX(-20deg);transition:left .65s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.btn:hover::after{left:135%}
-.btn-blue{background:#2958A7;color:#fff;box-shadow:0 10px 28px rgba(41,88,167,.35)}
-.btn-blue:hover{box-shadow:0 14px 36px rgba(41,88,167,.5);background:#3064BC}
-.btn-white{background:#fff;color:#14213A;box-shadow:0 10px 28px rgba(0,0,0,.25)}
-.btn-white:hover{background:#EAF1FC}
-.btn-line{border:1.5px solid #2958A7;color:#2958A7;background:transparent}
-.btn-line:hover{background:#2958A7;color:#fff}
-.btn-line.lt{border-color:rgba(255,255,255,.4);color:#fff}
-.btn-line.lt:hover{background:#fff;color:#14213A;border-color:#fff}
-.arr{position:relative;width:.95em;height:.7em;overflow:hidden;flex-shrink:0}
-.arr svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.arr svg:nth-child(2){transform:translateX(-130%)}
-.btn:hover .arr svg:first-child{transform:translateX(130%)}
-.btn:hover .arr svg:nth-child(2){transform:translateX(0)}
+/* Services */
+#services{padding:130px 0 120px;background:#F4F6F9;color:#3F4A5C}
+#services h2,#packages h2,#process h2,#gallery h2,#reviews h2,.svc h3,.tier h3,.pstep h3{color:#14213A}#services h2 b,#packages h2 b,#process h2 b,#gallery h2 b,#reviews h2 b{color:#2958A7}#services .head p,#packages .head p{color:#4A566A}
+.stack{display:grid;gap:80px}
+.svc{display:grid;grid-template-columns:1.2fr .8fr;align-items:center}
+.svc .ph{position:relative;height:430px;border-radius:14px;overflow:hidden;background:#DDE5F1}.svc .ph img{width:100%;height:100%;object-fit:cover}
+.svc .card{position:relative;z-index:2;background:#FFFFFF;border-radius:14px;padding:44px 42px;margin-left:-90px;box-shadow:0 26px 60px #14213A24}
+.svc.rev{grid-template-columns:.8fr 1.2fr}.svc.rev .ph{order:2}.svc.rev .card{margin:0 -90px 0 0}
+.svc h3{font-size:1.9rem;margin-bottom:14px}.svc p{margin-bottom:26px}
 
-/* ── NAV ── */
-#nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:16px 0;transition:background .3s,box-shadow .3s,padding .3s}
-#nav.scrolled{background:rgba(20,33,58,.95);backdrop-filter:blur(12px);box-shadow:0 8px 30px rgba(0,0,0,.4);padding:10px 0}
-#nav .row{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-family:'Jura',sans-serif;font-weight:700;font-size:18px;text-transform:uppercase;letter-spacing:.18em;color:#fff;text-align:left;line-height:1.2}
-.logo b{color:#6FA8FF}
-.logo small{display:block;font-size:8.5px;font-weight:600;letter-spacing:.5em;color:#8FA3C4}
-.navlinks{display:flex;gap:26px;align-items:center}
-.navlinks a{font-family:'Jura',sans-serif;font-weight:600;text-transform:uppercase;font-size:12.5px;letter-spacing:.12em;color:#C7D3E8;position:relative;padding-bottom:4px;transition:color .25s}
-.navlinks a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:#6FA8FF;transition:width .28s}
-.navlinks a:hover,.navlinks a.active{color:#fff}
-.navlinks a:hover::after,.navlinks a.active::after{width:100%}
-#burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative}
-#burger i{position:absolute;left:0;height:2px;background:#6FA8FF;transition:width .4s,transform .4s,opacity .3s;display:block}
-#burger i:nth-child(1){top:0;width:80%}
-#burger i:nth-child(2){top:10px;width:100%}
-#burger i:nth-child(3){top:20px;width:55%}
-#burger:hover i{width:100%}
-#burger.open i:nth-child(1){transform:translateY(10px) rotate(45deg);width:100%}
-#burger.open i:nth-child(2){opacity:0}
-#burger.open i:nth-child(3){transform:translateY(-10px) rotate(-45deg);width:100%}
-#mobileMenu{display:none;flex-direction:column;background:rgba(20,33,58,.97);backdrop-filter:blur(14px);border-top:1px solid rgba(111,168,255,.35);padding:14px 6% 24px}
-#mobileMenu a{padding:14px 0;font-family:'Jura',sans-serif;font-weight:600;text-transform:uppercase;font-size:15px;color:#fff;border-bottom:1px solid rgba(255,255,255,.07)}
-#mobileMenu.open{display:flex}
-
-/* ── HERO — scroll-expand video ── */
-#hero{position:relative;height:260vh}
-.hero-pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:22px 22px}
-.hero-bgimg{position:absolute;inset:0;background:url('photos/lakeshore-hero.jpg') center 55%/cover no-repeat;transform:scaleX(-1);filter:blur(3px) brightness(.42);opacity:.55}
-.hk{position:absolute;top:calc(78px + 5vh);z-index:5;text-align:center;left:0;right:0}
-.hsplit{position:absolute;z-index:4;display:flex;gap:2.5vw;font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(34px,6.6vw,84px);line-height:1;pointer-events:none;text-shadow:0 6px 44px rgba(0,0,0,.7);white-space:nowrap}
-.hsplit .bl{color:#6FA8FF}
-.vidbox{position:relative;z-index:2;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1);will-change:width,height}
-.vidbox video{width:100%;height:100%;object-fit:cover;display:block}
-.vidveil{position:absolute;inset:0;background:#14213A;opacity:.4;pointer-events:none}
-.hero-scrollhint{position:absolute;bottom:24px;left:0;right:0;z-index:5;display:flex;flex-direction:column;align-items:center;gap:9px;font-family:'Jura',sans-serif;font-size:10.5px;letter-spacing:.32em;text-transform:uppercase;color:#8FA3C4}
-.hero-scrollhint i{display:block;width:1px;height:30px;background:linear-gradient(#6FA8FF,transparent)}
-.hero-content{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:90px 6% 40px;opacity:0;pointer-events:none;transition:opacity .55s ease;background:linear-gradient(180deg,rgba(20,33,58,.35),rgba(20,33,58,.66))}
-.hero-content.show{opacity:1;pointer-events:auto}
-#hero h1{font-size:clamp(26px,3.8vw,46px);margin:0 0 6px;color:#fff}
-#hero h1 b{color:#6FA8FF;font-weight:700}
-#hero p.lead{font-size:16px;color:#D5DEEE;max-width:52ch;margin:14px auto 28px;font-weight:300}
-.heroCtas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px;justify-content:center}
-.trustline{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#8FA3C4}
-.trustline b{color:#fff;font-weight:500;display:block;font-size:17px}
-.trustline .bl b{color:#6FA8FF}
-
-/* ── GALLERY STRIP ── */
-#gallery{padding:96px 0 80px;position:relative}
-#gallery .head{text-align:center;max-width:760px;margin:0 auto 54px}
-#gallery h2{font-size:clamp(22px,3vw,34px);color:#fff}
-.gstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.gcard{position:relative;height:300px;overflow:hidden;border-radius:8px;border:1px solid rgba(255,255,255,.09)}
-.gcard img{height:100%;width:100%;object-fit:cover;filter:grayscale(.7) brightness(.85);transition:filter .6s,transform .6s cubic-bezier(.22,1,.36,1)}
-.gcard:hover img{filter:grayscale(0) brightness(.95);transform:scale(1.05)}
-.gcard::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(12,20,36,.92))}
-.gcard .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px;text-align:center;font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;font-size:13.5px;letter-spacing:.14em}
-.gcard .cap::before{content:'';display:block;width:34px;height:2px;background:#6FA8FF;margin:0 auto 10px;transition:width .3s}
-.gcard:hover .cap::before{width:60px}
-
-/* ── ZIG-ZAG SERVICES ── */
-#services{padding:110px 0;background:#F4F6F9;color:#212427;clip-path:polygon(0 50px,100% 0,100% 100%,0 100%)}
-#services .head{text-align:center;max-width:780px;margin:40px auto 80px}
-#services h2{font-size:clamp(24px,3.4vw,38px);color:#14213A}
-#services h2 b{color:#2958A7}
-#services .head p{color:#5B6472;font-size:15px;font-weight:300;margin-top:14px;max-width:60ch;margin-left:auto;margin-right:auto}
-.svc{display:grid;grid-template-columns:1.15fr .85fr;gap:0;align-items:center;margin-bottom:90px}
-.svc:last-of-type{margin-bottom:0}
-.svc .ph{position:relative;z-index:1;height:430px;overflow:hidden;border-radius:8px;box-shadow:0 30px 60px rgba(20,33,58,.18)}
-.svc .ph img{height:100%;width:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,1,.36,1)}
-.svc:hover .ph img{transform:scale(1.045)}
-.svc .card{
-  position:relative;z-index:2;background:#fff;border-radius:8px;padding:46px 44px;margin-left:-90px;
-  box-shadow:0 26px 60px rgba(20,33,58,.16);border-top:3px solid #2958A7;
-  transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;
-}
-.svc:hover .card{transform:translateY(-6px);box-shadow:0 36px 74px rgba(20,33,58,.22)}
-.svc.rev .ph{order:2}
-.svc.rev .card{order:1;margin-left:0;margin-right:-90px}
-.svc .sic{
-  width:62px;height:62px;border-radius:50%;background:#2958A7;color:#fff;display:flex;align-items:center;justify-content:center;
-  font-size:26px;margin-bottom:22px;box-shadow:0 12px 28px rgba(41,88,167,.35);transition:transform .35s cubic-bezier(.22,1,.36,1);
-}
-.svc:hover .sic{transform:rotate(-8deg) scale(1.06)}
-.svc h3{font-family:'Jura',sans-serif;font-weight:700;font-size:23px;letter-spacing:.03em;color:#14213A;margin-bottom:14px}
-.svc .card p{color:#5B6472;font-size:14.5px;font-weight:300;margin-bottom:12px;max-width:52ch}
-.svc .card p a{color:#2958A7;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-.svc .card .btn{margin-top:14px}
-
-/* ── STATEMENT ── */
-#statement{padding:130px 0;background:#F4F6F9;color:#212427;margin-top:-2px;text-align:center}
-#statement .kick{color:#2958A7}
-#statement h2{font-size:clamp(24px,3.4vw,38px);color:#14213A;max-width:820px;margin:16px auto 24px}
-#statement h2 b{color:#2958A7}
-#statement p{color:#5B6472;font-size:15px;font-weight:300;max-width:72ch;margin:0 auto 14px}
-#statement p a{color:#2958A7;font-weight:500;text-decoration:underline;text-underline-offset:3px}
-.areas{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:36px}
-.area{font-family:'Jura',sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#2958A7;border:1px solid rgba(41,88,167,.35);border-radius:99px;padding:9px 18px;transition:background .25s,color .25s}
-.area:hover{background:#2958A7;color:#fff}
-
-/* ── STATS ── */
-#stats{padding:110px 0;clip-path:polygon(0 50px,100% 0,100% 100%,0 100%)}
-.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:rgba(255,255,255,.08);border-radius:10px;overflow:hidden;margin-top:40px}
-.stat{background:#14213A;padding:44px 30px;text-align:center;transition:background .3s}
-.stat:hover{background:#182849}
-.stat .n{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(30px,3.4vw,44px);font-weight:500;color:#fff}
-.stat .n em{font-style:normal;color:#6FA8FF}
-.stat p{color:#8FA3C4;font-size:13px;margin-top:8px;font-weight:300}
-
-/* ── CTA BAND ── */
-#cta{position:relative;padding:150px 0;text-align:center;overflow:hidden}
-#cta .bg{position:absolute;inset:0;background:url('photos/lakeshore-cta-bg.jpg') center 60%/cover no-repeat}
-#cta .bg::after{content:'';position:absolute;inset:0;background:rgba(20,33,58,.82)}
-#cta .inner{position:relative;z-index:2}
-#cta h2{font-size:clamp(26px,3.8vw,44px);color:#fff;max-width:760px;margin:14px auto 18px}
-#cta p{color:#C7D3E8;max-width:50ch;margin:0 auto 34px;font-size:15.5px;font-weight:300}
-
-/* ── FOOTER ── */
-footer{background:#0E1830;padding:90px 0 0}
-.locs{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:70px}
-.loc{background:#14213A;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:34px 32px;transition:border-color .3s,transform .3s}
-.loc:hover{border-color:rgba(111,168,255,.4);transform:translateY(-4px)}
-.loc h4{font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;font-size:15px;letter-spacing:.14em;color:#6FA8FF;margin-bottom:14px}
-.loc p{color:#C7D3E8;font-size:14px;font-weight:300;margin-bottom:8px}
-.loc .mono{font-size:12.5px;color:#8FA3C4}
-.loc a.tel{color:#fff;font-weight:500}
-.loc a.tel:hover{color:#6FA8FF}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px}
-.fgrid h4{font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;font-size:12.5px;letter-spacing:.18em;color:#6FA8FF;margin-bottom:20px}
-.fgrid p,.fgrid li{color:#8FA3C4;font-size:14px;margin-bottom:11px;font-weight:300;max-width:36ch}
-.fgrid li a{transition:color .25s}
-.fgrid li a:hover{color:#6FA8FF}
-.fbar{margin-top:60px;border-top:1px solid rgba(255,255,255,.07);padding:22px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#5B6B8C}
-.fbar .legal{display:flex;gap:22px}
-.fbar a{transition:color .25s}
-.fbar a:hover{color:#6FA8FF}
-
-@media(max-width:960px){
-  .navlinks{display:none}
-  #burger{display:block}
-  .gstrip{grid-template-columns:1fr 1fr}
-  .svc,.svc.rev{grid-template-columns:1fr}
-  .svc .ph{height:300px}
-  .svc .card,.svc.rev .card{margin:-60px 5% 0;order:2}
-  .svc.rev .ph{order:1}
-  .statgrid{grid-template-columns:1fr 1fr}
-  .locs{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr 1fr}
-}
-@media(max-width:560px){
-  .gstrip,.statgrid,.fgrid{grid-template-columns:1fr}
-  .gcard{height:240px}
-  .hsplit{flex-direction:column;align-items:center;gap:8px;white-space:normal;text-align:center}
-}
-
-/* ═══ CONVERSION KIT ═══ */
-.gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1a1a1a;font-weight:500;font-size:13.5px;padding:12px 22px;border-radius:99px;transition:transform .2s,box-shadow .2s}
-.gbtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.35)}
-
-/* packages */
-#packages{padding:120px 0;background:#F4F6F9;color:#212427;margin-top:-2px}
-#packages .head{text-align:center;max-width:760px;margin:0 auto 60px}
-#packages h2{font-size:clamp(24px,3.4vw,38px);color:#14213A}
-#packages h2 b{color:#2958A7}
+/* Packages */
+#packages{padding:0 0 120px;background:#F4F6F9;color:#3F4A5C}
 .tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-.tier{background:#fff;border-radius:10px;padding:38px 32px;display:flex;flex-direction:column;position:relative;box-shadow:0 16px 40px rgba(20,33,58,.08);border-top:3px solid transparent;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
-.tier:hover{transform:translateY(-6px);box-shadow:0 28px 60px rgba(20,33,58,.14)}
-.tier.pop{border-top-color:#2958A7;box-shadow:0 28px 60px rgba(41,88,167,.16)}
-.tier .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:#2958A7;color:#fff;font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;font-size:10.5px;letter-spacing:.16em;padding:7px 16px;border-radius:99px;white-space:nowrap;box-shadow:0 8px 20px rgba(41,88,167,.4)}
-.tier h3{font-family:'Jura',sans-serif;font-weight:700;font-size:20px;letter-spacing:.03em;color:#14213A;margin-bottom:4px}
-.tier .tsub{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#2958A7;margin-bottom:20px;text-transform:uppercase;letter-spacing:.08em}
-.tier ul{display:flex;flex-direction:column;gap:11px;margin-bottom:28px;flex:1;border-top:1px solid #E4E9F1;padding-top:20px}
-.tier li{display:flex;gap:10px;font-size:13.5px;color:#5B6472;font-weight:300}
-.tier li::before{content:'✓';color:#2958A7;font-weight:700;flex-shrink:0}
-.tier .btn{width:100%;margin-top:auto;justify-content:center}
+.tier{position:relative;display:flex;flex-direction:column;background:#FFFFFF;border-radius:16px;padding:30px 28px 28px;box-shadow:0 16px 44px #14213A14}
+.tier.pop{box-shadow:0 0 0 2px #2958A7,0 26px 60px #2958A72E}
+.badge{position:absolute;top:-15px;left:28px;background:#2958A7;color:#FFFFFF;font-family:"Jura",sans-serif;font-weight:700;font-size:14.500px;padding:5px 14px;border-radius:8px}
+.tier svg{width:100%;height:auto;margin:6px 0 24px;overflow:visible}.tier h3{font-size:1.8rem}.tsub{color:#2958A7;font-weight:500;margin-top:4px}
+.tier ul{list-style:none;margin:18px 0 26px;padding:0;display:grid;gap:10px;line-height:1.4;font-size:16.500px}.tier li{position:relative;padding-left:27px}
+.tier li::before{content:'';position:absolute;left:3px;top:3px;width:7px;height:12px;border:solid #2958A7;border-width:0 2.5px 2.5px 0;border-radius:1px;transform:rotate(42deg)}.tier .btn{margin-top:auto}
+.key{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 28px;margin-top:34px;font-size:16px}.key i{display:inline-block;width:16px;height:16px;border-radius:5px;margin-right:9px;vertical-align:-2px}.k1{background:#2958A7}.k2{background:#A9CBFF}.k3{background:#14213A}
+.car0 path{fill:#E3E9F2}.car1 .f{fill:#2958A7}.car1 .c{fill:#A9CBFF}.car1 .t{fill:#14213A}.wheel{fill:#B9C4D6}
 
-/* 3-step process */
-#process{padding:120px 0;background:#F4F6F9;color:#212427;margin-top:-2px}
-#process .head{text-align:center;max-width:700px;margin:0 auto 60px}
-#process h2{font-size:clamp(24px,3.4vw,38px);color:#14213A}
-#process h2 b{color:#2958A7}
-.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.pstep{position:relative;padding:64px 30px 36px;background:#fff;border-radius:10px;box-shadow:0 16px 40px rgba(20,33,58,.07);overflow:hidden;transition:transform .3s,box-shadow .3s}
-.pstep:hover{transform:translateY(-5px);box-shadow:0 26px 54px rgba(20,33,58,.12)}
-.pstep .ghost{position:absolute;top:-30px;right:2px;font-family:'Jura',sans-serif;font-weight:700;font-size:140px;line-height:1;color:rgba(41,88,167,.07);pointer-events:none;user-select:none}
-.pstep h3{font-family:'Jura',sans-serif;font-weight:700;font-size:18px;color:#14213A;margin-bottom:10px;position:relative}
-.pstep p{color:#5B6472;font-size:13.5px;font-weight:300;position:relative}
-.pstep{cursor:pointer;padding-bottom:60px}
-.pstep h3,.pstep p{transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.pstep:hover h3,.pstep:hover p{transform:translateY(-8px)}
-.pcta{position:absolute;left:30px;bottom:22px;z-index:2;display:inline-flex;align-items:center;gap:8px;font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.1em;color:#2958A7;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s cubic-bezier(.22,1,.36,1)}
-.pstep:hover .pcta{opacity:1;transform:none}
-.pcta i{font-style:normal;transition:transform .25s}
-.pcta:hover i{transform:translateX(4px)}
+/* Process: a drop runs down the line */
+#process{padding:0 0 120px;background:#F4F6F9;color:#3F4A5C}
+.flow{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:44px;padding-top:62px}
+.flow::before{content:'';position:absolute;left:0;right:0;top:16px;height:4px;border-radius:4px;background:#D5DFEE}
+.flow::after{content:'';position:absolute;left:0;right:0;top:16px;height:4px;border-radius:4px;background:linear-gradient(90deg,#A9CBFF,#2958A7);transform:scaleX(var(--go,1));transform-origin:0 0}
+.bead{position:absolute;z-index:2;left:0;top:18px;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#FFFFFF 0 9%,#FFFFFF00 16%),radial-gradient(circle at 60% 84%,#E3EFFF 0,#6FA8FF 34%,#2958A7 72%,#14213A);box-shadow:0 5px 12px #14213A59}
+.pstep h3{margin-bottom:10px}
 
-/* guarantee */
-#guarantee{padding:0 0 120px;background:#F4F6F9;color:#212427;margin-top:-2px}
-.gwrap{display:flex;gap:30px;align-items:center;background:#14213A;color:#EAEEF5;border-radius:14px;padding:46px 50px;position:relative;overflow:hidden}
-.gwrap::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);background-size:22px 22px}
-.gseal{width:82px;height:82px;flex-shrink:0;border:3px solid #6FA8FF;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#6FA8FF;position:relative}
-.gwrap h2{font-family:'Jura',sans-serif;font-weight:700;font-size:clamp(19px,2.4vw,26px);margin-bottom:8px;position:relative}
-.gwrap h2 b{color:#6FA8FF}
-.gwrap p{color:#C7D3E8;font-size:14.5px;font-weight:300;max-width:70ch;position:relative}
+/* Guarantee */
+#guarantee{padding:0 0 130px;background:#F4F6F9}
+.gwrap{display:flex;gap:48px;align-items:center;background:#14213A;border-radius:20px;padding:56px 60px}.seal{flex:0 0 150px;width:150px}.gwrap h2{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-bottom:16px}.gwrap p{color:#C7D3E8;max-width:44em}
 
-/* reviews ticker */
-#reviews{padding:0 0 120px;background:#F4F6F9;color:#212427;margin-top:-2px}
-#reviews .head{text-align:center;max-width:700px;margin:0 auto 46px}
-#reviews h2{font-size:clamp(24px,3.4vw,38px);color:#14213A}
-#reviews h2 b{color:#2958A7}
-.revticker{position:relative;overflow:hidden;padding:8px 0}
-.revticker::before,.revticker::after{content:'';position:absolute;top:0;bottom:0;width:110px;z-index:2;pointer-events:none}
-.revticker::before{left:0;background:linear-gradient(90deg,#F4F6F9,transparent)}
-.revticker::after{right:0;background:linear-gradient(270deg,#F4F6F9,transparent)}
-.revtrack{display:flex;gap:20px;width:max-content;will-change:transform}
-.tkrev{width:340px;flex-shrink:0;background:#fff;border-radius:10px;padding:26px 24px;box-shadow:0 12px 32px rgba(20,33,58,.08);display:flex;flex-direction:column;gap:12px}
-.tkrev .who{display:flex;align-items:center;gap:12px}
-.tkrev .av{width:42px;height:42px;border-radius:50%;background:#2958A7;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Jura',sans-serif;font-weight:700;font-size:14px;flex-shrink:0}
-.tkrev .who b{font-size:14px;color:#14213A;display:block}
-.tkrev .who span{font-size:11.5px;color:#8A93A5}
-.tkrev .stars{color:#F5B301;font-size:13px;letter-spacing:2px}
-.tkrev p{font-size:13.5px;color:#5B6472;font-weight:300}
+/* Gallery */
+#gallery{padding:0 0 120px;background:#F4F6F9}
+.shots{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:270px 270px;gap:14px}
+.shots figure{position:relative;overflow:hidden;border-radius:14px;background:#DDE5F1}.shots figure:nth-child(1){grid-row:span 2}.shots figure:nth-child(3){grid-column:3;grid-row:1}.shots figure:nth-child(2){grid-column:2;grid-row:1}.shots figure:nth-child(4){grid-column:2/4;grid-row:2}
+.shots img{width:100%;height:100%;object-fit:cover}.shots figure:nth-child(4) img{object-position:50% 72%}.shots figcaption{position:absolute;left:14px;bottom:14px;padding:7px 13px;border-radius:8px;background:#0E1830D9;color:#FFFFFF;font-family:"Jura",sans-serif;font-weight:700;font-size:15.500px}
 
-/* FAQ */
-#faq{padding:110px 0}
-#faq .head{text-align:center;margin-bottom:50px}
-#faq h2{font-size:clamp(24px,3.4vw,38px);color:#fff}
-#faq h2 b{color:#6FA8FF}
-.qa{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.qa details{border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#182849;overflow:hidden;transition:border-color .3s}
-.qa summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:500;font-size:15px;display:flex;justify-content:space-between;gap:16px;align-items:center;color:#EAEEF5}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:'+';font-family:'Jura',sans-serif;font-weight:700;color:#6FA8FF;font-size:20px;transition:transform .25s;flex-shrink:0}
-.qa details[open] summary::after{transform:rotate(45deg)}
-.qa details[open]{border-color:rgba(111,168,255,.45)}
-.qa .a{padding:0 24px 22px;color:#8FA3C4;font-size:14px;font-weight:300;max-width:66ch}
+/* Reviews */
+#reviews{padding:0 0 130px;background:#F4F6F9;color:#3F4A5C}
+.revs{overflow-x:auto;overflow-y:hidden;padding:6px 0 34px;touch-action:pan-y;scrollbar-width:none;cursor:grab}.revs::-webkit-scrollbar{display:none}.revs.held{cursor:grabbing}.run{display:flex;width:max-content}
+.rev1{flex:0 0 370px;margin-right:18px;background:#FFFFFF;border-radius:16px;padding:28px;box-shadow:0 14px 34px #14213A14;user-select:none;-webkit-user-select:none;display:flex;flex-direction:column}
+.rev1 i{font-style:normal;color:#2958A7;letter-spacing:.08em}.rev1 p{margin:10px 0 20px}.rev1 b{margin-top:auto;color:#14213A}.rev1 span{font-size:15px;color:#5B6472}
 
-/* sticky mobile CTA */
-#stickyBar{display:none}
-@media(max-width:760px){
-  body{padding-bottom:60px}
-  #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:stretch;height:60px;background:rgba(14,24,48,.97);backdrop-filter:blur(12px);border-top:1px solid rgba(111,168,255,.5);color:#EAEEF5}
-  #stickyBar .sb-name{flex:1;display:flex;align-items:center;padding:0 16px;font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.12em}
-  #stickyBar .sb-name b{color:#6FA8FF}
-  #stickyBar a.sb-call{display:flex;align-items:center;padding:0 18px;color:#C7D3E8;font-family:'IBM Plex Mono',monospace;font-size:13px;border-left:1px solid rgba(255,255,255,.1)}
-  #stickyBar a.sb-book{display:flex;align-items:center;padding:0 22px;background:#2958A7;color:#fff;font-family:'Jura',sans-serif;font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.08em}
+/* Numbers */
+#stats{padding:110px 0;background:#14213A;text-align:center}.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:50px}
+.stat b{display:block;font-family:"Jura",sans-serif;font-weight:700;font-size:clamp(3.2rem,6.4vw,5.6rem);line-height:1;color:#FFFFFF;font-variant-numeric:tabular-nums}.stat p{margin-top:12px;color:#C7D3E8}
+
+/* Questions */
+#faq{padding:0 0 130px;background:#14213A}#faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px;align-items:start}#faq .head{text-align:left;margin:0}#faq h2{font-size:clamp(2.1rem,3.3vw,2.8rem)}.gb{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:28px}
+.qa{display:grid;gap:12px}.qa details{background:#1B2B4B;border-radius:14px}.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 22px;font-weight:600;font-size:17.500px;line-height:1.35;color:#FFFFFF}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'';flex:0 0 14px;height:14px;background:linear-gradient(#6FA8FF,#6FA8FF) 50%/14px 2.5px no-repeat,linear-gradient(#6FA8FF,#6FA8FF) 50%/2.5px 14px no-repeat;transition:transform .3s var(--out)}.qa details[open] summary::after{transform:rotate(135deg)}
+.qa .a{padding:0 22px 22px;color:#C7D3E8}
+
+/* Final call */
+#cta{position:relative;min-height:680px;height:92svh;max-height:900px;overflow:hidden;background:#0E1830;display:grid;place-items:center}
+#cta .rainpic,#cta canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+#cta .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#0E1830D1 0,#0E183080 45%,#0E183026 80%),linear-gradient(180deg,#14213A,#14213A00 22%,#0E183000 74%,#0E1830)}
+#cta .words{position:relative;text-align:center;padding:0 24px;max-width:860px}#cta h2{font-size:clamp(2.7rem,6.2vw,5.2rem)}#cta p{max-width:32em;margin:20px auto 32px;font-size:19px;color:#E4EAF4}#cta .ctas{justify-content:center;flex-wrap:wrap}
+
+/* Footer */
+footer{background:#0E1830;padding:80px 0 40px;color:#C7D3E8;font-size:16.500px}
+.locs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:64px}.loc{background:#14213A;border-radius:16px;padding:30px}.loc h3{margin-bottom:12px}.loc .hrs{margin:10px 0}.tel{display:inline-block;padding:6px 0;color:#6FA8FF;font-weight:600;font-size:19px}.near{background:none;box-shadow:inset 0 0 0 1px #2A3D63}
+.cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px}.cols p{max-width:24em;margin-top:18px}.cols>div:not(:first-child) a{display:block;width:fit-content;padding:7px 0}.cols a:hover{color:#FFFFFF}
+.legal{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:50px;font-size:15px;color:#A9B8D2}.legal a{margin-left:18px;color:#A9B8D2}
+
+/* Call and book bar */
+#sticky-bar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0E1830F2;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:10px 16px calc(10px + env(safe-area-inset-bottom));align-items:center;gap:10px;transform:translateY(102%);transition:transform .4s var(--drawer);font-family:"Jura",sans-serif}
+#sticky-bar.show{transform:none}.sb-id{flex:1;min-width:0}.sb-id b,.sb-id span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sb-id b{font-weight:700;font-size:15.500px;line-height:1.25}.sb-id span{font-family:"Bai Jamjuree",sans-serif;font-size:14px;color:#C7D3E8;line-height:1.3}
+.sb-call,.sb-book{display:flex;align-items:center;justify-content:center;gap:7px;height:46px;border-radius:10px;font-weight:700;font-size:15.500px;border:0;cursor:pointer;transition:transform .14s var(--out);white-space:nowrap}.sb-call{padding:0 14px;box-shadow:inset 0 0 0 1.5px #6FA8FF80}.sb-book{padding:0 18px;background:#2958A7;color:#FFFFFF}.sb-call:active,.sb-book:active{transform:scale(.96)}
+@media (max-width:767px){#sticky-bar{display:flex}#sticky-bar:not(.show)~[data-brechtland-advisor]{visibility:hidden}}
+@media (max-width:350px){.sb-id{display:none}.sb-call,.sb-book{flex:1}}
+
+/* Booking */
+#booking-modal{position:fixed;inset:0;z-index:9000;background:#0A1120D9;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .4s;overscroll-behavior:contain}
+#booking-modal.open{opacity:1;visibility:visible;transition:opacity .22s}
+#booking-card{position:relative;width:100%;max-width:560px;max-height:100%;overflow-y:auto;background:#FFFFFF;color:#3F4A5C;border-radius:18px;padding:36px 36px 30px;transform:translateY(24px);transition:transform .32s var(--out);overscroll-behavior:contain}
+#booking-modal.open #booking-card{transform:none}#booking-card h2{font-size:31px;color:#14213A;margin:0 40px 10px 0}#booking-card h2 b{color:#2958A7}#booking-card p{font-size:16px;line-height:1.5}
+#booking-form{margin-top:14px}#booking-form label{display:block;font-weight:600;font-size:15px;color:#14213A;margin:11px 0 5px}
+#booking-form input,#booking-form select,#booking-form textarea{display:block;width:100%;background:#F4F6F9;border:1px solid #C3CEDF;border-radius:10px;color:#14213A;font:400 16px "Bai Jamjuree",sans-serif;padding:11px 13px;outline:0;transition:border-color .2s,box-shadow .2s}
+#booking-form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2314213A' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px;background-position:right 14px center}
+#booking-form textarea::placeholder{color:#66728A}#booking-form :is(input,select,textarea):focus{border-color:#2958A7;box-shadow:0 0 0 3px #2958A726}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#booking-form .btn{margin-top:18px}
+#booking-card .x{position:absolute;right:10px;top:10px;width:46px;height:46px;border:0;background:none;display:grid;place-items:center;cursor:pointer;z-index:2}
+#booking-success{display:none;text-align:center;padding:20px 0}#booking-success h2{margin:0 0 10px!important}#booking-success .tick{font-size:56px;color:#2958A7;line-height:1.1}#booking-success .btn{margin-top:26px}.grab{display:none}
+
+/* ── Phones ── */
+@media (max-width:899px){
+  #nav .bar{padding:9px 20px}.links{display:none}#burger{display:block}.logo{font-size:20px}
+  .hero .car{top:40px;height:46svh;object-position:52% 50%}.hero .shade{background:linear-gradient(180deg,#0E1830 40px,#0E183000 110px,#0E183000 34svh,#0E1830 calc(46svh + 40px))}
+  .hero .words{padding:0 20px;bottom:22px}.hero .kick{font-size:16px}.hero h1{display:block;font-size:clamp(46px,14.4vw,92px);line-height:1;margin:6px 0 12px}.hero h1 span{display:block}
+  .under{display:block}.under p{font-size:16.500px;line-height:1.48}.act{align-items:stretch;flex-direction:column;gap:12px;margin-top:16px}.act .btn{flex:1;padding:18px 8px;font-size:15.500px;white-space:nowrap}.act .trust{order:-1}
+}
+@media (max-width:365px){.act .btn{flex:auto;font-size:13.500px;letter-spacing:0;padding:17px 4px}.hero .kick,.act .trust{font-size:14.500px}}
+@media (max-width:899px) and (max-height:640px){.under p{display:none}.hero .stage{min-height:480px}}
+@media (max-width:950px) and (max-height:479px){.hero .stage{min-height:0}.hero .car{height:100%;top:0}.hero .shade{background:linear-gradient(90deg,#0E1830E6 10%,#0E183000 80%)}.hero h1{font-size:min(17svh,70px)}.hero .words{right:auto;width:430px}.hero .kick,.hero .under p{display:none}}
+@media (max-width:767px){
+  body{font-size:16.500px}.wrap{padding:0 20px}.head{margin-bottom:32px}.head p{margin-top:12px;font-size:17px}h2{font-size:clamp(33px,9.4vw,46px)}
+  #proof{padding:90px 0 60px}#proof .head{margin-bottom:22px}.ba{height:min(56svh,470px);border-radius:0}.ba img{object-position:44% 60%}
+  #services{padding:84px 0 80px}.stack{gap:24px}.svc,.svc.rev{grid-template-columns:minmax(0,1fr);background:#FFFFFF;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #14213A1F}.svc .ph,.svc.rev .ph{order:0;height:250px;border-radius:0}.svc .card,.svc.rev .card{margin:0;box-shadow:none;border-radius:0;padding:24px 22px 26px;display:flex;flex-direction:column}.svc h3{font-size:1.75rem;margin-bottom:10px}.svc p{margin-bottom:20px}.svc .btn{margin-top:auto}
+  #packages{padding:0 0 84px}.tiers{display:flex;gap:12px;margin:0 -20px;padding:18px 8vw 26px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tiers::-webkit-scrollbar{display:none}.tier{flex:0 0 84vw;scroll-snap-align:center;scroll-snap-stop:always;padding:26px 22px 22px}.badge{left:22px}.key{margin-top:14px;gap:6px 20px;font-size:15.500px}
+  #process{padding:0 0 84px}.flow{grid-template-columns:minmax(0,1fr);gap:46px;padding:0 0 0 52px}.flow::before,.flow::after{left:14px;right:auto;top:6px;bottom:6px;width:4px;height:auto}.flow::after{background:linear-gradient(180deg,#A9CBFF,#2958A7);transform:scaleY(var(--go,1))}.bead{left:16px;top:6px}
+  #guarantee{padding:0 0 84px}.gwrap{flex-direction:column;align-items:flex-start;gap:26px;padding:34px 26px}.seal{flex:0 0 auto;width:96px}
+  #gallery{padding:0 0 84px}.shots{grid-template-columns:1fr 1fr;grid-template-rows:230px 170px 210px;gap:10px}.shots figure:nth-child(n){grid-column:auto;grid-row:auto}.shots figure:nth-child(1),.shots figure:nth-child(4){grid-column:1/-1}.shots figcaption{left:8px;bottom:8px;font-size:14.500px;padding:6px 10px}
+  #reviews{padding:0 0 70px}.rev1{flex-basis:300px;margin-right:12px;padding:24px}
+  #stats{padding:80px 0;text-align:left}.nums{grid-template-columns:1fr;gap:26px;margin-top:30px}.stat{display:grid;grid-template-columns:minmax(150px,auto) 1fr;gap:16px;align-items:center}.stat b{font-size:3.3rem}.stat p{margin:0;line-height:1.4}
+  #faq{padding:0 0 90px}#faq h2{font-size:clamp(33px,9.4vw,46px)}#faq .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.gb .btn{width:100%}#faq .wrap .head{display:contents}#faq .gb{order:3;margin:0;align-items:stretch}
+  #cta .shade{background:linear-gradient(180deg,#14213A,#0E183099 16%,#0E1830B3 60%,#0E183066 82%,#0E1830)}#cta{height:auto;min-height:min(92svh,720px)}#cta p{font-size:17.500px}#cta .ctas .btn{width:100%}
+  footer{padding:60px 0 110px}.locs{grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:44px}.loc{padding:24px 22px}.cols{grid-template-columns:1fr 1fr;gap:24px}.cols>div:first-child{grid-column:1/-1}.legal{margin-top:34px;flex-direction:column}.legal a{margin:0 16px 0 0;display:inline-block;padding:5px 0}
+  #booking-modal{align-items:flex-end;padding:0}#booking-card{max-height:92%;padding:38px 20px calc(22px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;transform:translateY(102%);transition:transform .42s var(--drawer)}#booking-card.pull{transition:none!important}#booking-card h2{font-size:27px}
+  .grab{display:block;position:absolute;left:0;right:56px;top:0;height:38px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:44px;height:5px;margin-left:6px;border-radius:9px;background:#C3CEDF}
+}
+@media (min-width:768px) and (max-width:1020px){.svc .card{padding:30px 28px}.tiers{gap:12px}.tier{padding:26px 18px 20px}.under{gap:30px}.shots{grid-template-rows:200px 200px}#faq .wrap{gap:36px}.gwrap{padding:44px 40px}}
+
+/* ═══════════════════════════ MOTION ═══════════════════════════ */
+/* 1. Beads on the photo, then the film peels off the whole screen. */
+html.turning #nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#0E1830D9}
+html.lap #home{height:calc(100svh + var(--lap));z-index:3;background:none;pointer-events:none}
+html.lap #home .stage{position:sticky;top:0;min-height:0;pointer-events:auto}
+html.lap #home .stage.gone{visibility:hidden}html.lap #home .stage.open{pointer-events:none}
+html.lap #home .car{opacity:0}html.lap #home canvas{position:absolute;inset:0;width:100%;height:100%}
+html.lap #proof{margin-top:calc(-100svh - var(--lap));padding:0;z-index:2}
+html.lap #proof::after{content:'';display:block;height:var(--lap)}
+html.lap #proof .pin{position:sticky;top:0;min-height:100svh;padding:96px 0 30px;display:flex;flex-direction:column;justify-content:center;background:#14213A}
+html.lap #proof .ba{width:100%;flex:none}
+@media (min-width:768px){html.lap #proof h2{font-size:min(clamp(2.1rem,4.3vw,3.7rem),7.5svh)}html.lap #proof .ba{height:clamp(270px,calc(100svh - 330px),640px)}}
+@media (max-width:767px){html.lap #proof .pin{justify-content:flex-start;padding:88px 0 80px}html.lap .ba{height:clamp(260px,calc(100svh - 330px),520px)}}
+html.lap .hero .words>*,html.lap .hero h1 span,html.lap .under>*{will-change:transform,opacity}
+html.lap .hero .words:not(.go) .kick,html.lap .hero .words:not(.go) .under>*{opacity:0;transform:translateY(18px)}
+html.lap .hero .words:not(.go) h1 span{clip-path:inset(0 100% -10% 0)}
+html.lap .hero .words.go .kick,html.lap .hero .words.go .under>*{opacity:1;transform:none;transition:opacity .6s .35s,transform .8s .35s var(--out)}html.lap .hero .words.go .under>:last-child{transition-delay:.47s}
+html.lap .hero .words.go h1 span{clip-path:inset(0 -5% -10% -5%);transition:clip-path .9s var(--inout)}html.lap .hero .words.go h1 .w2{transition-delay:.18s}
+
+/* 2. Headlines wipe clean, left to right, like a cloth over glass. */
+html.fx h2:not(.still){clip-path:inset(-6% 100% -12% 0)}html.fx h2.seen{clip-path:inset(-6% -4% -12% -4%);transition:clip-path 1s var(--inout)}
+html.fx .rise{opacity:0;transform:translateY(34px)}html.fx .rise.seen{opacity:1;transform:none;transition:opacity .6s var(--d,0s),transform .9s var(--d,0s) var(--out)}
+
+/* 3. Service cards are a stack of sheets. Peel the top one. */
+.film{position:absolute;inset:0;z-index:1;background:linear-gradient(120deg,#DCE8FA99,#F4F8FF73 40%,#C9DBF799)}
+.peel{position:absolute;z-index:9;pointer-events:none}
+.pips{display:none}
+@media (max-width:767px){
+  html.fx .stack{position:relative;gap:0;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  html.fx .stack .svc{grid-area:1/1;grid-template-rows:auto 1fr;box-shadow:none;border:1px solid #DDE5F1;visibility:hidden}html.fx .stack .svc.top,html.fx .stack .svc.next{visibility:visible}
+  html.fx .stack::before,html.fx .stack::after{content:'';position:absolute;left:14px;right:14px;bottom:-9px;height:40px;border-radius:18px;background:#FFFFFF;border:1px solid #D3DDEB}html.fx .stack::after{left:28px;right:28px;bottom:-17px;z-index:-1;background:#EDF2F9}html.fx .stack{isolation:isolate}html.fx .stack::before{z-index:-1}
+  .pips{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:34px}.pips button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}.pips button::before{content:'';width:12px;height:12px;border-radius:50%;background:#B9C8DF;transition:transform .3s var(--out),background .2s}.pips button.on::before{background:#2958A7;transform:scale(1.5)}
 }
 
-/* --- sticky bar polish (generated) --- */
-@media(max-width:760px){
-  /* clear the iPhone home indicator instead of sitting under it */
-  body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
-  #stickyBar{height:auto;min-height:60px;
-    padding-bottom:env(safe-area-inset-bottom,0px);
-    transform:translateY(115%);
-    transition:transform .38s cubic-bezier(.16,1,.3,1);
-    will-change:transform;box-shadow:0 -8px 28px rgba(0,0,0,.34)}
-  #stickyBar.sb-show{transform:translateY(0)}
-  #stickyBar .sb-name{flex:1 1 auto;min-width:0;overflow:hidden;
-    white-space:nowrap;text-overflow:ellipsis}
-  #stickyBar a.sb-call,#stickyBar a.sb-book{
-    flex:0 0 auto;min-height:60px;text-decoration:none;
-    -webkit-tap-highlight-color:transparent;
-    transition:filter .18s ease,opacity .18s ease}
-  #stickyBar a.sb-call{gap:7px;justify-content:center}
-  #stickyBar a.sb-call svg{width:15px;height:15px;flex-shrink:0}
-  #stickyBar a.sb-call:active{opacity:.55}
-  #stickyBar a.sb-book:active{filter:brightness(.86)}
-}
-/* very small screens: drop the wordmark, split the two actions evenly */
-@media(max-width:380px){
-  #stickyBar .sb-name{display:none}
-  #stickyBar a.sb-call,#stickyBar a.sb-book{flex:1 1 50%;justify-content:center}
-}
-@media(prefers-reduced-motion:reduce){
-  #stickyBar{transition:none}
-}
-/* --- end sticky bar polish --- */
-
-/* booking modal */
-#bkOverlay{position:fixed;inset:0;z-index:100;background:rgba(10,17,32,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
-#bkOverlay.open{display:flex}
-.bk-card{width:min(560px,100%);max-height:94vh;overflow-y:auto;background:#fff;color:#212427;border-radius:14px;box-shadow:0 40px 100px rgba(0,0,0,.5);padding:38px 36px;position:relative;border-top:4px solid #2958A7}
-.bk-close{position:absolute;top:12px;right:14px;width:36px;height:36px;border-radius:8px;background:#F4F6F9;border:0;color:#212427;font-size:22px;line-height:1;cursor:pointer;transition:background .25s,color .25s}
-.bk-close:hover{background:#2958A7;color:#fff}
-.bk-card h3{font-family:'Jura',sans-serif;font-weight:700;font-size:21px;color:#14213A;margin-bottom:6px}
-.bk-card h3 span{color:#2958A7}
-.bk-card .bk-sub{font-size:13.5px;color:#5B6472;margin-bottom:24px}
-#bkForm{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-#bkForm input,#bkForm select,#bkForm textarea{width:100%;font-family:'Bai Jamjuree',sans-serif;font-size:14px;color:#212427;background:#F8FAFC;border:1px solid #D9E0EB;border-radius:8px;padding:13px 15px;outline:none;transition:border-color .25s,box-shadow .25s;appearance:none}
-#bkForm input:focus,#bkForm select:focus,#bkForm textarea:focus{border-color:#2958A7;box-shadow:0 0 0 3px rgba(41,88,167,.12)}
-#bkForm .full{grid-column:1/-1}
-#bkForm textarea{min-height:90px;resize:vertical}
-#bkForm select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%232958A7' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
-#bkForm .btn{width:100%}
-#bkSuccess{display:none;text-align:center;padding:30px 0 10px}
-#bkSuccess .ok{width:70px;height:70px;margin:0 auto 20px;background:#2958A7;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff}
-#bkSuccess h4{font-family:'Jura',sans-serif;font-weight:700;font-size:18px;color:#14213A;margin-bottom:8px}
-#bkSuccess p{color:#5B6472;font-size:14px}
-#bkErr{display:none;grid-column:1/-1;color:#c0392b;font-size:13px}
-@media(max-width:560px){#bkForm{grid-template-columns:1fr}}
-@media(max-width:960px){.tiers,.psteps{grid-template-columns:1fr}.gwrap{flex-direction:column;text-align:center;padding:38px 26px}}
+/* 4. Packages: the cover goes on from nose to tail. */
+html.fx .tier .car1{clip-path:inset(0 100% 0 0)}html.fx .tier.lit .car1{clip-path:inset(0 0 0 0);transition:clip-path 1.5s .15s var(--inout)}
+@media (min-width:768px){@media (hover:hover) and (pointer:fine){html.fx .tier{transition:transform .4s var(--out)}html.fx .tier:hover{transform:translateY(-8px)}html.fx .shots img{transition:transform .8s var(--out)}html.fx .shots figure:hover img{transform:scale(1.05)}}}
+/* 5. The rest. */
+html.fx .revs{overflow:hidden}
+html.fx .seal path{stroke-dasharray:1;stroke-dashoffset:1}html.fx .seal.seen path{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s var(--inout)}html.fx .seal.seen .s2{transition-delay:.25s}html.fx .seal.seen .s3{transition:stroke-dashoffset .45s .95s var(--out)}
+html.fx .qa details[open] .a{animation:ans .4s var(--out)}@keyframes ans{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#booking-card,#menu,.btn{transition-duration:.01s!important}}
 </style>
-<!-- BRECHTLAND-MOBILE-CHROME:START (generated) -->
-<!-- Paints the phone's status-bar strip in the site colour. Without it iOS
-     renders page content up there next to the clock, which reads as the page
-     spilling out above the header. -->
-<meta name="theme-color" content="#0E1830">
-<style>
-/* --- no horizontal scroll (generated) --- */
-/* Nothing should ever pan sideways on a phone. `clip` is used where supported
-   because it stops the pan WITHOUT creating a scroll container - unlike
-   `hidden`, which silently breaks position:sticky on descendants. `hidden` is
-   the fallback for older browsers. Note: overflow-x on <body> alone is not
-   enough - iOS Safari still allows the pan unless <html> carries it too. */
-html,body{max-width:100%;overflow-x:hidden}
-@supports (overflow:clip){html,body{overflow-x:clip}}
-/* --- end no horizontal scroll --- */
-</style>
-<!-- BRECHTLAND-MOBILE-CHROME:END -->
-<style id="scroll-container-fix">
-/* iOS Safari paints the strip behind the phone's clock from the SCROLLING
-   CONTENT layer and leaves position:fixed layers out of it. With <body> as the
-   scroller, page photos render up there and no header styling can cover them.
-   Moving the scroll into a container removes that layer, so the strip falls
-   back to the page background. Everything position:fixed must stay OUTSIDE
-   #scrollport - a fixed element inside a scrolling container is trapped in
-   that layer. */
-html,body{height:100%;overflow:hidden;background:#0E1830;}
-#scrollport{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#14213A;}
-/* The page behind a modal can no longer scroll to reveal a tall form, so the
-   modal needs its own internal scroll. */
-#bkOverlay{overscroll-behavior:contain;}
-#bkOverlay > div{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-</style>
+<script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 </head>
+
 <body>
-
-<!-- ═══ NAV ═══ -->
-<header id="nav">
-  <nav data-label="Navigation">
-    <div class="wrap row">
-      <a href="#hero" class="logo">LAKE<b>SHORE</b><small>AUTO&nbsp;PROS</small></a>
-      <div class="navlinks">
-        <a href="#gallery">Our Work</a>
-        <a href="#services">Services</a>
-        <a href="#packages">Packages</a>
-        <a href="#stats">Results</a>
-        <a href="#contact">Locations</a>
-        <a href="tel:5550171130" style="font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#6FA8FF;letter-spacing:0;text-transform:none">(555) 017-1130</a>
-        <a href="#" class="btn btn-blue" style="padding:11px 20px" data-book>Schedule Online</a>
-      </div>
-      <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-    </div>
-    <div id="mobileMenu">
-      <a href="#gallery">Our Work</a>
+<nav id="nav" data-label="Navigation">
+  <div class="bar">
+    <a href="#home" class="logo">LAKE<b>SHORE</b><small>AUTO PROS</small></a>
+    <div class="links">
       <a href="#services">Services</a>
-      <a href="#statement">About</a>
+      <a href="#packages">Packages</a>
+      <a href="#gallery">Our Work</a>
       <a href="#contact">Locations</a>
-      <a href="tel:5550171130" style="color:#6FA8FF">Call (555) 017-1130</a>
-      <a href="#" data-book style="color:#6FA8FF">Schedule Online →</a>
+      <a href="tel:5550171130" class="num">(555) 017-1130</a>
+      <button type="button" class="btn small" data-book>Schedule Online</button>
     </div>
-  </nav>
-</header>
+    <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </div>
+</nav>
 
-<!-- ═══ HERO — scroll-expand video ═══ -->
+<div id="menu">
+  <a href="#services">Services</a>
+  <a href="#packages">Packages</a>
+  <a href="#gallery">Our Work</a>
+  <a href="#contact">Locations</a>
+  <a href="tel:5550171130" class="num">(555) 017-1130</a>
+  <button type="button" class="btn" data-book>Schedule Online</button>
+</div>
+
+<div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bk-title" data-label="Booking Form">
+  <div id="booking-card">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="x" id="bk-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="booking-form-state">
+      <h2 id="bk-title">Schedule with <b>Lakeshore Auto Pros</b></h2>
+      <p>Tell us the vehicle and what it needs. We'll reply with your exact quote and the next open bay at either location.</p>
+      <form id="booking-form">
+        <div class="two">
+          <div><label for="b-name">Your name *</label><input type="text" id="b-name" required autocomplete="name"></div>
+          <div><label for="b-phone">Phone *</label><input type="tel" id="b-phone" required autocomplete="tel"></div>
+        </div>
+        <label for="b-email">Email *</label><input type="email" id="b-email" required autocomplete="email">
+        <label for="b-service">What does your vehicle need?</label>
+        <select id="b-service">
+          <option value="Not sure, need advice">Not sure, need advice</option>
+          <option value="Ceramic coating">Ceramic coating</option>
+          <option value="Paint protection film">Paint protection film</option>
+          <option value="Window tinting">Window tinting</option>
+          <option value="Detailing / paint correction">Detailing / paint correction</option>
+          <option value="Daily Driver">Daily Driver package</option>
+          <option value="New Car Package">New Car Package: coat + PPF + tint</option>
+          <option value="Full Armor">Full Armor package</option>
+        </select>
+        <label for="b-vehicle">Year, make &amp; model</label><input type="text" id="b-vehicle">
+        <label for="b-message">Which location works better? Anything else?</label><textarea id="b-message" rows="2" placeholder="Lakeland or Riverview"></textarea>
+        <button type="submit" class="btn wide">Send Schedule Request</button>
+      </form>
+    </div>
+    <div id="booking-success">
+      <div class="tick">✓</div>
+      <h2>Request received</h2>
+      <p>We'll text or call you within one business day with your quote and bay time. Talk soon.</p>
+      <button type="button" class="btn" id="bk-done">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="sticky-bar">
+  <div class="sb-id"><b>Lakeshore Auto Pros</b><span>Lakeland &middot; Riverview</span></div>
+  <a href="tel:5550171130" class="sb-call" aria-label="Call Lakeshore Auto Pros"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>Call</a>
+  <button type="button" class="sb-book" data-book>Schedule</button>
+</div>
+
 <div id="scrollport">
-<section id="hero" data-label="Hero">
-  <div class="hero-pin">
-    <div class="hero-bgimg" aria-hidden="true"></div>
-    <div class="hk"><span class="kick">Vehicle detailing &amp; paint protection experts</span></div>
-    <div class="hsplit" aria-hidden="true"><span class="hw hw-l">Protected.</span><span class="hw hw-r bl">Perfected.</span></div>
-    <div class="vidbox">
-      <video id="heroVid" src="photos/lakeshore-hero-video.mp4" autoplay muted loop playsinline preload="auto" poster="photos/lakeshore-hero.jpg" aria-label="Vehicle protection studio at work"></video>
-      <div class="vidveil"></div>
-    </div>
-    <div class="hero-scrollhint">Scroll to reveal <i></i></div>
-    <div class="hero-content" id="heroContent">
-      <h1>Lakeshore Auto Pros — <b>Automotive Protection</b> &amp; Detailing Experts</h1>
-      <p class="lead">Rock chips, sun fade, and swirl marks don't announce themselves — they just quietly eat your car's value. Ceramic coating, PPF, and window tint from one studio, with two locations and one standard: perfect.</p>
-      <div class="heroCtas">
-        <a href="#" class="btn btn-blue" data-book>Schedule Online
-          <span class="arr" aria-hidden="true">
-            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-          </span>
-        </a>
-        <a href="#services" class="btn btn-line lt">Explore Services</a>
-      </div>
-      <div class="trustline">
-        <div class="bl"><b><span data-count="2600">0</span>+</b>vehicles protected</div>
-        <div><b>2</b>studio locations</div>
-        <div><b><span data-count="11">0</span> yrs</b>in business</div>
-        <div><b>Licensed</b>&amp; insured</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="home" class="hero" data-label="Hero">
+  <div class="stage">
+    <img class="car" src="photos/lakeshore-hero.webp" alt="Freshly protected sports car in a blue lit studio" width="1182" height="665" fetchpriority="high">
+    <div class="shade"></div>
+    <div class="words">
+      <div class="kick">Vehicle detailing &amp; paint protection experts</div>
+      <h1><span class="w1">Protected.</span> <span class="w2">Perfected.</span></h1>
+      <div class="under">
+        <p>Rock chips, sun fade, and swirl marks quietly eat your car's value. Ceramic coating, PPF, and window tint from one studio, done to one standard: perfect.</p>
+        <div class="act">
+          <div class="ctas"><button type="button" class="btn" data-book>Schedule Online</button><a href="#proof" class="btn line">See the Difference</a></div>
+          <div class="trust"><i>★★★★★</i> <b>4.9</b> from 700+ Google reviews</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ GALLERY STRIP ═══ -->
-<section id="gallery" data-label="Work Gallery" class="dotted">
-  <div class="wrap">
+<!-- ═══ BEFORE / AFTER ═══ -->
+<section id="proof" data-label="Before &amp; After Slider">
+  <div class="pin">
     <div class="head">
-      <span class="kick rv">Fresh from the studio</span>
-      <h2 class="display rv">River City experience for detailing, paint protection, ceramic coatings and more</h2>
+      <h2>Same car. <b>Now it's protected.</b></h2>
+      <p>Road film and water spots bake into bare paint. Coated paint stays deep, glossy, and easy to wash.</p>
     </div>
-    <div class="gstrip">
-      <div class="gcard rv">
-        <img src="photos/lakeshore-gallery-ppf.jpg" loading="lazy" alt="Paint protection film installation">
-        <div class="cap">Paint Protection Film</div>
-      </div>
-      <div class="gcard rv" style="transition-delay:.07s">
-        <img src="photos/lakeshore-gallery-tint.jpg" loading="lazy" alt="Ceramic tint being trimmed on a side window">
-        <div class="cap">Window Tinting</div>
-      </div>
-      <div class="gcard rv" style="transition-delay:.14s">
-        <img src="photos/lakeshore-gallery-ceramic.jpg" loading="lazy" alt="Ceramic coating workbench setup">
-        <div class="cap">Ceramic Coating</div>
-      </div>
-      <div class="gcard rv" style="transition-delay:.21s">
-        <img src="photos/lakeshore-gallery-detailing.jpg" loading="lazy" alt="Foam wash in the detail bay">
-        <div class="cap">Scheduled Detailing</div>
-      </div>
+    <div class="ba" id="ba">
+      <img src="photos/lakeshore-ba-after.webp" alt="Ceramic coated paint, clean and glossy" width="1600" height="900">
+      <div class="was"><img src="photos/lakeshore-ba-before.webp" alt="Bare paint, dull and covered in road film" width="1600" height="900"></div>
+      <div class="tag b">Bare paint</div><div class="tag a">Coated</div>
+      <div class="line"><div class="drop"><svg viewBox="0 0 18 14" width="20" fill="none"><path d="M5 1L1 7L5 13M13 1L17 7L13 13" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Bare paint and coated paint comparison slider">
     </div>
   </div>
 </section>
 
-<!-- ═══ ZIG-ZAG SERVICES ═══ -->
+<!-- ═══ SERVICES ═══ -->
 <section id="services" data-label="Services">
   <div class="wrap">
     <div class="head">
-      <span class="kick rv" style="color:#2958A7">What we do</span>
-      <h2 class="display rv">One studio for <b>everything</b> that protects your vehicle</h2>
-      <p class="rv">Every service below is performed in-house by certified installers — no farming your car out, no mystery hands on your paint.</p>
+      <h2>One studio for <b>everything</b> that protects your vehicle</h2>
+      <p>Every service is performed in-house by certified installers. No farming your car out, no mystery hands on your paint.</p>
     </div>
-
-    <div class="svc rv">
-      <div class="ph"><img src="photos/lakeshore-svc-ceramic.jpg" loading="lazy" alt="Supercar under studio lights after ceramic coating"></div>
-      <div class="card">
-        <div class="sic" aria-hidden="true">◈</div>
-        <h3>Ceramic Coatings</h3>
-        <p>Simplify your daily maintenance routine and enjoy years of gloss with a certified <a href="#cta">ceramic coating package</a>. Contaminants and UV stop bonding to your paint — washing gets faster, and the finish stays deeper than the day it left the booth.</p>
-        <a href="#packages" class="btn btn-line">Ceramic Packages</a>
+    <div class="stack" id="stack">
+      <div class="svc">
+        <div class="ph"><img src="photos/lakeshore-svc-ceramic.webp" loading="lazy" alt="Supercar under studio lights after ceramic coating" width="886" height="665"></div>
+        <div class="card"><h3>Ceramic Coatings</h3><p>Contaminants and UV stop bonding to your paint. Washing gets faster, and the finish stays deeper than the day it left the booth.</p><a href="#packages" class="btn line dark">Ceramic Packages</a></div>
       </div>
-    </div>
-
-    <div class="svc rev rv">
-      <div class="ph"><img src="photos/lakeshore-svc-ppf.jpg" loading="lazy" alt="Technician wrapping protection film on a front bumper"></div>
-      <div class="card">
-        <div class="sic" aria-hidden="true">▣</div>
-        <h3>Paint Protection Film</h3>
-        <p>Road debris is a matter of when, not if. Self-healing <a href="#cta">PPF</a> takes the rock chip so your paint doesn't — from full-front coverage to track packages for the panels that live dangerously.</p>
-        <a href="#" class="btn btn-line" data-book>PPF Coverage Options</a>
+      <div class="svc rev">
+        <div class="ph"><img src="photos/lakeshore-gallery-ppf.webp" loading="lazy" alt="Technician laying clear protection film on a blue hood" width="886" height="665"></div>
+        <div class="card"><h3>Paint Protection Film</h3><p>Road debris is a matter of when, not if. Self-healing PPF takes the rock chip so your paint doesn't, from full-front coverage to track packages.</p><button type="button" class="btn line dark" data-book="Paint protection film">PPF Coverage Options</button></div>
       </div>
-    </div>
-
-    <div class="svc rv">
-      <div class="ph"><img src="photos/lakeshore-svc-tint.jpg" loading="lazy" alt="BMW with fresh ceramic tint in the install bay"></div>
-      <div class="card">
-        <div class="sic" aria-hidden="true">◐</div>
-        <h3>Window Tinting</h3>
-        <p>Whether your goal is a cooler cabin, UV protection, or a cleaner look, our ceramic films reject up to 95% of infrared heat — installed edge-to-edge with zero bubbles, gaps, or purple fade, ever.</p>
-        <a href="#" class="btn btn-line" data-book>Tint Shades &amp; Quotes</a>
+      <div class="svc">
+        <div class="ph"><img src="photos/lakeshore-svc-tint.webp" loading="lazy" alt="Blue coupe with fresh ceramic tint in the install bay" width="886" height="665"></div>
+        <div class="card"><h3>Window Tinting</h3><p>Cooler cabin, UV protection, cleaner look. Our ceramic films reject up to 95% of infrared heat, installed edge to edge with zero bubbles, gaps, or purple fade.</p><button type="button" class="btn line dark" data-book="Window tinting">Tint Shades &amp; Quotes</button></div>
       </div>
-    </div>
-
-    <div class="svc rev rv">
-      <div class="ph"><img src="photos/lakeshore-svc-detailing.jpg" loading="lazy" alt="Machine polisher correcting paint on a fender"></div>
-      <div class="card">
-        <div class="sic" aria-hidden="true">✦</div>
-        <h3>Vehicle Detailing</h3>
-        <p>No matter how protected your vehicle is, it still needs maintained. Our detail menu runs from express washes to multi-stage paint correction — each one logged with photos so you can see exactly what was done.</p>
-        <a href="#" class="btn btn-line" data-book>Detailing Menu</a>
+      <div class="svc rev">
+        <div class="ph"><img src="photos/lakeshore-svc-detailing.webp" loading="lazy" alt="Machine polisher correcting paint on a yellow fender" width="886" height="665"></div>
+        <div class="card"><h3>Vehicle Detailing</h3><p>From express washes to multi-stage paint correction, each one logged with photos so you can see exactly what was done.</p><button type="button" class="btn line dark" data-book="Detailing / paint correction">Detailing Menu</button></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ STATEMENT ═══ -->
-<section id="statement" data-label="About Statement">
-  <div class="wrap">
-    <span class="kick rv">Experience vehicle perfection</span>
-    <h2 class="display rv">Two locations. Certified installers. <b>One standard.</b></h2>
-    <p class="rv">Automobiles are some of the most important possessions in our lives, and we're proud to protect them with the best equipment and training in River City. Whether you drive a supercar or a work truck, your vehicle leaves here protected, corrected, and photographed for your records.</p>
-    <p class="rv">Visit us at <a href="#contact">Lakeland or Riverview</a> — or start with an <a href="#cta">online quote</a> and we'll have a bay waiting.</p>
-    <div class="areas rv">
-      <a href="#contact" class="area">Lakeland</a>
-      <a href="#contact" class="area">Riverview</a>
-      <a href="#contact" class="area">Brandon</a>
-      <a href="#contact" class="area">Plant City</a>
-      <a href="#contact" class="area">Valrico</a>
-      <a href="#contact" class="area">Winter Haven</a>
     </div>
   </div>
 </section>
@@ -598,11 +413,12 @@ html,body{height:100%;overflow:hidden;background:#0E1830;}
 <section id="packages" data-label="Protection Packages">
   <div class="wrap">
     <div class="head">
-      <span class="kick rv" style="color:#2958A7">Pick your protection level</span>
-      <h2 class="display rv">Three packages. <b>One standard.</b></h2>
+      <h2>Three packages. <b>One standard.</b></h2>
+      <p>The more blue you see, the more of your car is covered.</p>
     </div>
-    <div class="tiers">
-      <div class="tier rv">
+    <div class="tiers" id="tiers">
+      <div class="tier">
+        <svg viewBox="6 0 304 140" role="img" aria-label="Car seen from above with the covered areas in blue"><rect class="wheel" x="58" y="7.5" width="34" height="9" rx="4"/><rect class="wheel" x="58" y="123.5" width="34" height="9" rx="4"/><rect class="wheel" x="236" y="7.5" width="34" height="9" rx="4"/><rect class="wheel" x="236" y="123.5" width="34" height="9" rx="4"/><g class="car0"><path d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/><g transform="matrix(1 0 0 -1 0 139.3)"><path d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/></g></g><g class="car1"><path class="c" d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path class="c" d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path class="c" d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path class="c" d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path class="t" d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path class="c" d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path class="c" d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path class="t" d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path class="c" d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path class="c" d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path class="c" d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/><g transform="matrix(1 0 0 -1 0 139.3)"><path class="c" d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path class="c" d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path class="c" d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path class="c" d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path class="t" d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path class="c" d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path class="c" d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path class="t" d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path class="c" d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path class="c" d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path class="c" d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/></g></g></svg>
         <h3>Daily Driver</h3>
         <div class="tsub">Protect the commute</div>
         <ul>
@@ -611,22 +427,24 @@ html,body{height:100%;overflow:hidden;background:#0E1830;}
           <li>Ceramic window tint, all sides</li>
           <li>Interior detail &amp; protectant</li>
         </ul>
-        <a href="#" class="btn btn-line" data-book>Get My Quote</a>
+        <button type="button" class="btn line dark wide" data-book="Daily Driver">Get My Quote</button>
       </div>
-      <div class="tier pop rv" style="transition-delay:.08s">
+      <div class="tier pop">
         <span class="badge">Most Popular</span>
+        <svg viewBox="6 0 304 140" role="img" aria-label="Car seen from above with the covered areas in blue"><rect class="wheel" x="58" y="7.5" width="34" height="9" rx="4"/><rect class="wheel" x="58" y="123.5" width="34" height="9" rx="4"/><rect class="wheel" x="236" y="7.5" width="34" height="9" rx="4"/><rect class="wheel" x="236" y="123.5" width="34" height="9" rx="4"/><g class="car0"><path d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/><g transform="matrix(1 0 0 -1 0 139.3)"><path d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/></g></g><g class="car1"><path class="f" d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path class="f" d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path class="c" d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path class="c" d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path class="t" d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path class="c" d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path class="c" d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path class="t" d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path class="c" d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path class="c" d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path class="f" d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/><g transform="matrix(1 0 0 -1 0 139.3)"><path class="f" d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path class="f" d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path class="c" d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path class="c" d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path class="t" d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path class="c" d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path class="c" d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path class="t" d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path class="c" d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path class="c" d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path class="f" d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/></g></g></svg>
         <h3>New Car Package</h3>
         <div class="tsub">Protect it from day one</div>
         <ul>
+          <li>PPF on full front: bumper, hood, mirrors</li>
           <li>Multi-year certified ceramic coating</li>
-          <li>PPF on full front — bumper, hood, mirrors</li>
           <li>Ceramic tint with lifetime warranty</li>
           <li>Panel-by-panel photo documentation</li>
           <li>Annual inspection included</li>
         </ul>
-        <a href="#" class="btn btn-blue" data-book>Get My Quote</a>
+        <button type="button" class="btn wide" data-book="New Car Package">Get My Quote</button>
       </div>
-      <div class="tier rv" style="transition-delay:.16s">
+      <div class="tier">
+        <svg viewBox="6 0 304 140" role="img" aria-label="Car seen from above with the covered areas in blue"><rect class="wheel" x="58" y="7.5" width="34" height="9" rx="4"/><rect class="wheel" x="58" y="123.5" width="34" height="9" rx="4"/><rect class="wheel" x="236" y="7.5" width="34" height="9" rx="4"/><rect class="wheel" x="236" y="123.5" width="34" height="9" rx="4"/><g class="car0"><path d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/><g transform="matrix(1 0 0 -1 0 139.3)"><path d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/></g></g><g class="car1"><path class="f" d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path class="f" d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path class="f" d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path class="t" d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path class="f" d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path class="t" d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path class="f" d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path class="f" d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path class="t" d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path class="f" d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path class="f" d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path class="f" d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/><g transform="matrix(1 0 0 -1 0 139.3)"><path class="f" d="M12 70C12 49 15 34 27 25L45 20C36 34 33 52 33 70Z"/><path class="f" d="M36 70C36 52 39 37 48 24L106 28C99 42 97 56 97 70Z"/><path class="f" d="M50 20C66 13 92 12 111 15L108 24.500Z"/><path class="t" d="M100.500 70C100.500 56 102 43 109 31L136 37C131 47 129.500 58 129.500 70Z"/><path class="f" d="M133 70C133 58 135 48 139.500 38.500L199 38C204 48 206 58 206 70Z"/><path class="t" d="M114 28L140 34.500L199 34L224 27C188 23.500 150 24 114 28Z"/><path class="f" d="M114.500 15L205 13.500L212 21.500C180 18.500 145 19 111.500 24Z"/><path class="f" d="M208.500 13.500C236 12 262 13 280 20L262 26L231 25L216 22Z"/><path class="t" d="M209.500 70C209.500 58 208 48 203 37.500L229 29C237 42 240 56 240 70Z"/><path class="f" d="M243.500 70C243.500 55 241 41 233.500 28L264 29L281 24C286 40 287 55 287 70Z"/><path class="f" d="M285 22C297 30 304 48 304 70L290.500 70C290.500 54 290 38 285 22Z"/><path class="f" d="M119 11.500C118 5 124 1 131 3L132 11.500Z"/></g></g></svg>
         <h3>Full Armor</h3>
         <div class="tsub">Maximum coverage</div>
         <ul>
@@ -635,35 +453,21 @@ html,body{height:100%;overflow:hidden;background:#0E1830;}
           <li>Ceramic tint + windshield protection</li>
           <li>Priority scheduling, both locations</li>
         </ul>
-        <a href="#" class="btn btn-line" data-book>Get My Quote</a>
+        <button type="button" class="btn line dark wide" data-book="Full Armor">Get My Quote</button>
       </div>
     </div>
+    <div class="key"><span><i class="k1"></i>Protection film</span><span><i class="k2"></i>Ceramic</span><span><i class="k3"></i>Tinted glass</span></div>
   </div>
 </section>
 
 <!-- ═══ PROCESS ═══ -->
 <section id="process" data-label="3-Step Process">
   <div class="wrap">
-    <div class="head">
-      <span class="kick rv" style="color:#2958A7">How it works</span>
-      <h2 class="display rv">Protected in <b>three steps</b></h2>
-    </div>
-    <div class="psteps">
-      <div class="pstep rv">
-        <span class="ghost" aria-hidden="true">01</span>
-        <h3>Get your exact quote</h3>
-        <p>Tell us the vehicle and what it needs. We quote it precisely — model-specific, in writing — and book your bay at either location.</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.08s">
-        <span class="ghost" aria-hidden="true">02</span>
-        <h3>We protect it</h3>
-        <p>Certified installers, in-house, start to finish. Every stage is photographed so you can see exactly what was done under the coating.</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.16s">
-        <span class="ghost" aria-hidden="true">03</span>
-        <h3>Drive protected</h3>
-        <p>Walkthrough at pickup, care instructions, and your warranties registered before you leave the lot. Then the road can do its worst.</p>
-      </div>
+    <div class="head"><h2>Protected in <b>three steps</b></h2></div>
+    <div class="flow">
+      <div class="pstep"><h3>Get your exact quote</h3><p>Tell us the vehicle and what it needs. We quote it precisely, model-specific and in writing, and book your bay at either location.</p></div>
+      <div class="pstep"><h3>We protect it</h3><p>Certified installers, in-house, start to finish. Every stage is photographed so you can see exactly what was done under the coating.</p></div>
+      <div class="pstep"><h3>Drive protected</h3><p>Walkthrough at pickup, care instructions, and your warranties registered before you leave the lot. Then the road can do its worst.</p></div>
     </div>
   </div>
 </section>
@@ -671,457 +475,375 @@ html,body{height:100%;overflow:hidden;background:#0E1830;}
 <!-- ═══ GUARANTEE ═══ -->
 <section id="guarantee" data-label="Guarantee">
   <div class="wrap">
-    <div class="gwrap rv">
-      <div class="gseal" aria-hidden="true">✓</div>
+    <div class="gwrap">
+      <svg class="seal" viewBox="0 0 100 110" fill="none" aria-hidden="true"><path class="s1" pathLength="1" d="M50 4 92 18v36c0 26-18 42-42 52C26 96 8 80 8 54V18Z" stroke="#6FA8FF" stroke-width="3"/><path class="s2" pathLength="1" d="M50 17 80 27v27c0 19-13 31-30 39-17-8-30-20-30-39V27Z" stroke="#6FA8FF" stroke-width="3" stroke-opacity=".5"/><path class="s3" pathLength="1" d="m35 54 11 12 20-24" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <div>
         <h2>The <b>Lakeshore Guarantee</b></h2>
-        <p>Every install is backed twice: the film and coating manufacturers' warranties, registered in your name — plus our own labor guarantee. If an edge lifts, a coating fails, or tint bubbles under normal use, we make it right free. Both locations honor it, no questions between them.</p>
+        <p>Every install is backed twice: the film and coating manufacturers' warranties, registered in your name, plus our own labor guarantee. If an edge lifts, a coating fails, or tint bubbles under normal use, we make it right free. Both locations honor it.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ REVIEWS TICKER ═══ -->
-<section id="reviews" data-label="Reviews Ticker">
+<!-- ═══ GALLERY ═══ -->
+<section id="gallery" data-label="Work Gallery">
   <div class="wrap">
-    <div class="head">
-      <span class="kick rv" style="color:#2958A7">What owners say</span>
-      <h2 class="display rv">Rated 4.9★ across <b>both locations</b></h2>
+    <div class="head"><h2>Fresh from <b>the studio</b></h2></div>
+    <div class="shots">
+      <figure><img src="photos/lakeshore-gallery-detailing.webp" loading="lazy" alt="Foam wash in the blue lit detail bay" width="886" height="665"><figcaption>Scheduled Detailing</figcaption></figure>
+      <figure><img src="photos/lakeshore-gallery-tint.webp" loading="lazy" alt="Ceramic tint being trimmed on a side window" width="886" height="665"><figcaption>Window Tinting</figcaption></figure>
+      <figure><img src="photos/lakeshore-gallery-ceramic.webp" loading="lazy" alt="Black sports car beside a ceramic coating workbench" width="886" height="665"><figcaption>Ceramic Coating</figcaption></figure>
+      <figure><img src="photos/lakeshore-svc-ppf.webp" loading="lazy" alt="Technician wrapping protection film on a silver front bumper" width="498" height="665"><figcaption>Paint Protection Film</figcaption></figure>
     </div>
   </div>
-  <div class="revticker rv">
-    <div class="revtrack" id="revTrack">
-      <div class="tkrev">
-        <div class="who"><div class="av">MT</div><div><b>Marcus Trent</b><span>3 weeks ago</span></div></div>
-        <div class="stars" aria-label="Five stars">★★★★★</div>
-        <p>"Full front PPF on my GT3 at the Lakeland shop. Edges are wrapped so clean you cannot find where the film starts. Worth every mile of the drive."</p>
-      </div>
-      <div class="tkrev">
-        <div class="who"><div class="av">DP</div><div><b>Dana Phillips</b><span>1 month ago</span></div></div>
-        <div class="stars" aria-label="Five stars">★★★★★</div>
-        <p>"Ceramic + tint package on a new Model Y. They photographed every panel before and after and walked me through all of it at pickup. Zero surprises."</p>
-      </div>
-      <div class="tkrev">
-        <div class="who"><div class="av">RG</div><div><b>Ray Gutierrez</b><span>2 months ago</span></div></div>
-        <div class="stars" aria-label="Five stars">★★★★★</div>
-        <p>"Second vehicle I've brought to Riverview. Same installer both times, same result: perfect. That consistency is why I don't shop around anymore."</p>
-      </div>
-      <div class="tkrev">
-        <div class="who"><div class="av">SW</div><div><b>Sam Whitfield</b><span>2 months ago</span></div></div>
-        <div class="stars" aria-label="Five stars">★★★★★</div>
-        <p>"Got the New Car Package the week I took delivery. Six months of Florida sun and rock chips later, the hood still looks like day one."</p>
-      </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews" data-label="Reviews">
+  <div class="wrap"><div class="head"><h2>Rated 4.9 stars across <b>both locations</b></h2></div></div>
+  <div class="revs">
+    <div class="run">
+      <div class="rev1"><i>★★★★★</i><p>Full front PPF on my GT3 at the Lakeland shop. Edges are wrapped so clean you cannot find where the film starts. Worth every mile of the drive.</p><b>Marcus Trent</b><span>3 weeks ago</span></div>
+      <div class="rev1"><i>★★★★★</i><p>Ceramic + tint package on a new Model Y. They photographed every panel before and after and walked me through all of it at pickup. Zero surprises.</p><b>Dana Phillips</b><span>1 month ago</span></div>
+      <div class="rev1"><i>★★★★★</i><p>Second vehicle I've brought to Riverview. Same installer both times, same result: perfect. That consistency is why I don't shop around anymore.</p><b>Ray Gutierrez</b><span>2 months ago</span></div>
+      <div class="rev1"><i>★★★★★</i><p>Got the New Car Package the week I took delivery. Six months of Florida sun and rock chips later, the hood still looks like day one.</p><b>Sam Whitfield</b><span>2 months ago</span></div>
     </div>
   </div>
 </section>
 
 <!-- ═══ STATS ═══ -->
-<section id="stats" data-label="Results & Numbers" class="dotted">
+<section id="stats" data-label="Results &amp; Numbers">
   <div class="wrap">
-    <div style="text-align:center">
-      <span class="kick rv">The numbers behind the name</span>
-      <h2 class="display rv" style="font-size:clamp(22px,3vw,34px);color:#fff;margin-top:14px">Protection you can measure</h2>
-    </div>
-    <div class="statgrid">
-      <div class="stat rv"><div class="n"><span data-count="2600">0</span><em>+</em></div><p>Vehicles protected since 2015</p></div>
-      <div class="stat rv" style="transition-delay:.07s"><div class="n"><span data-count="95">0</span><em>%</em></div><p>Infrared heat rejection, top tint tier</p></div>
-      <div class="stat rv" style="transition-delay:.14s"><div class="n"><span data-count="10">0</span><em>-yr</em></div><p>PPF manufacturer warranty</p></div>
-      <div class="stat rv" style="transition-delay:.21s"><div class="n">4.9<em>★</em></div><p>Across <span data-count="700">0</span>+ Google reviews</p></div>
+    <h2>Protection you can <b>measure</b></h2>
+    <div class="nums">
+      <div class="stat"><b><span data-count="2600">2,600</span>+</b><p>Vehicles protected since 2015</p></div>
+      <div class="stat"><b><span data-count="95">95</span>%</b><p>Infrared heat rejection, top tint tier</p></div>
+      <div class="stat"><b><span data-count="10">10</span> yr</b><p>PPF manufacturer warranty</p></div>
     </div>
   </div>
 </section>
 
 <!-- ═══ FAQ ═══ -->
-<section id="faq" data-label="FAQs" class="dotted">
+<section id="faq" data-label="FAQs">
   <div class="wrap">
-    <div class="head">
-      <span class="kick rv">Before you book</span>
-      <h2 class="display rv">Fair questions, <b>straight answers</b></h2>
-    </div>
+    <div class="head"><h2>Fair questions, <b>straight answers</b></h2>
+      <div class="gb"><a href="https://g.page/" target="_blank" rel="noopener" class="btn line">Read Our Google Reviews</a><a href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener" class="btn line">Leave Us a Review</a></div></div>
     <div class="qa">
-      <details class="rv">
-        <summary>Ceramic coating vs. PPF — which do I actually need?</summary>
-        <div class="a">Different jobs. Ceramic makes the car easier to keep clean and blocks UV; PPF physically absorbs rock chips and scratches. High-impact panels (front bumper, hood) want PPF; the rest of the car wants ceramic. Most of our packages combine both for exactly that reason.</div>
-      </details>
-      <details class="rv">
-        <summary>How long does installation take?</summary>
-        <div class="a">Tint is same-day. Ceramic packages run 1–2 days depending on paint condition. Full-front PPF is 2–3 days because film edges are wrapped, not trimmed on your paint. You get a firm timeline with your quote.</div>
-      </details>
-      <details class="rv">
-        <summary>Will PPF yellow or peel like the old stuff?</summary>
-        <div class="a">Modern film is a different animal — self-healing topcoats, 10-year manufacturer warranties, and no yellowing. The failures you've seen on older cars are either aged film or bad installation. We fix one with chemistry and the other with craft.</div>
-      </details>
-      <details class="rv">
-        <summary>Which location should I book?</summary>
-        <div class="a">Whichever is closer — Lakeland and Riverview run the same equipment, same training, same standard. Your warranty and service history work at both.</div>
-      </details>
-    </div>
-    <div class="rv" style="margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
-      <a href="https://g.page/" target="_blank" rel="noopener" class="gbtn">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
-        Read our reviews on Google ↗
-      </a>
-<a href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener" class="gbtn">
-<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#FBBC05" d="M12 2l2.9 5.88 6.5.94-4.7 4.58 1.11 6.47L12 16.9l-5.81 3.05 1.11-6.47-4.7-4.58 6.5-.94L12 2z"/></svg>
-Leave us a Google review
-</a>
+      <details><summary>Ceramic coating vs. PPF: which do I actually need?</summary><div class="a">Different jobs. Ceramic makes the car easier to keep clean and blocks UV; PPF physically absorbs rock chips and scratches. High-impact panels (front bumper, hood) want PPF; the rest of the car wants ceramic. Most of our packages combine both for exactly that reason.</div></details>
+      <details><summary>How long does installation take?</summary><div class="a">Tint is same-day. Ceramic packages run 1–2 days depending on paint condition. Full-front PPF is 2–3 days because film edges are wrapped, not trimmed on your paint. You get a firm timeline with your quote.</div></details>
+      <details><summary>Will PPF yellow or peel like the old stuff?</summary><div class="a">Modern film is a different animal: self-healing topcoats, 10-year manufacturer warranties, and no yellowing. The failures you've seen on older cars are either aged film or bad installation. We fix one with chemistry and the other with craft.</div></details>
+      <details><summary>Which location should I book?</summary><div class="a">Whichever is closer. Lakeland and Riverview run the same equipment, same training, same standard. Your warranty and service history work at both.</div></details>
     </div>
   </div>
 </section>
 
-<!-- ═══ CTA BAND ═══ -->
+<!-- ═══ FINAL CALL ═══ -->
 <section id="cta" data-label="Schedule CTA">
-  <div class="bg" role="img" aria-label="Porsche 911 GT3 in a blue-lit detailing studio"></div>
-  <div class="wrap inner">
-    <span class="kick rv">Protect your vehicle today</span>
-    <h2 class="display rv" style="transition-delay:.07s">Time to get your vehicle looking its best</h2>
-    <p class="rv" style="transition-delay:.14s">Tell us what you drive and what it needs — we'll quote it exactly and get you on the schedule this week.</p>
-    <div class="rv" style="transition-delay:.21s;display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
-      <a href="tel:5550171130" class="btn btn-white">Call (555) 017-1130
-        <span class="arr" aria-hidden="true">
-          <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-          <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-        </span>
-      </a>
-      <a href="#contact" class="btn btn-line lt">Find a Location</a>
-    </div>
+  <img class="rainpic" src="photos/lakeshore-cta-bg.webp" alt="" loading="lazy" width="1182" height="665">
+  <div class="shade"></div>
+  <div class="words">
+    <h2>Let it rain. <b>Yours is covered.</b></h2>
+    <p>Tell us what you drive and what it needs. We'll quote it exactly and get you on the schedule this week.</p>
+    <div class="ctas"><button type="button" class="btn" data-book>Schedule Online</button><a href="tel:5550171130" class="btn line">Call (555) 017-1130</a></div>
   </div>
 </section>
 
 <!-- ═══ FOOTER ═══ -->
-<footer id="contact" data-label="Locations & Footer">
+<footer id="contact" data-label="Locations &amp; Footer">
   <div class="wrap">
     <div class="locs">
-      <div class="loc rv">
-        <h4>Lakeland Location</h4>
-        <p>2974 Commerce Point Dr<br>Lakeland, FL 33810</p>
-        <p class="mono">Mon–Fri 8–6 · Sat 9–3</p>
-        <p><a href="tel:5550171130" class="tel">(555) 017-1130</a></p>
-      </div>
-      <div class="loc rv" style="transition-delay:.08s">
-        <h4>Riverview Location</h4>
-        <p>11418 Palm Bay Ct<br>Riverview, FL 33569</p>
-        <p class="mono">Mon–Fri 8–6 · Sat 9–3</p>
-        <p><a href="tel:5550171131" class="tel">(555) 017-1131</a></p>
-      </div>
+      <div class="loc"><h3>Lakeland</h3><p>2974 Commerce Point Dr<br>Lakeland, FL 33810</p><p class="hrs">Mon–Fri 8–6 · Sat 9–3</p><a href="tel:5550171130" class="tel">(555) 017-1130</a></div>
+      <div class="loc"><h3>Riverview</h3><p>11418 Palm Bay Ct<br>Riverview, FL 33569</p><p class="hrs">Mon–Fri 8–6 · Sat 9–3</p><a href="tel:5550171131" class="tel">(555) 017-1131</a></div>
+      <div class="loc near"><h3>Also serving</h3><p>Brandon, Plant City, Valrico, Winter Haven, and all of River City.</p></div>
     </div>
-    <div class="fgrid">
-      <div>
-        <a href="#hero" class="logo">LAKE<b>SHORE</b><small>AUTO&nbsp;PROS</small></a>
-        <p style="margin-top:18px">You could sell an unpainted mystery box easier than a car with ruined paint. Protect the finish, protect the value — that's the whole business.</p>
-      </div>
-      <div>
-        <h4>Services Offered</h4>
-        <ul>
-          <li><a href="#services">Ceramic coatings</a></li>
-          <li><a href="#services">Paint protection film</a></li>
-          <li><a href="#services">Window tinting</a></li>
-          <li><a href="#services">Vehicle detailing</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Specialists In</h4>
-        <ul>
-          <li><a href="#services">New-vehicle protection</a></li>
-          <li><a href="#services">EV &amp; Tesla packages</a></li>
-          <li><a href="#services">Fleet &amp; commercial</a></li>
-          <li><a href="#services">Show-car prep</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#gallery">Our work</a></li>
-          <li><a href="#stats">Results</a></li>
-          <li><a href="#cta">Schedule online</a></li>
-          <li><a href="#hero">Gift cards</a></li>
-        </ul>
-      </div>
+    <div class="cols">
+      <div><a href="#home" class="logo">LAKE<b>SHORE</b><small>AUTO PROS</small></a><p>Protect the finish, protect the value. That's the whole business.</p></div>
+      <div><a href="#services">Services</a><a href="#packages">Packages</a><a href="#process">How it works</a></div>
+      <div><a href="#gallery">Our work</a><a href="#reviews">Reviews</a><a href="#faq">Questions</a></div>
     </div>
-    <div class="fbar">
-      <span>© 2026 Lakeshore Auto Pros. All rights reserved.</span>
-      <span class="legal">
-        <a href="#">Privacy policy</a>
-        <a href="#">Terms of service</a>
-        <a href="https://brechtland.com">Website by Brechtland</a>
-      </span>
-    </div>
+    <div class="legal"><span>© 2026 Lakeshore Auto Pros. All rights reserved.</span><span><a href="#">Privacy policy</a> <a href="#">Terms of service</a> <a href="https://brechtland.com">Website by Brechtland</a></span></div>
   </div>
 </footer>
-</div><!-- /scrollport -->
 
-<!-- ═══ STICKY MOBILE CTA ═══ -->
-<div id="stickyBar" data-label="Sticky Mobile Bar">
-  <span class="sb-name">LAKE<b>SHORE</b></span>
-  <a href="tel:5550171130" class="sb-call">Call</a>
-  <a href="#" class="sb-book" data-book>Schedule</a>
 </div>
 <script>
-/* --- sticky bar behaviour (generated) --- */
-(function(){
-  var bar = document.getElementById('stickyBar');
-  if (!bar) return;
+const $id = id => document.getElementById(id);
+// Inside Studio the page must hold still: what is on screen there is what gets exported.
+const inStudio = (() => { try { return !!(window.frameElement && window.frameElement.id === 'preview'); } catch(e){ return false; } })();
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+const FX = !inStudio && !calm;
+const port = $id('scrollport'), root = document.documentElement;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k;
+const span = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+const small = () => innerWidth < 768;
+const make = (cls, tag) => { const e = document.createElement(tag || 'div'); e.className = cls; e.setAttribute('aria-hidden', 'true'); return e; };
+const rnd = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+root.classList.toggle('fx', FX);
+const when = (el, f, t) => { if(el) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); f(el); } }), {threshold: t || .2}).observe(el); };
 
-  // tap-to-call reads faster with a glyph than the word alone
-  var call = bar.querySelector('.sb-call');
-  if (call && !call.querySelector('svg')) {
-    call.insertAdjacentHTML('afterbegin',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>');
-  }
+// ── One frame loop for everything tied to scrolling. Nothing runs while the page is still. ──
+const onFrame = [], onSize = [];
+let queued = false, rush = 0, lastY = 0;
+const frame = () => { queued = false; const y = port.scrollTop; rush = mix(rush, clamp((y - lastY) / 60, -1, 1), .3); lastY = y; onFrame.forEach(f => f(y)); if(Math.abs(rush) > .01) ask(); else rush = 0; };
+const ask = () => { if(!queued){ queued = true; requestAnimationFrame(frame); } };
+port.addEventListener('scroll', ask, {passive:true});
+const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
+const resize = () => { onSize.forEach(f => f()); ask(); };
+addEventListener('resize', resize); addEventListener('load', resize);
 
-  // stay out of the way over the hero, slide up once they start reading
-  function update(){
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var trigger = Math.max(320, window.innerHeight * 0.7);
-    if (y >= trigger) bar.classList.add('sb-show');
-    else bar.classList.remove('sb-show');
-  }
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-})();
-</script>
-
-<!-- ═══ BOOKING MODAL ═══ -->
-<div id="bkOverlay" role="dialog" aria-modal="true" aria-label="Schedule request" data-label="Booking Modal">
-  <div class="bk-card">
-    <button class="bk-close" id="bkClose" type="button" aria-label="Close">×</button>
-    <h3>Schedule with <span>Lakeshore Auto Pros</span></h3>
-    <p class="bk-sub">Tell us the vehicle and what it needs — we'll reply with your exact quote and the next open bay at either location.</p>
-    <form id="bkForm">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="tel" name="phone" placeholder="Phone number" required>
-      <input type="email" name="email" class="full" placeholder="Email address" required>
-      <select name="service" class="full" required>
-        <option value="" disabled selected hidden>What does your vehicle need?</option>
-        <option>Ceramic coating</option>
-        <option>Paint protection film</option>
-        <option>Window tinting</option>
-        <option>Detailing / paint correction</option>
-        <option>New Car Package — coat + PPF + tint</option>
-        <option>Not sure — need advice</option>
-      </select>
-      <textarea name="details" class="full" placeholder="Year, make & model — and which location works better (Lakeland / Riverview)"></textarea>
-      <div id="bkErr">Something went wrong — please try again or call us directly.</div>
-      <button type="submit" class="btn btn-blue full" id="bkSubmit">Send Schedule Request</button>
-    </form>
-    <div id="bkSuccess">
-      <div class="ok">✓</div>
-      <h4>Request received</h4>
-      <p>We'll text or call you within one business day with your quote and bay time. Talk soon.</p>
-    </div>
-  </div>
-</div>
-
-<script>
-// sticky nav + scrollspy
-const nav = document.getElementById('nav');
-const spyLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"]'));
-addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', scrollY > 40);
-  let cur = null;
-  spyLinks.forEach(a => {
-    const sec = document.querySelector(a.getAttribute('href'));
-    if(sec && sec.getBoundingClientRect().top < innerHeight * .4) cur = a;
-  });
-  spyLinks.forEach(a => a.classList.toggle('active', a === cur));
-}, {passive:true});
-
-// burger
-const burger = document.getElementById('burger');
-const mm = document.getElementById('mobileMenu');
-burger.addEventListener('click', () => {
-  const open = mm.classList.toggle('open');
-  burger.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', open);
+// ── Menu, nav, call and book bar ──
+const nav = $id('nav'), burger = $id('burger'), mm = $id('menu'), stickyBar = $id('sticky-bar');
+const menu = open => { mm.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.addEventListener('click', () => menu(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+let lead = 0;                                   // extra scroll the hero takes up
+const spy = Array.from(nav.querySelectorAll('.links a[href^="#"]'));
+if(!inStudio) onFrame.push(y => {
+  stickyBar.classList.toggle('show', y > lead + innerHeight * .75);
+  nav.style.setProperty('--read', (y / Math.max(1, port.scrollHeight - innerHeight)).toFixed(4)); nav.style.setProperty('--rush', Math.abs(rush).toFixed(2));
+  spy.forEach(a => { const s = document.querySelector(a.getAttribute('href')), b = s && s.getBoundingClientRect(); a.classList.toggle('active', !!b && b.top < innerHeight * .4 && b.bottom > innerHeight * .4); });
 });
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); burger.classList.remove('open'); }));
-
-// reveals
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:.12});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-setTimeout(() => {
-  if(!document.querySelector('.rv.in')) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-}, 1500);
-
-// counters
-function runCounter(el){
-  const target = +el.dataset.count, dur = 1300, t0 = performance.now();
-  const step = now => {
-    const p = Math.min((now - t0) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3))).toLocaleString();
-    if(p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-const cio = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ runCounter(e.target); cio.unobserve(e.target); } });
-}, {threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
-setTimeout(() => {
-  document.querySelectorAll('[data-count]').forEach(el => {
-    if(el.textContent === '0' && el.dataset.count !== '0') el.textContent = (+el.dataset.count).toLocaleString();
-  });
-}, 2500);
-
-// booking modal + sticky bar
-const bkOv = document.getElementById('bkOverlay');
-const stickyBar = document.getElementById('stickyBar');
-function openBk(){
-  mm.classList.remove('open'); burger.classList.remove('open');
-  bkOv.classList.add('open'); document.body.style.overflow = 'hidden'; stickyBar.style.display = 'none';
-}
-function closeBk(){ bkOv.classList.remove('open'); document.body.style.overflow = ''; stickyBar.style.display = ''; }
-document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(); }));
-document.getElementById('bkClose').addEventListener('click', closeBk);
-bkOv.addEventListener('click', e => { if(e.target === bkOv) closeBk(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && bkOv.classList.contains('open')) closeBk(); });
-
-const bkForm = document.getElementById('bkForm');
-bkForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const btn = document.getElementById('bkSubmit');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  window.BrechtlandLead.send({
-    name: bkForm.name.value, phone: bkForm.phone.value,
-    customerEmail: bkForm.email.value,
-    service: bkForm.service.value, note: bkForm.details.value,
-    source: 'Booking form'
-  }, () => {
-    bkForm.style.display = 'none';
-    document.getElementById('bkSuccess').style.display = 'block';
-  });
+// Anchor links scroll the container, and know about the hero.
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a || inStudio) return; const id = a.getAttribute('href').slice(1); e.preventDefault(); if(!id) return;
+  const el = $id(id); if(el) port.scrollTo({top: el.offsetTop + (el._lead || 0), behavior: calm || (el._lead || 0) + el.offsetTop - port.scrollTop > innerHeight * 5 ? 'auto' : 'smooth'});
 });
 
-// process steps: hover-reveal booking CTA (bento pattern)
-document.querySelectorAll('.pstep').forEach(s => {
-  if(s.querySelector('.pcta')) return;
-  const a = document.createElement('a');
-  a.href = '#'; a.className = 'pcta';
-  a.innerHTML = 'Get my quote <i>→</i>';
-  a.addEventListener('click', e => { e.preventDefault(); openBk(); });
-  s.appendChild(a);
-});
-
-// scroll-expand hero — user-driven, runs regardless of reduced-motion
-(function(){
-  const hero = document.getElementById('hero');
-  const vb = hero.querySelector('.vidbox');
-  const hl = hero.querySelector('.hw-l'), hr = hero.querySelector('.hw-r');
-  const hs = hero.querySelector('.hsplit'), veil = hero.querySelector('.vidveil');
-  const bg = hero.querySelector('.hero-bgimg'), hint = hero.querySelector('.hero-scrollhint');
-  const hc = document.getElementById('heroContent');
-  let isMobile = innerWidth < 768;
-  function scrub(){
-    const max = hero.offsetHeight - innerHeight;
-    const p = Math.min(Math.max(scrollY / Math.max(max, 1), 0), 1);
-    const w0 = isMobile ? Math.min(innerWidth * .74, 320) : Math.min(innerWidth * .46, 640);
-    const h0 = isMobile ? innerHeight * .5 : innerHeight * .44;
-    vb.style.width = (w0 + p * (innerWidth - w0)) + 'px';
-    vb.style.height = (h0 + p * (innerHeight - h0)) + 'px';
-    vb.style.borderRadius = (14 * (1 - p)) + 'px';
-    const tx = p * 46;
-    hl.style.transform = 'translateX(-' + tx + 'vw)';
-    hr.style.transform = 'translateX(' + tx + 'vw)';
-    hs.style.opacity = Math.max(0, 1 - Math.max(0, p - .8) * 6);
-    veil.style.opacity = Math.max(0, .4 - p * .26);
-    bg.style.opacity = Math.max(0, .55 - p * .65);
-    hint.style.opacity = Math.max(0, 1 - p * 2.6);
-    hc.classList.toggle('show', p > .96);
-  }
-  addEventListener('scroll', scrub, {passive:true});
-  addEventListener('resize', () => { isMobile = innerWidth < 768; scrub(); });
-  scrub();
+// ── Before / after: the handle is a drop of water ──
+const polish = (function(){
+  const ba = $id('ba'), range = $id('baRange'); if(!ba || !range) return null;
+  let pos = 50, raf = 0, d = null, t = null, touched = false, shown = false; const tb = ba.querySelector('.tag.b'), ta = ba.querySelector('.tag.a');
+  const set = p => { pos = clamp(p, 0, 100); ba.style.setProperty('--pos', pos + '%'); range.value = pos; tb.style.opacity = pos < 24 ? 0 : ''; ta.style.opacity = pos > 76 ? 0 : ''; };
+  const at = ev => { const b = ba.getBoundingClientRect(); return (ev.clientX - b.left) / b.width * 100; };
+  const glide = (to, ms, then) => { cancelAnimationFrame(raf); const from = pos, t0 = performance.now(); const step = n => { const k = span(n, t0, t0 + ms); set(mix(from, to, ease(k))); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); }; raf = requestAnimationFrame(step); };
+  ba.addEventListener('pointerdown', ev => { if(ev.button || !ev.isPrimary) return; cancelAnimationFrame(raf); touched = true; d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false}; try{ ba.setPointerCapture(ev.pointerId); }catch(e){} });
+  ba.addEventListener('pointermove', ev => { if(!d) return;
+    if(!d.moved){ const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y); if(x < 3 || (ev.pointerType === 'touch' && y > x)) return; d.moved = true; d.off = at(ev) - pos; ba.classList.add('drag'); }
+    d.off *= .72; set(at(ev) - d.off); });               // the pad catches up with the thumb, so it never jumps
+  const end = () => { d = null; ba.classList.remove('drag'); };
+  ba.addEventListener('pointerup', ev => { if(d && !d.moved && Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 8) glide(at(ev), 300); end(); }); ba.addEventListener('pointercancel', end);
+  ba.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
+  ba.addEventListener('touchmove', ev => { if(!t) return; if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; } if(t.side && ev.cancelable) ev.preventDefault(); }, {passive:false});
+  range.addEventListener('input', () => { touched = true; set(+range.value); });
+  return {ba, set, show: () => { if(shown || touched) return; shown = true; glide(88, 620, () => { if(!touched) glide(30, 1500); }); }};
 })();
 
-// review ticker — deltaTime marquee, pause on hover
-(function(){
-  const wrap = document.querySelector('.revticker');
-  const track = document.getElementById('revTrack');
-  if(!wrap || !track) return;
-  if(!track.querySelector('[data-clone]')){
-    const clone = document.createElement('div');
-    clone.setAttribute('data-clone', '');
-    clone.setAttribute('aria-hidden', 'true');
-    clone.style.display = 'contents';
-    clone.innerHTML = track.innerHTML;
-    track.appendChild(clone);
-  }
-  let x = 0, last = performance.now(), paused = false;
-  wrap.addEventListener('mouseenter', () => paused = true);
-  wrap.addEventListener('mouseleave', () => paused = false);
-  function tick(now){
-    const dt = Math.min((now - last) / 1000, .1);
-    last = now;
-    if(!paused){
-      x -= 42 * dt;
-      const half = track.scrollWidth / 2;
-      if(half > 0 && -x >= half) x += half;
-      track.style.transform = 'translateX(' + x + 'px)';
+// ── Water and film. One small picture engine draws the photo, the beads sitting on it, and the clear film peeling away. ──
+function wetGlass(cv, fadeCol){
+  const gl = cv.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'high-performance'}); if(!gl) return null;
+  const HEAD = `precision highp float;uniform vec2 R;uniform vec4 B;uniform vec3 N;uniform vec4 M;uniform sampler2D T;
+vec3 room(vec2 P){vec2 u=(P-B.xy)/B.zw;vec3 c=texture2D(T,clamp(u,.002,.998)).rgb;float m=smoothstep(0.,M.x,u.y)*(1.-smoothstep(1.-M.y,1.,u.y))*smoothstep(0.,M.z,u.x);return mix(N,c,clamp(m,0.,1.));}
+`;
+  const VS1 = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const FS1 = HEAD + `uniform vec4 F;uniform float K,D;
+float box(vec2 P){vec2 q=max(-P,P-R);return max(q.x,q.y);}
+vec3 back(vec2 P,vec2 Q,float th){vec3 c=room(P)*.62+room(Q)*.3+vec3(.10,.15,.24);float w=sin(dot(Q,vec2(-F.y,F.x))*.021+sin(dot(Q,F.xy)*.013)*1.7);c+=vec3(.75,.88,1.)*(.05*w*w+.62*pow(max(0.,cos(th-2.25)),22.)+.30*pow(max(0.,cos(th-1.72)),60.));return c;}
+void main(){vec2 P=vec2(gl_FragCoord.x,R.y*D-gl_FragCoord.y)/D;
+if(F.z<0.){gl_FragColor=vec4(room(P),1.);return;}
+vec2 d=F.xy;float s=dot(P-R,d),f=F.z,r=F.w,x=s-f;vec4 o=vec4(0.);
+if(x<0.){float sh=.55*exp((x+r)/(r*1.1));o=vec4(0.,.01,.04,1.)*0.;o.a=x<-r?sh:0.;}
+if(x>=0.){vec2 Q=P-d*(x+x+3.14159*r);float b=box(Q);vec3 c=room(P);
+ if(b<0.){vec3 k=back(P,Q,3.14159);k+=.55*smoothstep(-2.2,0.,b);o=vec4(k,1.);}
+ else{c*=1.-.42*exp(-b/22.);c*=1.-.35*exp(-x/(r*.8));o=vec4(c,1.);}}
+else if(x>-r){float th=asin(clamp(-x/r,0.,1.));vec2 Q=P+d*(f-r*(3.14159-th)-s);float b=box(Q);
+ if(b<0.){vec3 k=back(P,Q,3.14159-th);k+=.55*smoothstep(-2.2,0.,b);o=vec4(k*.94,.94);}
+ else{vec2 Z=P+d*(f-r*th-s);if(box(Z)<0.){vec3 c=room(Z)*(.55+.45*cos(th))+.25*pow(max(0.,cos(th-.9)),30.);o=vec4(c,1.);}else o.a=.55;}}
+gl_FragColor=o;}`;
+  const VS2 = `attribute vec4 a;attribute vec4 b;uniform vec2 R;varying vec2 q;varying vec4 v;varying vec2 C;
+void main(){q=a.zw*1.5;float r=b.x;vec2 P=a.xy+q*r*vec2(1.,b.y);v=vec4(b.x,b.y,b.z,b.w);C=a.xy;gl_Position=vec4(P.x/R.x*2.-1.,1.-P.y/R.y*2.,0.,1.);}`;
+  const FS2 = HEAD + `uniform vec4 F;varying vec2 q;varying vec4 v;varying vec2 C;
+void main(){float an=atan(q.y,q.x),run=clamp((v.y-1.)*1.2,0.,1.);
+vec2 e=q;e.x*=1.+run*max(0.,-q.y)*.9;
+float wob=1.+.06*sin(an*2.+v.z*6.)+.035*sin(an*3.+v.z*17.);float d=length(e)*wob;
+vec2 P=C+q*v.x*vec2(1.,v.y);if(F.z>=0.&&dot(P-R,F.xy)-F.z<0.)discard;
+float px=1.5/v.x;float in_=1.-smoothstep(1.-px,1.,d);
+float sh=(1.-smoothstep(.72,1.42,length(q-vec2(.05,.20))))*.55;
+float z=sqrt(max(0.,1.-d*d));vec2 n=e*wob;
+vec2 far=vec2(.5,.52)-n*vec2(.46,.44)*(.55+.45*d);
+vec3 env=texture2D(T,far).rgb;vec3 near=room(C-n*v.x*.9);
+vec3 c=mix(near*1.12,env,.46);
+c*=mix(.42,1.18,smoothstep(-1.,.9,n.y));
+c*=1.-.62*smoothstep(.62,1.,d)*(1.-.75*smoothstep(-.1,.9,n.y));
+c+=vec3(.50,.70,1.)*.42*smoothstep(.35,.95,n.y)*(1.-smoothstep(.86,1.,d));
+vec2 h=n-vec2(-.34,-.44);c+=vec3(1.)*(1.-smoothstep(.10,.21,length(h*vec2(1.,1.35))))*.95;
+h=n-vec2(.36,.52);c+=vec3(.8,.9,1.)*(1.-smoothstep(.03,.13,length(h)))*.5;
+float a=max(in_,sh*(1.-in_));vec3 o=mix(vec3(0.,.01,.03),c,in_);a*=v.w;gl_FragColor=vec4(o*a,a);}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+  const pr = (a, b) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, a)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, b)); gl.linkProgram(p); if(!gl.getProgramParameter(p, gl.LINK_STATUS)) return null; const u = {}; ['R','B','N','M','T','F','D'].forEach(n => { u[n] = gl.getUniformLocation(p, n); }); return {p, u}; };
+  const A = pr(VS1, FS1), Q = pr(VS2, FS2); if(!A || !Q) return null;
+  const full = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, full); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const quads = gl.createBuffer(), tex = gl.createTexture(), CR = [-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]; let ready = false, data = new Float32Array(0), lost = false;
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; ready = false; cv.style.display = 'none'; });
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  const set = (S, o) => { gl.useProgram(S.p); gl.uniform2f(S.u.R, o.W, o.H); gl.uniform4f(S.u.B, o.box[0], o.box[1], o.box[2], o.box[3]); gl.uniform3f(S.u.N, fadeCol[0], fadeCol[1], fadeCol[2]); gl.uniform4f(S.u.M, o.melt[0], o.melt[1], o.melt[2], 0); gl.uniform4f(S.u.F, o.dir[0], o.dir[1], o.fold, o.curl); gl.uniform1f(S.u.D, o.D); gl.uniform1i(S.u.T, 0); };
+  return {
+    ok: () => ready && !lost,
+    photo: im => { gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER, gl.LINEAR],[gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b)); ready = true; },
+    // beads: [x, y, radius, stretch, seed, strength] each
+    draw: (o, beads) => {
+      if(!ready || lost) return; const w = Math.round(o.W * o.D), h = Math.round(o.H * o.D); if(cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; } gl.viewport(0, 0, w, h); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      set(A, o); gl.bindBuffer(gl.ARRAY_BUFFER, full); const p = gl.getAttribLocation(A.p, 'p'); gl.enableVertexAttribArray(p); gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      const n = beads.length; if(!n) return; if(data.length < n * 48) data = new Float32Array(n * 48); let k = 0;
+      for(const b of beads) for(let i = 0; i < 12; i += 2){ data[k++] = b[0]; data[k++] = b[1]; data[k++] = CR[i]; data[k++] = CR[i + 1]; data[k++] = b[2]; data[k++] = b[3]; data[k++] = b[4]; data[k++] = b[5]; }
+      set(Q, o); gl.bindBuffer(gl.ARRAY_BUFFER, quads); gl.bufferData(gl.ARRAY_BUFFER, data.subarray(0, n * 48), gl.DYNAMIC_DRAW); const a = gl.getAttribLocation(Q.p, 'a'), b = gl.getAttribLocation(Q.p, 'b'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 4, gl.FLOAT, false, 32, 0); gl.enableVertexAttribArray(b); gl.vertexAttribPointer(b, 4, gl.FLOAT, false, 32, 16); gl.drawArrays(gl.TRIANGLES, 0, n * 6);
     }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
-</script>
-<script>
-/* FAQ accordion — one panel open at a time (works on all browsers). */
-(function(){
-  document.querySelectorAll('.qa details').forEach(function(d){
-    d.addEventListener('toggle', function(){
-      if(!d.open) return;
-      d.closest('.qa').querySelectorAll('details').forEach(function(o){ if(o!==d) o.open=false; });
-    });
-  });
-})();
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script id="scrollport-shim">
-/* The page's scripts listen for scroll on window and read pageYOffset. Neither
-   fires now that #scrollport is the scroller, so re-broadcast its scroll and
-   map the usual position reads onto it - keeps the sticky bar, the shrinking
-   header and anchor links working. */
-(function(){
-  var sp=document.getElementById('scrollport'); if(!sp) return;
-  sp.addEventListener('scroll',function(){window.dispatchEvent(new Event('scroll'));},{passive:true});
-  try{
-    Object.defineProperty(window,'pageYOffset',{get:function(){return sp.scrollTop;},configurable:true});
-    Object.defineProperty(window,'scrollY',{get:function(){return sp.scrollTop;},configurable:true});
-    Object.defineProperty(document.documentElement,'scrollTop',{
-      get:function(){return sp.scrollTop;},set:function(v){sp.scrollTop=v;},configurable:true});
-  }catch(e){}
-  window.scrollTo=function(x,y){
-    if(typeof x==='object'&&x){sp.scrollTo(x);return;}
-    sp.scrollTop=(y===undefined?x:y)||0;
   };
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
-    var id=a.getAttribute('href').slice(1); if(!id) return;
-    var el=document.getElementById(id); if(!el) return;
-    e.preventDefault(); sp.scrollTo({top:el.offsetTop,behavior:'smooth'});
-  },true);
-})();
+}
+// Beads scattered so they never overlap: a few fat ones, lots of small ones.
+function scatter(W, H, many, big, rnd, keep){
+  const out = []; let i = 0, tries = 0; while(out.length < many && tries < many * 14){ tries++; const k = out.length / many, r = Math.max(1.6, big * Math.pow(1 - k, 2.1) * (.65 + rnd(++i) * .5)), x = rnd(++i + 90) * W, y = rnd(++i + 400) * H; if(keep && !keep(x, y, r)) continue;
+    let ok = true; for(const b of out){ const g = (b.r + r) * 1.12 + 1; if(Math.abs(b.x - x) < g && Math.abs(b.y - y) < g && Math.hypot(b.x - x, b.y - y) < g){ ok = false; break; } } if(ok) out.push({x, y, r, s: rnd(i + 7)}); } return out;
+}
+if(FX){
+  // ── Beads that behave: they pop up, sit still, and now and then a fat one lets go, runs down and swallows the rest. ──
+  function shower(big){
+    let B = [], W = 0, H = 0, t = 0; const pop = k => k >= 1 ? 1 : k <= 0 ? 0 : 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2);
+    return {
+      size(w, h, n, keep){ W = w; H = h; B = scatter(W, H, n, big, rnd, keep).map((b, i) => ({x: b.x, y: b.y, r: b.r, s: b.s, X: b.x, Y: b.y, R: b.r, up: t + .1 + rnd(i + 31) * .9, vy: 0, run: false, rel: rnd(i + 77)})); },
+      list: () => B, loose(){ const c = B.filter(b => !b.run && b.up < t - .6 && b.R > big * .42 && b.y < H * .7); if(c.length) c[Math.floor(Math.random() * c.length)].run = true; },
+      push(x, y, r){ let n = 0; for(const b of B) if(!b.run && b.up < t && Math.abs(b.x - x) < r + b.r && Math.abs(b.y - y) < r + b.r){ b.run = true; b.vy = 60; n++; } return n; },
+      step(dt){ t += dt; let live = false; for(const b of B){ if(b.up > t){ if(b.up - t < 1.4) live = true; continue; } if(t - b.up < .5) live = true; if(!b.run) continue; live = true; b.vy = Math.min(b.vy + (260 + b.r * 34) * dt, 240 + b.r * 26); b.y += b.vy * dt; b.x += Math.sin(b.y * .045 + b.s * 9) * b.vy * .0011;
+          for(const o of B) if(o !== b && !o.run && o.up < t && Math.abs(o.x - b.x) < (b.r + o.r) * .8 && o.y > b.y - b.r && o.y - b.y < b.r + o.r){ b.r = Math.min(big * 1.2, Math.cbrt(b.r * b.r * b.r + o.r * o.r * o.r * .6)); o.up = t + 2.2 + rnd(o.X) * 3.4; }
+          if(b.y > H + b.r * 2){ b.run = false; b.x = b.X; b.y = b.Y; b.r = b.R; b.vy = 0; b.up = t + 1 + b.s * 2.5; } } return live; },
+      // fall: 0 = all sitting, 1 = the whole sheet has run dry
+      out(fall){ const o = []; for(const b of B){ const k = pop((t - b.up) / .5); if(k <= 0) continue; let y = b.y, st = 1.02 + Math.min(.5, b.vy / 900), a = 1; if(fall > 0){ const q = clamp((fall - b.rel * .55) / .45, 0, 1); y += q * q * H * 1.25; st += Math.min(.65, q * 1.6); if(y > H + 40) continue; } o.push([b.x, y, b.r * k, st, b.s, a]); } return o; }
+    };
+  }
+
+  // ── The top of the page: beads on the car, then the film peels off and the before and after is underneath ──
+  (function(){
+    const hero = $id('home'), next = $id('proof'), stage = hero && hero.querySelector('.stage'), pin = next && next.querySelector('.pin');
+    const plain = () => { if(polish) when(polish.ba, polish.show, .5); };
+    if(!stage || !pin || !polish || hero.nextElementSibling !== next || innerHeight < 480) return plain();
+    const cv = make('', 'canvas'), glass = wetGlass(cv, [14 / 255, 24 / 255, 48 / 255]); if(!glass) return plain();
+    root.classList.add('lap');
+    const pic = stage.querySelector('.car'), words = stage.querySelector('.words'), w1 = words.querySelector('.w1'), w2 = words.querySelector('.w2'), soft = [words.querySelector('.kick'), words.querySelector('.under')], shade = stage.querySelector('.shade'); pic.after(cv);
+    let W = 0, H = 0, L = 0, tall = 0, wide = false, p = 0, want = 0, seen = true, corner = 0, water = null, busy = false, then = 0, timer = 0;
+    const PEEL = .36, dir = () => wide ? [-.8, -.6] : [-.6, -.8];
+    const size = () => { const w = stage.offsetWidth, h = port.clientHeight; if(L && w === W && Math.abs(h - tall) < 110) return; tall = h; wide = w >= 900; L = Math.round(h * (wide ? 1.7 : 1.6)); lead = next._lead = L; root.style.setProperty('--lap', L + 'px'); W = w; H = stage.offsetHeight; water = shower(wide ? 19 : 14); let q = 0; water.size(W, H, wide ? 430 : 260, (x, y) => y < H * (wide ? .72 : .47) || rnd(++q + 13) < .16); wake(); };
+    const box = () => { const z = 1 + ease(span(p, 0, .5)) * .07; let w, x, y; if(wide){ w = Math.max(W * 1.08, H * 1.72) * z; x = W * .5 - w * .5; y = H * .37 - w * .5625 * .52; } else { w = Math.min(W * 1.78, H * .86) * z; x = W * .5 - w * .53; y = H * .27 - w * .5625 * .56; } return [x, y, w, w * .5625]; };
+    const paint = () => { if(!W || p >= 1) return; const d = dir(), S = W * -d[0] + H * -d[1], e = span(p, PEEL, 1), k = e * e * (3 - 2 * e) * .35 + e * .65, r1 = wide ? 74 : 46, f = Math.max(corner, k * (S + r1 * 2.4)), r = Math.min(r1, 5 + f * .2);
+      glass.draw({W, H, D: Math.min(wide ? 1.5 : 1.75, devicePixelRatio || 1), box: box(), melt: wide ? [.1, .3, .0001] : [.16, .34, .0001], dir: d, fold: f > .5 ? f : -1, curl: r}, water.out(span(p, .05, .5))); };
+    const tell = () => { const g = span(p, .03, .3), q = g * g; w1.style.transform = g ? 'translate3d(' + (-q * W * (wide ? .62 : 1.1)).toFixed(1) + 'px,0,0)' : ''; w2.style.transform = g ? 'translate3d(' + (q * W * (wide ? .62 : 1.1)).toFixed(1) + 'px,0,0)' : ''; words.style.setProperty('--g', g); soft.forEach(s => { s.style.opacity = g ? 1 - span(p, .02, .2) : ''; }); words.style.visibility = g >= 1 ? 'hidden' : ''; shade.style.opacity = 1 - span(p, .1, .32);
+      stage.classList.toggle('gone', p >= 1); stage.classList.toggle('open', p > .8); if(p > .74) polish.show(); };
+    const step = now => { const dt = Math.min(50, then ? now - then : 16); then = now; const gap = want - p; p = Math.abs(gap) < .0004 ? want : p + gap * (1 - Math.exp(-dt / 80)); const live = water.step(dt / 1000); if(gap) tell(); paint(); if(p !== want || (live && seen && p < PEEL) || corner_()) requestAnimationFrame(step); else { busy = false; clearTimeout(timer); if(seen && p < .04) timer = setTimeout(() => { water.loose(); wake(); }, 900); } };
+    const wake = () => { if(!busy){ busy = true; then = 0; requestAnimationFrame(step); } };
+    // The corner of the film lifts a little once the page has settled, so people see it can come off.
+    let c0 = 0; const corner_ = () => { if(!c0) return false; const k = span(performance.now(), c0, c0 + 1100); corner = (wide ? 62 : 44) * (1 - Math.pow(1 - k, 3)) * (1 + Math.sin(k * 6.3) * .22 * (1 - k)); if(k >= 1) c0 = 0; return k < 1; };
+    onSize.push(() => { size(); tell(); }); size(); tell();
+    onFrame.push(y => { root.classList.toggle('turning', y > 2 && y < L); want = clamp(y / L, 0, 1); if(want > 0) words.classList.add('go'); if(want !== p) wake(); });
+    new IntersectionObserver(es => { seen = es[0].isIntersecting; if(seen) wake(); else clearTimeout(timer); }).observe(stage);
+    // Beads run from a finger or the mouse.
+    const nudge = ev => { if(p < .04 && water.push(ev.clientX, ev.clientY - stage.getBoundingClientRect().top, 16)) wake(); }; stage.addEventListener('pointermove', nudge, {passive:true}); stage.addEventListener('pointerdown', nudge, {passive:true});
+    const ready = () => { try{ glass.photo(pic); }catch(e){ root.classList.remove('lap'); next._lead = lead = 0; return plain(); } wake(); }; pic.decode ? pic.decode().then(ready, ready) : ready();
+    setTimeout(() => { words.classList.add('go'); }, 120); setTimeout(() => { c0 = performance.now(); wake(); }, 1500);
+    // Stop halfway and the film finishes coming off by itself.
+    let idle = 0, held = false; const settle = () => { clearTimeout(idle); idle = setTimeout(() => { const y = port.scrollTop, a = y / L; if(held || a < PEEL + .05 || a > .995) return; const s = performance.now(), ms = 300 + 900 * (1 - a); let stop = false; ['touchstart','wheel','keydown'].forEach(n => addEventListener(n, () => { stop = true; }, {once:true, passive:true})); const go = t => { if(stop) return; const k = span(t, s, s + ms); port.scrollTop = mix(y, L, ease(k)); if(k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, 180); };
+    port.addEventListener('scroll', settle, {passive:true}); addEventListener('touchstart', () => { held = true; }, {passive:true}); ['touchend','touchcancel'].forEach(n => addEventListener(n, () => { held = false; settle(); }, {passive:true}));
+  })();
+
+  // ── A sheet that peels. The loose corner sits at X, so the fold is halfway between it and where it started. ──
+  const cutBy = (P, d, f, keep) => { const o = [], s = q => (q[0] * d[0] + q[1] * d[1] - f) * keep; for(let i = 0; i < P.length; i++){ const a = P[i], b = P[(i + 1) % P.length], u = s(a), v = s(b); if(u >= 0) o.push(a); if(u >= 0 !== v >= 0){ const k = u / (u - v); o.push([mix(a[0], b[0], k), mix(a[1], b[1], k)]); } } return o; };
+  const M = 90;                                      // room around the sheet for the loose part
+  function sheet(el, host){
+    const cv = make('peel', 'canvas'), cx = cv.getContext('2d'); host.append(cv); let w = 0, h = 0, D = 1;
+    return {cv, size(){ w = host.offsetWidth; h = host.offsetHeight; D = Math.min(2, devicePixelRatio || 1); cv.width = (w + M * 2) * D; cv.height = (h + M * 2) * D; cv.style.cssText = 'left:' + -M + 'px;top:' + -M + 'px;width:' + (w + M * 2) + 'px;height:' + (h + M * 2) + 'px'; },
+      lift(node, X){ cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); if(!X || (Math.abs(X[0]) < 1 && Math.abs(X[1]) < 1)){ node.style.clipPath = ''; return; }
+        const n = Math.hypot(X[0], X[1]), d = [X[0] / n, X[1] / n], c = w * d[0] + h * d[1], f = c + n / 2, R = [[0,0],[w,0],[w,h],[0,h]], stay = cutBy(R, d, f, 1), off = cutBy(R, d, f, -1);
+        node.style.clipPath = stay.length ? 'polygon(' + stay.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',') + ')' : 'polygon(0 0,0 0,0 0)'; if(off.length < 3) return;
+        cx.setTransform(D, 0, 0, D, M * D, M * D); const at = k => [d[0] * (f + k) , d[1] * (f + k)], path = P => { cx.beginPath(); P.forEach((q, i) => i ? cx.lineTo(q[0], q[1]) : cx.moveTo(q[0], q[1])); cx.closePath(); };
+        const grad = (a, b, stops) => { const u = at(a), v = at(b), g = cx.createLinearGradient(u[0], u[1], v[0], v[1]); stops.forEach(s => g.addColorStop(s[0], s[1])); return g; }, deep = Math.min(n / 2, 60);
+        path(off); cx.fillStyle = grad(0, -deep, [[0, 'rgba(14,24,48,.42)'], [1, 'rgba(14,24,48,0)']]); cx.fill();
+        const flap = off.map(q => { const k = 2 * (q[0] * d[0] + q[1] * d[1] - f); return [q[0] - d[0] * k, q[1] - d[1] * k]; }); cx.save(); cx.shadowColor = 'rgba(14,24,48,.38)'; cx.shadowBlur = 26 * D; path(flap); const reach = Math.max(90, n / 2);
+        cx.fillStyle = grad(0, reach, [[0, '#8FB6F0'], [Math.min(.1, 7 / reach), '#FFFFFF'], [Math.min(.3, 26 / reach), '#A9C8F7'], [Math.min(.55, 60 / reach), '#D3E3FC'], [1, '#EDF4FF']]); cx.fill(); cx.restore(); path(flap); cx.strokeStyle = 'rgba(255,255,255,.95)'; cx.lineWidth = 1.5; cx.stroke(); } };
+  }
+
+  // ── Services: a stack of sheets on a phone, film over each photo on a big screen ──
+  (function(){
+    const st = $id('stack'); if(!st) return; const cards = Array.from(st.querySelectorAll('.svc')), n = cards.length; let i = 0, S = null, X = [0, 0], busy = false, d = null, on = false; if(n < 2) return;
+    const pips = make('pips'); pips.removeAttribute('aria-hidden'); st.after(pips); cards.forEach((c, k) => { const b = document.createElement('button'), h = c.querySelector('h3'); b.type = 'button'; b.setAttribute('aria-label', 'Show ' + (h ? h.textContent : 'service ' + (k + 1))); b.addEventListener('click', () => jump(k)); pips.append(b); });
+    let under = 1; const deal = () => { cards.forEach((c, k) => { const t = k === i, u = k === under; c.classList.toggle('top', t); c.classList.toggle('next', u && !t); c.style.zIndex = t ? 3 : u ? 2 : 1; c.style.clipPath = ''; c.inert = !t; }); Array.from(pips.children).forEach((b, k) => b.classList.toggle('on', k === i)); S.lift(cards[i], null); };
+    const far = () => [-st.offsetWidth * 2.9, -st.offsetHeight * .75];
+    const run = (from, to, ms, then) => { busy = true; const t0 = performance.now(), f = t => { const k = span(t, t0, t0 + ms), e = 1 - Math.pow(1 - k, 3); X = [mix(from[0], to[0], e), mix(from[1], to[1], e)]; S.lift(cards[i], X); if(k < 1) requestAnimationFrame(f); else { busy = false; then && then(); } }; requestAnimationFrame(f); };
+    const off = to => { under = to; if(X[0] > -1) deal(); run(X, far(), 620, () => { i = to; under = (i + 1) % n; X = [0, 0]; deal(); }); };
+    const back = to => { const was = i; i = to; under = was; deal(); run(far(), [0, 0], 620, () => { under = (i + 1) % n; X = [0, 0]; deal(); }); };
+    const jump = k => { if(busy || k === i) return; k > i ? off(k) : back(k); };
+    st.addEventListener('pointerdown', ev => { if(!on || busy || ev.button || !ev.isPrimary) return; d = {x: ev.clientX, y: ev.clientY, t: performance.now(), go: false, dx: 0}; });
+    st.addEventListener('pointermove', ev => { if(!d) return; const dx = ev.clientX - d.x, dy = ev.clientY - d.y; if(!d.go){ if(Math.abs(dx) < 6 || (ev.pointerType === 'touch' && Math.abs(dy) > Math.abs(dx))) return; d.go = true; d.x = ev.clientX; try{ st.setPointerCapture(ev.pointerId); }catch(e){} return; } d.dx = dx; if(dx < 0){ X = [dx * 1.75, dx * .5 + clamp(dy, -80, 40) * .5]; S.lift(cards[i], X); } else if(X[0]){ X = [0, 0]; S.lift(cards[i], null); } });
+    const end = ev => { if(!d) return; const g = d; d = null; if(!g.go) return; st._drag = true; setTimeout(() => { st._drag = false; }, 40); const fast = Math.abs(g.dx) / Math.max(1, performance.now() - g.t) > .45, far_ = Math.abs(g.dx) > 90; if(ev.type !== 'pointercancel' && g.dx < 0 && (fast || far_)) off((i + 1) % n); else if(ev.type !== 'pointercancel' && g.dx > 0 && (fast || far_)) back((i + n - 1) % n); else if(X[0]) run(X, [0, 0], 320, () => { X = [0, 0]; S.lift(cards[i], null); }); };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end); st.addEventListener('click', ev => { if(st._drag){ ev.preventDefault(); ev.stopPropagation(); } }, true);
+    let t0 = null; st.addEventListener('touchstart', ev => { t0 = {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null}; }, {passive:true}); st.addEventListener('touchmove', ev => { if(!t0 || !on) return; if(t0.side === null){ const x = Math.abs(ev.touches[0].clientX - t0.x), y = Math.abs(ev.touches[0].clientY - t0.y); if(x + y < 3) return; t0.side = x >= y; } if(t0.side && ev.cancelable) ev.preventDefault(); }, {passive:false});
+    // First time on screen the top sheet lifts its corner and lays back down.
+    const hint = () => { if(on && !busy && !d && X[0] === 0) run([0, 0], [-120, -62], 620, () => { setTimeout(() => { if(!d && !busy && X[0]) run(X, [0, 0], 520, () => { X = [0, 0]; S.lift(cards[i], null); }); }, 160); }); };
+    // Big screens: every photo starts under film, and scrolling pulls it off.
+    const films = cards.map(c => { const ph = c.querySelector('.ph'), f = make('film'); ph.append(f); const s = sheet(f, ph); return {ph, f, s, last: -1}; });
+    const size = () => { const was = on; on = small(); if(on){ if(!S) S = sheet(null, st); S.size(); deal(); } else { if(was){ cards.forEach(c => { c.style.zIndex = c.style.clipPath = ''; c.inert = false; }); S.lift(cards[i], null); } films.forEach(o => { o.s.size(); o.last = -1; }); } films.forEach(o => { o.f.style.display = o.s.cv.style.display = on ? 'none' : ''; }); }; onSize.push(size); size(); addEventListener('load', () => setTimeout(size, 60)); if(document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+    onFrame.push(() => { if(on) return; films.forEach(o => { const b = o.ph.getBoundingClientRect(); if(b.top > innerHeight * 1.1 || b.bottom < -200) return; const k = ease(span(innerHeight - b.top, b.height * .6, b.height * 1.75)); if(k === o.last) return; o.last = k; o.s.lift(o.f, [-k * b.width * 2.7, -k * b.height * 1.1]); if(k >= 1) o.f.style.clipPath = 'polygon(0 0,0 0,0 0)'; }); });
+    when(st, () => setTimeout(hint, 500), .6);
+  })();
+
+  // ── The last picture: rain on the windshield ──
+  (function(){
+    const sec = $id('cta'), pic = sec && sec.querySelector('.rainpic'); if(!pic) return; let cv = null, glass = null, water = shower(small() ? 15 : 20), on = false, W = 0, H = 0, last = 0, due = 0;
+    const start = () => { if(cv) return; cv = make('', 'canvas'); glass = wetGlass(cv, [14 / 255, 24 / 255, 48 / 255]); if(!glass){ cv = null; return; } try{ glass.photo(pic); }catch(e){ return; } pic.after(cv); size(); go(); };
+    const size = () => { if(!cv) return; const w = sec.offsetWidth, h = sec.offsetHeight; if(w === W && h === H) return; W = w; H = h; water.size(W, H, small() ? 170 : 300); };
+    const tick = t => { if(!on || !glass) return; const dt = Math.min(48, t - last || 16) / 1000; last = t; due -= dt; if(due < 0){ due = .28 + Math.random() * .4; water.loose(); } water.step(dt); const w = Math.max(W, H * 1.7774), h = w * .5626; glass.draw({W, H, D: Math.min(1.5, devicePixelRatio || 1), box: [(W - w) / 2, (H - h) * .6, w, h], melt: [.0001, .0001, .0001], dir: [-.7, -.7], fold: -1, curl: 40}, water.out(0)); requestAnimationFrame(tick); };
+    const go = () => { if(on && glass){ last = 0; requestAnimationFrame(tick); } }; onSize.push(size);
+    new IntersectionObserver(es => { const was = on; on = es[0].isIntersecting; if(on && !was){ if(!cv) (pic.decode ? pic.decode().then(start, start) : start()); else go(); } }).observe(sec);
+    sec.addEventListener('pointermove', ev => water.push(ev.clientX, ev.clientY - sec.getBoundingClientRect().top, 18), {passive:true}); sec.addEventListener('pointerdown', ev => water.push(ev.clientX, ev.clientY - sec.getBoundingClientRect().top, 18), {passive:true});
+  })();
+
+  // ── Headlines wipe clean, cards rise ──
+  document.querySelectorAll('.pstep,.stat,.shots figure,.loc,.qa details,.gwrap').forEach(e => { e.classList.add('rise'); e.style.setProperty('--d', Array.from(e.parentNode.children).indexOf(e) % 4 * .07 + 's'); });
+  document.querySelectorAll('#booking-modal h2').forEach(e => e.classList.add('still')); if(root.classList.contains('lap')) document.querySelectorAll('#proof h2').forEach(e => e.classList.add('still'));
+  let left = Array.from(document.querySelectorAll('h2:not(.still),.rise,.seal')); onFrame.push(() => { if(left.length) left = left.filter(e => { const b = e.getBoundingClientRect(), on = b.top < innerHeight * .88; if(on) e.classList.add('seen'); return !on; }); });
+  // Packages light up as each one comes into view, sideways too.
+  document.querySelectorAll('.tier').forEach(t => when(t, () => t.classList.add('lit'), .45));
+
+  // ── The drop runs down the line ──
+  (function(){ const f = document.querySelector('.flow'); if(!f) return; const b = make('bead'); f.append(b); let k = 0, w = 0, on = false; const lay = () => { f.style.setProperty('--go', k.toFixed(4)); const v = Math.min(.5, Math.abs(w - k) * 5); b.style.transform = small() ? 'translate3d(0,' + (k * (f.offsetHeight - 12)).toFixed(1) + 'px,0) scale(' + (1 - v * .3) + ',' + (1 + v) + ')' : 'translate3d(' + (k * f.offsetWidth).toFixed(1) + 'px,0,0) scale(' + (1 + v) + ',' + (1 - v * .3) + ')'; };
+    const run = () => { k += (w - k) * .12; if(Math.abs(w - k) < .001){ k = w; on = false; } lay(); if(on) requestAnimationFrame(run); }; onSize.push(lay); lay();
+    onFrame.push(() => { const r = f.getBoundingClientRect(); if(r.top > innerHeight * 1.2 || r.bottom < -100) return; w = small() ? span(innerHeight * .62 - r.top, 0, r.height) : span(innerHeight * .92 - r.top, 0, innerHeight * .5); if(w !== k && !on){ on = true; requestAnimationFrame(run); } }); })();
+
+  // ── Reviews drift by. Grab them and throw. ──
+  (function(){ const box = document.querySelector('.revs'), run = box && box.querySelector('.run'); if(!run) return; const one = run.innerHTML; let half = 0; run.innerHTML = one + one; while(run.children.length && run.scrollWidth / 2 < innerWidth + 400 && run.children.length < 60) run.innerHTML += run.innerHTML;
+    Array.from(run.children).forEach((c, i) => { if(i >= run.children.length / 2) c.setAttribute('aria-hidden', 'true'); }); let x = 0, v = 0, on = false, last = 0, held = null; const size = () => { half = run.scrollWidth / 2; }; size(); onSize.push(size);
+    const tick = t => { if(!on) return; const dt = Math.min(48, t - last || 16) / 1000; last = t; if(!held){ x += (v - 30) * dt; v *= Math.pow(.05, dt); if(Math.abs(v) < 8) v = 0; } if(half){ while(x <= -half) x += half; while(x > 0) x -= half; } run.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; requestAnimationFrame(tick); };
+    new IntersectionObserver(es => es.forEach(e => { const was = on; on = e.isIntersecting; if(on && !was){ last = 0; requestAnimationFrame(tick); } })).observe(box);
+    box.addEventListener('pointerdown', ev => { held = {x: ev.clientX, t: performance.now()}; v = 0; });
+    box.addEventListener('pointermove', ev => { if(!held) return; const n = performance.now(), dx = ev.clientX - held.x; if(!box.classList.contains('held')){ if(Math.abs(dx) < 5) return; box.classList.add('held'); try{ box.setPointerCapture(ev.pointerId); }catch(e){} } x += dx; v = .7 * (dx / Math.max(1, n - held.t) * 1000) + .3 * v; held = {x: ev.clientX, t: n}; });
+    const drop = () => { if(held && performance.now() - held.t > 90) v = 0; held = null; box.classList.remove('held'); v = clamp(v, -2600, 2600); }; box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', () => { v = 0; drop(); }); box.addEventListener('pointerleave', () => { if(held && !box.classList.contains('held')) drop(); }); })();
+
+  // ── Numbers count up ──
+  document.querySelectorAll('[data-count]').forEach(el => { const to = +el.dataset.count, end = el.textContent; when(el, () => { const t0 = performance.now(), f = t => { const k = span(t, t0, t0 + 1300); el.textContent = k < 1 ? Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString() : end; if(k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }, .6); });
+}
+
+
+// ── Booking ──
+const bk = $id('booking-modal'), card = $id('booking-card'); let from = null;
+function openBooking(service){
+  from = document.activeElement; menu(false); $id('booking-form-state').style.display = 'block'; $id('booking-success').style.display = 'none';
+  if(service){ const s = $id('b-service'); if(Array.from(s.options).some(o => o.value === service)) s.value = service; }
+  card.style.transform = ''; bk.classList.add('open'); document.body.style.overflow = 'hidden'; if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => $id('b-name').focus(), 80);
+}
+function closeBooking(){ if(!bk.classList.contains('open')) return; bk.classList.remove('open'); card.style.transform = ''; document.body.style.overflow = ''; if(from && from.focus) from.focus({preventScroll:true}); }
+document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', () => { const open = () => openBooking(el.dataset.book); open(); }));
+$id('bk-close').addEventListener('click', closeBooking); $id('bk-done').addEventListener('click', closeBooking);
+bk.addEventListener('click', e => { if(e.target === bk) closeBooking(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeBooking(); menu(false); } });
+$id('booking-form').addEventListener('submit', e => {
+  e.preventDefault(); const v = id => $id(id).value;
+  window.BrechtlandLead.send({name: v('b-name'), phone: v('b-phone'), customerEmail: v('b-email'), service: v('b-service'), vehicle: v('b-vehicle'), note: v('b-message'), source: 'Booking form'});
+  $id('booking-form-state').style.display = 'none'; $id('booking-success').style.display = 'block';
+});
+// Pull the sheet down by its grip to put it away; a quick flick counts.
+(function(){ const g = card.querySelector('.grab'); let d = null; if(!g) return;
+  g.addEventListener('pointerdown', ev => { d = {y: ev.clientY, t: performance.now(), n: 0}; card.classList.add('pull'); try{ g.setPointerCapture(ev.pointerId); }catch(e){} });
+  g.addEventListener('pointermove', ev => { if(!d) return; const n = ev.clientY - d.y; d.n = n > 0 ? n : n * .18; card.style.transform = 'translateY(' + d.n + 'px)'; });
+  const up = () => { if(!d) return; const fast = d.n / Math.max(1, performance.now() - d.t) > .5, far = d.n > card.offsetHeight * .3; d = null; card.classList.remove('pull'); card.offsetHeight; card.style.transform = ''; if(fast || far) closeBooking(); };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up); })();
+resize();
 </script>
 <!-- BRECHTLAND-ADVISOR:START (generated - run advisor/install-advisor.ps1) -->
 <script>
@@ -1926,6 +1648,7 @@ window.BRECHTLAND_ADVISOR = {
 #bl-demo-box .primary{background:#00E5FF;color:#04212A}
 #bl-demo-box .ghost{background:transparent;color:#C9D1DD;border:1px solid rgba(255,255,255,.22)}
 #bl-demo-box .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#00E5FF;margin-bottom:12px;display:block;font-weight:700}
+@media (max-width:899px){#bl-bar{display:none}}
 </style>
 <div id="bl-bar">
   <a id="bl-back" href="/">&larr; All templates</a>
@@ -1960,6 +1683,13 @@ window.BRECHTLAND_ADVISOR = {
   });
   var ov = document.getElementById('bl-demo-ov');
   if(ov) ov.addEventListener('click', function(ev){ if(ev.target === ov) ov.classList.remove('show'); });
+})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById('menu'),f=document.querySelector('footer .legal');
+  if(m) m.insertAdjacentHTML('beforeend','<a href="/" style="font:600 17px Bai Jamjuree,sans-serif;margin-top:22px;color:#C7D3E8">\u2190 All templates</a>');
+  if(f && innerWidth<900) f.insertAdjacentHTML('beforeend','<a href="/">\u2190 All templates</a>');
 })();
 </script>
 </body>
