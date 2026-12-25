@@ -100,7 +100,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 
 /* ── The finish ── */
 .diff{padding:120px 0 0}
-.shot{margin:0 var(--gut);aspect-ratio:1480/925;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover}
+.shot{height:min(56.25vw,calc(var(--vh)*.86));overflow:hidden;background:#4A1C22}.shot video{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 
 /* ── Services: hanging scrolls ── */
 .services{padding:130px 0 120px}.scrolls{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:0 var(--gut)}
@@ -111,9 +111,17 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 @media (hover:hover) and (pointer:fine){.kake:hover .ph img{transform:scale(1.05)}}
 .dots{display:none}
 /* ── Packages ── */
-.packs{background:#F6DEDD;padding:120px 0}.tiers{display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:center}
-.tier{background:#FBF7F0;padding:40px 36px 36px;display:flex;flex-direction:column}.tier.best{background:#241A1C;color:#FBF7F0;padding:60px 40px 56px;position:relative;z-index:1}
-.tier h3{font-size:32px}.price{font-size:clamp(52px,5vw,76px);margin:12px 0 14px;line-height:1}.best .price{color:#FF9AA2}.tier ul{margin:22px 0 30px}.tier li{padding:11px 0;border-top:1px solid #241A1C33;font-weight:500}.best li{border-color:#FBF7F040}.tier .btn{margin-top:auto}
+.packs{background:#F6DEDD;padding:120px 0}
+.bench{position:relative;margin:0 var(--gut);height:clamp(300px,calc(var(--vh)*.46),540px);overflow:hidden;background:#9C1522}
+.bench img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 38%}.bench .l3{clip-path:inset(0 100% 0 0)}
+.seam{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1.5px;background:#FBF7F0;opacity:0}
+.looks{position:absolute;left:0;bottom:0;display:grid;background:#FBF7F0;color:#241A1C;font-weight:700;font-size:17px;line-height:1.35}.looks span{grid-area:1/1;padding:14px 24px 12px 36px;opacity:0;transition:opacity .25s}.looks span.on{opacity:1}
+.tabs{display:none}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto 1fr auto}
+.tier{display:grid;grid-row:1/-1;grid-template-rows:subgrid;background:#FBF7F0;padding:36px 36px 34px;transition:background-color .35s,color .35s}.tier+.tier{border-left:1px solid #241A1C26}
+.tier h3{font-size:32px}.price{font-size:clamp(52px,5vw,76px);margin:10px 0 12px;line-height:1;transition:color .35s}.tier ul{margin:20px 0 28px}.tier li{padding:11px 0;border-top:1px solid #241A1C33;font-weight:500;transition:border-color .35s}
+.tier.on{background:#241A1C;color:#FBF7F0}.on .price{color:#FF9AA2}.on li{border-color:#FBF7F040}.on .btn{background:#BE1E2D;color:#fff;box-shadow:none}
+@media (hover:hover) and (pointer:fine){.tier{cursor:pointer}.on .btn:hover{background:#9C1522}}
 .vow{margin-top:44px;font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(22px,2.2vw,30px);line-height:1.35;text-align:center;text-wrap:balance}
 .faq{padding-top:120px;padding-bottom:120px;display:grid;grid-template-columns:5fr 7fr;gap:70px}
 .contact{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:820px;background:#F6DEDD}.crest{display:grid;place-items:center;background:#BE1E2D;color:#FBF7F0;writing-mode:vertical-rl;font-size:min(25vw,360px);line-height:1;overflow:hidden}.nb{white-space:nowrap}
@@ -127,7 +135,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 @media (prefers-reduced-motion:reduce){#bk-card,#menu .sheet,#menu>a,#menu .go,.btn,.ph img{transition-duration:.01s!important;transition-delay:0s!important}}
 @media (min-width:1700px){:root{--gut:calc((100vw - 1560px)/2)}}
 @media (max-width:1180px){.links a:not(.tel){display:none}}
-@media (min-width:900px) and (max-width:1180px){.scrolls{grid-template-columns:1fr 1fr}.ph{aspect-ratio:4/3}.scene .say{padding-right:60px}.scene.two .say{padding-left:70px}.scene.three .say{padding-right:80px}}
+@media (min-width:900px) and (max-width:1180px){.scrolls{grid-template-columns:1fr 1fr}.ph{aspect-ratio:1/1}.ph img{object-position:50% 70%}.scene .say{padding-right:60px}.scene.two .say{padding-left:70px}.scene.three .say{padding-right:80px}}
 @media (max-width:899px){
   :root{--gut:20px;--nav:64px}body{font-size:17px}h2{font-size:clamp(33px,9vw,50px)}.links{display:none}#burger{display:block}.brand{font-size:19px;gap:10px}.seal{width:32px;height:32px;font-size:19px}
   .top{display:block;margin-bottom:30px}.top p{margin-top:14px}
@@ -137,10 +145,13 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
   .scene.two>img,.scene.three>img{position:absolute;left:0;top:auto;bottom:0;width:100%;height:56%;object-position:50% 74%}.scene.three>img{object-position:50% 66%}
   .kanji,.scene.two .kanji,.scene.three .kanji{left:auto;right:var(--gut);transform:none;background:none;padding:0;font-size:clamp(60px,18vw,104px)}.one .kanji{top:24px}.scene.two .kanji,.scene.three .kanji{writing-mode:horizontal-tb;top:auto;bottom:calc(56% + 12px);font-size:clamp(50px,14vw,84px)}
   .fx .film{height:calc(var(--vh)*3.7)}
-  .diff{padding-top:76px}.shot{margin:0;aspect-ratio:1/1}.shot img{object-position:47% 50%}
-  .services{padding:84px 0}.scrolls{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:30px;overscroll-behavior-x:contain}.scrolls::-webkit-scrollbar{display:none}.kake{flex:0 0 78%;max-width:380px;scroll-snap-align:center}.ph{aspect-ratio:1/1}
+  .diff{padding-top:76px}.shot{height:auto;aspect-ratio:4/5;max-height:calc(var(--vh)*.8);width:100%}
+  .services{padding:84px 0}.scrolls{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:30px;overscroll-behavior-x:contain}.scrolls::-webkit-scrollbar{display:none}.kake{flex:0 0 78%;max-width:380px;scroll-snap-align:center}
   .dots{display:flex;justify-content:center;gap:9px}.dots i{width:8px;height:8px;border-radius:50%;background:#241A1C38;transition:transform .3s,background-color .3s}.dots i.on{background:#BE1E2D;transform:scale(1.35)}
-  .packs{padding:84px 0}.tiers{display:grid;grid-template-columns:1fr;gap:14px}.tier,.tier.best{padding:32px 24px 26px}.tier.best{order:-1}.price{font-size:60px}
+  .packs{padding:84px 0}.bench{margin:0;height:clamp(230px,calc(var(--vh)*.34),340px)}.bench img{object-position:44% 40%}.looks{font-size:16px}.looks span{padding:10px 16px 8px var(--gut)}
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);background:#FBF7F0;border-bottom:1px solid #241A1C26}.tabs button{min-height:54px;font-family:'Shippori Mincho',serif;font-weight:700;font-size:18px;color:#6A585A;box-shadow:inset 0 0 0 #BE1E2D}.tabs .on{color:#BE1E2D;box-shadow:inset 0 -3px 0 #BE1E2D}
+  .tiers{display:flex;gap:12px;padding:16px var(--gut) 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}.tiers::-webkit-scrollbar{display:none}
+  .tier{flex:0 0 86%;max-width:400px;display:flex;flex-direction:column;scroll-snap-align:center;padding:26px 22px 22px}.tier+.tier{border:0}.price{font-size:58px}.tier ul{margin:16px 0 22px}.tier li{padding:9px 0}.tier .btn{margin-top:auto}.vow{margin-top:34px}
   .faq{display:block;padding-top:84px;padding-bottom:84px}.faq h2{margin-bottom:30px}.qa summary{font-size:18px;min-height:68px}.qa p{padding-right:16px}
   .contact{display:block;min-height:0}.crest{writing-mode:horizontal-tb;font-size:30vw;padding:7vw 0 8vw}.box{padding:44px var(--gut) 64px}
   .foot{padding:60px 0 calc(92px + env(safe-area-inset-bottom))}.cols{grid-template-columns:minmax(0,1fr);gap:30px}.cols a{min-height:44px}.legal{margin-top:36px}.legal>*{min-height:44px}
@@ -149,7 +160,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
   #bk{align-items:flex-end;padding:0}#bk-card{max-width:none;max-height:94%;border-radius:10px 10px 0 0;padding:44px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%)}#bk-card.pull{transition:none!important}#bk h2{font-size:30px}
   .grab{display:block;position:absolute;left:0;right:0;top:0;height:40px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:44px;height:4px;margin-left:-22px;border-radius:9px;background:#241A1C40}
 }
-@media (min-width:600px) and (max-width:899px){.kake{flex-basis:46%}.shot{aspect-ratio:1480/925}}
+@media (min-width:600px) and (max-width:899px){.kake{flex-basis:46%}.shot{aspect-ratio:1/1}}
 @media (max-width:360px){.form .two{grid-template-columns:1fr;gap:0}.brand{font-size:17px}}
 @media (max-height:520px) and (min-width:640px){:root{--nav:56px}.scene,.scene.two,.scene.three{min-height:300px}.scene .say{width:52%;padding-top:16px!important}.scene h1{font-size:36px}.scene h2{font-size:30px}.scene p{font-size:15.5px;margin-top:8px}.ctas{margin-top:12px}.scene>img,.scene.two>img,.scene.three>img{left:auto;right:0;top:0;bottom:auto;width:46%;height:100%}.one>img{object-position:44% 62%}.kanji,.one .kanji,.scene.two .kanji,.scene.three .kanji{display:none}.crest{font-size:20vw;padding:3vw}}
 @media (max-width:599px) and (max-height:640px){.scene,.scene.two,.scene.three{min-height:500px}.scene h1{font-size:37px}.scene h2{font-size:30px}.scene .say{padding-top:16px!important}.scene p{font-size:15.5px;line-height:1.42;margin-top:9px}.ctas{margin-top:13px;gap:8px}.scene .btn{min-height:46px;padding:0 14px;font-size:15.5px}.scene.two .kanji,.scene.three .kanji{display:none}.one .kanji{top:18px;font-size:52px}}
@@ -221,27 +232,35 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 <!-- ═══ THE FINISH ═══ -->
 <section id="finish" class="diff" data-label="The Finish">
   <div class="wrap top"><h2>This is how it <span class="nb">goes home.</span></h2><p>Deep red, clear glass, and every branch overhead showing in the paint.</p></div>
-  <div class="shot"><img src="photos/hana-after.webp" width="1480" height="925" loading="lazy" alt="Freshly detailed red car, deep and glossy, under cherry blossoms"></div>
+  <div class="shot"><video id="finishFilm" poster="photos/hana-film.webp" width="1600" height="900" muted loop playsinline preload="none" aria-label="Slow walk up to a glossy red car as cherry blossom petals fall"><source src="photos/hana-film-phone.mp4" type="video/mp4" media="(max-width:899px)"><source src="photos/hana-film.mp4" type="video/mp4"></video></div>
 </section>
 
 <!-- ═══ SERVICES ═══ -->
 <section id="services" class="services" data-label="Services">
   <div class="wrap top"><h2>Four crafts, done by hand.</h2></div>
   <div class="scrolls" id="scrolls">
-    <article class="kake"><div class="ph"><img src="photos/hana-exhaust.webp" width="900" height="721" loading="lazy" alt="Spotless exhaust tip and bumper"></div><b aria-hidden="true">洗車</b><h3>Hand wash</h3><p>Two buckets, soft mitts, and no spinning brushes near your paint.</p><button type="button" class="more" data-book="Hand wash">Book a wash</button></article>
-    <article class="kake"><div class="ph"><img src="photos/hana-hood.webp" width="1000" height="800" loading="lazy" alt="Branches reflected in a polished hood"></div><b aria-hidden="true">磨き</b><h3>Paint correction</h3><p>Swirls and haze polished out, not filled in and hidden until the next wash.</p><button type="button" class="more" data-book="Paint correction">Fix my paint</button></article>
-    <article class="kake"><div class="ph"><img src="photos/hana-lamp.webp" width="1000" height="798" loading="lazy" alt="Coated front fender and headlight"></div><b aria-hidden="true">保護</b><h3>Ceramic coating</h3><p>A hard, slick layer that keeps the gloss in and the grime off.</p><button type="button" class="more" data-book="Ceramic coating">Protect my car</button></article>
-    <article class="kake"><div class="ph"><img src="photos/hana-glass.webp" width="1000" height="800" loading="lazy" alt="Clear windshield with blossoms reflected in it"></div><b aria-hidden="true">内装</b><h3>Glass and interior</h3><p>Seats, vents, mats and glass, cleaned down to the stitching.</p><button type="button" class="more" data-book="Glass and interior">Clean my interior</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-wash.webp" width="960" height="1200" loading="lazy" alt="Detailer hand washing a red car covered in thick foam"></div><b aria-hidden="true">洗車</b><h3>Hand wash</h3><p>Two buckets, soft mitts, and no spinning brushes near your paint.</p><button type="button" class="more" data-book="Hand wash">Book a wash</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-polish.webp" width="960" height="1200" loading="lazy" alt="Detailer machine polishing the hood, one half already glossy"></div><b aria-hidden="true">磨き</b><h3>Paint correction</h3><p>Swirls and haze polished out, not filled in and hidden until the next wash.</p><button type="button" class="more" data-book="Paint correction">Fix my paint</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-coat.webp" width="960" height="1200" loading="lazy" alt="Detailer wiping ceramic coating onto the rear fender"></div><b aria-hidden="true">保護</b><h3>Ceramic coating</h3><p>A hard, slick layer that keeps the gloss in and the grime off.</p><button type="button" class="more" data-book="Ceramic coating">Protect my car</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-inside.webp" width="960" height="1200" loading="lazy" alt="Detailer brushing tan leather seats through the open door"></div><b aria-hidden="true">内装</b><h3>Glass and interior</h3><p>Seats, vents, mats and glass, cleaned down to the stitching.</p><button type="button" class="more" data-book="Glass and interior">Clean my interior</button></article>
   </div>
   <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 </section>
 
 <!-- ═══ PACKAGES ═══ -->
 <section id="packages" class="packs" data-label="Packages">
-  <div class="wrap top"><h2>Pick how far you want to go.</h2><p>Prices are for a coupe or sedan. Larger vehicles are quoted before we start.</p></div>
-  <div class="wrap tiers">
+  <div class="wrap top"><h2>Pick how far you want to go.</h2><p>Same hood, three finishes. Prices are for a coupe or sedan. Larger vehicles are quoted before we start.</p></div>
+  <div class="bench" id="bench">
+    <img class="l1" src="photos/hana-paint-bud.webp" width="1700" height="700" loading="lazy" alt="Red hood after a wash, clean with light swirls in the sun">
+    <img class="l2" src="photos/hana-paint-bloom.webp" width="1700" height="700" loading="lazy" alt="The same hood after polishing, swirls gone and glossy">
+    <img class="l3" src="photos/hana-paint-full.webp" width="1700" height="700" loading="lazy" alt="The same hood corrected and coated, branches sharp in the reflection">
+    <i class="seam" aria-hidden="true"></i>
+    <div class="looks"><span>Clean. Old swirls still show in the sun.</span><span class="on">Swirls polished out. The shine is back.</span><span>Every branch, sharp in the paint.</span></div>
+  </div>
+  <div class="tabs" id="tabs"><button type="button">Bud</button><button type="button" class="on">Bloom</button><button type="button">Full Bloom</button></div>
+  <div class="wrap tiers" id="tiers">
     <article class="tier"><h3>Bud</h3><div class="price">$149</div><p>For a car that's in good shape and needs a reset.</p><ul><li>Hand wash and dry</li><li>Wheels and tires</li><li>Full interior clean</li></ul><button type="button" class="btn line" data-book="Bud package">Book Bud</button></article>
-    <article class="tier best"><h3>Bloom</h3><div class="price">$449</div><p>For paint that lost its shine. Most people choose this one.</p><ul><li>Everything in Bud</li><li>One step paint polish</li><li>Six month sealant</li></ul><button type="button" class="btn" data-book="Bloom package">Book Bloom</button></article>
+    <article class="tier on"><h3>Bloom</h3><div class="price">$449</div><p>For paint that lost its shine. Most people choose this one.</p><ul><li>Everything in Bud</li><li>One step paint polish</li><li>Six month sealant</li></ul><button type="button" class="btn line" data-book="Bloom package">Book Bloom</button></article>
     <article class="tier"><h3>Full Bloom</h3><div class="price">$1,295</div><p>For the car you turn around to look at in the parking lot.</p><ul><li>Everything in Bloom</li><li>Full paint correction</li><li>Five year ceramic coating</li></ul><button type="button" class="btn line" data-book="Full Bloom package">Book Full Bloom</button></article>
   </div>
   <p class="wrap vow">If you can find a spot we missed at pickup, we fix it while you wait.</p>
@@ -397,9 +416,29 @@ if(FX && film) (function(){
   r.addEventListener('scroll', () => { if(!q) q = requestAnimationFrame(() => { q = 0; const m = r.scrollLeft + r.clientWidth / 2; let b = 0; it.forEach((c, i) => { if(Math.abs(c.offsetLeft + c.offsetWidth / 2 - m) < Math.abs(it[b].offsetLeft + it[b].offsetWidth / 2 - m)) b = i; }); dots.forEach((d, i) => d.classList.toggle('on', i === b)); }); }, {passive:true}); })();
 
 if(FX){
-  document.querySelectorAll('.top h2,.top p,.tier,.vow,.faq h2,.box h2').forEach(el => { el.style.setProperty('--i', el.matches('.tier') ? Array.from(el.parentNode.children).indexOf(el) : 0); el.classList.add('rise'); when(el, e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('rise', 'seen'), 1400); }, .15); });
+  document.querySelectorAll('.top h2,.top p,.vow,.faq h2,.box h2').forEach(el => { el.classList.add('rise'); when(el, e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('rise', 'seen'), 1400); }, .15); });
   const sc = $id('scrolls'); if(sc){ const k = Array.from(sc.children); k.forEach((e, i) => { e.style.setProperty('--i', i); e.classList.add('roll'); }); when(sc, () => k.forEach(e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('roll', 'seen'), 1900); }), .25); }
 }
+
+// ── The finish film: plays only while it is on screen ──
+(function(){ const v = $id('finishFilm'); if(!v || !FX) return; v.muted = true;
+  new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ const p = v.play(); if(p) p.catch(() => {}); } else v.pause(); }), {threshold: .15}).observe(v); })();
+
+// ── Packages: one hood, three finishes. p runs 0 Bud, 1 Bloom, 2 Full Bloom. ──
+(function(){ const b = $id('bench'), r = $id('tiers'), tb = $id('tabs'); if(!b || !r || !tb || inStudio) return;
+  const l2 = b.querySelector('.l2'), l3 = b.querySelector('.l3'), seam = b.querySelector('.seam'), says = Array.from(b.querySelectorAll('.looks span')), it = Array.from(r.children), tabs = Array.from(tb.children); let p = 1, at = 1, touched = false, q = 0;
+  const mark = n => { at = n; [says, it, tabs].forEach(l => l.forEach((e, i) => e.classList.toggle('on', i === n))); tabs.forEach((e, i) => e.setAttribute('aria-pressed', i === n)); };
+  const set = v => { p = clamp(v, 0, 2); const a = Math.min(p, 1), c = Math.max(p - 1, 0), x = p > 1 ? c : a; l2.style.clipPath = 'inset(0 ' + (100 - a * 100).toFixed(2) + '% 0 0)'; l3.style.clipPath = 'inset(0 ' + (100 - c * 100).toFixed(2) + '% 0 0)'; seam.style.transform = 'translateX(' + (x * b.clientWidth).toFixed(1) + 'px)'; seam.style.opacity = Math.min(1, Math.min(x, 1 - x) * 24).toFixed(2); };
+  const g = glider(() => p, set), pick = n => { touched = true; if(n === at && Math.abs(p - n) < .01) return; mark(n); g.to(n, 900); };
+  const swipe = () => small() && r.scrollWidth > r.clientWidth + 4, step = () => it[1].offsetLeft - it[0].offsetLeft;
+  // Phone: the paint follows the thumb as the packages slide by.
+  r.addEventListener('scroll', () => { if(!swipe() || q) return; q = requestAnimationFrame(() => { q = 0; g.stop(); touched = true; const m = r.scrollWidth - r.clientWidth, v = m ? r.scrollLeft / m * 2 : 0; set(v); const n = Math.round(p); if(n !== at) mark(n); }); }, {passive:true});
+  tabs.forEach((t, i) => t.addEventListener('click', () => { if(swipe()) r.scrollTo({left: (r.scrollWidth - r.clientWidth) * i / 2, behavior: calm ? 'auto' : 'smooth'}); else pick(i); }));
+  // Desktop: point at a package, or tab to it.
+  it.forEach((c, i) => { c.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !small()) pick(i); }); c.addEventListener('click', () => { if(!swipe()) pick(i); }); c.addEventListener('focusin', () => { if(!swipe()) pick(i); }); });
+  let was = null; onSize.push(() => { const s = swipe(); if(s !== was){ was = s; g.stop(); if(s){ const n = Math.round(r.scrollLeft / Math.max(1, r.scrollWidth - r.clientWidth) * 2); mark(n); set(n); } else { mark(1); set(1); } } else set(p); });
+  // First look: the polish crosses the hood once by itself.
+  if(FX) when(b, () => { if(touched) return; if(swipe()) g.to(.62, 1100, () => { if(!touched) g.to(0, 1000); }); else { set(0); g.to(1, 1700); } }, .55); })();
 
 // ── Questions: one open at a time ──
 document.querySelectorAll('.qa details').forEach(d => { d.addEventListener('toggle', () => { if(d.open && !inStudio) d.parentNode.querySelectorAll('details').forEach(o => { if(o !== d) o.open = false; }); if(!inStudio) resize(); });
