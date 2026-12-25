@@ -36,7 +36,7 @@
   <link rel="preload" as="image" href="photos/exotic-hero.webp" fetchpriority="high">
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   FAST EXOTIC 2 · five lights, then your thumb walks around the car.
+   FAST EXOTIC 2 · the car turns under your thumb, then launches.
    Everything under html.fx is motion. The class is added by script, never inside
    Studio and never for visitors who asked their phone for less motion, so the plain
    page underneath always works on its own.
@@ -240,7 +240,9 @@ footer{background:#060608;padding:80px 0 40px;color:var(--soft);font-size:16px}
 @media (min-width:768px) and (max-width:1020px){.rail{grid-template-columns:1fr 1fr 1fr;gap:12px}.pkg .in{padding:22px 18px}#rail2{grid-template-columns:1fr 1fr}#guarantee .wrap{gap:36px}.stamp{left:-20px}.step .in{padding:32px}}
 
 /* ═══════════════════════════ MOTION ═══════════════════════════ */
-/* 1. Five lights, headline, a walk around the car, lights out, launch. */
+/* 1. Headlights, headline, the car turns under your thumb, launch. */
+html.turning #nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(6,6,8,.86)}
+html.lap .hero .words{will-change:transform}
 html.lap #home{height:calc(100svh + var(--lap));z-index:2}
 html.lap #home .stage{position:sticky;top:0;min-height:0}
 html.lap #home .stage.gone{visibility:hidden}
@@ -252,13 +254,7 @@ html.lap #proof .pin{position:sticky;top:0;min-height:100svh;padding:92px 0 30px
 html.lap #proof .pin.live{visibility:visible;pointer-events:auto}
 html.lap #proof .ba{width:100%;flex:none}
 @media (min-width:768px){html.lap #proof h2{font-size:min(clamp(2.75rem,7vw,6rem),9.5svh)}html.lap #proof .ba{height:clamp(280px,calc(79svh - 250px),600px)}}
-html.lap #pillars{display:none}
 @media (max-width:767px){html.lap #proof .pin{justify-content:flex-start;padding:88px 0 80px}html.lap #proof .sub{display:none}html.lap .ba{height:clamp(270px,calc(100svh - 340px),500px)}}
-.lamps{position:absolute;z-index:3;left:50%;top:92px;display:flex;gap:13px;translate:-50% 0;padding:9px 14px;background:#0b0b0d;border-radius:99px;box-shadow:inset 0 0 0 1px #2b2b31}
-.lamps i{width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#3a1512,#1a0a09 70%);position:relative}
-.lamps i::after{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 40% 32%,#FFB3A0,#FF2E17 45%,#C81100);box-shadow:0 0 22px 5px rgba(255,46,23,.75);opacity:0;transition:opacity .09s}
-.lamps i.on::after{opacity:1}
-@media (min-width:900px){.lamps{left:auto;right:max(32px,calc((100% - 1280px)/2));translate:none;top:112px}.lamps i{width:32px;height:32px}}
 .slit{position:absolute;z-index:4;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#FFE3C4;box-shadow:0 0 30px 6px #FF7A1C;transform:scaleY(0);opacity:0}
 html.lap .hero h1{position:relative}
 html.lap .hero h1 .ink{display:block}
@@ -271,15 +267,6 @@ html.lap .hero .words.go h1 .ink{animation:fill .52s cubic-bezier(.2,.8,.2,1) bo
 html.lap .hero .words:not(.go)>:not(h1):not(.label){opacity:0;transform:translateX(-46px) skewX(-10deg)}
 html.lap .hero .words.go>*{opacity:1;transform:none;transition:opacity .3s,transform .6s var(--out)}
 html.lap .hero .words.go>p{transition-delay:.12s}html.lap .hero .words.go>.stars5{transition-delay:.18s}html.lap .hero .words.go>.ctas{transition-delay:.24s}
-.call{position:absolute;z-index:3;left:max(32px,calc((100% - 1280px)/2));top:50%;width:min(370px,34%);visibility:hidden;pointer-events:none}
-.call h3{font-size:clamp(3rem,5vw,4.7rem);margin:10px 0 16px}.call p{color:#DEDCD8;font-size:18px;margin:0}
-.call .label,.call h3 span,.call p{display:block;opacity:0;transform:translateX(70px) skewX(-12deg);transition:transform .22s,opacity .14s}
-.call.on{visibility:visible}.call.on .label,.call.on h3 span,.call.on p{opacity:1;transform:none;transition:transform .55s var(--out),opacity .2s}.call.on h3 span:nth-child(2){transition-delay:.05s}.call.on h3 span:nth-child(3){transition-delay:.09s}.call.on p{transition-delay:.13s}
-.call.past .label,.call.past h3 span,.call.past p{transform:translateX(-70px) skewX(-12deg)}
-.point{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.point path{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .2s}.point.on path{stroke-dashoffset:0;transition:stroke-dashoffset .55s .08s var(--out)}
-.point circle{fill:#fff;opacity:0;transition:opacity .15s}.point.on circle{opacity:1}.point .r{fill:none;stroke:#FF7A1C;stroke-width:3}
-@media (max-width:899px){.call{left:20px;right:20px;width:auto;top:calc(52svh + 14px)}.call h3{font-size:clamp(46px,14vw,70px);margin:6px 0 10px}.call p{font-size:17px;line-height:1.5}}
 
 /* 2. Photos open in speed slats. */
 @keyframes slats{0%{clip-path:polygon(0 0,0 0,0 100%,0 100%,0 0,20% 0,20% 0,20% 100%,20% 100%,20% 0,40% 0,40% 0,40% 100%,40% 100%,40% 0,60% 0,60% 0,60% 100%,60% 100%,60% 0,80% 0,80% 0,80% 100%,80% 100%,80% 0)}45%{clip-path:polygon(0 0,18% 0,18% 100%,0 100%,0 0,20% 0,34% 0,34% 100%,20% 100%,20% 0,40% 0,50% 0,50% 100%,40% 100%,40% 0,60% 0,66% 0,66% 100%,60% 100%,60% 0,80% 0,82% 0,82% 100%,80% 100%,80% 0)}100%{clip-path:polygon(0 0,20.200% 0,20.200% 100%,0 100%,0 0,20% 0,40.200% 0,40.200% 100%,20% 100%,20% 0,40% 0,60.200% 0,60.200% 100%,40% 100%,40% 0,60% 0,80.200% 0,80.200% 100%,60% 100%,60% 0,80% 0,100% 0,100% 100%,80% 100%,80% 0)}}
@@ -291,7 +278,7 @@ html.fx h2:not(.still){opacity:0}
 html.fx h2.seen{animation:launch .7s cubic-bezier(.12,.86,.2,1) both}
 @keyframes launch{0%{opacity:0;transform:translateX(-38vw) skewX(-32deg) scaleX(1.5)}30%{opacity:1}100%{opacity:1;transform:none}}
 html.fx #scrollport>section{overflow-x:clip}
-html.fx .hot{animation:sheen 7s linear infinite paused}html.fx .seen .hot,html.fx .go .hot{animation-play-state:running}@keyframes sheen{to{background-position:-200% 0}}
+html.fx .hot{animation:sheen 2.4s .2s var(--out) paused both}html.fx .seen .hot,html.fx .go .hot{animation-play-state:running}@keyframes sheen{from{background-position:200% 0}to{background-position:0 0}}
 
 /* 3. Gears. */
 @media (max-width:767px){
@@ -328,7 +315,6 @@ html.fx .revs{overflow:hidden}
 html.fx .vow svg path{stroke-dasharray:1;stroke-dashoffset:1}html.fx .vow.seen svg path{stroke-dashoffset:0;transition:stroke-dashoffset .6s .25s var(--inout)}
 html.fx .stamp{transition:transform .5s cubic-bezier(.2,.9,.3,1.25),opacity .15s;transform:scale(2.4) rotate(-40deg);opacity:0}html.fx .stamp.seen{transform:none;opacity:1;transition-delay:.45s}
 html.fx .stamp svg{transform:rotate(var(--turn,0deg))}
-#start .lamps{top:auto;bottom:calc(100% + 16px);left:0;right:auto;translate:none;width:max-content}@media (max-width:767px){#start .lamps{left:50%;translate:-50% 0;bottom:calc(100% + 6px)}}
 html.fx #start h2{opacity:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,240,236,.45)}html.fx #start h2 .hot{background:none;-webkit-text-stroke-color:#FF7A1CCC}
 html.fx #start.go h2{color:#fff;-webkit-text-stroke:0;animation:launch .6s cubic-bezier(.12,.86,.2,1) both}html.fx #start.go h2 .hot{background:linear-gradient(100deg,#FF7A1C,#FFA34D 50%,#FF7A1C);background-size:200% 100%;-webkit-background-clip:text;background-clip:text}
 .glow{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,70,40,.95),rgba(255,40,20,.35) 35%,transparent 70%);mix-blend-mode:screen;opacity:.25;transition:opacity .25s}
@@ -442,7 +428,7 @@ html.fx #start.go h2{color:#fff;-webkit-text-stroke:0;animation:launch .6s cubic
   </div>
 </section>
 
-<!-- ═══ WHAT IT FIXES (the walk around the car uses these words) ═══ -->
+<!-- ═══ WHAT IT FIXES ═══ -->
 <section id="pillars" data-label="What Gets Fixed">
   <div class="wrap">
     <div class="pillar"><div class="label">Stage 1 Correction</div><h3>PAINT CORRECTION</h3><p>Machine polish removes swirl marks, scratches, and oxidation — restoring real depth and gloss to the paint.</p></div>
@@ -707,54 +693,49 @@ const polish = (function(){
   return {ba, set, show: () => { if(shown || touched) return; shown = true; glide(88, 620, () => { if(!touched) glide(30, 1500); }); }};
 })();
 
-// ── Sliding rows work by thumb with motion off too ──
-const lampRow = n => { const l = make('lamps'); for(let i = 0; i < n; i++) l.append(document.createElement('i')); l.set = k => Array.from(l.children).forEach((e, i) => e.classList.toggle('on', i < k)); return l; };
-
 if(FX){
-  // ── The walk around the car ──
-  // Every picture of the walk, six to a sheet. Phones get the small set.
+  // ── The turn: the car spins as you scroll, straight into the launch ──
+  // Every picture of the turn, six to a sheet. The first few sheets already cover the whole turn, the rest fill in between.
   const LAP = {
-    s: {n:48, w:960, h:540, f:['photos/exotic-lap-s-1.webp','photos/exotic-lap-s-2.webp','photos/exotic-lap-s-3.webp','photos/exotic-lap-s-4.webp','photos/exotic-lap-s-5.webp','photos/exotic-lap-s-6.webp','photos/exotic-lap-s-7.webp','photos/exotic-lap-s-8.webp']},
-    l: {n:60, w:1200, h:675, f:['photos/exotic-lap-l-1.webp','photos/exotic-lap-l-2.webp','photos/exotic-lap-l-3.webp','photos/exotic-lap-l-4.webp','photos/exotic-lap-l-5.webp','photos/exotic-lap-l-6.webp','photos/exotic-lap-l-7.webp','photos/exotic-lap-l-8.webp','photos/exotic-lap-l-9.webp','photos/exotic-lap-l-10.webp']}
+    s: {n:84, w:864, h:486, f:['photos/exotic-lap-s-1.webp','photos/exotic-lap-s-2.webp','photos/exotic-lap-s-3.webp','photos/exotic-lap-s-4.webp','photos/exotic-lap-s-5.webp','photos/exotic-lap-s-6.webp','photos/exotic-lap-s-7.webp','photos/exotic-lap-s-8.webp','photos/exotic-lap-s-9.webp','photos/exotic-lap-s-10.webp','photos/exotic-lap-s-11.webp','photos/exotic-lap-s-12.webp','photos/exotic-lap-s-13.webp','photos/exotic-lap-s-14.webp']},
+    l: {n:96, w:1120, h:630, f:['photos/exotic-lap-l-1.webp','photos/exotic-lap-l-2.webp','photos/exotic-lap-l-3.webp','photos/exotic-lap-l-4.webp','photos/exotic-lap-l-5.webp','photos/exotic-lap-l-6.webp','photos/exotic-lap-l-7.webp','photos/exotic-lap-l-8.webp','photos/exotic-lap-l-9.webp','photos/exotic-lap-l-10.webp','photos/exotic-lap-l-11.webp','photos/exotic-lap-l-12.webp','photos/exotic-lap-l-13.webp','photos/exotic-lap-l-14.webp','photos/exotic-lap-l-15.webp','photos/exotic-lap-l-16.webp']}
   };
   (function(){
     const hero = $id('home'), next = $id('proof'), stage = hero && hero.querySelector('.stage'), pin = next && next.querySelector('.pin');
     const plain = () => { if(polish) when(polish.ba, polish.show, .5); };
     if(!stage || !pin || !polish || hero.nextElementSibling !== next || innerHeight < 480) return plain();
     root.classList.add('lap');
-    const pic = stage.querySelector('.car'), words = stage.querySelector('.words'), h1 = words.querySelector('h1');
+    const pic = stage.querySelector('.car'), words = stage.querySelector('.words'), shade = stage.querySelector('.shade'), h1 = words.querySelector('h1');
     // A client's own hero photo gets the same camera moves. Only the template's car can be walked around.
     const own = !/exotic-hero\.webp/.test(pic.getAttribute('src')), thin = (navigator.connection || {}).saveData;
-    const cv = make('', 'canvas'), cx = cv.getContext('2d'), lamps = lampRow(5), slit = make('slit'), ink = document.createElement('span'), ghost = make('ghost1', 'span');
+    const cv = make('', 'canvas'), cx = cv.getContext('2d', {alpha: false}), slit = make('slit'), ink = document.createElement('span'), ghost = make('ghost1', 'span');
     ink.className = 'ink'; ink.append(...h1.childNodes); ghost.innerHTML = ink.innerHTML; h1.append(ghost, ink);
-    pic.after(cv); stage.append(lamps, slit);
-    const NS = 'http://www.w3.org/2000/svg', point = document.createElementNS(NS, 'svg'); point.setAttribute('class', 'point'); point.setAttribute('aria-hidden', 'true'); point.innerHTML = '<path pathLength="1"/><circle r="4.500"/><circle class="r" r="12"/>'; stage.append(point); const [wire, dot, ring] = point.children;
-    // The three stops say what the page says under "What Gets Fixed".
-    const calls = Array.from(document.querySelectorAll('#pillars .pillar')).slice(0, 3).map(p => { const c = make('call'); c.append(...Array.from(p.children).map(e => e.cloneNode(true))); const h = c.querySelector('h3'); if(h) h.innerHTML = h.textContent.trim().split(/\s+/).map(w => { const s = document.createElement('span'); s.textContent = w; return s.outerHTML; }).join(''); stage.append(c); return c; });
-    const SPOT = [[.665,.475],[.59,.425],[.535,.43]], GO = .77;
-    // where the walk is, for how far you have scrolled: it slows down at each stop
-    const WALK = [[0,0],[.05,0],[.19,.135],[.3,.165],[.385,.41],[.495,.445],[.575,.685],[.685,.72],[.765,1],[1,1]];
-    const read = (tab, p) => { let i = 0; while(i < tab.length - 2 && p > tab[i + 1][0]) i++; const a = tab[i], b = tab[i + 1], k = span(p, a[0], b[0]); return a.slice(1).map((v, n) => mix(v, b[n + 1], k * k * (3 - 2 * k))); };
-    const straight = (tab, p) => { let i = 0; while(i < tab.length - 2 && p > tab[i + 1][0]) i++; const a = tab[i], b = tab[i + 1]; return mix(a[1], b[1], span(p, a[0], b[0])); };
-    // camera: how wide the picture is (in screens), and which part of it sits where
-    const CAM = { s: [[0,1.5,.515,.53,.5],[.15,1.85,.6,.5,.52],[.43,1.72,.5,.5,.5],[.7,1.62,.44,.5,.5],[1,1.72,.43,.5,.5]],
-                  l: [[0,1.12,.52,.53,.7],[.15,1.16,.5,.5,.66],[.43,1.12,.46,.5,.645],[.7,1.1,.43,.5,.64],[1,1.12,.43,.49,.6]] };
-    let W = 0, H = 0, D = 1, L = 0, set = LAP.s, sheets = [], ready = [], wide = false, p = 0, want = 0, flash = 0, kick = 0, phase = 'wait', stars = [], drawn = '', full = 1;
-    const size = () => { const w = stage.offsetWidth, h = innerHeight && stage.parentNode ? port.clientHeight : 0; wide = w >= 900; D = Math.min(wide ? 1.5 : 1.75, devicePixelRatio || 1); full = D; L = Math.round(h * (wide ? 3.3 : 3)); lead = next._lead = L; root.style.setProperty('--lap', L + 'px');
-      if(w !== W || stage.offsetHeight !== H){ W = w; H = stage.offsetHeight; cv.width = W * D; cv.height = H * D; stars = Array.from({length: wide ? 130 : 80}, (_, i) => ({a: rnd(i) * 6.2832, r: rnd(i + 400), l: .25 + rnd(i + 900) * .6, c: i % 4 ? '#FFE9D6' : '#FF7A1C'})); drawn = ''; } paint(); };
-    const pictureAt = t => { const want = Math.round(t * (set.n - 1)); if(!own) for(let d = 0; d < set.n; d++) for(const i of d ? [want - d, want + d] : [want]){ if(i < 0 || i >= set.n || !ready[Math.floor(i / 6)]) continue; if(d > 5 && t < .06) break; const c = i % 6; return [sheets[Math.floor(i / 6)], c % 3 * set.w, Math.floor(c / 3) * set.h, set.w, set.h]; }
-      return pic.complete && pic.naturalWidth ? [pic, 0, 0, pic.naturalWidth, pic.naturalHeight] : null; };
-    const camera = t => { const c = read(wide ? CAM.l : CAM.s, t); let w = c[0] * W * (1 + kick * .07), h = w * .5625; if(wide && h < H) { h = H; w = h / .5625; } const cy = wide ? .5 : mix(own ? .29 : .3, .42, ease(span(p, .7, .79))); return {w, h, x: c[3] * W - c[1] * w, y: cy * H - c[2] * h}; };
+    pic.after(cv); stage.append(slit);
+    const GO = .6;                                   // the turn ends and the launch begins
+    const straight = (a, b, k) => mix(a, b, k * k * (3 - 2 * k));
+    // camera, first and last: how wide the picture is (in screens), which part of it sits where
+    const CAM = { s: [[1.5,.515,.53,.5,.3],[1.78,.4,.5,.5,.44]], l: [[1.12,.52,.53,.7,.5],[1.16,.4,.49,.52,.5]] };
+    let tall = 0, W = 0, H = 0, D = 1, L = 0, set = LAP.s, sheets = [], ready = [], wide = false, p = 0, want = 0, flash = 0, kick = 0, phase = 'wait', stars = [], full = 1;
+    const size = () => { const w = stage.offsetWidth, h = innerHeight && stage.parentNode ? port.clientHeight : 0; wide = w >= 900; D = Math.min(1.5, devicePixelRatio || 1); full = D; if(L && w === W && Math.abs(h - tall) < 110) return; tall = h; L = Math.round(h * (wide ? 2.1 : 1.9));   // a phone's address bar sliding away must not move the page
+      lead = next._lead = L; root.style.setProperty('--lap', L + 'px');
+      if(w !== W || stage.offsetHeight !== H){ W = w; H = stage.offsetHeight; cv.width = W * D; cv.height = H * D; stars = Array.from({length: wide ? 130 : 80}, (_, i) => ({a: rnd(i) * 6.2832, r: rnd(i + 400), l: .25 + rnd(i + 900) * .6, c: i % 4 ? '#FFE9D6' : '#FF7A1C'})); } paint(); };
+    const rect = i => { if(!set.at) return null; const S = set.f.length, k = set.at[i % S], c = Math.floor(i / S); return ready[k] ? [sheets[k], c % 3 * set.w, Math.floor(c / 3) * set.h, set.w, set.h] : null; };
+    // The two pictures either side of where the car should be, and how far between them it is.
+    const pictures = t => { const x = t * (set.n - 1); let a = Math.floor(x + .0001), b = a + 1, A = null, B = null; if(!own){ while(a >= 0 && !(A = rect(a))) a--; while(b < set.n && !(B = rect(b))) b++; }
+      if(!A && !B) return pic.complete && pic.naturalWidth ? [[pic, 0, 0, pic.naturalWidth, pic.naturalHeight], null, 0] : null; if(!A || !B) return [A || B, null, 0]; const k = (x - a) / (b - a); return b - a > 2 ? [k < .5 ? A : B, null, 0] : [A, k > .02 ? B : null, k]; };
+    const camera = t => { const m = CAM[wide ? 'l' : 's'], g = i => straight(m[0][i], m[1][i], span(p, 0, GO + .1)); let w = g(0) * W * (1 + kick * .07), h = w * .5625; if(wide && h < H) { h = H; w = h / .5625; } return {w, h, x: g(3) * W - g(1) * w, y: g(4) * H - g(2) * h}; };
     const blot = (x, y, r, color, a) => { const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color + ',' + a + ')'); g.addColorStop(.25, color + ',' + a * .4 + ')'); g.addColorStop(1, color + ',0)'); cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2); };
     const paint = () => {
-      if(!W || p >= 1) return; const t = straight(WALK, p), q = span(p, GO, 1), f = pictureAt(t); if(!f) return;
+      if(!W || p >= 1) return; const t = span(p, 0, GO + .03), q = span(p, GO, 1), two = pictures(t); if(!two) return; const f = two[0];
       const need = q > .04 ? Math.min(full, wide ? .8 : 1) : full; if(need !== D){ D = need; cv.width = W * D; cv.height = H * D; }   // the launch is a blur, so it is drawn lighter and stays smooth
       const c = camera(t), go = span(q, .05, .52), z = 1 + go * go * go * 3.2, mx = wide ? W * .5 : W * .5, my = c.y + c.h * .5;
       cx.setTransform(D, 0, 0, D, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.fillStyle = '#060608'; cx.fillRect(0, 0, W, H);
-      const put = (s, a) => { cx.globalAlpha = a; cx.drawImage(f[0], f[1], f[2], f[3], f[4], mx + (c.x - mx) * s, my + (c.y - my) * s, c.w * s, c.h * s); };
-      if(q < .56){ put(z, 1); if(go > .02) for(let i = 1; i < 4; i++) put(z * (1 + i * .045 * (1 + go * 3)), .34 * Math.min(1, go * 5)); }
+      const put = (s, a, f = two[0]) => { cx.globalAlpha = a; cx.drawImage(f[0], f[1], f[2], f[3], f[4], mx + (c.x - mx) * s, my + (c.y - my) * s, c.w * s, c.h * s); };
+      if(q < .56){ put(z, 1); if(two[1]) put(z, two[2], two[1]); if(go > .02) for(let i = 1; i < 4; i++) put(z * (1 + i * .045 * (1 + go * 3)), .34 * Math.min(1, go * 5)); }
       cx.globalAlpha = 1;
-      if(!wide){ const g = cx.createLinearGradient(0, c.y, 0, c.y + 60); g.addColorStop(0, '#060608'); g.addColorStop(1, 'rgba(6,6,8,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, c.y + 60); }
+      if(!wide){   // the picture melts into the page above and below, launch blur included
+        const T = my + (c.y - my) * z, B = my + (c.y + c.h - my) * z, melt = (from, to) => { const g = cx.createLinearGradient(0, from, 0, to); g.addColorStop(0, '#060608'); g.addColorStop(1, 'rgba(6,6,8,0)'); cx.fillStyle = g; };
+        melt(T, T + 60 * z); cx.fillRect(0, 0, W, T + 60 * z); melt(B, B - c.h * .3 * z); cx.fillRect(0, B - c.h * .3 * z, W, H); }
       else if(c.x > 0){ const g = cx.createLinearGradient(c.x, 0, c.x + W * .22, 0); g.addColorStop(0, '#060608'); g.addColorStop(1, 'rgba(6,6,8,0)'); cx.fillStyle = g; cx.fillRect(0, 0, c.x + W * .22, H); }
       cx.globalCompositeOperation = 'lighter';
       const spot = (u, v, r, col, a) => blot(mx + (c.x + u * c.w - mx) * z, my + (c.y + v * c.h - my) * z, r * c.w * z, col, a);
@@ -770,31 +751,25 @@ if(FX){
           cx.lineCap = 'round'; cx.strokeStyle = 'rgba(255,46,23,.35)'; cx.lineWidth = 20 * (1 - back * .8); cx.stroke(); cx.strokeStyle = '#FF7A4D'; cx.lineWidth = 5 * (1 - back * .5); cx.stroke(); });
       }
       cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1;
-      // stop markers sit on the car
-      if(point.classList.contains('on')){ const i = calls.findIndex(e => e.classList.contains('on')); if(i >= 0){ const x = c.x + SPOT[i][0] * c.w, y = c.y + SPOT[i][1] * c.h; dot.setAttribute('cx', x); dot.setAttribute('cy', y); ring.setAttribute('cx', x); ring.setAttribute('cy', y); const b = calls[i]; wire.setAttribute('d', wide ? 'M' + x + ' ' + y + ' L' + (x - 60) + ' ' + (b._y - 18) + ' H' + b._x : 'M' + x + ' ' + y + ' V' + (b._y - 26) + ' L' + (x - 20) + ' ' + (b._y - 6) + ' H' + b._x); } }
     };
     const tell = () => {
-      const g = span(p, .035, .115); if(phase === 'done'){ words.style.transform = g ? 'translate3d(' + (-g * g * W * 1.05).toFixed(1) + 'px,0,0) skewX(' + (g * 14).toFixed(1) + 'deg)' : ''; words.style.visibility = g >= 1 ? 'hidden' : ''; lamps.set(p < .02 ? 0 : p > GO ? 0 : Math.min(5, Math.floor(span(p, .03, GO - .015) * 5) + (p > .03 ? 1 : 0))); }
-      const AT = [[.15,.335],[.355,.53],[.55,.715]]; let any = -1; calls.forEach((e, i) => { const on = p > AT[i][0] && p < AT[i][1]; e.classList.toggle('past', p >= AT[i][1]); e.classList.toggle('on', on); if(on) any = i; });
-      if(any >= 0 && calls[any]._x === undefined) measure(); const near = any >= 0 && !own && p > [.185,.385,.575][any] && p < [.31,.505,.69][any]; point.classList.toggle('on', near);
-      lamps.style.opacity = 1 - span(p, .8, .84);
+      const g = span(p, .03, .24); if(phase === 'done'){ words.style.transform = g ? 'translate3d(' + (-g * g * W * 1.05).toFixed(1) + 'px,0,0)' : ''; words.style.visibility = g >= 1 ? 'hidden' : ''; if(!wide) shade.style.opacity = (1 - span(p, .06, .3)).toFixed(3); }
       const q = span(p, GO, 1), s = span(q, .5, .68), open = ease(span(q, .7, 1)); slit.style.opacity = s > 0 && open < .02 ? 1 : 0; slit.style.transform = 'scaleY(' + s.toFixed(3) + ')';
       pin.style.clipPath = open >= 1 ? 'none' : 'inset(0 ' + (50 - open * 50).toFixed(2) + '% 0 ' + (50 - open * 50).toFixed(2) + '%)'; pin.classList.toggle('live', open > 0); stage.classList.toggle('gone', p >= 1); if(open > .55) polish.show();
     };
-    const measure = () => { const b = stage.getBoundingClientRect(); calls.forEach(e => { e._x = e.offsetLeft; e._y = wide ? e.offsetTop - e.offsetHeight * 0 : e.offsetTop; }); };
-    calls.forEach(e => { if(matchMedia('(min-width:900px)').matches) e.style.marginTop = '-130px'; });
-    // The walk follows the thumb with a touch of weight, then rests.
-    let busy = false;
-    const step = () => { const gap = want - p; p = Math.abs(gap) < .0004 ? want : p + gap * .24; tell(); paint(); if(p !== want) requestAnimationFrame(step); else busy = false; };
-    const follow = () => { if(!busy){ busy = true; requestAnimationFrame(step); } };
-    onFrame.push(y => { want = clamp(y / L, 0, 1); if(phase !== 'done'){ if(y < 20) return; finish(); } if(want !== p) follow(); });
+    // The turn follows the thumb with a touch of weight, the same on every screen, then rests on a whole picture.
+    let busy = false, then = 0, rest = 0;
+    const step = now => { const dt = Math.min(50, now - then || 16); then = now; const gap = want - p; p = Math.abs(gap) < .0005 ? want : p + gap * (1 - Math.exp(-dt / 95)); tell(); paint(); if(p !== want) requestAnimationFrame(step); else busy = false; };
+    const follow = () => { if(!busy){ busy = true; then = 0; requestAnimationFrame(step); } };
+    onFrame.push(y => { root.classList.toggle('turning', y > 2 && y < L); want = clamp(y / L, 0, 1); clearTimeout(rest); if(want < GO && !own) rest = setTimeout(() => { const n = (set.n - 1) / (GO + .03); want = Math.round(want * n) / n; follow(); }, 140); if(phase !== 'done'){ if(y < 20) return; finish(); } if(want !== p) follow(); });
     const finish = () => { phase = 'done'; words.classList.add('go'); tell(); };
     const pulse = () => { const t0 = performance.now(); const s = t => { const k = span(t, t0, t0 + 700); flash = k < .1 ? k * 10 : Math.pow(1 - k, 2); kick = Math.pow(1 - k, 3); if(p < .05) paint(); if(k < 1) requestAnimationFrame(s); else flash = kick = 0; }; requestAnimationFrame(s); };
-    const count = () => { if(phase !== 'wait') return; if(port.scrollTop > 20) return finish(); phase = 'count'; let n = 0; const beat = () => { if(phase !== 'count') return; if(n < 5){ lamps.set(++n); setTimeout(beat, n < 5 ? 210 : 420); } else { lamps.set(0); finish(); pulse(); } }; setTimeout(beat, 200); };
-    // Pictures come in after the page is up. The first ones first.
-    const load = async () => { if(own || thin) return; set = wide ? LAP.l : LAP.s; for(let i = 0; i < set.f.length; i++){ const im = new Image(); im.decoding = 'async'; im.src = set.f[i]; sheets[i] = im; try{ await im.decode(); ready[i] = true; if(p > .02) paint(); }catch(e){} } root.classList.add('walk'); };
-    onSize.push(() => { calls.forEach(e => { e._x = undefined; }); size(); tell(); }); size(); tell();
-    if(pic.complete) count(); else { pic.addEventListener('load', () => { paint(); count(); }); setTimeout(count, 1500); } paint();
+    const start = () => { if(phase !== 'wait') return; finish(); if(port.scrollTop < 20) pulse(); };
+    // Pictures come in after the page is up, already unpacked, so nothing stalls while you scroll.
+    const load = () => { if(own || thin) return; set = wide ? LAP.l : LAP.s; const S = set.f.length, bits = Math.ceil(Math.log2(S)), ord = []; for(let i = 0; i < 1 << bits; i++){ let r = 0; for(let b = 0; b < bits; b++) if(i & 1 << b) r |= 1 << bits - 1 - b; if(r < S) ord.push(r); } set.at = []; ord.forEach((first, k) => { set.at[first] = k; });
+      let next = 0, left = S; const one = async () => { while(next < S){ const i = next++; try{ let im; try{ im = await createImageBitmap(await (await fetch(set.f[i])).blob()); }catch(e){ im = new Image(); im.src = set.f[i]; await im.decode(); } sheets[i] = im; ready[i] = true; cx.setTransform(1, 0, 0, 1, 0, 0); cx.globalAlpha = 1; cx.drawImage(im, 0, 0, 2, 2); paint(); }catch(e){} if(!--left) root.classList.add('walk'); } }; one(); one(); one(); };
+    onSize.push(() => { size(); tell(); }); size(); tell();
+    setTimeout(start, 350); if(!pic.complete) pic.addEventListener('load', paint); paint();
     document.readyState === 'complete' ? load() : addEventListener('load', load);
     // Once the lights are out the launch finishes on its own if you stop halfway.
     let idle = 0, held = false; const settle = () => { clearTimeout(idle); idle = setTimeout(() => { const y = port.scrollTop, a = y / L; if(held || a < GO + .015 || a > .995) return; const s = performance.now(), ms = 350 + 1000 * (1 - a) / (1 - GO); let stop = false; ['touchstart','wheel','keydown'].forEach(n => addEventListener(n, () => { stop = true; }, {once:true, passive:true})); const go = t => { if(stop) return; const k = span(t, s, s + ms); port.scrollTop = mix(y, L, ease(k)); if(k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); }, 180); };
@@ -835,12 +810,12 @@ if(FX){
   // ── The badge ring turns as you scroll ──
   (function(){ const s = document.querySelector('.stamp'); if(s) onFrame.push(y => { const b = s.getBoundingClientRect(); if(b.top < innerHeight && b.bottom > 0) s.style.setProperty('--turn', (y * .16 % 360).toFixed(1) + 'deg'); }); })();
 
-  // ── Last call: five lights, then go. Press the button and it fires up. ──
-  (function(){ const sec = $id('start'); if(!sec) return; const tail = sec.querySelector('.tail'), btn = sec.querySelector('.starter'), words = sec.querySelector('.words'), lamps = lampRow(5); words.append(lamps);
+  // ── Last call: the headline lands. Press the button and it fires up. ──
+  (function(){ const sec = $id('start'); if(!sec) return; const tail = sec.querySelector('.tail'), btn = sec.querySelector('.starter'), go = () => sec.classList.add('go');
     const own = !/exotic-rear\.webp/.test(tail.getAttribute('src')), gl = own ? [] : [make('glow'), make('glow')]; gl.forEach(g => tail.after(g));
     const size = () => { const w = tail.offsetWidth, r = w * .11; gl.forEach((g, i) => { g.style.cssText = 'width:' + r + 'px;height:' + r + 'px;left:' + (tail.offsetLeft + w * [.215,.525][i] - r / 2) + 'px;top:' + (tail.offsetTop + tail.offsetHeight * .478 - r / 2) + 'px'; }); }; onSize.push(size); tail.addEventListener('load', size); size();
     const shade = sec.querySelector('.shade'); gl.forEach(g => shade.after(g));
-    when(sec.querySelector('h2'), () => { let n = 0; const beat = () => { if(n < 5){ lamps.set(++n); setTimeout(beat, n < 5 ? 190 : 420); } else { lamps.set(0); sec.classList.add('go'); lamps.style.transition = 'opacity .3s'; lamps.style.opacity = 0; } }; beat(); }, .7);
+    when(sec.querySelector('h2'), go, .7);
     btn.addEventListener('click', () => { sec.classList.add('fire', 'go'); btn.classList.add('on'); if(navigator.vibrate) navigator.vibrate([30, 30, 60]); setTimeout(() => { sec.classList.remove('fire'); btn.classList.remove('on'); }, 620); });
   })();
 
