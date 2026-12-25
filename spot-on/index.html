@@ -913,6 +913,7 @@ html.fx .ride2 .btn{min-height:46px}
 html.fx .ride2{--gut:max(5vw,calc((100vw - 1440px)/2))}
 html.fx .ride2 .track{gap:clamp(110px,11vw,200px);padding:0 0 0 var(--gut)}
 html.fx .ride2 .map{position:absolute;left:0;top:0;pointer-events:none}
+html.fx .ride2 .trail,html.fx .ride2 .ink{position:absolute;left:0;top:0;height:100%;pointer-events:none;will-change:transform}html.fx .ride2 .trail{overflow:hidden}
 html.fx .ride2 .lot{fill:#E3EAEE}html.fx .ride2 .roof{fill:#D3DDE3}html.fx .ride2 .slope{fill:#C6D2D9}
 html.fx .ride2 .map>path{fill:none;stroke-linejoin:round}html.fx .ride2 .kerb{stroke:#fff}html.fx .ride2 .bed{stroke:#23323C}html.fx .ride2 .done{stroke:#12A5DE}html.fx .ride2 .dash{stroke:#fff;stroke-dasharray:18 20;opacity:.9}
 html.fx .ride2 .open{position:relative;flex:none;width:min(58vw,940px);display:flex;align-items:flex-start;padding:calc(var(--nt) + var(--fh)*.09) 0 0}
@@ -1676,19 +1677,21 @@ const ride2 = FX && (function(){
   // Seen from above, like the map on a phone. The van follows the road round each step and pulls into the driveway at the end.
   const NS = 'http://www.w3.org/2000/svg', el = (n, c, to) => { const e = document.createElementNS(NS, n); if(c) e.setAttribute('class', c); to.append(e); return e; };
   const map = el('svg', 'map', row); map.setAttribute('aria-hidden', 'true'); const town = el('g', 'town', map), way = ['kerb','bed','done','dash'].map(c => el('path', c, map));
+  // The blue line is drawn once, whole. A window slides along with the van to uncover it, so the phone never has to redraw the map.
+  const trail = div(row, 'trail', ''), ink = div(trail, 'ink', ''), line = el('svg', 'map', ink); line.append(way[2]); map.after(trail); const over = el('svg', 'map', row); over.setAttribute('aria-hidden', 'true'); over.append(way[3]); trail.after(over);
   const open = div(row, 'open'), old = sec.querySelector('.wrap'); open.append(old.querySelector('.head'));
   const stops = Array.from(old.querySelectorAll('.pstep')).map((s, i) => { const c = div(row, 'stop ' + (i % 2 ? 'lo' : 'hi')); s.className = 'pstep'; s.style.transitionDelay = ''; c.append(s); return {c, s, at: false}; });
-  const home = div(row, 'house', ''); old.remove(); const tv = div(sec, 'tv', ''), PULL = 1, api = {top: h => { tv.innerHTML = h; cur = null; }}; let tab = [], len = 1, vw = 60, hx = 0, rd = 80;
+  const home = div(row, 'house', ''); old.remove(); const tv = div(sec, 'tv', ''), PULL = 1, api = {top: h => { tv.innerHTML = h; cur = null; }}; let tab = [], len = 1, vw = 60, hx = 0, rd = 80, full = 1;
   const size = () => {
     T = Math.max(1, row.offsetWidth - W); A = H * .1; REST = .3; const L = row.offsetWidth, s = small(), top = s ? 66 : 92, bot = H - (s ? 60 : 0); rd = s ? clamp(W * .2, 62, 96) : clamp(H * .115, 58, 112); vw = rd * .6; const edge = rd * .5 + (s ? 16 : H * .035);
-    map.setAttribute('width', L + W); map.setAttribute('height', H); const f = n => n.toFixed(1);
+    [map, line, over].forEach(m => { m.setAttribute('width', L + W); m.setAttribute('height', H); }); trail.style.width = ink.style.width = L + W + 'px'; full = L + W; const f = n => n.toFixed(1);
     stops.forEach(q => { q.x = q.c.offsetLeft; q.cw = q.c.offsetWidth; q.t = q.s.offsetTop; q.b = q.t + q.s.offsetHeight; });
     // The road runs under a high card and over a low one, through the middle of the space that is left.
     const lane = i => i % 2 ? Math.max(top + edge * .8, (top + stops[i].t) / 2) : Math.min(bot - edge * .8, (bot + stops[i].b) / 2), y0 = s ? bot - edge * 1.1 : H * .8; hx = home.offsetLeft + home.offsetWidth * (s ? .16 : .36);
     let x = -W * .6, y = y0, d = 'M' + f(x) + ' ' + f(y); const to = (nx, ny) => { const m = (x + nx) / 2; d += ' C' + f(m) + ' ' + f(y) + ' ' + f(m) + ' ' + f(ny) + ' ' + f(nx) + ' ' + f(ny); x = nx; y = ny; }, flat = nx => { d += ' L' + f(nx) + ' ' + f(y); x = nx; };
     flat(open.offsetLeft + open.offsetWidth * .8); stops.forEach((q, i) => { const g = i ? (q.x - stops[i - 1].x - stops[i - 1].cw) / 2 : 0, a = i ? q.x + g * .15 : q.x; to(a, lane(i)); flat(q.x + q.cw - g * .15); }); const hy = s ? H * .56 : H * .56; to(home.offsetLeft + home.offsetWidth * .1, hy); flat(hx + rd * 2.4);
     way.forEach(p => p.setAttribute('d', d)); way[0].style.strokeWidth = rd + 7; way[1].style.strokeWidth = rd; way[2].style.strokeWidth = rd * .085; way[3].style.strokeWidth = rd * .045;
-    len = way[0].getTotalLength(); way[2].style.strokeDasharray = len; tab = []; const N = 480; for(let i = 0; i <= N; i++){ const q = way[0].getPointAtLength(len * i / N); tab.push([q.x, q.y]); }
+    len = way[0].getTotalLength(); tab = []; const N = 480; for(let i = 0; i <= N; i++){ const q = way[0].getPointAtLength(len * i / N); tab.push([q.x, q.y]); }
     // The town: streets, blocks and roofs, all quieter than the road. Same layout every time.
     let r = 11, h = ''; const rnd = () => (r = (r * 16807) % 2147483647) / 2147483647, gx = s ? 150 : 210, gy = s ? 128 : 170;
     for(let a = -1; a * gx < L + W; a++) for(let b = 0; b * gy < H; b++){ const px = a * gx + 9, py = b * gy + 9, w = gx - 18, t = gy - 18, rw = w * (.34 + rnd() * .16), rh = t * (.36 + rnd() * .14), ox = px + w * (.12 + rnd() * .3), oy = py + t * (.14 + rnd() * .3); h += '<rect class="lot" x="' + f(px) + '" y="' + f(py) + '" width="' + f(w) + '" height="' + f(t) + '" rx="8"/>'; if(rnd() > .3){ const v = rnd() > .5; h += '<path class="roof" d="M' + f(ox) + ' ' + f(oy) + 'h' + f(rw) + 'v' + f(rh) + 'h' + f(-rw) + 'z"/><path class="slope" d="M' + f(ox) + ' ' + f(oy) + (v ? 'h' + f(rw / 2) + 'v' + f(rh) + 'h' + f(-rw / 2) : 'h' + f(rw) + 'v' + f(rh / 2) + 'h' + f(-rw)) + 'z"/>'; } }
@@ -1699,12 +1702,12 @@ const ride2 = FX && (function(){
   const draw = (p, x) => {
     const inn = part(p, -H * .75, A), vx = Math.min(hx + rd * 1.95, x + W * mid(-.25, small() ? .44 : .4, 1 - Math.pow(1 - inn, 2)) + W * .5 * glide(part(x, T - W * .6, T))); let a = 0, b = tab.length - 1; while(b - a > 1){ const m = (a + b) >> 1; if(tab[m][0] <= vx) a = m; else b = m; }
     const P = tab[a], Q = tab[b], k = Q[0] > P[0] ? clamp((vx - P[0]) / (Q[0] - P[0]), 0, 1) : 0, y = mid(P[1], Q[1], k), g = tab[Math.max(0, a - 5)], h = tab[Math.min(tab.length - 1, b + 5)], r = Math.atan2(h[1] - g[1], h[0] - g[0]) * 57.296 - 90;
-    row.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)'; tv.style.transform = 'translate3d(' + (vx - x - vw / 2).toFixed(1) + 'px,' + (y - vw * .96).toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)'; way[2].style.strokeDashoffset = (len - len * (a + k) / (tab.length - 1)).toFixed(1);
+    row.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)'; tv.style.transform = 'translate3d(' + (vx - x - vw / 2).toFixed(1) + 'px,' + (y - vw * .96).toFixed(1) + 'px,0) rotate(' + r.toFixed(1) + 'deg)'; trail.style.transform = 'translate3d(' + (vx - full).toFixed(1) + 'px,0,0)'; ink.style.transform = 'translate3d(' + (full - vx).toFixed(1) + 'px,0,0)';
     stops.forEach(s => { const at = vx > s.x + s.cw * .12; if(at !== s.at){ s.at = at; s.s.classList.toggle('at', at); } });
   };
-  // On a phone the ride eases a little slower as each stop fills the screen, so there is time to read it. It never halts.
-  const SOFT = .6; let road2 = null, TS = 1; const N = 240;
-  const lay = () => { road2 = null; TS = T; if(!SOFT || !small()) return; const at = stops.map((s, i) => where(i)), sg = W * .17, dx = T / N; road2 = [0]; for(let i = 0; i < N; i++){ const x = (i + .5) * dx; let v = 1; for(const c of at) v = Math.min(v, 1 - SOFT * Math.exp(-(((x - c) / sg) ** 2))); road2.push(road2[i] + dx / v); } TS = road2[N]; };
+  // On a phone the ride eases back to thumb speed as each stop fills the screen, so there is time to read it. It never halts.
+  const SOFT = .25; let road2 = null, TS = 1; const N = 240;
+  const lay = () => { road2 = null; TS = T; if(!SOFT || !small()) return; const at = stops.map((s, i) => where(i)), sg = W * .17, dx = T / N; road2 = [0]; for(let i = 0; i < N; i++){ const x = (i + .5) * dx; let v = 1.25; for(const c of at) v = Math.min(v, 1.25 - SOFT * Math.exp(-(((x - c) / sg) ** 2))); road2.push(road2[i] + dx / v); } TS = road2[N]; };
   const toX = s => { if(!road2) return clamp(s, 0, T); if(s <= 0) return 0; if(s >= TS) return T; let a = 0, b = N; while(b - a > 1){ const m = (a + b) >> 1; if(road2[m] <= s) a = m; else b = m; } return (a + (s - road2[a]) / (road2[b] - road2[a])) * T / N; };
   const toS = x => { if(!road2 || x <= 0) return x; if(x >= T) return TS + x - T; const k = x / T * N, a = Math.floor(k); return road2[a] + (road2[Math.min(N, a + 1)] - road2[a]) * (k - a); };
   let cur = null, goal = 0, raf = 0, last = 0, fly = 0, chat = null, hid = false;
