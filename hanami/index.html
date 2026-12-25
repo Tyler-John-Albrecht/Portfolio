@@ -98,14 +98,9 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 .leaf{position:absolute;top:0;height:100%;overflow:hidden;will-change:transform;backface-visibility:visible}.leaf>.scene{top:0;bottom:0;right:auto}
 .leaf>i{position:absolute;inset:0;z-index:5;opacity:0;will-change:opacity;background:#4A1C22}.leaf::after{content:'';position:absolute;inset:0;z-index:6;box-shadow:inset 0 0 0 1px #241A1C2E}
 
-/* ── Before and after ── */
+/* ── The finish ── */
 .diff{padding:120px 0 0}
-.ba{position:relative;margin:0 var(--gut);aspect-ratio:1480/925;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;--x:50%}.ba:active{cursor:grabbing}
-.ba img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
-.old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.edge{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#FBF7F0}.edge i{position:absolute;left:50%;top:76%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#FBF7F0;transition:transform .2s var(--out)}
-.ba.hold .edge i{transform:scale(1.12)}.edge i::before,.edge i::after{content:'';position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;border:solid #BE1E2D;border-width:2.5px 2.5px 0 0}.edge i::before{left:15px;transform:rotate(-135deg)}.edge i::after{right:15px;transform:rotate(45deg)}
-.tag{position:absolute;top:18px;padding:6px 14px;background:#FBF7F0;font-weight:700;font-size:16px;border-radius:3px}.tag.l{left:18px}.tag.r{right:18px}
+.shot{margin:0 var(--gut);aspect-ratio:1480/925;overflow:hidden}.shot img{width:100%;height:100%;object-fit:cover}
 
 /* ── Services: hanging scrolls ── */
 .services{padding:130px 0 120px}.scrolls{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:0 var(--gut)}
@@ -142,7 +137,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
   .scene.two>img,.scene.three>img{position:absolute;left:0;top:auto;bottom:0;width:100%;height:56%;object-position:50% 74%}.scene.three>img{object-position:50% 66%}
   .kanji,.scene.two .kanji,.scene.three .kanji{left:auto;right:var(--gut);transform:none;background:none;padding:0;font-size:clamp(60px,18vw,104px)}.one .kanji{top:24px}.scene.two .kanji,.scene.three .kanji{writing-mode:horizontal-tb;top:auto;bottom:calc(56% + 12px);font-size:clamp(50px,14vw,84px)}
   .fx .film{height:calc(var(--vh)*3.7)}
-  .diff{padding-top:76px}.ba{margin:0;aspect-ratio:1/1}.ba img{object-position:47% 50%}.tag{top:14px;font-size:15px}
+  .diff{padding-top:76px}.shot{margin:0;aspect-ratio:1/1}.shot img{object-position:47% 50%}
   .services{padding:84px 0}.scrolls{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:30px;overscroll-behavior-x:contain}.scrolls::-webkit-scrollbar{display:none}.kake{flex:0 0 78%;max-width:380px;scroll-snap-align:center}.ph{aspect-ratio:1/1}
   .dots{display:flex;justify-content:center;gap:9px}.dots i{width:8px;height:8px;border-radius:50%;background:#241A1C38;transition:transform .3s,background-color .3s}.dots i.on{background:#BE1E2D;transform:scale(1.35)}
   .packs{padding:84px 0}.tiers{display:grid;grid-template-columns:1fr;gap:14px}.tier,.tier.best{padding:32px 24px 26px}.tier.best{order:-1}.price{font-size:60px}
@@ -154,7 +149,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
   #bk{align-items:flex-end;padding:0}#bk-card{max-width:none;max-height:94%;border-radius:10px 10px 0 0;padding:44px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%)}#bk-card.pull{transition:none!important}#bk h2{font-size:30px}
   .grab{display:block;position:absolute;left:0;right:0;top:0;height:40px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:44px;height:4px;margin-left:-22px;border-radius:9px;background:#241A1C40}
 }
-@media (min-width:600px) and (max-width:899px){.kake{flex-basis:46%}.ba{aspect-ratio:1480/925}}
+@media (min-width:600px) and (max-width:899px){.kake{flex-basis:46%}.shot{aspect-ratio:1480/925}}
 @media (max-width:360px){.form .two{grid-template-columns:1fr;gap:0}.brand{font-size:17px}}
 @media (max-height:520px) and (min-width:640px){:root{--nav:56px}.scene,.scene.two,.scene.three{min-height:300px}.scene .say{width:52%;padding-top:16px!important}.scene h1{font-size:36px}.scene h2{font-size:30px}.scene p{font-size:15.5px;margin-top:8px}.ctas{margin-top:12px}.scene>img,.scene.two>img,.scene.three>img{left:auto;right:0;top:0;bottom:auto;width:46%;height:100%}.one>img{object-position:44% 62%}.kanji,.one .kanji,.scene.two .kanji,.scene.three .kanji{display:none}.crest{font-size:20vw;padding:3vw}}
 @media (max-width:599px) and (max-height:640px){.scene,.scene.two,.scene.three{min-height:500px}.scene h1{font-size:37px}.scene h2{font-size:30px}.scene .say{padding-top:16px!important}.scene p{font-size:15.5px;line-height:1.42;margin-top:9px}.ctas{margin-top:13px;gap:8px}.scene .btn{min-height:46px;padding:0 14px;font-size:15.5px}.scene.two .kanji,.scene.three .kanji{display:none}.one .kanji{top:18px;font-size:52px}}
@@ -168,7 +163,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
   <nav class="bar" data-label="Navigation">
     <a href="#film" class="brand"><i class="seal" aria-hidden="true">花</i>Hanami Detail House</a>
     <div class="links">
-      <a href="#difference">Before and after</a>
+      <a href="#finish">The finish</a>
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
       <a href="#contact">Contact</a>
@@ -180,7 +175,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 </header>
 <div id="menu">
   <div class="sheet"></div>
-  <a href="#difference">Before and after</a>
+  <a href="#finish">The finish</a>
   <a href="#services">Services</a>
   <a href="#packages">Packages</a>
   <a href="#faq">Questions</a>
@@ -198,7 +193,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
       <div class="say">
         <h1>Make them stop and look.</h1>
         <p>In Japan, hanami means stopping to admire the cherry blossoms. We make people do that for your car.</p>
-        <div class="ctas"><button type="button" class="btn" data-book>Book a detail</button><a class="btn line" href="#difference">See the difference</a></div>
+        <div class="ctas"><button type="button" class="btn" data-book>Book a detail</button><a class="btn line" href="#finish">See the finish</a></div>
       </div>
       <b class="kanji" aria-hidden="true">花見</b>
     </div>
@@ -223,15 +218,10 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
   </div>
 </section>
 
-<!-- ═══ BEFORE AND AFTER ═══ -->
-<section id="difference" class="diff" data-label="Before and After">
-  <div class="wrap top"><h2>Same car. <span class="nb">One day apart.</span></h2><p>Drag the line. The left side is a year of road film and automatic car washes.</p></div>
-  <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-    <img src="photos/hana-after.webp" width="1480" height="925" loading="lazy" alt="The car after paint correction, deep glossy red">
-    <div class="old"><img src="photos/hana-before.webp" width="1480" height="925" loading="lazy" alt="The same car before, hazy and covered in road film"></div>
-    <span class="tag l">Before</span><span class="tag r">After</span>
-    <div class="edge"><i></i></div>
-  </div>
+<!-- ═══ THE FINISH ═══ -->
+<section id="finish" class="diff" data-label="The Finish">
+  <div class="wrap top"><h2>This is how it <span class="nb">goes home.</span></h2><p>Deep red, clear glass, and every branch overhead showing in the paint.</p></div>
+  <div class="shot"><img src="photos/hana-after.webp" width="1480" height="925" loading="lazy" alt="Freshly detailed red car, deep and glossy, under cherry blossoms"></div>
 </section>
 
 <!-- ═══ SERVICES ═══ -->
@@ -365,19 +355,6 @@ document.addEventListener('click', e => {
   port.scrollTo({top: to, behavior: calm || Math.abs(to - port.scrollTop) > innerHeight * 4 ? 'auto' : 'smooth'});
 });
 
-// Drag something sideways with a thumb. It never jumps to the finger, and up or down still scrolls the page.
-function dragX(el, box, get, set, tap, state){
-  let d = null, t = null;
-  const at = ev => { const b = box.getBoundingClientRect(); return (ev.clientX - b.left) / b.width; };
-  el.addEventListener('pointerdown', ev => { if(ev.button || !ev.isPrimary) return; d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false}; state(0); try{ el.setPointerCapture(ev.pointerId); }catch(e){} });
-  el.addEventListener('pointermove', ev => { if(!d) return;
-    if(!d.moved){ const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y); if(x < 3 || (ev.pointerType === 'touch' && y > x)) return; d.moved = true; d.off = at(ev) - get(); state(1); }
-    d.off *= .8; set(at(ev) - d.off); });          // eases under the thumb instead of snapping to it
-  const end = ev => { if(!d) return; const m = d; d = null; if(!m.moved && ev && ev.type === 'pointerup' && Math.hypot(ev.clientX - m.x, ev.clientY - m.y) < 8) tap(at(ev)); state(m.moved ? 2 : 3); };
-  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
-  el.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
-  el.addEventListener('touchmove', ev => { if(!t) return; if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; } if(t.side && ev.cancelable) ev.preventDefault(); }, {passive:false});
-}
 function glider(get, set){ let raf = 0; const stop = () => cancelAnimationFrame(raf); return {stop, to(v, ms, then){ stop(); if(calm || inStudio){ set(v); if(then) then(); return; } const from = get(), t0 = performance.now(), step = n => { const k = span(n, t0, t0 + ms); set(mix(from, v, 1 - Math.pow(1 - k, 3))); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); }; raf = requestAnimationFrame(step); }}; }
 
 
@@ -414,11 +391,6 @@ if(FX && film) (function(){
   if(port.scrollTop < 5){ intro = .62; const g = glider(() => .62, v => { intro = v < .002 ? 0 : v; draw(port.scrollTop); }); addEventListener('load', () => setTimeout(() => g.to(0, 1500), 120)); setTimeout(() => { if(intro === .62) g.to(0, 1500); }, 2500); }
 })();
 
-// ── Before and after: drag it with a thumb ──
-(function(){ const ba = $id('ba'); if(!ba) return; let x = .5, used = false; const set = v => { x = clamp(v, 0, 1); ba.style.setProperty('--x', (x * 100).toFixed(2) + '%'); ba.setAttribute('aria-valuenow', Math.round(x * 100)); }, g = glider(() => x, set);
-  dragX(ba, ba, () => x, set, v => g.to(v, 420), s => { used = true; if(s === 0) g.stop(); ba.classList.toggle('hold', s < 2); });
-  ba.addEventListener('keydown', e => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if(s){ e.preventDefault(); used = true; g.to(clamp(x + s * .06, 0, 1), 120); } });
-  if(FX){ set(.92); when(ba, () => { if(!used) g.to(.42, 1700); }, .5); } })();
 
 // ── Services: thumb swiped on a phone ──
 (function(){ const r = $id('scrolls'); if(!r || inStudio) return; const it = Array.from(r.children), dots = Array.from(r.parentNode.querySelectorAll('.dots i')); let q = 0;
