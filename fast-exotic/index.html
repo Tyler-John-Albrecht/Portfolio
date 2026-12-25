@@ -325,6 +325,34 @@ html.fx #start.go h2{color:#fff;-webkit-text-stroke:0;animation:launch .6s cubic
 @media (prefers-reduced-motion:reduce){#booking-card,#menu,#menu a,#menu .btn{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 <script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
+<style id="wide">
+/* Big screens: full width garage. Add-ons become four tall bays, steps get film sized photos. */
+@media (min-width:1100px){
+  .wrap{max-width:1560px;padding:0 clamp(40px,4vw,72px)}#nav .bar{max-width:1560px;padding-left:clamp(40px,4vw,72px);padding-right:clamp(40px,4vw,72px)}
+  .hero .words{left:max(clamp(40px,4vw,72px),calc((100% - 1416px)/2))}
+  h2{font-size:clamp(4.2rem,6.4vw,8rem)}.sub{font-size:19px}
+  .ba{max-width:min(1416px,calc(100% - 80px))}
+  #pillars{padding:60px 0 120px}.pillar{border-top:2px solid #FF7A1C;padding-top:24px}.pillar h3{font-size:clamp(2.4rem,2.7vw,3.3rem)}.pillar p{font-size:18.5px}
+  .strip{padding:26px 0}.stat b{font-size:46px}.stat span{font-size:18px}
+  .pkg .ph{height:clamp(240px,18vw,340px)}.pkg .in{padding:38px}.pkg h3{font-size:3.1rem}.pkg p{font-size:18px}.pkg ul{font-size:17.5px;gap:13px}
+  #addons{padding-bottom:0}#addons .wrap{max-width:none;padding:0}
+  #rail2{gap:3px}.add{height:clamp(520px,40vw,740px);justify-content:flex-end}
+  .add .ph{position:absolute;inset:0;height:auto}.add .ph img{filter:brightness(.72);transition:filter .5s,transform .9s var(--out)}
+  .add .in{position:relative;flex:none;padding:120px 36px 40px;background:linear-gradient(180deg,rgba(6,6,8,0),rgba(6,6,8,.86) 46%,#060608)}
+  .add h3{font-size:2.7rem}.add p{color:#DEDCD8;font-size:17.5px;min-height:5em}
+  .fly{max-width:none;padding:0;gap:3px}.fly .big{height:min(86svh,900px)}.fly figure{height:clamp(300px,24vw,460px)}.fly figure:nth-child(n+3):nth-child(-n+4){height:clamp(300px,24vw,460px)}
+  .step{min-height:clamp(440px,31vw,600px);grid-template-columns:1.35fr 1fr}.step h3{font-size:clamp(3.4rem,4vw,5rem)}.step p{font-size:20px}.step .in{padding:56px 64px}
+  .rev{flex-basis:430px;padding:36px}.rev p{font-size:18px}
+  #guarantee h2{font-size:clamp(3.6rem,5vw,6.4rem)}.pic .ph{height:clamp(500px,36vw,700px)}#guarantee p{font-size:18px}#guarantee p.big{font-size:21px}
+  #start .words{left:max(clamp(40px,4vw,72px),calc((100% - 1416px)/2))}
+}
+@media (min-width:1100px) and (hover:hover) and (pointer:fine){.add:hover .ph img{filter:brightness(1.05);transform:scale(1.05)}}
+/* Visitors who turn motion off get the whole strip laid out instead of a cut off ticker. */
+@media (min-width:900px) and (prefers-reduced-motion:reduce){
+  .run{width:auto;flex-wrap:wrap;justify-content:center;gap:12px clamp(18px,1.9vw,44px);padding:0 20px}.run .stat{padding:0;gap:9px}
+  .strip .stat b{font-size:clamp(18px,1.45vw,34px)}.strip .stat span{font-size:clamp(12.5px,.76vw,16px)}.run .stat:nth-child(n+6){display:none}
+}
+</style>
 </head>
 
 <body>

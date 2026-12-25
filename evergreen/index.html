@@ -760,6 +760,33 @@ html.fx .revtrack{animation:none}
 }
 </style>
 <script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
+<style id="wide">
+/* Big screens: wider page, tall service photos, the reasons in one row, questions beside their headline. */
+@media (min-width:1100px){
+  .wrap{width:min(1500px,calc(100% - clamp(80px,8vw,160px)))}
+  html.wash #beforeafter .pin>.wrap{width:min(1500px,calc(100% - clamp(80px,8vw,160px)))}
+  #hero .inner{max-width:960px;margin-left:max(clamp(40px,4vw,80px),calc((100% - 1500px)/2))}
+  #hero h1{font-size:clamp(50px,min(5.2vw,10.4svh),98px);line-height:1.02}#hero p.lead{font-size:18.5px;max-width:31em}
+  #services h2,#packages h2,#why h2,#process h2,#faq h2,#focus h2,#reviews h2,#beforeafter h2{font-size:clamp(42px,3.5vw,64px);line-height:1.08}
+  .scard{flex:0 0 calc((100% - 60px)/3.35);height:clamp(460px,33vw,620px)}
+  .scard .cap{left:30px;right:30px;bottom:26px}.scard .cap b{font-size:27px;line-height:1.2}.scard .cap span{font-size:16.5px}.scard .cap a{font-size:16px}
+  .ribbon{max-width:none!important}
+  #packages .head,#process .head,#reviews .head,#focus .head{max-width:1000px}
+  .tier{padding:48px 44px}.tier h3{font-size:30px}.tier .tsub{font-size:15px}.tier li{font-size:17px}.tier ul{gap:14px}
+  .focusgrid{max-width:none;grid-template-columns:1.35fr 1fr}.focusgrid .ph{margin-right:-110px}.focusgrid .ph img{height:clamp(480px,36vw,680px)}
+  .focuscard{padding:72px 64px 72px 170px}.focuscard h3{font-size:34px;line-height:1.15}.focuscard p{font-size:17.5px}
+  #why .head{max-width:none;text-align:left;margin-bottom:64px}#why .head h2{max-width:15em}
+  .whygrid{max-width:none;grid-template-columns:repeat(4,1fr);gap:0}
+  .why{align-items:flex-start;text-align:left;padding:6px 40px 10px;border-left:1px solid #DDE4DD}.why:first-child{padding-left:0;border:0}.why:last-child{padding-right:0}
+  .why h3{font-size:23px;letter-spacing:.02em}.why p{font-size:17px}
+  .pstep{padding:84px 40px 76px}.pstep h3{font-size:27px}.pstep p{font-size:17px}.pstep .ghost{font-size:190px}.pstep .pcta{left:40px}
+  .gwrap p{font-size:17px!important;font-weight:400!important}
+  .revtrack .rev{width:410px;padding:36px 34px}.rev p{font-size:16.5px}.rev .who b{font-size:16px}
+  #faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(56px,7vw,130px);align-items:start}
+  #faq .head{text-align:left;margin:0;position:sticky;top:130px}.qa{max-width:none;margin:0;gap:14px}.qa summary{font-size:19px;padding:26px 30px}.qa .a{font-size:17px}
+  .visitgrid{min-height:640px}
+}
+</style>
 </head>
 <body>
 
