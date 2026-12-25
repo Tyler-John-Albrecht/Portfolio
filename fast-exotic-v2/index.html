@@ -739,8 +739,8 @@ if(FX){
     // camera: how wide the picture is (in screens), and which part of it sits where
     const CAM = { s: [[0,1.5,.515,.53,.5],[.15,1.85,.6,.5,.52],[.43,1.72,.5,.5,.5],[.7,1.62,.44,.5,.5],[1,1.72,.43,.5,.5]],
                   l: [[0,1.12,.52,.53,.7],[.15,1.16,.5,.5,.66],[.43,1.12,.46,.5,.645],[.7,1.1,.43,.5,.64],[1,1.12,.43,.49,.6]] };
-    let W = 0, H = 0, D = 1, L = 0, set = LAP.s, sheets = [], ready = [], wide = false, p = 0, want = 0, flash = 0, kick = 0, phase = 'wait', stars = [], drawn = '';
-    const size = () => { const w = stage.offsetWidth, h = innerHeight && stage.parentNode ? port.clientHeight : 0; wide = w >= 900; D = Math.min(wide ? 1.5 : 2, devicePixelRatio || 1); L = Math.round(h * (wide ? 3.3 : 3)); lead = next._lead = L; root.style.setProperty('--lap', L + 'px');
+    let W = 0, H = 0, D = 1, L = 0, set = LAP.s, sheets = [], ready = [], wide = false, p = 0, want = 0, flash = 0, kick = 0, phase = 'wait', stars = [], drawn = '', full = 1;
+    const size = () => { const w = stage.offsetWidth, h = innerHeight && stage.parentNode ? port.clientHeight : 0; wide = w >= 900; D = Math.min(wide ? 1.5 : 1.75, devicePixelRatio || 1); full = D; L = Math.round(h * (wide ? 3.3 : 3)); lead = next._lead = L; root.style.setProperty('--lap', L + 'px');
       if(w !== W || stage.offsetHeight !== H){ W = w; H = stage.offsetHeight; cv.width = W * D; cv.height = H * D; stars = Array.from({length: wide ? 130 : 80}, (_, i) => ({a: rnd(i) * 6.2832, r: rnd(i + 400), l: .25 + rnd(i + 900) * .6, c: i % 4 ? '#FFE9D6' : '#FF7A1C'})); drawn = ''; } paint(); };
     const pictureAt = t => { const want = Math.round(t * (set.n - 1)); if(!own) for(let d = 0; d < set.n; d++) for(const i of d ? [want - d, want + d] : [want]){ if(i < 0 || i >= set.n || !ready[Math.floor(i / 6)]) continue; if(d > 5 && t < .06) break; const c = i % 6; return [sheets[Math.floor(i / 6)], c % 3 * set.w, Math.floor(c / 3) * set.h, set.w, set.h]; }
       return pic.complete && pic.naturalWidth ? [pic, 0, 0, pic.naturalWidth, pic.naturalHeight] : null; };
@@ -748,10 +748,11 @@ if(FX){
     const blot = (x, y, r, color, a) => { const g = cx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color + ',' + a + ')'); g.addColorStop(.25, color + ',' + a * .4 + ')'); g.addColorStop(1, color + ',0)'); cx.fillStyle = g; cx.fillRect(x - r, y - r, r * 2, r * 2); };
     const paint = () => {
       if(!W || p >= 1) return; const t = straight(WALK, p), q = span(p, GO, 1), f = pictureAt(t); if(!f) return;
+      const need = q > .04 ? Math.min(full, wide ? .8 : 1) : full; if(need !== D){ D = need; cv.width = W * D; cv.height = H * D; }   // the launch is a blur, so it is drawn lighter and stays smooth
       const c = camera(t), go = span(q, .05, .52), z = 1 + go * go * go * 3.2, mx = wide ? W * .5 : W * .5, my = c.y + c.h * .5;
       cx.setTransform(D, 0, 0, D, 0, 0); cx.globalCompositeOperation = 'source-over'; cx.globalAlpha = 1; cx.fillStyle = '#060608'; cx.fillRect(0, 0, W, H);
       const put = (s, a) => { cx.globalAlpha = a; cx.drawImage(f[0], f[1], f[2], f[3], f[4], mx + (c.x - mx) * s, my + (c.y - my) * s, c.w * s, c.h * s); };
-      if(q < .56){ put(z, 1); if(go > .02) for(let i = 1; i < 5; i++) put(z * (1 + i * .035 * (1 + go * 3)), .3 * Math.min(1, go * 5)); }
+      if(q < .56){ put(z, 1); if(go > .02) for(let i = 1; i < 4; i++) put(z * (1 + i * .045 * (1 + go * 3)), .34 * Math.min(1, go * 5)); }
       cx.globalAlpha = 1;
       if(!wide){ const g = cx.createLinearGradient(0, c.y, 0, c.y + 60); g.addColorStop(0, '#060608'); g.addColorStop(1, 'rgba(6,6,8,0)'); cx.fillStyle = g; cx.fillRect(0, 0, W, c.y + 60); }
       else if(c.x > 0){ const g = cx.createLinearGradient(c.x, 0, c.x + W * .22, 0); g.addColorStop(0, '#060608'); g.addColorStop(1, 'rgba(6,6,8,0)'); cx.fillStyle = g; cx.fillRect(0, 0, c.x + W * .22, H); }
