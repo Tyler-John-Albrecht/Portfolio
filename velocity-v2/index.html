@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Velocity Wraps | Color Change Vinyl Wraps & PPF in River City</title>
+<meta name="description" content="Full color-change vinyl wraps, PPF and chrome delete for River City. Dream color without the respray — installed in 5 days, paint protected underneath.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velocity Wraps | Color Change Vinyl Wraps & PPF in River City">
+<meta property="og:description" content="Any color on earth, without the respray. Premium vinyl wraps, PPF and fleet branding — 5-day turnaround, 3-year install warranty.">
+<meta property="og:image" content="photos/velo-share.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230A0A0F'/%3E%3Cpath d='M24 30h18l8 26 8-26h18L58 74H42z' fill='%23FF2E9C'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutomotiveBusiness",
+  "name": "Velocity Wraps",
+  "description": "Color-change vinyl wraps, paint protection film, chrome delete, and commercial fleet branding.",
+  "telephone": "+15550194772",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2210 Industrial Loop, Bay 4",
+    "addressLocality": "River City",
+    "addressRegion": "FL",
+    "postalCode": "33500"
+  },
+  "openingHours": "Mo-Fr 08:00-18:00",
+  "priceRange": "$$$"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&family=Archivo+Black&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0A0A0F">
+<link rel="preload" as="image" href="photos/velo-blue.webp" fetchpriority="high">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   One car, wrapped while you watch. The window opens, the film goes on from nose to
+   tail, then the visitor picks the color. Everything under html.fx is motion, added by
+   script, never inside Studio and never for visitors who asked for less motion.
+   ═══════════════════════════════════════════════════════════════ */
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);--gut:max(40px,calc((100vw - 1240px)/2));--vh:100vh;--nav:74px}
+@supports (height:100svh){:root{--vh:100svh}}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0A0A0F}
+#scrollport{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#0A0A0F}
+body{font-family:'Archivo',sans-serif;font-size:18px;line-height:1.65;color:#F4F4F8;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}ul,ol{list-style:none}
+a,button,summary{touch-action:manipulation}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:#FF2E9C;color:#fff}:focus-visible{outline:3px solid #FF2E9C;outline-offset:3px}
+h1,h2,h3,.brand,.price{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,68px)}h3{font-size:24px}h4{font-size:16px;font-weight:700;margin-bottom:10px}
+.wrap{padding-left:var(--gut);padding-right:var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:10px;background:linear-gradient(92deg,#DB1478,#7B2EFF 60%,#7B2EFF) 0 0/160% 100%;color:#fff;font-weight:700;font-size:17px;white-space:nowrap;transition:transform .16s var(--out),background-position .3s,background-color .2s,color .2s}
+.btn.small{min-height:46px;padding:0 20px;font-size:16px}.btn.wide{width:100%}
+.btn.line{background:#0A0A0F66;color:#F4F4F8;box-shadow:inset 0 0 0 1.5px #F4F4F88C}.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background-position:100% 0}.btn.line:hover{background:#F4F4F8;color:#0A0A0F}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.top{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:end;margin-bottom:48px}
+
+#nav{position:fixed;left:0;right:0;top:0;z-index:60;padding-top:env(safe-area-inset-top)}
+#nav::before{content:'';position:absolute;inset:0;background:#0A0A0F}
+#nav .bar{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--nav);padding:0 var(--gut)}
+.brand{font-size:21px;display:flex;align-items:center;min-height:44px}
+.links{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:500}.links a{padding:10px 0}.links .tel{font-weight:700;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.links a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}}
+#burger{display:none;position:relative;width:48px;height:48px;margin-right:-10px}
+#burger i{position:absolute;left:11px;width:26px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s var(--out)}#burger i:nth-child(1){top:18px}#burger i:nth-child(2){top:27px}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(4.5px) rotate(45deg)}#burger[aria-expanded=true] i:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:96px 24px calc(28px + env(safe-area-inset-bottom));visibility:hidden;color:#fff;transition:visibility 0s .4s}
+#menu .sheet{position:absolute;inset:0;background:#15101F;transform:translateY(-101%);transition:transform .4s var(--inout)}
+#menu>a{position:relative;font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,9.4vw,42px);line-height:1.36;letter-spacing:-.025em;opacity:0;transform:translateY(-22px);transition:opacity .15s,transform .15s}
+#menu .go{position:relative;display:grid;gap:12px;margin-top:26px;opacity:0;transition:opacity .15s}
+#menu.open{visibility:visible;transition:none}#menu.open .sheet{transform:none;transition:transform .6s var(--drawer)}
+#menu.open>a{opacity:1;transform:none;transition:opacity .35s,transform .6s var(--out);transition-delay:.14s}#menu.open .go{opacity:1;transition:opacity .4s .3s}
+
+.qa details{border-bottom:1.5px solid #F4F4F82B}.qa details:first-child{border-top:1.5px solid #F4F4F82B}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:14px 0;font-weight:700;font-size:20px;line-height:1.35}.qa summary::-webkit-details-marker{display:none}
+.qa summary i{position:relative;flex:none;width:20px;height:20px;color:#FF2E9C;transition:transform .3s var(--out)}.qa summary i::before,.qa summary i::after{content:'';position:absolute;left:0;right:0;top:9px;height:2.5px;border-radius:2px;background:currentColor}.qa summary i::after{transform:rotate(90deg)}.qa details[open] summary i{transform:rotate(45deg)}
+.qa p{padding:0 40px 26px 0}
+.form label{display:block;font-weight:700;font-size:16px;margin:16px 0 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form :is(input,select,textarea){width:100%;background:#12121A;border:1.5px solid #4A4A5E;border-radius:9px;color:#F4F4F8;font:400 17px 'Archivo',sans-serif;padding:13px 14px;outline:0;transition:border-color .2s}.form :is(input,select,textarea):focus{border-color:#FF2E9C}.form ::placeholder{color:#9A9AAE}
+.form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23F4F4F8' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px;background-position:right 14px center}
+.form .btn{margin-top:22px}#form-status:not(:empty),#sub-status:not(:empty){margin-top:14px;font-weight:700}
+#bk{position:fixed;inset:0;z-index:9000;background:#050509D9;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .4s;overscroll-behavior:contain}
+#bk.open{opacity:1;visibility:visible;transition:opacity .22s}
+#bk-card{position:relative;width:100%;max-width:580px;max-height:100%;overflow-y:auto;background:#0A0A0F;border-radius:18px;padding:42px 38px 34px;transform:translateY(40px);transition:transform .4s var(--drawer);overscroll-behavior:contain}#bk.open #bk-card{transform:none}
+#bk h2{font-size:34px;padding-right:40px}#bk p{margin-top:10px}#gcal-frame{width:100%;height:560px;border:0;margin-top:16px}#gcal-frame[hidden]{display:none}
+#bk .x{position:absolute;right:12px;top:14px;width:48px;height:48px;display:grid;place-items:center;z-index:2}#bk-done{display:none;padding:14px 0}#bk-done .btn{margin-top:26px}.grab{display:none}
+
+
+.grad{background:linear-gradient(92deg,#FF2E9C 8%,#A24BFF 52%,#21D4FD 94%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.nb{white-space:nowrap}
+
+/* ── Hero. Plain layout first: the car, the words, the picker. ── */
+.film{padding-top:calc(var(--nav) + env(safe-area-inset-top))}
+.stage{position:relative;background:#0A0A0F}
+.frame{position:relative;aspect-ratio:16/8;max-height:calc(var(--vh) - var(--nav));width:100%;overflow:hidden}
+.pan{position:absolute;inset:0;--e:46%}
+.pan img,.pan video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 58%}
+.pan video{opacity:0;transition:opacity .5s}.pan video.on{opacity:1}
+#over{clip-path:polygon(calc(var(--e) + 6%) 0,101% 0,101% 100%,calc(var(--e) - 6%) 100%)}
+.edge{position:absolute;inset:0;transform:translate3d(var(--e),0,0) skewX(-12.04deg);pointer-events:none}
+.edge::before{content:'';position:absolute;left:0;top:0;bottom:0;width:min(22%,240px);background:linear-gradient(90deg,#FFFFFF66,#FFFFFF1F 34%,#FFFFFF00)}
+.edge::after{content:'';position:absolute;left:-2px;top:0;bottom:0;width:3px;background:#fff}
+.words{padding:34px var(--gut) 0;font-size:clamp(46px,8.2vw,132px);line-height:.95;letter-spacing:-.035em}
+.intro{padding:22px var(--gut) 0}.intro p{max-width:32em;font-size:19px}
+.booth{padding:46px var(--gut) 20px;display:flex;align-items:flex-end;gap:44px}
+.now{flex:1;min-width:0;display:grid;gap:4px}.now span,.now i{font-style:normal;font-size:16px;color:#D5D5E2}.now b{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:-.025em;line-height:1;font-size:clamp(34px,4.3vw,62px);white-space:nowrap}
+.sws{display:flex;gap:10px}.sw{position:relative;width:58px;height:84px;border-radius:9px;box-shadow:inset 0 0 0 1px #FFFFFF40;transition:transform .3s var(--out)}
+.sw::after{content:'';position:absolute;inset:-5px;border-radius:13px;border:2.5px solid #fff;opacity:0;transition:opacity .2s}.sw[aria-pressed=true]{transform:translateY(-12px)}.sw[aria-pressed=true]::after{opacity:1}.sw:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.sw:hover:not([aria-pressed=true]){transform:translateY(-6px)}}
+.sw.blue{background:linear-gradient(160deg,#4F86F0,#1B45B4 55%,#0D2368)}.sw.flip{background:linear-gradient(200deg,#21D4FD,#5A4BFF 48%,#D322D8 80%,#FF2E9C)}.sw.pink{background:linear-gradient(160deg,#FF7DBE,#E01A84 50%,#7D0A48)}.sw.orange{background:linear-gradient(160deg,#FFA24A,#EE5E0C 50%,#8E2F04)}.sw.green{background:linear-gradient(160deg,#C2F55A,#6CC414 50%,#2D6508)}.sw.grey{background:linear-gradient(160deg,#F2F4F8,#B4B8C2 50%,#71757F)}.sw.black{background:linear-gradient(160deg,#6A6E7A,#22242A 50%,#08080B)}
+
+/* With motion on: the stage sticks while the window opens and the film goes on */
+.fx .film{height:calc(var(--vh)*4.3)}
+.fx .stage{position:sticky;top:calc(var(--nav) + env(safe-area-inset-top));height:calc(var(--vh) - var(--nav) - env(safe-area-inset-top));overflow:hidden}
+.fx .stage::before{content:'';position:absolute;inset:0;opacity:calc(1 - var(--o,0));background:radial-gradient(60% 80% at 12% 10%,#3B167A 0,#3B167A00 70%),radial-gradient(60% 80% at 92% 96%,#7A1250 0,#7A125000 70%)}
+.fx .frame{position:absolute;inset:0;aspect-ratio:auto;max-height:none;height:100%;will-change:clip-path}
+.fx .frame::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(#0A0A0F00,#0A0A0FE0 74%);opacity:var(--dim,0)}
+.fx .pan{inset:auto;left:0;top:0;--e:112%;will-change:transform}.fx .pan :is(img,video){object-position:50% 50%}
+.fx .words{position:absolute;left:0;right:0;top:50%;z-index:3;padding:0;display:flex;justify-content:center;gap:.24em;white-space:nowrap;font-size:min(7.9vw,17vh);line-height:1.1;margin-top:-.62em;text-shadow:0 4px 50px #0A0A0F99}.fx .words .grad{text-shadow:none}
+.fx .words span{will-change:transform;padding:0 .04em}
+.fx .intro{position:absolute;left:0;right:0;bottom:4.6vh;z-index:3;padding:0 var(--gut);display:flex;align-items:center;justify-content:space-between;gap:40px}.fx .intro .ctas{margin:0;flex-wrap:nowrap}.fx .intro p{font-size:18px;max-width:27em}
+.fx .booth{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:0 var(--gut) 34px;opacity:0;visibility:hidden;transform:translateY(40px);transition:opacity .3s,transform .6s var(--out),visibility 0s .3s}.fx .booth.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .6s var(--out)}
+
+/* ── Why ── */
+.why{padding-top:130px;padding-bottom:110px;display:grid;grid-template-columns:7fr 6fr;gap:70px;align-items:start}.why h2{font-size:clamp(40px,5.4vw,82px)}
+.big{font-size:clamp(20px,1.7vw,24px);line-height:1.5}.nums{display:flex;gap:44px;margin-top:40px}.nums dt{font-family:'Archivo Black',sans-serif;font-size:clamp(28px,2.7vw,40px);line-height:1.1;letter-spacing:-.02em;white-space:nowrap}.nums dd{color:#B9B9CB;font-size:16px}
+
+/* ── Film brands ── */
+.films{overflow:hidden;padding:26px 0;background:linear-gradient(92deg,#DB1478,#7B2EFF 52%,#0E8FC4)}.marq{display:flex;width:max-content;will-change:transform}.set{display:flex;align-items:center}.set b{font-family:'Archivo Black',sans-serif;font-weight:400;font-size:24px;line-height:1.2;text-transform:uppercase;white-space:nowrap;padding:0 34px;color:#fff}.set i{width:9px;height:26px;background:#fff;transform:skewX(-14deg)}
+
+/* ── Before and after ── */
+.diff{padding:130px 0 0}
+.ba{position:relative;margin:0 var(--gut);aspect-ratio:16/9;overflow:hidden;border-radius:18px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;--x:50%}.ba:active{cursor:grabbing}
+.ba img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 78%;pointer-events:none;-webkit-user-drag:none}
+.old{position:absolute;inset:0;clip-path:polygon(0 0,calc(var(--x) + 5%) 0,calc(var(--x) - 5%) 100%,0 100%)}
+.ba .bar{position:absolute;inset:0;transform:translate3d(var(--x),0,0);pointer-events:none}.ba .bar::before{content:'';position:absolute;left:-1.5px;top:0;bottom:0;width:3px;background:#fff;transform:skewX(-10.1deg)}
+/* the grip is an installer's squeegee: a flat blade that rides the edge of the film */
+.ba .bar i{position:absolute;left:0;top:50%;width:46px;height:132px;margin:-66px 0 0 -23px;border-radius:9px;background:linear-gradient(90deg,#FF2E9C,#7B2EFF);transform:skewX(-10.1deg);transition:transform .2s var(--out);box-shadow:0 10px 30px #0A0A0F80}
+.ba.hold .bar i{transform:skewX(-10.1deg) scale(1.08)}.ba .bar i::before,.ba .bar i::after{content:'';position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border:solid #fff;border-width:2.5px 2.5px 0 0}.ba .bar i::before{left:11px;transform:rotate(-135deg)}.ba .bar i::after{right:11px;transform:rotate(45deg)}
+.tag{position:absolute;top:18px;padding:7px 14px;background:#0A0A0FD9;font-weight:700;font-size:16px;line-height:1.4;border-radius:8px}.tag.l{left:18px}.tag.r{right:18px}
+
+/* ── Services: slanted lanes ── */
+.services{padding:140px 0 0}.lanes{display:grid;grid-template-columns:repeat(4,1fr);gap:0;height:min(700px,86vh);min-height:560px;--k:52px}
+.lane{position:relative;overflow:hidden;margin:0 calc(var(--k)/-2 + 5px);clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}.lane:first-child{margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}.lane:last-child{margin-right:0;clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%)}
+.lane img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s var(--out)}.lane:nth-child(1) img{object-position:62% 50%}.lane:nth-child(2) img{object-position:52% 50%}.lane:nth-child(3) img{object-position:52% 50%}.lane:nth-child(4) img{object-position:36% 50%}
+.lane::after{content:'';position:absolute;inset:30% 0 0;background:linear-gradient(#0A0A0F00,#0A0A0FF2 62%)}
+.lane div{position:absolute;z-index:1;left:0;right:0;bottom:0;padding:0 64px 30px 40px}.lane:first-child div{padding-left:36px}.lane h3{font-size:clamp(22px,1.9vw,30px)}.lane p{margin:12px 0 6px;font-size:17px;line-height:1.5}
+.more{display:inline-flex;align-items:center;min-height:46px;font-weight:700;color:#fff;text-decoration:underline;text-decoration-color:#FF2E9C;text-underline-offset:7px;text-decoration-thickness:2.5px;text-align:left}
+@media (hover:hover) and (pointer:fine){.lane:hover img{transform:scale(1.06)}}
+.dots{display:none}
+
+/* ── Process ── */
+.process{padding:140px 0}.process .grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}.bay{border-radius:18px;overflow:hidden;aspect-ratio:4/5}.bay img{width:100%;height:100%;object-fit:cover;object-position:46% 50%}
+.days{position:relative;margin-top:44px;padding-left:38px}.days::before,.days .fill{content:'';position:absolute;left:0;top:6px;bottom:6px;width:7px;border-radius:9px;background:#2A2A3A}.days .fill{background:linear-gradient(#FF2E9C,#7B2EFF 55%,#21D4FD);transform-origin:50% 0}
+.day+.day{margin-top:36px}.day b{color:#B9B9CB;font-weight:500;font-size:17px}.day h3{font-size:34px;margin:2px 0 8px}.day p{max-width:30em}
+
+/* ── Packages ── */
+.packs{background:#12121A;padding:130px 0}.tiers{display:grid;grid-template-columns:1fr 1.16fr 1fr;gap:18px;align-items:center}
+.tier{border-radius:18px;background:#1B1B27;padding:38px 32px 32px;display:flex;flex-direction:column}.tier.best{position:relative;padding:56px 38px 44px;background:linear-gradient(150deg,#C2126C,#6A25E0 58%,#1479B8)}
+.pop{position:absolute;right:20px;top:20px;padding:5px 13px;border-radius:7px;background:#fff;color:#0A0A0F;font-weight:700;font-size:15px}
+.tier h3{font-size:27px}.best h3{font-size:clamp(32px,3vw,44px)}.tier p{margin-top:8px;color:#D5D5E2}.best p{color:#fff}.tier ul{margin:22px 0 28px}.tier li{padding:11px 0;border-top:1px solid #F4F4F82B;line-height:1.45}.best li{border-color:#FFFFFF4D}.tier .btn{margin-top:auto;white-space:normal;text-align:center}.best .btn{background:#fff;color:#0A0A0F}
+.vow{margin-top:52px;font-weight:700;font-size:clamp(20px,1.9vw,26px);line-height:1.4;text-align:center;text-wrap:balance}
+
+/* ── Recent wraps: a swatch book ── */
+.recent{padding:130px 0 40px;overflow:hidden}.fan{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 var(--gut) 20px;scrollbar-width:none}.fan::-webkit-scrollbar{display:none}
+.chip{flex:0 0 min(80vw,560px);scroll-snap-align:center;background:#F4F4F8;color:#0A0A0F;border-radius:14px;overflow:hidden}.chip img{width:100%;aspect-ratio:4/3;object-fit:cover;-webkit-user-drag:none}
+.chip figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;padding:16px 20px 18px}.chip figcaption i{grid-row:1/3;width:50px;height:50px;border-radius:8px}.chip b{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:21px;line-height:1.15;letter-spacing:-.01em}.chip span{font-size:16px;color:#4A4A5E;line-height:1.35}
+.turn{display:none}
+.fx .fan{display:block;position:relative;overflow:visible;height:calc(var(--cw)*.75 + 170px);padding:0;--cw:min(560px,42vw);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.fx .fan:active{cursor:grabbing}
+.fx .chip{position:absolute;left:50%;top:30px;width:var(--cw);margin-left:calc(var(--cw)/-2);transform-origin:50% 230%;will-change:transform;box-shadow:0 16px 50px #0A0A0F99}.fx .chip img{pointer-events:none}
+.fx .turn{display:flex;justify-content:center;gap:12px;margin-top:18px;position:relative;z-index:9}.turn button{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#0A0A0F;box-shadow:inset 0 0 0 1.5px #F4F4F88C;transition:transform .16s var(--out),background-color .2s,color .2s}.turn button:active{transform:scale(.94)}
+@media (hover:hover) and (pointer:fine){.turn button:hover{background:#F4F4F8;color:#0A0A0F}}
+
+/* ── Fit, questions, contact ── */
+.fit{padding-top:120px}.fits{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:48px}.fits h3{padding-bottom:18px;border-bottom:4px solid #21D4FD}.no h3{border-color:#FF2E9C}.fits li{padding:17px 0;border-bottom:1px solid #F4F4F82B;line-height:1.5}
+.faq{padding-top:130px;padding-bottom:140px;display:grid;grid-template-columns:5fr 7fr;gap:70px}
+.contact{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:800px;background:#12121A}.deck{position:absolute;left:0;top:0;width:50%;height:100%;object-fit:cover;object-position:62% 50%}
+.box{grid-column:2;align-self:center;padding:90px var(--gut) 90px 72px}.box h2{font-size:clamp(34px,3.7vw,56px)}.box>p{margin:18px 0 14px}.form .two>div{min-width:0;align-self:end}
+.foot{padding:76px 0 40px;font-size:17px}.cols{display:grid;grid-template-columns:1.5fr 1.2fr 1fr;gap:48px}.cols a{display:flex;align-items:center;min-height:36px;overflow-wrap:anywhere}.fname{font-size:28px;margin-bottom:12px}
+.legal{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:56px;font-size:15px;color:#B9B9CB}.legal>*{min-height:36px;display:inline-flex;align-items:center}
+#stickyBar{display:none}
+.fx .rise{opacity:0;transform:translateY(34px)}.fx .rise.seen{opacity:1;transform:none;transition:opacity .6s,transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
+/* headings and photos get wrapped in from the right, the way the film goes on */
+.fx .lay{clip-path:polygon(120% 0,120% 0,108% 100%,108% 100%)}.fx .lay.seen{clip-path:polygon(-14% 0,120% 0,108% 100%,-26% 100%);transition:clip-path 1.1s var(--inout)}
+.fx .drop{opacity:0;transform:translateX(120px)}.fx .drop.seen{opacity:1;transform:none;transition:opacity .4s,transform .9s var(--out);transition-delay:calc(var(--i,0)*90ms)}
+@media (prefers-reduced-motion:reduce){#bk-card,#menu .sheet,#menu>a,#menu .go,.btn,.lane img,.sw{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (min-width:1700px){:root{--gut:calc((100vw - 1560px)/2)}}
+@media (max-width:1180px){.links a:not(.tel){display:none}}
+@media (min-width:900px) and (max-width:1180px){.lanes{grid-template-columns:1fr 1fr;grid-auto-rows:480px;height:auto;gap:10px 0}.lane:nth-child(2){margin-right:0;clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%)}.lane:nth-child(3){margin-left:0;clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}.lane:nth-child(3) div{padding-left:36px}.now b{font-size:34px}.sw{width:46px;height:70px}.booth{gap:26px}.why{gap:44px}.nums{gap:26px}.tier{padding-left:24px;padding-right:24px}.process .grid{gap:48px}}
+@media (max-width:899px){
+  :root{--gut:20px;--nav:62px}body{font-size:17px}h2{font-size:clamp(33px,9.4vw,54px)}.links{display:none}#burger{display:block}.brand{font-size:19px}
+  .top{display:block;margin-bottom:28px}.top p{margin-top:14px}
+  .frame{aspect-ratio:1/1}.pan img{object-position:34% 50%}
+  .booth{display:grid;gap:18px;padding-top:30px}.sws{display:grid;grid-template-columns:repeat(7,1fr);gap:9px}.sw{width:auto;height:60px}.sw[aria-pressed=true]{transform:translateY(-6px)}.booth .btn{width:100%}
+  .words{font-size:15vw}
+  .fx .film{height:calc(var(--vh)*4)}
+  .fx .words{flex-direction:column;align-items:center;gap:0;font-size:min(12.9vw,13vh);line-height:1;top:var(--mid,42%);margin-top:-1em}
+  .fx .intro{display:block;bottom:22px;text-align:left}.fx .intro p{font-size:17px;line-height:1.5}.fx .intro .ctas{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.fx .intro .btn{padding:0 8px;font-size:16.5px}
+  .fx .booth{padding:0 var(--gut) 20px}.now{grid-template-columns:1fr auto;align-items:end;gap:2px 12px}.now span{grid-column:1/3}.now b{font-size:clamp(24px,7.9vw,46px)}.form select{padding-left:12px;padding-right:28px;background-position:right 11px center;text-overflow:ellipsis}
+  .fx .frame::after{height:22%;background:linear-gradient(#0A0A0F00,#0A0A0F)}
+  .why{display:block;padding-top:84px;padding-bottom:70px}.why h2{font-size:clamp(38px,11vw,64px);margin-bottom:22px}.nums{gap:12px;justify-content:space-between;margin-top:30px}.nums dt{font-size:clamp(23px,6.8vw,34px)}.nums dd{font-size:15px;line-height:1.3}
+  .films{padding:18px 0}.set b{font-size:20px;padding:0 24px}
+  .diff{padding-top:80px}.ba{margin:0;border-radius:0;aspect-ratio:1/1}.ba img{object-position:52% 60%}.tag{top:14px;font-size:15px}.ba .bar::before,.ba .bar i{transform:skewX(-5.7deg)}.ba.hold .bar i{transform:skewX(-5.7deg) scale(1.08)}.ba .bar i{height:112px;margin-top:-56px;top:62%}
+  .services{padding-top:86px}.lanes{display:flex;height:auto;min-height:0;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut) 24px;overscroll-behavior-x:contain;--k:26px}.lanes::-webkit-scrollbar{display:none}
+  .lanes .lane,.lanes .lane:first-child,.lanes .lane:last-child{flex:0 0 84%;max-width:400px;height:500px;margin:0 -7px 0 0;scroll-snap-align:center;clip-path:polygon(var(--k) 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}.lanes .lane:first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--k)) 100%,0 100%)}.lanes .lane:last-child{clip-path:polygon(var(--k) 0,100% 0,100% 100%,0 100%)}
+  .lanes .lane div{padding:0 38px 20px 24px}.lane h3{font-size:25px}
+  .dots{display:flex;justify-content:center;gap:8px}.dots i{width:18px;height:6px;transform:skewX(-14deg);background:#F4F4F842;transition:background-color .3s}.dots i.on{background:#FF2E9C}
+  .process{padding:86px 0}.process .grid{display:block}.bay{aspect-ratio:4/3;border-radius:14px;margin-bottom:36px}.days{margin-top:30px;padding-left:28px}.day h3{font-size:29px}.day+.day{margin-top:28px}
+  .packs{padding:84px 0}.tiers{grid-template-columns:1fr;gap:14px}.tier,.tier.best{padding:32px 24px 24px}.tier.best{order:-1;padding-top:74px}.pop{left:24px;right:auto}
+  .recent{padding:84px 0 20px}.fx .fan{--cw:78vw;height:calc(var(--cw)*.75 + 150px)}.fx .chip{top:16px;transform-origin:50% 260%}.chip figcaption{padding:13px 16px 15px;column-gap:13px}.chip b{font-size:19px}.chip figcaption i{width:44px;height:44px}
+  .fit{padding-top:80px}.fits{grid-template-columns:1fr;gap:44px;margin-top:32px}
+  .faq{display:block;padding-top:84px;padding-bottom:84px}.faq h2{margin-bottom:28px}.qa summary{font-size:18px;min-height:68px}.qa p{padding-right:16px}
+  .contact{display:block;min-height:0}.deck{position:static;width:100%;height:56vw}.box{padding:44px var(--gut) 64px}
+  .foot{padding:60px 0 calc(92px + env(safe-area-inset-bottom))}.cols{grid-template-columns:minmax(0,1fr);gap:30px}.cols a{min-height:44px}.legal{margin-top:36px}.legal>*{min-height:44px}
+  #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#1B1B27;color:#fff;padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .38s var(--drawer);font-weight:700;font-size:17px}#stickyBar.show{transform:none}
+  #stickyBar>*{flex:1;height:62px;display:flex;align-items:center;justify-content:center}#stickyBar .book{flex:2;background:linear-gradient(92deg,#DB1478,#7B2EFF)}
+  #bk{align-items:flex-end;padding:0}#bk-card{max-width:none;max-height:94%;border-radius:20px 20px 0 0;padding:44px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%)}#bk-card.pull{transition:none!important}#bk h2{font-size:29px}
+  .grab{display:block;position:absolute;left:0;right:0;top:0;height:40px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:44px;height:4px;margin-left:-22px;border-radius:9px;background:#F4F4F85C}
+}
+@media (min-width:600px) and (max-width:899px){.lanes .lane,.lanes .lane:first-child,.lanes .lane:last-child{flex-basis:46%}.ba{aspect-ratio:16/10}.fx .fan{--cw:60vw}}
+@media (max-width:374px){.form .two{grid-template-columns:1fr;gap:0}.brand{font-size:17px}.fx .intro .ctas{grid-template-columns:1fr}.fx .intro .ctas .line{display:none}}
+@media (max-height:640px) and (max-width:599px){.fx .intro p{font-size:16px}.fx .booth{padding-bottom:12px;gap:12px}.booth .sw{height:48px}.now span{display:none}}
+@media (max-height:520px) and (min-width:640px){:root{--nav:54px}.fx .intro{bottom:12px;display:flex}.fx .intro p{font-size:15px;line-height:1.35}.fx .intro .ctas{margin:0;display:flex}.fx .intro .btn{min-height:46px;padding:0 16px}.fx .words{flex-direction:row;gap:.24em;font-size:7.9vw;top:42%;margin-top:-.5em}.fx .booth{display:flex;align-items:center;padding-bottom:10px;gap:18px}.booth .btn{width:auto;min-height:46px;padding:0 16px}.sws{display:flex}.sw{width:40px;height:44px}.now span,.now i{display:none}.now b{font-size:22px}.fx .frame::after{height:46%;background:linear-gradient(#0A0A0F00,#0A0A0FE0 74%)}.ba{aspect-ratio:2/1}}
+.fx .now b,.fx .now i{will-change:transform,opacity}
+.services{overflow:hidden}
+.brand{text-transform:uppercase;gap:11px}.brand::before{content:'';width:9px;height:22px;border-radius:2px;background:linear-gradient(#FF2E9C,#7B2EFF);transform:skewX(-14deg)}
+</style>
+<script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
+</head>
+
+<body>
+<header id="nav">
+  <nav class="bar" data-label="Navigation">
+    <a href="#film" class="brand">Velocity Wraps</a>
+    <div class="links">
+      <a href="#services">Services</a>
+      <a href="#process">How it works</a>
+      <a href="#packages">Packages</a>
+      <a href="#showcase">Recent wraps</a>
+      <a href="tel:5550194772" class="tel">(555) 019-4772</a>
+      <button type="button" class="btn small" data-book>Book your wrap</button>
+    </div>
+    <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+  </nav>
+</header>
+<div id="menu">
+  <div class="sheet"></div>
+  <a href="#services">Services</a>
+  <a href="#process">How it works</a>
+  <a href="#packages">Packages</a>
+  <a href="#showcase">Recent wraps</a>
+  <a href="#faq">Questions</a>
+  <a href="#contact">Get a quote</a>
+  <div class="go"><button type="button" class="btn" data-book>Book your wrap</button><a class="btn line" href="tel:5550194772">Call (555) 019-4772</a></div>
+</div>
+
+<div id="scrollport">
+
+<!-- ═══ HERO: the window opens, then the car gets wrapped ═══ -->
+<section id="film" class="film" data-label="Hero">
+  <div class="stage" id="stage">
+    <div class="frame" id="frame">
+      <div class="pan" id="pan">
+        <img id="under" src="photos/velo-blue.webp" width="1920" height="1080" alt="Skyline GT-R on a rainy city street" fetchpriority="high">
+        <video id="drive" muted playsinline preload="none" data-src="photos/velo-drive.mp4" aria-hidden="true"></video>
+        <img id="over" src="photos/velo-flip.webp" width="1920" height="1080" alt="The same car wrapped in a pink to blue color shift film">
+        <i class="edge" id="edge"></i>
+      </div>
+    </div>
+    <h1 class="words" id="words"><span class="wl">Your dream</span> <span class="wr grad">color.</span></h1>
+    <div class="intro" id="intro">
+      <p>A premium vinyl wrap changes the color of your whole car in 5 days. The factory paint stays safe underneath.</p>
+      <div class="ctas"><button type="button" class="btn" data-book>Book your wrap</button><a class="btn line" href="#services">See what we wrap</a></div>
+    </div>
+    <div class="booth" id="booth">
+      <div class="now"><span>Tap a color</span><b id="now">Cyber Flip</b><i id="fin">Color shift</i></div>
+      <div class="sws" id="sws">
+        <button type="button" class="sw blue" data-c="blue" data-name="Bayside Blue" data-fin="Gloss" data-src="photos/velo-blue.webp" aria-label="Wrap it in Bayside Blue" aria-pressed="false"></button>
+        <button type="button" class="sw flip" data-c="flip" data-name="Cyber Flip" data-fin="Color shift" data-src="photos/velo-flip.webp" aria-label="Wrap it in Cyber Flip" aria-pressed="true"></button>
+        <button type="button" class="sw pink" data-c="pink" data-name="Crash Pink" data-fin="Gloss" data-src="photos/velo-pink.webp" aria-label="Wrap it in Crash Pink" aria-pressed="false"></button>
+        <button type="button" class="sw orange" data-c="orange" data-name="Hot Orange" data-fin="Gloss" data-src="photos/velo-orange.webp" aria-label="Wrap it in Hot Orange" aria-pressed="false"></button>
+        <button type="button" class="sw green" data-c="green" data-name="Acid Green" data-fin="Gloss" data-src="photos/velo-green.webp" aria-label="Wrap it in Acid Green" aria-pressed="false"></button>
+        <button type="button" class="sw grey" data-c="grey" data-name="Ghost Grey" data-fin="Gloss" data-src="photos/velo-grey.webp" aria-label="Wrap it in Ghost Grey" aria-pressed="false"></button>
+        <button type="button" class="sw black" data-c="black" data-name="Jet Black" data-fin="Gloss" data-src="photos/velo-black.webp" aria-label="Wrap it in Jet Black" aria-pressed="false"></button>
+      </div>
+      <button type="button" class="btn" id="quote" data-book="Full color change">Quote this color</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY ═══ -->
+<section id="why" class="why wrap" data-label="Why Wrap">
+  <h2>Bored of the color you <span class="grad">settled for?</span></h2>
+  <div>
+    <p class="big">A respray costs $8,000 or more, hurts your resale value, and can't be undone. A wrap gives you the color you wanted and peels off clean when you want the next one.</p>
+    <dl class="nums">
+      <div><dt>212+</dt><dd>wraps delivered</dd></div>
+      <div><dt>5 days</dt><dd>in and out</dd></div>
+      <div><dt>3 years</dt><dd>install warranty</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ═══ FILM BRANDS ═══ -->
+<section id="films" class="films" data-label="Film Brands" aria-label="Films we install">
+  <div class="marq" id="marq">
+    <div class="set"><b>3M</b><i></i><b>XPEL</b><i></i><b>Avery Dennison</b><i></i><b>KPMF</b><i></i><b>Inozetek</b><i></i></div>
+    <div class="set" aria-hidden="true"><b>3M</b><i></i><b>XPEL</b><i></i><b>Avery Dennison</b><i></i><b>KPMF</b><i></i><b>Inozetek</b><i></i></div>
+    <div class="set" aria-hidden="true"><b>3M</b><i></i><b>XPEL</b><i></i><b>Avery Dennison</b><i></i><b>KPMF</b><i></i><b>Inozetek</b><i></i></div>
+  </div>
+</section>
+
+<!-- ═══ BEFORE AND AFTER ═══ -->
+<section id="difference" class="diff" data-label="Before and After">
+  <div class="wrap top"><h2>Stock silver on Monday. <span class="nb">Blue by Friday.</span></h2><p>Drag the film across. The silver is still under there, untouched, for the day you sell it.</p></div>
+  <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Before and after the wrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <img src="photos/velo-aventador.webp" width="1200" height="900" loading="lazy" alt="Lamborghini Aventador wrapped in gloss blue">
+    <div class="old"><img src="photos/velo-silver.webp" width="1200" height="900" loading="lazy" alt="The same Aventador in its silver factory paint"></div>
+    <span class="tag l">Factory paint</span><span class="tag r">Wrapped</span>
+    <div class="bar"><i></i></div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services" class="services" data-label="Services">
+  <div class="wrap top"><h2>Pick <span class="grad">your lane.</span></h2></div>
+  <div class="lanes" id="lanes">
+    <article class="lane"><img src="photos/velo-yellow.webp" width="1200" height="900" loading="lazy" alt="Yellow satin wrap on an AMG hood"><div><h3>Color change</h3><p>Gloss, satin, matte or color shift, over every painted panel.</p><button type="button" class="more" data-book="Full color change">Get a color quote</button></div></article>
+    <article class="lane"><img src="photos/velo-stripes.webp" width="1200" height="900" loading="lazy" alt="Green Mustang with black stripes from above"><div><h3>Roof, stripes and chrome</h3><p>A new roof, racing stripes, or every piece of chrome gone. Usually one day.</p><button type="button" class="more" data-book="Roof, hood or accents">Add an accent</button></div></article>
+    <article class="lane"><img src="photos/velo-ppf.webp" width="1200" height="900" loading="lazy" alt="Installer smoothing clear film over a red hood"><div><h3>Paint protection</h3><p>Clear film on the panels that catch rocks. Light scratches close up in the sun.</p><button type="button" class="more" data-book="Paint protection film">Protect my paint</button></div></article>
+    <article class="lane"><img src="photos/velo-fleet.webp" width="1200" height="900" loading="lazy" alt="White van with a printed business wrap"><div><h3>Fleet and business</h3><p>Your van becomes a billboard you only pay for once. Design included.</p><button type="button" class="more" data-book="Fleet or business wrap">Wrap my fleet</button></div></article>
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process" class="process" data-label="Our Process">
+  <div class="wrap grid">
+    <figure class="bay"><img src="photos/velo-bay.webp" width="1200" height="900" loading="lazy" alt="AMG GT R halfway through a wrap in the install bay"></figure>
+    <div>
+      <h2>Five days, <span class="grad">start to finish.</span></h2>
+      <div class="days" id="days"><i class="fill"></i>
+        <div class="day"><b>Day 1 and 2</b><h3>Prep</h3><p>We decontaminate the paint, then take off the handles, badges and lights so the film tucks behind every panel.</p></div>
+        <div class="day"><b>Day 3 and 4</b><h3>Wrap</h3><p>The film goes on in a dust controlled bay. You get photos every day, so you always know how it's going.</p></div>
+        <div class="day"><b>Day 5</b><h3>Reveal</h3><p>We check it together, panel by panel. You leave with a care kit and your warranty in writing.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PACKAGES ═══ -->
+<section id="packages" class="packs" data-label="Wrap Packages">
+  <div class="wrap top"><h2>Three packages. One exact price.</h2><p>You get the number for your car in writing before you book anything.</p></div>
+  <div class="wrap tiers">
+    <article class="tier"><h3>Accent</h3><p>The first taste.</p><ul><li>Roof, hood or mirror wraps</li><li>Chrome delete</li><li>Racing stripes and accents</li><li>Most jobs done in one day</li></ul><button type="button" class="btn line" data-book="Roof, hood or accents">Quote an accent</button></article>
+    <article class="tier best"><span class="pop">Most popular</span><h3>Full color change</h3><p>The whole car, in any finish.</p><ul><li>Gloss, satin, matte or color shift</li><li>Full disassembly, no visible seams</li><li>Paint safe prep</li><li>3 year install warranty in writing</li><li>Care kit and walkthrough</li></ul><button type="button" class="btn" data-book="Full color change">Quote my car</button></article>
+    <article class="tier"><h3>Wrap + Protect</h3><p>New color, plus armor up front.</p><ul><li>Full color change, any finish</li><li>Clear film on bumper, hood and mirrors</li><li>Self healing film takes the rock chips</li><li>Priority scheduling</li></ul><button type="button" class="btn line" data-book="Wrap + Protect">Quote both</button></article>
+  </div>
+  <p class="wrap vow">If an edge lifts or a seam fails within three years, we redo the panel free. Our film, our labor, in writing.</p>
+</section>
+
+<!-- ═══ RECENT WRAPS: a swatch book ═══ -->
+<section id="showcase" class="recent" data-label="Recent Wraps">
+  <div class="wrap top"><h2>Fresh out <span class="grad">of the bay.</span></h2><p>Swipe through the book.</p></div>
+  <div class="fan" id="fan" role="group" aria-label="Recent wraps">
+    <figure class="chip"><img src="photos/velo-rear.webp" width="1200" height="900" loading="lazy" alt="Blue Skyline GT-R from behind on a rainy city street" draggable="false"><figcaption><i style="background:#2456C8"></i><b>Bayside Blue</b><span>Skyline GT-R, 5 days</span></figcaption></figure>
+    <figure class="chip"><img src="photos/velo-aventador.webp" width="1200" height="900" loading="lazy" alt="Blue Lamborghini Aventador in the city at night" draggable="false"><figcaption><i style="background:#1E5FE0"></i><b>Riviera Blue</b><span>Aventador S, 6 days</span></figcaption></figure>
+    <figure class="chip"><img src="photos/velo-mustang.webp" width="1200" height="900" loading="lazy" alt="Green Mustang GT at sunset" draggable="false"><figcaption><i style="background:#1F9B4C"></i><b>Viper Green</b><span>Mustang GT, 4 days</span></figcaption></figure>
+    <figure class="chip"><img src="photos/velo-amg.webp" width="1200" height="900" loading="lazy" alt="Matte grey AMG GT R in a parking structure" draggable="false"><figcaption><i style="background:#7C828C"></i><b>Matte Battleship</b><span>AMG GT R, 5 days</span></figcaption></figure>
+    <figure class="chip"><img src="photos/velo-audi.webp" width="1200" height="900" loading="lazy" alt="Red Audi TT RS on a forest road" draggable="false"><figcaption><i style="background:#C4202E"></i><b>Carmine Red</b><span>TT RS, 4 days</span></figcaption></figure>
+  </div>
+  <div class="turn" id="turn"><button type="button" aria-label="Previous wrap"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next wrap"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</section>
+
+<!-- ═══ FIT ═══ -->
+<section id="fit" class="fit wrap" data-label="Good Fit / Not a Fit">
+  <h2>We'll tell you if it's a bad idea.</h2>
+  <div class="fits">
+    <div class="yes"><h3>A wrap is right if</h3><ul><li>Your paint is healthy and you want a new look without hurting resale</li><li>You lease, and it has to go back to stock</li><li>You want matte or satin without a $10,000 respray</li><li>Your work truck should be bringing in calls</li></ul></div>
+    <div class="no"><h3>We'll say no if</h3><ul><li>Your paint is peeling or rusting. Film pulls failing paint off with it.</li><li>You want a $500 wrap. Cheap film fails in one summer.</li><li>You need it tomorrow. Rushed prep is how edges lift.</li></ul></div>
+  </div>
+</section>
+
+<!-- ═══ QUESTIONS ═══ -->
+<section id="faq" class="faq wrap" data-label="FAQs">
+  <h2>Before you ask.</h2>
+  <div class="qa">
+    <details open><summary>How much does a full color change cost?<i></i></summary><p>It depends on the size of your car and the finish. Color shift and chrome cost more than standard gloss. You get one exact number for your car, in writing, before we book anything.</p></details>
+    <details><summary>Will a wrap damage my factory paint?<i></i></summary><p>Not if the paint is healthy. The film takes the rock chips, sun and light scratches instead of your paint. When it's removed properly, the finish underneath looks the way we found it.</p></details>
+    <details><summary>How long does a wrap last?<i></i></summary><p>Good film, installed right, lasts 5 to 7 years outdoors and longer in a garage. We only install 3M, XPEL, Avery Dennison, KPMF and Inozetek.</p></details>
+    <details><summary>Can you wrap just part of my car?<i></i></summary><p>Yes. Roofs, hoods, mirrors, chrome delete and stripes are some of our most booked jobs, and most are done in a day.</p></details>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="contact" data-label="Contact">
+  <img class="deck" src="photos/velo-swatches.webp" width="1600" height="900" loading="lazy" alt="Fanned out vinyl color swatches on a workbench">
+  <div class="box">
+    <h2>See your car in its <span class="grad">new color.</span></h2>
+    <p>Tell us what you drive. We'll mock it up in your top 3 finishes, free, before you commit to anything.</p>
+    <form class="form" id="contact-form">
+      <div class="two"><div><label for="c-name">Your name</label><input id="c-name" type="text" name="name" required autocomplete="name"></div>
+      <div><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" required autocomplete="tel"></div></div>
+      <label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email">
+      <label for="c-car">Year, make and model</label><input id="c-car" type="text" name="business">
+      <div class="two"><div><label for="c-service">What to wrap</label><select id="c-service" name="service" required><option value="" disabled selected hidden>Choose one</option><option>Full color change</option><option>Roof, hood or accents</option><option>Chrome delete</option><option>Paint protection film</option><option>Fleet or business wrap</option><option>Wrap + Protect</option><option>Not sure yet</option></select></div>
+      <div><label for="c-color">Color</label><select id="c-color" name="color"><option value="">Not sure yet</option><option>Bayside Blue</option><option>Cyber Flip</option><option>Crash Pink</option><option>Hot Orange</option><option>Acid Green</option><option>Ghost Grey</option><option>Jet Black</option><option>Something else</option></select></div></div>
+      <button type="submit" class="btn wide" id="submit-btn">Get my free mockup</button>
+      <div id="form-status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<footer class="foot" data-label="Footer">
+  <div class="wrap cols">
+    <div><h3 class="fname">Velocity Wraps</h3><p>Color change wraps and paint protection film in River City.</p></div>
+    <div><h4>The shop</h4><p>2210 Industrial Loop, Bay 4, River City, FL 33500</p><p>Mon-Fri, 8 AM to 6 PM</p></div>
+    <div><h4>Talk to us</h4><a href="tel:5550194772">(555) 019-4772</a><a href="mailto:leads@velocitywraps.com">leads@velocitywraps.com</a><a href="https://g.page/" target="_blank" rel="noopener">Read our Google reviews</a><a href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener">Leave a review</a></div>
+  </div>
+  <div class="wrap legal"><span>© 2026 Velocity Wraps</span><a href="#">Instagram</a><a href="#">Facebook</a><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of service</a><a href="/sms-terms">SMS terms</a><a href="https://brechtland.com">Website by Brechtland</a></div>
+</footer>
+</div>
+
+<div id="stickyBar" data-label="Sticky Mobile Bar">
+  <a href="tel:5550194772" class="call">Call</a>
+  <button type="button" class="book" data-book>Book your wrap</button>
+</div>
+
+<!-- ═══ BOOKING ═══ -->
+<div id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-title" data-label="Booking Modal">
+  <div id="bk-card">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="x" id="bk-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="bk-ask">
+      <h2 id="bk-title">Book your wrap</h2>
+      <p>You'll get an exact price and your install week within one business day.</p>
+      <!-- Per-client: paste the client's Google appointment page embed address into data-src and it replaces the form below -->
+      <iframe id="gcal-frame" title="Book your wrap" data-src="" hidden></iframe>
+      <form id="bk-form" class="form">
+        <div class="two"><div><label for="b-name">Your name</label><input id="b-name" name="name" type="text" required autocomplete="name"></div>
+        <div><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
+        <label for="b-email">Email</label><input id="b-email" name="email" type="email" required autocomplete="email">
+        <div class="two"><div><label for="b-service">What to wrap</label><select id="b-service" name="service" required><option value="" disabled selected hidden>Choose one</option><option>Full color change</option><option>Roof, hood or accents</option><option>Chrome delete</option><option>Paint protection film</option><option>Fleet or business wrap</option><option>Wrap + Protect</option><option>Not sure yet</option></select></div>
+        <div><label for="b-color">Color</label><select id="b-color" name="color"><option value="">Not sure yet</option><option>Bayside Blue</option><option>Cyber Flip</option><option>Crash Pink</option><option>Hot Orange</option><option>Acid Green</option><option>Ghost Grey</option><option>Jet Black</option><option>Something else</option></select></div></div>
+        <label for="b-details">Year, make and model</label><textarea id="b-details" name="details" rows="2"></textarea>
+        <button type="submit" class="btn wide">Request my spot</button>
+      </form>
+    </div>
+    <div id="bk-done"><h2>We got it.</h2><p>We'll call or text within one business day with your price and install week.</p><button type="button" class="btn" id="bk-ok">Done</button></div>
+  </div>
+</div>
+<script>
+const $id = id => document.getElementById(id);
+// Inside Studio the page must hold still: what is on screen there is what gets exported.
+const inStudio = (() => { try { return !!(window.frameElement && window.frameElement.id === 'preview'); } catch(e){ return false; } })();
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+const FX = !inStudio && !calm;
+const port = $id('scrollport'), root = document.documentElement;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k;
+const span = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+const small = () => innerWidth < 900;
+const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+root.classList.toggle('fx', FX);
+const when = (el, f, t) => { if(el) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); f(el); } }), {threshold: t || .2}).observe(el); };
+
+// ── One frame loop for everything tied to scrolling. Nothing runs while the page is still. ──
+const onFrame = [], onSize = [];
+let queued = false;
+const ask = () => { if(!queued){ queued = true; requestAnimationFrame(() => { queued = false; const y = port.scrollTop; onFrame.forEach(f => f(y)); }); } };
+port.addEventListener('scroll', ask, {passive:true});
+const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
+const resize = () => { onSize.forEach(f => f()); ask(); };
+addEventListener('resize', resize); addEventListener('load', resize);
+
+// ── Menu, nav, call and book bar ──
+const nav = $id('nav'), burger = $id('burger'), mm = $id('menu'), sticky = $id('stickyBar'), film = $id('film');
+const menu = open => { mm.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if(!open) ask(); };
+burger.addEventListener('click', () => menu(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+let end = 0, chat = null, chatOff = null;   // end = where the film finishes
+onSize.push(() => { end = film ? FX ? film.offsetHeight - innerHeight * .12 : innerHeight * .5 : 0; });
+if(!inStudio) onFrame.push(y => {
+  if(sticky) sticky.classList.toggle('show', y > (FX && film ? film.offsetHeight - innerHeight * .9 : innerHeight * .9));
+  if(chat || (chat = document.querySelector('[data-brechtland-advisor]'))){ const off = (small() || FX) && y < end - innerHeight * .8; if(off !== chatOff){ chatOff = off; chat.style.visibility = off ? 'hidden' : ''; } }
+});
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a || inStudio) return; e.preventDefault(); const id = a.getAttribute('href').slice(1); if(!id) return;
+  const el = $id(id); if(!el) return; const to = id === 'film' ? 0 : topOf(el) - (el.matches('.packs,.contact') ? nav.offsetHeight : small() ? 30 : 10);
+  port.scrollTo({top: to, behavior: calm || Math.abs(to - port.scrollTop) > innerHeight * 4 ? 'auto' : 'smooth'});
+});
+
+// Drag something sideways with a thumb. It never jumps to the finger, and up or down still scrolls the page.
+function dragX(el, box, get, set, tap, state){
+  let d = null, t = null;
+  const at = ev => { const b = box.getBoundingClientRect(); return (ev.clientX - b.left) / b.width; };
+  el.addEventListener('pointerdown', ev => { if(ev.button || !ev.isPrimary) return; d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false}; state(0); try{ el.setPointerCapture(ev.pointerId); }catch(e){} });
+  el.addEventListener('pointermove', ev => { if(!d) return;
+    if(!d.moved){ const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y); if(x < 3 || (ev.pointerType === 'touch' && y > x)) return; d.moved = true; d.off = at(ev) - get(); state(1); }
+    d.off *= .8; set(at(ev) - d.off); });          // eases under the thumb instead of snapping to it
+  const end = ev => { if(!d) return; const m = d; d = null; if(!m.moved && ev && ev.type === 'pointerup' && Math.hypot(ev.clientX - m.x, ev.clientY - m.y) < 8) tap(at(ev)); state(m.moved ? 2 : 3); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
+  el.addEventListener('touchmove', ev => { if(!t) return; if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; } if(t.side && ev.cancelable) ev.preventDefault(); }, {passive:false});
+}
+function glider(get, set){ let raf = 0; const stop = () => cancelAnimationFrame(raf); return {stop, to(v, ms, then){ stop(); if(calm || inStudio){ set(v); if(then) then(); return; } const from = get(), t0 = performance.now(), step = n => { const k = span(n, t0, t0 + ms); set(mix(from, v, 1 - Math.pow(1 - k, 3))); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); }; raf = requestAnimationFrame(step); }}; }
+
+
+// ── The car. Scrolling opens the window and lays the film on from nose to tail. After that a tap picks the color. ──
+const paint = {name: '', set: null};
+(function(){
+  const stage = $id('stage'), frame = $id('frame'), pan = $id('pan'), under = $id('under'), over = $id('over'), booth = $id('booth'), sws = Array.from(document.querySelectorAll('#sws .sw'));
+  if(!film || !stage || inStudio) return;
+  const words = $id('words').children, intro = $id('intro'), vid = $id('drive'), now = $id('now'), fin = $id('fin');
+  let W = 1, H = 1, run = 1, w = 1, h = 1, tapped = false, e = 112, raf = 0, shown = '', quiet = 0;
+  const flip = sws.find(s => s.dataset.c === 'flip') || sws[1];
+  const wipe = v => { e = v; pan.style.setProperty('--e', v.toFixed(2) + '%'); };
+  const label = (s, move) => { if(!s || shown === s.dataset.c) return; shown = s.dataset.c; sws.forEach(o => o.setAttribute('aria-pressed', o === s)); [[now, s.dataset.name], [fin, s.dataset.fin]].forEach(([el, t]) => { el.textContent = t; if(move && FX && el.animate) el.animate([{opacity: 0, transform: 'translateX(26px)'}, {opacity: 1, transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.23,1,.32,1)'}); }); };
+  const load = s => { if(!s.img){ s.img = new Image(); s.img.src = s.dataset.src; } return s.img.decode ? s.img.decode().catch(() => {}) : Promise.resolve(); };
+  // A tap: what is on the car now moves to the layer underneath, the new color comes in over it.
+  let want = 0;
+  const pick = s => { const id = ++want; paint.name = s.dataset.name; ['b-color', 'c-color'].forEach(i => { const f = $id(i); if(f) f.value = paint.name; });
+    if(shown === s.dataset.c && tapped) return; label(s, true);
+    load(s).then(() => { if(id !== want) return; cancelAnimationFrame(raf); if(e < 45) under.src = over.src; tapped = true;
+      const go = () => { if(id !== want) return; wipe(112); over.src = s.dataset.src; if(!FX){ wipe(-12); return; }
+        const t0 = performance.now(), step = n => { const k = span(n, t0, t0 + 1150); wipe(mix(112, -12, ease(k))); if(k < 1) raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+      (under.decode ? under.decode().catch(() => {}) : Promise.resolve()).then(go); }); };
+  sws.forEach(s => s.addEventListener('click', () => pick(s)));
+  if(!FX) return;
+  label(sws[0]); setTimeout(() => sws.forEach(load), 3500);
+
+  // The drive by plays once in the small window and stops on the exact frame that gets wrapped.
+  const c = navigator.connection; let vOn = false; const stopVid = () => { vid.classList.remove('on'); if(vOn){ vOn = false; setTimeout(() => vid.pause(), 500); } };
+  if(vid && !(c && c.saveData) && port.scrollTop < 40) addEventListener('load', () => { vid.src = vid.dataset.src; vid.addEventListener('playing', () => { vOn = true; if(port.scrollTop < run * .2) vid.classList.add('on'); }, {once:true}); vid.addEventListener('ended', stopVid, {once:true}); const p = vid.play(); if(p) p.catch(() => {}); });
+
+  onSize.push(() => { W = stage.clientWidth; H = stage.clientHeight; run = film.offsetHeight - innerHeight; const port1 = W < 900 && H > W, fh = port1 ? H - booth.offsetHeight + 26 : H, k = Math.max(W / 16, fh / 9); quiet = port1; frame.style.height = fh + 'px'; w = Math.ceil(16 * k); h = Math.ceil(9 * k); pan.style.width = w + 'px'; pan.style.height = h + 'px'; });
+  const io = k => k * k * (3 - 2 * k);
+  onFrame.unshift(y => {
+    const p = clamp(y / run, 0, 1), o = io(span(p, 0, .27)), s = span(p, .37, .76), fh = frame.offsetHeight;
+    // the window
+    const m = 1 - o, foot = quiet ? intro.offsetHeight + 46 - (H - fh) : H * .23, top = quiet ? 14 : H * .07, side = quiet ? 20 : W * .24;
+    frame.style.clipPath = o < 1 ? 'inset(' + (top * m).toFixed(1) + 'px ' + (side * m).toFixed(1) + 'px ' + (Math.max(0, foot) * m).toFixed(1) + 'px round ' + (18 * m).toFixed(1) + 'px)' : 'none';
+    if(quiet) stage.style.setProperty('--mid', ((top + fh - Math.max(0, foot)) / 2 + fh * .06).toFixed(0) + 'px');
+    // the camera: on a phone it walks along the car with the film
+    const at = quiet ? s > 0 ? mix(.76, .37, io(s)) : mix(.37, .76, o) : .5, x = clamp(W / 2 - at * w, W - w, 0), z = 1 + m * .06;
+    pan.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + ((fh - h) * .62).toFixed(1) + 'px,0) scale(' + z.toFixed(4) + ')';
+    frame.style.setProperty('--dim', o.toFixed(3)); stage.style.setProperty('--o', o.toFixed(3));
+    const away = io(span(p, .02, .25));
+    words[0].style.transform = 'translate3d(' + (-away * W * 1.1).toFixed(1) + 'px,0,0)'; words[1].style.transform = 'translate3d(' + (away * W * 1.1).toFixed(1) + 'px,0,0)';
+    words[0].parentNode.style.visibility = away < 1 ? 'visible' : 'hidden';
+    const f = 1 - span(p, .03, .13); intro.style.opacity = f.toFixed(3); intro.style.visibility = f > 0 ? 'visible' : 'hidden';
+    booth.classList.toggle('on', p > .3);
+    if(p > .22) stopVid();
+    if(!tapped){ wipe(mix(112, -12, s)); label(s > .5 ? flip : sws[0]); }
+  });
+})();
+
+// ── The strip of film brands leans on the scroll ──
+if(FX) (function(){ const m = $id('marq'); if(!m) return; let x = 0, last = performance.now(), py = 0, on = false, v = 0, raf = 0, w = 1; onSize.push(() => { w = m.firstElementChild.offsetWidth; });
+  const tick = n => { raf = 0; const dt = Math.min(.05, (n - last) / 1000), y = port.scrollTop; last = n; v = v * .9 + Math.abs(y - py) * .1; py = y; x = (x + (46 + v * 9) * dt) % w; m.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)'; if(on) raf = requestAnimationFrame(tick); };
+  new IntersectionObserver(es => { on = es[0].isIntersecting; if(on && !raf){ last = performance.now(); py = port.scrollTop; raf = requestAnimationFrame(tick); } }).observe(m.parentNode); })();
+
+// ── Five days: the line fills as you read down ──
+if(FX) (function(){ const d = $id('days'); if(!d) return; const f = d.querySelector('.fill'); let t = 0, h = 1; onSize.push(() => { t = topOf(d); h = d.offsetHeight; }); onFrame.push(y => { f.style.transform = 'scaleY(' + span(y + innerHeight * .72, t, t + h).toFixed(4) + ')'; }); })();
+
+// ── Recent wraps: a swatch book on one rivet. Swipe it, or use the arrows. ──
+if(FX) (function(){ const f = $id('fan'); if(!f) return; const it = Array.from(f.children), last = it.length - 1, b = $id('turn').children; let i = 0, open = 0, t = 0, vh = 1;
+  const draw = () => { it.forEach((c, k) => { const d = k - i, a = Math.abs(d), st = small() ? 13 : 11.5; c.style.transform = 'rotate(' + (d * st * open + (1 - open) * d * 1.2).toFixed(2) + 'deg) scale(' + (1 - Math.min(a, 1) * .06).toFixed(4) + ')'; c.style.zIndex = 20 - Math.round(a * 2); c.style.visibility = a > 3.4 ? 'hidden' : ''; }); b[0].disabled = i < .5; b[1].disabled = i > last - .5; [0, 1].forEach(n => b[n].style.opacity = b[n].disabled ? .35 : 1); };
+  const set = v => { i = clamp(v, -.35, last + .35); draw(); }, g = glider(() => i, set), snap = () => g.to(clamp(Math.round(i), 0, last), 420);
+  let d = null, side = null; f.addEventListener('pointerdown', e => { if(e.button || !e.isPrimary) return; g.stop(); d = {x: e.clientX, y: e.clientY, i, t: performance.now(), m: false}; try{ f.setPointerCapture(e.pointerId); }catch(x){} });
+  f.addEventListener('pointermove', e => { if(!d) return; const x = e.clientX - d.x; if(!d.m){ if(Math.abs(x) < 4 || (e.pointerType === 'touch' && Math.abs(e.clientY - d.y) > Math.abs(x))) return; d.m = true; } set(d.i - x / (it[0].offsetWidth * .62)); });
+  const up = e => { if(!d) return; const m = d; d = null; const x = e.clientX - m.x, fast = Math.abs(x) / Math.max(1, performance.now() - m.t) > .35; if(m.m && fast && Math.abs(x) > 24) g.to(clamp(Math.round(m.i) - Math.sign(x), 0, last), 420); else if(!m.m && e.type === 'pointerup' && e.pointerType === 'mouse'){ const c = document.elementsFromPoint(e.clientX, e.clientY).map(n => n.closest('.chip')).find(Boolean); c ? g.to(it.indexOf(c), 420) : snap(); } else snap(); };
+  f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);
+  f.addEventListener('touchstart', e => { side = e.touches.length === 1 ? {x: e.touches[0].clientX, y: e.touches[0].clientY, s: null} : null; }, {passive:true});
+  f.addEventListener('touchmove', e => { if(!side) return; if(side.s === null){ const x = Math.abs(e.touches[0].clientX - side.x), y = Math.abs(e.touches[0].clientY - side.y); if(x + y < 2) return; side.s = x >= y; } if(side.s && e.cancelable) e.preventDefault(); }, {passive:false});
+  b[0].addEventListener('click', () => g.to(Math.max(0, Math.round(i) - 1), 480)); b[1].addEventListener('click', () => g.to(Math.min(last, Math.round(i) + 1), 480));
+  i = small() ? 1 : 2; onSize.push(() => { t = topOf(f); vh = innerHeight; draw(); }); onFrame.push(y => { const k = ease(span(y + vh, t + 60, t + vh * .62)); if(k !== open){ open = k; draw(); } }); })();
+
+// ── Before and after: drag it with a thumb ──
+(function(){ const ba = $id('ba'); if(!ba) return; let x = .5, used = false; const set = v => { x = clamp(v, 0, 1); ba.style.setProperty('--x', (x * 100).toFixed(2) + '%'); ba.setAttribute('aria-valuenow', Math.round(x * 100)); }, g = glider(() => x, set);
+  dragX(ba, ba, () => x, set, v => g.to(v, 420), s => { used = true; if(s === 0) g.stop(); ba.classList.toggle('hold', s < 2); });
+  ba.addEventListener('keydown', e => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if(s){ e.preventDefault(); used = true; g.to(clamp(x + s * .06, 0, 1), 120); } });
+  if(FX){ set(.97); when(ba, () => { if(!used) g.to(.44, 1700); }, .5); } })();
+
+// ── Services: thumb swiped on a phone ──
+(function(){ const r = $id('lanes'); if(!r || inStudio) return; const it = Array.from(r.children), dots = Array.from(r.parentNode.querySelectorAll('.dots i')); let q = 0;
+  r.addEventListener('scroll', () => { if(!q) q = requestAnimationFrame(() => { q = 0; const m = r.scrollLeft + r.clientWidth / 2; let b = 0; it.forEach((c, i) => { if(Math.abs(c.offsetLeft + c.offsetWidth / 2 - m) < Math.abs(it[b].offsetLeft + it[b].offsetWidth / 2 - m)) b = i; }); dots.forEach((d, i) => d.classList.toggle('on', i === b)); }); }, {passive:true}); })();
+
+if(FX){
+  const once = (el, cls, t, ms) => { el.classList.add(cls); when(el.parentNode.matches('.lanes') ? el.parentNode : el, () => { el.classList.add('seen'); setTimeout(() => el.classList.remove(cls, 'seen'), ms); }, t); };
+  // Clipped things can't be watched by the browser's observer, so these go by their place on the page.
+  let lay = Array.from(document.querySelectorAll('h2,.bay')).filter(el => !el.closest('#bk')).map(el => ({el, t: 0})); lay.forEach(l => l.el.classList.add('lay'));
+  onSize.push(() => lay.forEach(l => { l.t = topOf(l.el); }));
+  onFrame.push(y => { if(!lay.length) return; lay = lay.filter(l => { if(l.t > y + innerHeight * .84) return true; const el = l.el; el.classList.add('seen'); setTimeout(() => el.classList.remove('lay', 'seen'), 1300); return false; }); });
+  document.querySelectorAll('.top p,.big,.nums,.tier,.vow,.fits>div').forEach(el => { el.style.setProperty('--i', el.matches('.tier,.fits>div') ? Array.from(el.parentNode.children).indexOf(el) : 1); once(el, 'rise', .15, 1500); });
+  const ln = $id('lanes'); if(ln) Array.from(ln.children).forEach((e, i) => { e.style.setProperty('--i', i); once(e, 'drop', .2, 1600); });
+}
+
+// ── Questions: one open at a time ──
+document.querySelectorAll('.qa details').forEach(d => { d.addEventListener('toggle', () => { if(d.open && !inStudio) d.parentNode.querySelectorAll('details').forEach(o => { if(o !== d) o.open = false; }); if(!inStudio) resize(); });
+  if(FX) d.addEventListener('toggle', () => { const p = d.querySelector('p'); if(d.open && p.animate) p.animate([{opacity: 0, transform: 'translateY(-10px)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'cubic-bezier(.23,1,.32,1)'}); }); });
+
+// ── Contact form and email list ──
+(function(){ const f = $id('contact-form'), b = $id('submit-btn'); if(f) f.addEventListener('submit', e => { e.preventDefault(); const t = b.textContent; b.disabled = true; b.textContent = 'Sending...';
+    window.BrechtlandLead.send({name: f.name.value, phone: f.phone.value, customerEmail: f.email.value, service: f.service.value, vehicle: f.business.value, note: f.color.value ? 'Color: ' + f.color.value : '', source: 'Contact form'}, () => { $id('form-status').textContent = "We got it. We'll be in touch within one business day."; f.reset(); b.textContent = t; b.disabled = false; if(window.fbq) fbq('track', 'Lead'); if(window.gtag) gtag('event', 'generate_lead', {event_category: 'form', event_label: 'contact-form'}); }); });
+  const s = $id('subscribe-form'); if(s) s.addEventListener('submit', e => { e.preventDefault(); window.BrechtlandLead.send({customerEmail: s.email.value, note: 'Joined the email list from the website footer.', source: 'Email list opt-in'}, () => { $id('sub-status').textContent = "You're in. Watch your inbox."; s.reset(); }); });
+})();
+
+// ── Booking ──
+const bk = $id('bk'), card = $id('bk-card'), cal = $id('gcal-frame'); let from = null;
+function openBk(service){
+  from = document.activeElement; menu(false); $id('bk-ask').style.display = ''; $id('bk-done').style.display = 'none';
+  const s = $id('b-service'); if(service && Array.from(s.options).some(o => o.value === service)) s.value = service;
+  if(cal && cal.dataset.src){ if(!cal.src) cal.src = cal.dataset.src; cal.hidden = false; $id('bk-form').style.display = 'none'; }
+  card.style.transform = ''; bk.classList.add('open'); document.body.style.overflow = 'hidden'; if(window.fbq) fbq('trackCustom', 'BookingStarted'); if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => $id('b-name').focus(), 80);
+}
+function closeBk(){ if(!bk.classList.contains('open')) return; bk.classList.remove('open'); card.style.transform = ''; document.body.style.overflow = ''; if(from && from.focus) from.focus({preventScroll:true}); }
+document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(el.dataset.book); }));
+$id('bk-close').addEventListener('click', closeBk); $id('bk-ok').addEventListener('click', closeBk);
+bk.addEventListener('click', e => { if(e.target === bk) closeBk(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeBk(); menu(false); } });
+$id('bk-form').addEventListener('submit', e => {
+  e.preventDefault(); const v = id => $id(id).value;
+  window.BrechtlandLead.send({name: v('b-name'), phone: v('b-phone'), customerEmail: v('b-email'), service: v('b-service'), note: (v('b-color') ? 'Color: ' + v('b-color') + '. ' : '') + v('b-details'), source: 'Booking form'});
+  $id('bk-ask').style.display = 'none'; $id('bk-done').style.display = 'block';
+});
+// Pull the sheet down by its grip to put it away; a quick flick counts.
+(function(){ const g = card.querySelector('.grab'); let d = null; if(!g) return;
+  g.addEventListener('pointerdown', ev => { d = {y: ev.clientY, t: performance.now(), n: 0}; card.classList.add('pull'); try{ g.setPointerCapture(ev.pointerId); }catch(e){} });
+  g.addEventListener('pointermove', ev => { if(!d) return; const n = ev.clientY - d.y; d.n = n > 0 ? n : n * .18; card.style.transform = 'translateY(' + d.n + 'px)'; });
+  const up = () => { if(!d) return; const fast = d.n / Math.max(1, performance.now() - d.t) > .5, far = d.n > card.offsetHeight * .3; d = null; card.classList.remove('pull'); card.offsetHeight; card.style.transform = ''; if(fast || far) closeBk(); };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up); })();
+if(!inStudio) resize();
+</script>
+<!-- BRECHTLAND-ADVISOR:START (generated - run advisor/install-advisor.ps1) -->
+<script>
+window.BRECHTLAND_ADVISOR = {
+  business      : "Velocity Wraps",
+  brand         : "Velocity",
+  owner         : "Dominic",
+  phoneDisplay  : "(555) 019-4772",
+  phoneTel      : "5550194772",
+  email         : "leads@velocitywraps.com",
+  city          : "River City",
+  address       : "2210 Industrial Loop, Bay 4",
+  hours         : "Mon-Fri, 8 AM to 6 PM",
+
+  services      : ["Full Color Change", "Roof, Hood or Accents", "Chrome Delete", "Paint Protection Film", "Fleet Wrap"],
+  mobile        : false,
+  accent        : "#FF2E9C",
+  accentSoft    : "#FF6FBC",
+  ink           : "#0A0A0F",
+  panel         : "#12121A",
+  text          : "#F4F2F8",
+  fontDisplay   : "'Archivo Black', sans-serif",
+  fontBody      : "'Archivo', system-ui, sans-serif",
+  callbackWindow: "shortly",
+  bookingUrl    : "",
+  siteId        : "velocity-wraps",
+  endpoint      : "https://script.google.com/macros/s/AKfycbygaRA6kYTeA1LXzhqP75AmcvNSCQAuHsRZx1oRPQd0MU9f9oMykiZXEqXeVbG-5lwC/exec",
+  demo          : false,
+  bottomOffsetMobile: 84
+};
+</script>
+<script>
+/* ============================================================================
+   BRECHTLAND SERVICE ADVISOR  —  master source
+   ----------------------------------------------------------------------------
+   Tap-only lead-capture widget for automotive service sites.
+   No dependencies. No API keys. No cost. Renders inside a Shadow DOM so it
+   can never collide with the host template's CSS.
+
+   THIS FILE IS THE MASTER COPY. Each template carries an inlined duplicate so
+   that (a) Studio's tokenizer can swap client info on export and (b) the
+   exported site has zero external dependencies. To change the flow everywhere:
+   edit this file, then re-inline it into each template.
+
+   Configure by defining window.BRECHTLAND_ADVISOR before this script runs.
+   Every string that differs per client is a Studio token — do not hardcode.
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var C = window.BRECHTLAND_ADVISOR || {};
+  var cfg = {
+    business:     C.business     || 'our shop',
+    brand:        C.brand        || C.business || 'our shop',
+    owner:        C.owner        || 'the owner',
+    phoneDisplay: C.phoneDisplay || '',
+    phoneTel:     C.phoneTel     || '',
+    email:        C.email        || '',
+    city:         C.city         || '',
+    address:      C.address      || '',
+    hours:        C.hours        || '',
+    bookingUrl:   C.bookingUrl   || '',
+    mobile:       C.mobile !== false,          // does the shop come to you?
+    services:     C.services     || ['Full Detail', 'Ceramic Coating', 'Paint Correction'],
+    callbackWindow: C.callbackWindow || 'shortly',
+    accent:       C.accent       || '#FF7A1C',
+    accentSoft:   C.accentSoft   || '#FFA34D',
+    ink:          C.ink          || '#0B0B0D',
+    panel:        C.panel        || '#161619',
+    text:         C.text         || '#F2F0EC',
+    fontDisplay:  C.fontDisplay  || "'Barlow Condensed', 'Oswald', sans-serif",
+    fontBody:     C.fontBody     || "'Barlow', system-ui, sans-serif",
+    bottomOffset: C.bottomOffset || 24,
+    bottomOffsetMobile: C.bottomOffsetMobile || 82,
+    // Gap left between the site's sticky CTA bar and the launcher on mobile.
+    // Raise it per-site when the bar is not the only thing living down there
+    // (Meridian keeps its hero buttons in that corner).
+    barGap:       C.barGap       || 14,
+    endpoint:     C.endpoint     || '',
+    siteId:       C.siteId       || '',
+    teaseAfter:   C.teaseAfter   || 22000,     // ms before the nudge appears
+    copy:         C.copy         || {},        // per-site wording overrides
+    demo:         C.demo === true || isPreviewHost()
+  };
+
+  /* Only a real client site should create real leads. Demos, local Studio
+     previews and files opened straight off disk run the whole conversation and
+     show the confirmation, but never submit — so clicking through a template on
+     a sales call can't bury a client's actual leads. */
+  function isPreviewHost() {
+    try {
+      var h = (location.hostname || '').toLowerCase();
+      return location.protocol === 'file:' ||
+             h === 'localhost' || h === '127.0.0.1' || h === '::1' ||
+             h.indexOf('portfolio.') === 0 ||
+             h.indexOf('.github.io') > -1;
+    } catch (e) { return false; }
+  }
+
+  if (!cfg.phoneTel && !cfg.endpoint) return;  // nothing to do
+
+  /* ---------------------------------------------------------------- helpers */
+  var lead = { service: '', vehicle: '', note: '', name: '', phone: '' };
+  var opened = false, teased = false, sent = false;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  /* Every line below defaults to auto-shop wording. A site in another trade
+     (or an agency selling TO shops) overrides just the keys it needs via
+     config.copy — no second copy of the engine. */
+  function t(key, fallback) {
+    var v = cfg.copy[key];
+    return (v === undefined || v === null || v === '') ? fallback : v;
+  }
+
+  function seen(k) {
+    try { return sessionStorage.getItem('bla_' + k) === '1'; } catch (e) { return false; }
+  }
+  function mark(k) {
+    try { sessionStorage.setItem('bla_' + k, '1'); } catch (e) {}
+  }
+
+  /* ------------------------------------------------------------------- host */
+  var host = document.createElement('div');
+  host.setAttribute('data-brechtland-advisor', '');
+  host.style.cssText = 'position:fixed;z-index:2147483000;bottom:0;right:0;width:0;height:0;';
+  document.body.appendChild(host);
+  var root = host.attachShadow({ mode: 'open' });
+
+  var css = [
+    ':host,*{box-sizing:border-box;}',
+    '.wrap{position:fixed;right:20px;bottom:' + cfg.bottomOffset + 'px;',
+    '  display:flex;flex-direction:column;align-items:flex-end;gap:10px;',
+    '  font-family:' + cfg.fontBody + ';}',
+
+    /* launcher */
+    '.launch{position:relative;width:60px;height:60px;border-radius:50%;border:none;cursor:pointer;',
+    '  background:' + cfg.accent + ';color:' + cfg.ink + ';display:flex;align-items:center;',
+    '  justify-content:center;box-shadow:0 10px 34px rgba(0,0,0,.45);',
+    '  transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s;}',
+    '.launch:hover{background:' + cfg.accentSoft + ';transform:translateY(-3px) scale(1.04);}',
+    '.launch svg{width:27px;height:27px;}',
+    '.launch .x{display:none;}',
+    '.open .launch .chat{display:none;}',
+    '.open .launch .x{display:block;}',
+
+    /* unread badge — reads as a waiting message, not decoration */
+    '.badge{position:absolute;top:-3px;right:-3px;min-width:22px;height:22px;padding:0 6px;',
+    '  border-radius:999px;background:#FF3B30;color:#fff;border:2px solid ' + cfg.ink + ';',
+    '  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;',
+    '  font-size:12px;font-weight:700;line-height:1;display:flex;align-items:center;',
+    '  justify-content:center;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.4);',
+    '  animation:bla-pop .42s cubic-bezier(.2,1.5,.4,1) both;}',
+    '@keyframes bla-pop{0%{transform:scale(0);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}',
+    '.open .badge,.read .badge{display:none;}',
+
+    /* teaser — a message bubble, not a callout box */
+    '.tease{max-width:266px;background:' + cfg.panel + ';color:' + cfg.text + ';',
+    '  border:1px solid rgba(255,255,255,.13);border-radius:20px 20px 6px 20px;',
+    '  padding:14px 17px;font-size:.88rem;line-height:1.5;cursor:pointer;position:relative;',
+    '  box-shadow:0 18px 46px rgba(0,0,0,.55);animation:bla-in .45s cubic-bezier(.16,1,.3,1);}',
+    '.tease b{color:' + cfg.accent + ';font-weight:700;}',
+    '.tease .close{position:absolute;top:5px;right:9px;background:none;border:none;',
+    '  color:rgba(255,255,255,.34);font-size:16px;cursor:pointer;line-height:1;padding:3px;}',
+    '.tease .close:hover{color:' + cfg.text + ';}',
+    '.tease.out{opacity:0;transform:translateY(10px);pointer-events:none;',
+    '  transition:opacity .3s ease,transform .3s ease;}',
+    '@keyframes bla-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}',
+
+    /* panel — must read as a separate surface even on a near-black page */
+    '.panel{width:358px;max-width:calc(100vw - 28px);height:544px;max-height:calc(100vh - 120px);',
+    '  background:' + cfg.ink + ';border:1px solid rgba(255,255,255,.16);border-radius:20px;',
+    '  box-shadow:0 40px 90px rgba(0,0,0,.72), 0 0 0 1px rgba(0,0,0,.5),',
+    '    0 0 60px -18px ' + cfg.accent + '55;',
+    '  display:none;flex-direction:column;overflow:hidden;}',
+    '.open .panel{display:flex;animation:bla-in .34s cubic-bezier(.16,1,.3,1);}',
+
+    '.head{background:' + cfg.panel + ';border-bottom:1px solid rgba(255,255,255,.09);',
+    '  padding:14px 16px;display:flex;align-items:center;gap:11px;flex-shrink:0;}',
+    '.dot{width:9px;height:9px;border-radius:50%;background:#3ddc84;flex-shrink:0;',
+    '  box-shadow:0 0 0 3px rgba(61,220,132,.16);}',
+    '.htxt{flex:1;min-width:0;}',
+    '.htitle{font-family:' + cfg.fontDisplay + ';font-weight:800;font-size:.92rem;',
+    '  letter-spacing:.1em;text-transform:uppercase;color:' + cfg.text + ';line-height:1.15;}',
+    '.hsub{font-size:.68rem;color:rgba(255,255,255,.4);margin-top:2px;}',
+    '.hcall{color:' + cfg.accent + ';text-decoration:none;font-size:.72rem;font-weight:700;',
+    '  border:1px solid rgba(255,255,255,.14);padding:6px 10px;white-space:nowrap;transition:.2s;}',
+    '.hcall:hover{background:' + cfg.accent + ';color:' + cfg.ink + ';border-color:' + cfg.accent + ';}',
+
+    '.body{flex:1;overflow-y:auto;padding:18px 16px 4px;scrollbar-width:thin;}',
+    '.body::-webkit-scrollbar{width:5px;}',
+    '.body::-webkit-scrollbar-thumb{background:rgba(255,255,255,.13);}',
+
+    /* message bubbles — incoming grey, outgoing accent, iMessage-style tails */
+    '.msg{background:rgba(255,255,255,.085);color:' + cfg.text + ';font-size:.88rem;line-height:1.55;',
+    '  padding:11px 15px;margin-bottom:9px;max-width:84%;width:fit-content;',
+    '  border-radius:20px 20px 20px 6px;',
+    '  animation:bla-in .3s cubic-bezier(.16,1,.3,1);}',
+    '.msg + .msg{margin-top:0;}',
+    '.msg b{color:' + cfg.text + ';font-weight:700;}',
+    '.msg .hi{color:' + cfg.accent + ';font-weight:700;}',
+    '.msg ul{margin:8px 0 0;padding-left:17px;}',
+    '.msg li{margin-bottom:3px;}',
+
+    '.you{background:' + cfg.accent + ';color:' + cfg.ink + ';font-weight:600;',
+    '  border-radius:20px 20px 6px 20px;margin-left:auto;margin-bottom:14px;',
+    '  text-align:left;font-size:.85rem;padding:10px 15px;}',
+    '.you b{color:' + cfg.ink + ';}',
+
+    /* Replies sit on the visitor's side and carry the accent, so they read as
+       "things I can tap" rather than more of the shop's messages. */
+    '.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px;',
+    '  justify-content:flex-end;',
+    '  animation:bla-in .34s cubic-bezier(.16,1,.3,1);}',
+    '.chip{background:' + cfg.accent + '1F;color:' + cfg.accent + ';',
+    '  border:1.5px solid ' + cfg.accent + '99;border-radius:999px;',
+    '  font-family:' + cfg.fontBody + ';font-size:.82rem;font-weight:600;',
+    '  padding:10px 16px;cursor:pointer;',
+    '  transition:.18s;text-align:left;-webkit-tap-highlight-color:transparent;}',
+    '.chip:hover{background:' + cfg.accent + ';border-color:' + cfg.accent + ';color:' + cfg.ink + ';}',
+    '.chip:active{transform:scale(.96);}',
+    '.chip.go{background:' + cfg.accent + ';border-color:' + cfg.accent + ';color:' + cfg.ink + ';font-weight:700;}',
+    '.chip.go:hover{background:' + cfg.accentSoft + ';border-color:' + cfg.accentSoft + ';color:' + cfg.ink + ';}',
+    '.chip.sel{background:' + cfg.accent + ';border-color:' + cfg.accent + ';color:' + cfg.ink + ';font-weight:700;}',
+    '.chip.sel:before{content:"\\2713\\00a0";}',
+    '.hint{font-size:.72rem;color:rgba(255,255,255,.32);margin:12px 0 -4px;text-align:right;}',
+
+    '.form{margin-bottom:16px;animation:bla-in .34s cubic-bezier(.16,1,.3,1);}',
+    '.lab{font-family:' + cfg.fontDisplay + ';font-weight:700;font-size:.6rem;letter-spacing:.17em;',
+    '  text-transform:uppercase;color:rgba(255,255,255,.36);display:block;margin-bottom:5px;}',
+    '.in{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);',
+    '  border-radius:12px;',
+    '  color:' + cfg.text + ';font-family:' + cfg.fontBody + ';font-size:.95rem;padding:12px 14px;',
+    '  outline:none;transition:border-color .2s,background .2s;margin-bottom:11px;resize:vertical;}',
+    '.in:focus{background:rgba(255,255,255,.09);}',
+    '.in:focus{border-color:' + cfg.accent + ';}',
+    '.in::placeholder{color:rgba(255,255,255,.24);}',
+    '.err{color:#ff6b5e;font-size:.74rem;margin:-6px 0 10px;display:none;}',
+
+    '.sub{width:100%;background:' + cfg.accent + ';color:' + cfg.ink + ';border:none;',
+    '  border-radius:999px;',
+    '  font-family:' + cfg.fontDisplay + ';font-weight:800;font-size:.85rem;letter-spacing:.11em;',
+    '  text-transform:uppercase;padding:14px;cursor:pointer;transition:.2s;',
+    '  -webkit-tap-highlight-color:transparent;}',
+    '.sub:hover{background:' + cfg.accentSoft + ';}',
+    '.sub:active{transform:scale(.985);}',
+    '.sub:disabled{opacity:.5;cursor:default;}',
+
+    '.done{text-align:center;padding:14px 4px;animation:bla-in .4s cubic-bezier(.16,1,.3,1);}',
+    '.done .tick{font-family:' + cfg.fontDisplay + ';font-weight:900;font-size:3rem;color:' + cfg.accent + ';}',
+    '.done h3{font-family:' + cfg.fontDisplay + ';font-weight:900;text-transform:uppercase;',
+    '  font-size:1.4rem;color:' + cfg.text + ';margin:6px 0 12px;letter-spacing:.04em;}',
+    '.done p{font-size:.86rem;line-height:1.7;color:rgba(242,240,236,.6);margin:0 0 18px;}',
+    '.done .num{color:' + cfg.accent + ';font-weight:700;}',
+    '.savebtn{display:inline-block;background:' + cfg.accent + ';color:' + cfg.ink + ';text-decoration:none;',
+    '  font-family:' + cfg.fontDisplay + ';font-weight:800;font-size:.82rem;letter-spacing:.11em;',
+    '  text-transform:uppercase;padding:13px 26px;}',
+
+    '.foot{flex-shrink:0;padding:9px 16px 11px;border-top:1px solid rgba(255,255,255,.06);',
+    '  font-size:.64rem;color:rgba(255,255,255,.2);text-align:center;letter-spacing:.05em;}',
+
+    /* templates show their sticky CTA bar at <=760px (Signature at <=767px) —
+       clear it, and clear the iPhone home indicator underneath it */
+    '@media (max-width:767px){',
+    '  .wrap{bottom:calc(' + cfg.bottomOffsetMobile + 'px + env(safe-area-inset-bottom,0px));',
+    '    transition:transform .3s cubic-bezier(.16,1,.3,1),opacity .25s ease;}',
+    /* smaller on a phone — it shares the bottom of the screen with the CTA bar */
+    '  .launch{width:52px;height:52px;}',
+    '  .launch svg{width:23px;height:23px;}',
+    '  .badge{min-width:20px;height:20px;font-size:11px;}',
+    /* out of the way while they are reading, back the moment they stop */
+    '  .wrap.hidden{transform:translateY(140px);opacity:0;pointer-events:none;}',
+    '  .wrap.open.hidden{transform:none;opacity:1;pointer-events:auto;}',
+    '}',
+    '@media (max-width:520px){',
+    '  .wrap{right:14px;left:14px;align-items:flex-end;}',
+    '  .panel{width:100%;height:min(74vh,540px);}',
+    '  .tease{max-width:100%;}',
+    '}',
+    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}'
+  ].join('\n');
+
+  root.innerHTML =
+    '<style>' + css + '</style>' +
+    '<div class="wrap" part="wrap">' +
+      '<div class="tease" style="display:none" role="button" tabindex="0">' +
+        '<button class="close" aria-label="Dismiss">&times;</button>' +
+        '<span class="teasetxt"></span>' +
+      '</div>' +
+      '<div class="panel" role="dialog" aria-label="Service Advisor">' +
+        '<div class="head">' +
+          '<span class="dot"></span>' +
+          '<div class="htxt">' +
+            '<div class="htitle">Service Advisor</div>' +
+            '<div class="hsub"></div>' +
+          '</div>' +
+          (cfg.phoneTel ? '<a class="hcall" href="tel:' + esc(cfg.phoneTel) + '">Call</a>' : '') +
+        '</div>' +
+        '<div class="body"></div>' +
+        '<div class="foot">Powered by Brechtland</div>' +
+      '</div>' +
+      '<button class="launch" aria-label="Open Service Advisor">' +
+        '<span class="badge" aria-hidden="true">1</span>' +
+        '<svg class="chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.9 8.9 0 0 1-4-.9L3 21l1.9-4.8A8.4 8.4 0 0 1 12 3.1a8.4 8.4 0 0 1 9 8.4z"/></svg>' +
+        '<svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>' +
+      '</button>' +
+    '</div>';
+
+  var wrap   = root.querySelector('.wrap');
+  var body   = root.querySelector('.body');
+  var tease  = root.querySelector('.tease');
+  var launch = root.querySelector('.launch');
+
+  // already read it in a previous session — don't re-badge them
+  if (seen('opened')) wrap.classList.add('read');
+
+  root.querySelector('.hsub').textContent =
+    cfg.city ? 'Typically replies in minutes · ' + cfg.city : 'Typically replies in minutes';
+  root.querySelector('.teasetxt').innerHTML =
+    t('tease',
+      'Question about your vehicle? <b>I\'m right here</b> — or I can have ' +
+      esc(cfg.owner) + ' reach out personally.');
+
+  /* ------------------------------------------------------------ conversation */
+  function say(html, cls) {
+    var d = document.createElement('div');
+    d.className = 'msg' + (cls ? ' ' + cls : '');
+    d.innerHTML = html;
+    body.appendChild(d);
+    scroll();
+  }
+  function you(txt) { say(esc(txt), 'you'); }
+
+  function ask(options) {
+    var box = document.createElement('div');
+    box.className = 'chips';
+    options.forEach(function (o) {
+      if (o.when === false) return;
+      var b = document.createElement('button');
+      b.className = 'chip' + (o.go ? ' go' : '');
+      b.textContent = o.label;
+      b.addEventListener('click', function () {
+        box.remove();
+        if (o.echo !== false) you(o.label);
+        if (o.href) { window.location.href = o.href; return; }
+        setTimeout(function () { o.next(); }, 180);
+      });
+      box.appendChild(b);
+    });
+    body.appendChild(box);
+    scroll();
+  }
+  /* Multi-select: tap as many as you like, then Continue. */
+  function askMulti(items, hint, onDone) {
+    var holder = document.createElement('div');
+    var picked = [];
+
+    if (hint) {
+      var h = document.createElement('div');
+      h.className = 'hint';
+      h.textContent = hint;
+      holder.appendChild(h);
+    }
+
+    var box = document.createElement('div');
+    box.className = 'chips';
+    items.forEach(function (label) {
+      var b = document.createElement('button');
+      b.className = 'chip';
+      b.textContent = label;
+      b.addEventListener('click', function () {
+        var i = picked.indexOf(label);
+        if (i > -1) { picked.splice(i, 1); b.classList.remove('sel'); }
+        else { picked.push(label); b.classList.add('sel'); }
+        go.disabled = picked.length === 0;
+        go.textContent = picked.length > 1
+          ? 'Continue with ' + picked.length
+          : 'Continue';
+      });
+      box.appendChild(b);
+    });
+    holder.appendChild(box);
+
+    var go = document.createElement('button');
+    go.className = 'sub';
+    go.disabled = true;
+    go.textContent = 'Continue';
+    go.addEventListener('click', function () {
+      if (!picked.length) return;
+      holder.remove();
+      you(picked.join(', '));
+      setTimeout(function () { onDone(picked.slice()); }, 180);
+    });
+    holder.appendChild(go);
+
+    body.appendChild(holder);
+    scroll();
+  }
+
+  function scroll() {
+    setTimeout(function () { body.scrollTop = body.scrollHeight; }, 30);
+  }
+
+  /* -- steps -------------------------------------------------------------- */
+
+  /* Chips offered after any informational answer. Always a way forward,
+     never a dead end, never a price pitch. */
+  function moreHelp(extra) {
+    var opts = (extra || []).slice();
+    opts.push({ label: 'Have ' + cfg.owner + ' reach out', next: stepService, go: true });
+    opts.push({ label: 'I have another question', next: stepTopics });
+    if (cfg.phoneTel) {
+      opts.push({ label: 'Call now', href: 'tel:' + cfg.phoneTel, next: stepService });
+    }
+    ask(opts);
+  }
+
+  function greet() {
+    say(t('greet',
+      'Hi — I\'m the service desk here at <b>' + esc(cfg.brand) + '</b>.<br><br>' +
+      'Happy to answer whatever you need, or put you straight through to <b class="hi">' +
+      esc(cfg.owner) + '</b>.'));
+    stepTopics();
+  }
+
+  function stepTopics() {
+    say('What can I help you with?');
+    ask([
+      { label: 'What services do you offer?', next: stepMenu },
+      { label: 'How does it work?',           next: stepHow },
+      { label: 'Do you come to me?',          next: stepMobile, when: cfg.mobile },
+      { label: 'Hours & location',            next: stepInfo, when: !!(cfg.hours || cfg.address) },
+      { label: 'Have ' + cfg.owner + ' reach out', next: stepService, go: true }
+    ]);
+  }
+
+  function stepMenu() {
+    say(t('menuIntro', 'Here\'s what we take care of at <b>' + esc(cfg.brand) + '</b>:') +
+        '<ul><li>' + cfg.services.map(esc).join('</li><li>') + '</li></ul>' +
+        '<br>' + t('menuOutro', 'Every vehicle\'s a bit different, so ' + esc(cfg.owner) +
+        ' likes to go over the details with you directly.'));
+    moreHelp([
+      { label: 'What does it cost?', next: stepPrice }
+    ]);
+  }
+
+  function stepHow() {
+    var steps = cfg.copy.howSteps || [
+      'Tell us what you\'re after',
+      esc(cfg.owner) + ' reaches out to go over the details',
+      'We lock in a time that works and take care of it'
+    ];
+    say(t('howIntro', 'Pretty simple:') +
+        '<ul><li>' + steps.join('</li><li>') + '</li></ul>' +
+        '<br>' + t('howOutro',
+          'No pressure and no hard sell — he\'ll just tell you straight what your vehicle needs.'));
+    moreHelp([
+      { label: 'What does it cost?', next: stepPrice }
+    ]);
+  }
+
+  function stepPrice() {
+    say(t('price',
+      'Every vehicle comes to us in different shape — condition, size, how it\'s been ' +
+      'looked after. Quoting you a number off a menu wouldn\'t be honest.<br><br>' +
+      esc(cfg.owner) + ' would rather look at what yours actually needs and give you a ' +
+      'straight answer, no surprises later.'));
+    moreHelp();
+  }
+
+  function stepMobile() {
+    say(t('mobile',
+      'Yes — we come to you.<br><br>Driveway, office lot, wherever the vehicle sits. ' +
+      esc(cfg.owner) + ' will confirm the area when he reaches out.'));
+    moreHelp();
+  }
+
+  function stepInfo() {
+    var h = '';
+    if (cfg.hours)   h += '<b>Hours</b><br>' + esc(cfg.hours) + '<br><br>';
+    if (cfg.address) h += '<b>Where we are</b><br>' + esc(cfg.address);
+    say(h);
+    moreHelp();
+  }
+
+  function stepService() {
+    say('Happy to get that moving. What are you interested in?');
+    var opts = cfg.services.slice();
+    opts.push('Something else');
+    askMulti(opts, 'Pick as many as you need.', function (picked) {
+      lead.service = picked.join(', ');
+      if (picked.indexOf('Something else') > -1) stepNote();
+      else stepVehicle();
+    });
+  }
+
+  function stepNote() {
+    say('No problem — tell me a little more and ' + esc(cfg.owner) +
+        ' will cover it when he reaches out.');
+    var f = document.createElement('div');
+    f.className = 'form';
+    f.innerHTML =
+      '<label class="lab">What did you have in mind?</label>' +
+      '<textarea class="in note" rows="3" placeholder="' + esc(t('notePlaceholder', 'e.g. matte black wrap on a lifted truck')) + '"></textarea>' +
+      '<button class="sub">Continue</button>';
+    body.appendChild(f);
+    var ta = f.querySelector('.note');
+    f.querySelector('.sub').addEventListener('click', function () {
+      lead.note = ta.value.trim();
+      f.remove();
+      if (lead.note) you(lead.note);
+      setTimeout(stepVehicle, 180);
+    });
+    scroll();
+    setTimeout(function () { ta.focus(); }, 120);
+  }
+
+  function stepVehicle() {
+    say(t('qualifierQ', 'And what are we working on?'));
+    askMulti(cfg.copy.qualifierOptions || ['Car', 'Truck / SUV', 'Van / Fleet', 'Something else'],
+      'Pick as many as you need.',
+      function (picked) { lead.vehicle = picked.join(', '); stepCapture(); });
+  }
+
+  function stepCapture() {
+    say('Last thing — how\'s the best way for ' + esc(cfg.owner) + ' to reach you?');
+    var f = document.createElement('div');
+    f.className = 'form';
+    f.innerHTML =
+      '<label class="lab">Your name</label>' +
+      '<input class="in nm" type="text" autocomplete="given-name" placeholder="First name">' +
+      '<label class="lab">Best number</label>' +
+      '<input class="in ph" type="tel" autocomplete="tel" inputmode="tel" placeholder="(555) 123-4567">' +
+      '<div class="err"></div>' +
+      '<button class="sub">Get My Call Back</button>';
+    body.appendChild(f);
+
+    var nm  = f.querySelector('.nm');
+    var ph  = f.querySelector('.ph');
+    var err = f.querySelector('.err');
+    var btn = f.querySelector('.sub');
+
+    function fail(m) { err.textContent = m; err.style.display = 'block'; }
+
+    btn.addEventListener('click', function () {
+      var name  = nm.value.trim();
+      var phone = ph.value.trim();
+      if (name.length < 2) return fail('Mind adding your name?');
+      if (phone.replace(/\D/g, '').length < 10) return fail('That number looks short — need all 10 digits.');
+      err.style.display = 'none';
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      lead.name = name;
+      lead.phone = phone;
+      submit(function () { f.remove(); stepDone(); });
+    });
+
+    [nm, ph].forEach(function (i) {
+      i.addEventListener('keydown', function (e) { if (e.key === 'Enter') btn.click(); });
+    });
+    scroll();
+    setTimeout(function () { nm.focus(); }, 120);
+  }
+
+  function stepDone() {
+    sent = true;
+    var d = document.createElement('div');
+    d.className = 'done';
+    /* On a demo the callback promise would be a lie — say so plainly. It also
+       makes the point on a sales call: this is what their customer would see. */
+    d.innerHTML = cfg.demo
+      ? '<div class="tick">&#10003;</div>' +
+        '<h3>That\'s the flow</h3>' +
+        '<p>On a live site, ' + esc(cfg.owner) + ' would now have your name, your number ' +
+        'and what you need — and would reach out ' + esc(cfg.callbackWindow) + '.' +
+        '<br><br><b>This is a demo, so nothing was sent.</b></p>'
+      : '<div class="tick">&#10003;</div>' +
+        '<h3>All set</h3>' +
+        '<p>' + esc(cfg.owner) + ' has your details and will reach out ' + esc(cfg.callbackWindow) + '.<br><br>' +
+        (cfg.phoneDisplay
+          ? 'It\'ll come from <span class="num">' + esc(cfg.phoneDisplay) + '</span> — save it so you know it\'s him.'
+          : '') +
+        '</p>' +
+        (cfg.phoneTel
+          ? '<a class="savebtn" href="tel:' + esc(cfg.phoneTel) + '">Call ' + esc(cfg.brand) + ' Now</a>'
+          : '');
+    body.appendChild(d);
+    scroll();
+  }
+
+  /* ---------------------------------------------------------------- delivery */
+  /* One code path for every lead this site produces — the chat below and the
+     template's own contact/booking forms. Same endpoint, same recipient from
+     Studio, same demo protection. */
+  function post(payload, done) {
+    if (cfg.demo || !cfg.endpoint) { setTimeout(done, 420); return; }
+
+    var finished = false;
+    var finish = function () { if (!finished) { finished = true; done(); } };
+
+    try {
+      fetch(cfg.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      }).then(finish)['catch'](finish);
+    } catch (e) { finish(); }
+
+    setTimeout(finish, 3500);   // never leave the visitor hanging
+  }
+
+  function submit(done) {
+    post({
+      site:     cfg.siteId,
+      business: cfg.business,
+      to:       cfg.email,
+      name:     lead.name,
+      phone:    lead.phone,
+      service:  lead.service,
+      vehicle:  lead.vehicle,
+      note:     lead.note,
+      page:     location.href,
+      source:   'Service Advisor',
+      ts:       new Date().toISOString()
+    }, done);
+  }
+
+  /* Public hook for the template's own forms:
+       window.BrechtlandLead.send({ name, phone, customerEmail, service, note }, onDone)
+     Always calls onDone — the visitor never gets stuck on a spinner. */
+  window.BrechtlandLead = {
+    send: function (data, done) {
+      var payload = {
+        site: cfg.siteId, business: cfg.business, to: cfg.email,
+        name: '', phone: '', customerEmail: '', service: '', vehicle: '', note: '',
+        page: location.href, source: 'Website form',
+        ts: new Date().toISOString()
+      };
+      if (data) {
+        for (var k in data) {
+          if (Object.prototype.hasOwnProperty.call(data, k)) payload[k] = data[k];
+        }
+      }
+      post(payload, done || function () {});
+    },
+    isDemo: function () { return cfg.demo; }
+  };
+
+  /* ------------------------------------------------------------------ wiring */
+  function open() {
+    if (opened) return;
+    opened = true;
+    wrap.classList.add('open');
+    wrap.classList.add('read');   // badge is an unread count — once opened it stays gone
+    hideTease();
+    mark('opened');
+    if (!body.childNodes.length) setTimeout(greet, 200);
+  }
+  function close() { opened = false; wrap.classList.remove('open'); }
+  function toggle() { opened ? close() : open(); }
+
+  var teaseTimer;
+
+  function showTease() {
+    if (teased || opened || seen('teased') || seen('opened')) return;
+    teased = true;
+    wrap.classList.add('hasteased');
+    tease.classList.remove('out');
+    tease.style.display = 'block';
+    mark('teased');
+    // Say it once and get out of the way. Left up it becomes the biggest thing
+    // on a phone screen, and it is the least important thing on it.
+    clearTimeout(teaseTimer);
+    teaseTimer = setTimeout(retractTease, 12000);
+  }
+  function retractTease() {
+    if (tease.style.display === 'none') return;
+    tease.classList.add('out');
+    setTimeout(hideTease, 320);
+  }
+  function hideTease() { clearTimeout(teaseTimer); tease.style.display = 'none'; }
+
+  launch.addEventListener('click', toggle);
+  tease.addEventListener('click', function (e) {
+    if (e.target.classList.contains('close')) { hideTease(); return; }
+    open();
+  });
+  tease.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && opened) close();
+  });
+
+  setTimeout(showTease, cfg.teaseAfter);
+  document.addEventListener('mouseleave', function (e) {
+    if (e.clientY <= 0) showTease();
+  });
+
+  /* Duck out of the way while they're scrolling down — nobody taps a chat
+     bubble mid-scroll, and on a phone it shares the bottom of the screen with
+     the site's CTA bar. Comes straight back when they scroll up or stop, which
+     is the moment they're actually deciding. Mobile only; the CSS above scopes
+     the effect to <=767px. */
+  var lastY = window.pageYOffset || 0, restTimer;
+  window.addEventListener('scroll', function () {
+    if (opened) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if (y > lastY + 5 && y > 240) wrap.classList.add('hidden');
+    else if (y < lastY - 5) wrap.classList.remove('hidden');
+    lastY = y;
+    clearTimeout(restTimer);
+    restTimer = setTimeout(function () { wrap.classList.remove('hidden'); }, 850);
+  }, { passive: true });
+
+  /* Sit a fixed distance above the site's own sticky CTA bar.
+
+     Hardcoding the offset double-counted the safe area on real iPhones: the
+     bar already pads itself by env(safe-area-inset-bottom), and the widget was
+     adding it again — invisible in a desktop emulator where env() is 0, but a
+     visible dead gap on a phone. Measuring the bar's rendered height instead
+     is self-correcting on every device, and drops the per-site tuning. */
+  function parkAboveBar() {
+    if (window.innerWidth > 767) { wrap.style.bottom = ''; return; }
+    var bar = document.getElementById('stickyBar') ||
+              document.getElementById('sticky-bar') ||
+              document.getElementById('mobbar');
+    var h = bar ? bar.offsetHeight : 0;   // offsetHeight includes its safe-area padding
+    wrap.style.bottom = h ? (h + cfg.barGap) + 'px' : '';
+  }
+  parkAboveBar();
+  setTimeout(parkAboveBar, 600);          // after fonts/layout settle
+  window.addEventListener('resize', parkAboveBar);
+  window.addEventListener('orientationchange', function () { setTimeout(parkAboveBar, 250); });
+
+  /* Get out of the way of the site's own modals.
+
+     The launcher sits at the top of the stacking order so it clears sticky
+     bars and hero video — which also put it on top of the booking form, right
+     over the submit button. Rather than guess at each template's z-index (they
+     range from 100 to 9000), watch for the body scroll lock that every one of
+     them sets when a modal opens, and hide until it's released. */
+  function siteModalOpen() {
+    /* Only the INLINE style counts. Every template opens a modal with
+       `document.body.style.overflow = 'hidden'`. Reading the computed value
+       instead would also match a stylesheet rule - which a scroll-container
+       layout sets permanently, and the widget would hide itself forever. */
+    return document.body.style.overflow === 'hidden';
+  }
+  function syncModalState() {
+    host.style.display = siteModalOpen() ? 'none' : '';
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(syncModalState).observe(document.body, {
+      attributes: true, attributeFilter: ['style', 'class']
+    });
+  }
+  syncModalState();
+})();
+
+</script>
+<!-- BRECHTLAND-ADVISOR:END -->
+<!-- ===============================================================
+     PORTFOLIO DEMO MODE - injected by advisor/build-portfolio.ps1.
+     Public showcase copies, not live sites: every form is blocked and
+     answered with a demo notice. Also adds a persistent toolbar so a
+     visitor can always get back to the portfolio without the browser
+     back button (the demo navs use anchor links, so "back" can take a
+     dozen presses to escape).
+     =============================================================== -->
+<style>
+#bl-bar{position:fixed;left:14px;bottom:14px;z-index:2147482000;display:flex;gap:8px;align-items:center;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+#bl-bar a{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:10px 16px;border-radius:99px;text-decoration:none;white-space:nowrap;transition:transform .15s,border-color .15s,box-shadow .15s;backdrop-filter:blur(12px);touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,229,255,.25)}
+#bl-back{background:rgba(8,10,14,.9);border:1px solid rgba(255,255,255,.28);color:#EEF2F8}
+/* Hover effects ONLY on real pointers. On iOS a :hover rule makes the first tap
+   apply hover instead of activating the link - you have to tap twice, unless a
+   scroll happens to clear the hover state first. hover:hover keeps the desktop
+   polish and gives touch a single reliable tap. */
+@media (hover:hover) and (pointer:fine){
+  #bl-bar a:hover{transform:translateY(-2px)}
+  #bl-back:hover{border-color:#DB1478;color:#DB1478}
+}
+/* Sit above the template's sticky mobile CTA bar, and stop short of the
+   Service Advisor launcher in the bottom-right corner. */
+@media (max-width:767px){
+  #bl-bar{left:10px;right:86px;bottom:calc(84px + env(safe-area-inset-bottom,0px));justify-content:flex-start}
+  #bl-bar a{font-size:12.5px;padding:9px 13px}
+}
+@media (max-width:400px){
+  #bl-bar a{font-size:11.5px;padding:8px 11px;gap:5px}
+}
+#bl-demo-ov{position:fixed;inset:0;z-index:2147483000;background:rgba(4,6,10,.84);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:20px;font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+#bl-demo-ov.show{display:flex}
+#bl-demo-box{background:#0C0E14;border:1px solid rgba(255,255,255,.14);border-top:3px solid #DB1478;border-radius:10px;max-width:430px;width:100%;padding:32px 30px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#bl-demo-box h3{font-size:21px;font-weight:800;color:#fff;margin:0 0 10px;letter-spacing:-.01em}
+#bl-demo-box p{font-size:14px;line-height:1.65;color:#A8B0BE;margin:0 0 22px}
+#bl-demo-box .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#bl-demo-box a,#bl-demo-box button{display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;padding:12px 22px;border-radius:7px;text-decoration:none;border:0;cursor:pointer;font-family:inherit}
+#bl-demo-box .primary{background:#DB1478;color:#fff}
+#bl-demo-box .ghost{background:transparent;color:#C9D1DD;border:1px solid rgba(255,255,255,.22)}
+#bl-demo-box .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#DB1478;margin-bottom:12px;display:block;font-weight:700}
+@media (min-width:900px){#bl-bar{bottom:14px}.fx .booth{padding-bottom:66px}.fx .intro{bottom:9vh}}@media (max-width:899px){#bl-bar{display:none}}
+</style>
+<div id="bl-bar">
+  <a id="bl-back" href="/">&larr; All templates</a>
+</div>
+<div id="bl-demo-ov" role="dialog" aria-modal="true" aria-label="Demo site notice">
+  <div id="bl-demo-box">
+    <span class="tag">Demo site</span>
+    <h3>Nothing was sent</h3>
+    <p>This is a live design demo, so the booking form is switched off. Like this look? We'll rebuild it around your business, your photos and your services.</p>
+    <div class="row">
+      <a class="primary" href="https://calendar.app.google/nvRoWGZRCp37TzjR7" target="_blank" rel="noopener">Book a call</a>
+      <button class="ghost" type="button" onclick="document.getElementById('bl-demo-ov').classList.remove('show')">Keep looking</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  // Capture phase + stopImmediatePropagation: runs BEFORE the template's own submit
+  // handler and stops the event reaching it, so nothing is ever posted anywhere.
+  document.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+    var ov = document.getElementById('bl-demo-ov');
+    if(ov) ov.classList.add('show');
+    return false;
+  }, true);
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape'){
+      var ov = document.getElementById('bl-demo-ov');
+      if(ov) ov.classList.remove('show');
+    }
+  });
+  var ov = document.getElementById('bl-demo-ov');
+  if(ov) ov.addEventListener('click', function(ev){ if(ev.target === ov) ov.classList.remove('show'); });
+})();
+</script>
+<script>
+(function(){
+  var f=document.querySelector('footer .legal');
+  if(f && innerWidth<900) f.insertAdjacentHTML('beforeend','<a href="/">\u2190 All templates</a>');
+})();
+</script>
+</body>
+</html>
