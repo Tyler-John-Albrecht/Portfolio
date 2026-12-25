@@ -761,7 +761,7 @@ resize();
 (function fitMark(){
   var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){} if(s) return;
   var m=document.querySelector('.mark');if(!m) return;
-  function fit(){m.style.fontSize='';var r=m.parentNode.clientWidth/m.offsetWidth;if(r<1) m.style.fontSize=parseFloat(getComputedStyle(m).fontSize)*r+'px'}
+  function fit(){m.style.fontSize='';var c=getComputedStyle(m.parentNode),r=(m.parentNode.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))/m.offsetWidth;if(r<1) m.style.fontSize=parseFloat(getComputedStyle(m).fontSize)*r+'px'}
   fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
