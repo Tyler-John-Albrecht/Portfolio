@@ -3,200 +3,162 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Stateline Restorations | Exotic & Classic Car Restoration</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C40F2B'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='900' font-size='20' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
-<meta name="description" content="Frame-off restorations and restomod builds for exotic and classic cars. Photographed teardowns, fixed staged budgets, weekly build updates. Book a shop visit." />
-<meta property="og:image" content="photos/state-share.jpg" />
+<title>Hanami Detail House | Hand Detailing & Ceramic Coating</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23BE1E2D'/%3E%3Ctext x='16' y='24' font-size='22' fill='white' text-anchor='middle'%3E%E8%8A%B1%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Hand detailing, paint correction and ceramic coating in River City. Book online and get an exact price within one business day." />
+<meta property="og:image" content="photos/hana-share.jpg" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="Stateline Restorations — Exotic & Classic Car Restoration" />
-<meta property="og:description" content="From barn find to best in show. Frame-off restorations with fixed staged budgets and weekly build updates." />
+<meta property="og:title" content="Hanami Detail House | Hand Detailing & Ceramic Coating" />
+<meta property="og:description" content="Hand detailing, paint correction and ceramic coating in River City. Book online and get an exact price within one business day." />
 
 <!-- Per-client: add the client's own analytics tags here before launch -->
 <script>window.dataLayer=window.dataLayer||[];</script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@118,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<meta name="theme-color" content="#0B070A">
-<link rel="preload" as="image" href="photos/state-find.webp" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Shippori+Mincho:800&text=%E8%8A%B1%E8%A6%8B%E7%A3%A8%E3%81%8D%E4%BF%9D%E8%AD%B7%E6%B4%97%E8%BB%8A%E5%86%85%E8%A3%85&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#FBF7F0">
+<link rel="preload" as="image" href="photos/hana-avenue.webp" fetchpriority="high">
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   One car, restored by your thumb.
-   The page starts at night and scrolls into daylight. Everything under html.fx is
-   motion: added by script, never inside Studio and never for visitors who asked for
-   less motion, so the plain page always works on its own.
+   The page is a Japanese folding screen: each scene is printed on panels that fold
+   away to show the next. Everything under html.fx is motion, added by script, never
+   inside Studio and never for visitors who asked for less motion.
    ═══════════════════════════════════════════════════════════════ */
-:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);--gut:max(40px,calc((100vw - 1240px)/2));--vh:100vh}
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);--gut:max(40px,calc((100vw - 1240px)/2));--vh:100vh;--nav:76px}
 @supports (height:100svh){:root{--vh:100svh}}
+/* The Japanese words keep their own font even when the heading font is changed */
+.kanji,.kake b,.seal,.crest{font-family:Shippori Mincho,Hiragino Mincho ProN,Yu Mincho,serif;font-weight:800;line-height:1}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overflow:hidden;background:#0B070A}
-#scrollport{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#F8ECEA}
-body{font-family:'Instrument Sans',sans-serif;font-size:18px;line-height:1.6;color:#1E1216;-webkit-font-smoothing:antialiased}
+html,body{height:100%;overflow:hidden;background:#FBF7F0}
+#scrollport{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;background:#FBF7F0}
+body{font-family:'Zen Kaku Gothic New',sans-serif;font-size:18px;line-height:1.65;color:#241A1C;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}ul,ol{list-style:none}
 a,button,summary{touch-action:manipulation}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-::selection{background:#C40F2B;color:#fff}:focus-visible{outline:3px solid #C40F2B;outline-offset:3px}
-h1,h2,h3,.big,.brand,.proof b,.pct{font-family:'Archivo',sans-serif;font-stretch:118%;font-weight:800;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
-h2{font-size:clamp(36px,4.6vw,68px)}h3{font-size:24px;letter-spacing:-.015em;line-height:1.2}h4{font-size:15px;font-weight:600;color:#C9A9AB;margin-bottom:12px}
-em{font-style:inherit}
+::selection{background:#BE1E2D;color:#fff}:focus-visible{outline:3px solid #BE1E2D;outline-offset:3px}
+h1,h2,h3,.brand,.price{font-family:'Shippori Mincho',serif;font-weight:700;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-weight:700;margin-bottom:10px}
 .wrap{padding-left:var(--gut);padding-right:var(--gut)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 28px;border-radius:12px;background:#C40F2B;color:#fff;font-weight:600;font-size:17px;white-space:nowrap;transition:transform .16s var(--out),background-color .2s}
-.btn.small{min-height:46px;padding:0 20px;font-size:16px;border-radius:10px}.btn.wide{width:100%}
-.btn.line{background:#FFFFFF14;box-shadow:inset 0 0 0 1.5px #FFFFFF59}.btn:active{transform:scale(.97)}
-@media (hover:hover) and (pointer:fine){.btn:hover{background:#A50B22}.btn.line:hover{background:#FFFFFF2E}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:3px;background:#BE1E2D;color:#fff;font-weight:700;font-size:17px;white-space:nowrap;transition:transform .16s var(--out),background-color .2s,color .2s}
+.btn.small{min-height:46px;padding:0 20px;font-size:16px}.btn.wide{width:100%}
+.btn.line{background:none;color:#241A1C;box-shadow:inset 0 0 0 1.5px #241A1C}.btn:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#9C1522}.btn.line:hover{background:#241A1C;color:#fff}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.top{display:grid;grid-template-columns:7fr 5fr;gap:40px;align-items:end;margin-bottom:48px}
 
-/* Nav: white over the night, dark once the sun is up */
-#nav{position:fixed;left:0;right:0;top:0;z-index:60;padding-top:env(safe-area-inset-top);color:#fff;transition:color .35s}
-#nav::before{content:'';position:absolute;inset:0;background:#F8ECEA;opacity:0;transition:opacity .35s}
-#nav.solid::before{opacity:1}#nav.solid,#nav.sun{color:#1E1216}
-#nav .bar{position:relative;display:flex;align-items:center;justify-content:space-between;height:80px;padding:0 var(--gut)}
-.brand{font-size:20px;display:flex;align-items:center;min-height:44px}.links{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:500}.links a{padding:10px 0}.links .tel{font-weight:600;white-space:nowrap}
-@media (hover:hover) and (pointer:fine){.links a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}}
+#nav{position:fixed;left:0;right:0;top:0;z-index:60;padding-top:env(safe-area-inset-top)}
+#nav::before{content:'';position:absolute;inset:0;background:#FBF7F0}
+#nav .bar{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--nav);padding:0 var(--gut)}
+.brand{font-size:22px;display:flex;align-items:center;gap:12px;min-height:44px}.seal{display:grid;place-items:center;width:36px;height:36px;border-radius:5px;background:#BE1E2D;color:#fff;font-style:normal;font-size:22px;line-height:1;letter-spacing:0;padding-bottom:2px}
+.links{display:flex;align-items:center;gap:30px;font-size:16px;font-weight:500}.links a{padding:10px 0}.links .tel{font-weight:700;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.links a:hover{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1.5px}}
 #burger{display:none;position:relative;width:48px;height:48px;margin-right:-10px}
 #burger i{position:absolute;left:11px;width:26px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .3s var(--out)}#burger i:nth-child(1){top:18px}#burger i:nth-child(2){top:27px}
 #burger[aria-expanded=true] i:nth-child(1){transform:translateY(4.5px) rotate(45deg)}#burger[aria-expanded=true] i:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
 #menu{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:96px 24px calc(28px + env(safe-area-inset-bottom));visibility:hidden;color:#fff;transition:visibility 0s .4s}
-#menu .sheet{position:absolute;inset:0;background:#A50B22;transform:translateY(-101%);transition:transform .4s var(--inout)}
-#menu>a{position:relative;font-family:'Archivo',sans-serif;font-stretch:118%;font-weight:800;font-size:clamp(30px,9.4vw,42px);line-height:1.36;letter-spacing:-.025em;opacity:0;transform:translateY(-22px);transition:opacity .15s,transform .15s}
-#menu .go{position:relative;display:grid;gap:12px;margin-top:26px;opacity:0;transition:opacity .15s}#menu .go .btn:not(.line){background:#fff;color:#A50B22}
+#menu .sheet{position:absolute;inset:0;background:#9C1522;transform:translateY(-101%);transition:transform .4s var(--inout)}
+#menu>a{position:relative;font-family:'Shippori Mincho',sans-serif;font-weight:700;font-size:clamp(30px,9.4vw,42px);line-height:1.36;letter-spacing:-.025em;opacity:0;transform:translateY(-22px);transition:opacity .15s,transform .15s}
+#menu .go{position:relative;display:grid;gap:12px;margin-top:26px;opacity:0;transition:opacity .15s}#menu .go .btn:not(.line){background:#fff;color:#9C1522}
 #menu.open{visibility:visible;transition:none}#menu.open .sheet{transform:none;transition:transform .6s var(--drawer)}
 #menu.open>a{opacity:1;transform:none;transition:opacity .35s,transform .6s var(--out);transition-delay:.14s}#menu.open .go{opacity:1;transition:opacity .4s .3s}
 
-/* ── The film, laid out plain: finished car on top, then the four chapters ── */
-.film{background:#0B070A;color:#fff}
-.stage{position:relative;overflow:hidden}
-.world{--p:100vw;position:absolute;width:var(--p);height:calc(var(--p)*1.5625);left:calc(var(--ax,68vw) - var(--p)*.4675);top:calc(var(--ay,440px) - var(--p)*.845);transform-origin:46.75% 54.1%;transform:scale(.82)}
-.world>*{position:absolute}
-.plate{inset:0;width:100%;height:100%;max-width:none;opacity:0}
-.cone{left:-30%;right:-30%;top:22%;height:36%;background:radial-gradient(38% 50% at 48.5% 50%,#7A505BA6 0,#54343F70 38%,#2A182033 70%,#0B070A00 100%)}
-.floor{left:-6%;right:-6%;top:50.5%;height:16%;background:radial-gradient(48% 34% at 50% 34%,#0B070A 0 40%,#0B070A00 78%),radial-gradient(50% 50% at 50% 40%,#5C3A4470 0,#0B070A00 100%)}
-.car{left:15%;top:42.88%;width:62%;height:28.16%}.car img{width:100%;height:100%;max-width:none}
-.find,.primer,.shine{display:none}
-.lamp{width:15%;height:7%;opacity:0;background:radial-gradient(50% 24% at 50% 50%,#FFF6EACC 0,#FFD9B05C 34%,#FFD9B000 100%),radial-gradient(50% 50% at 50% 50%,#FFE2C055 0,#FFD9B000 70%)}
-.lamp.l{left:19.6%;top:49.7%}.lamp.r{left:60%;top:49.7%}
-.tube{left:0;top:41.4%;width:.5%;height:24%;border-radius:99px;opacity:0;background:linear-gradient(180deg,#fff0 0,#fff 12%,#fff 74%,#fff0 100%);box-shadow:0 0 28px 8px #FFE9E07A,0 0 110px 34px #FFD8CC40}
-#petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none}
-.shade{position:absolute;inset:0;height:var(--vh);background:linear-gradient(90deg,#0B070AD9 0,#0B070A8C 34%,#0B070A00 58%)}
-.say{position:relative}.kicker{font-weight:600;font-size:16px;color:#FF9DA6;margin-bottom:18px}
-.s0{min-height:var(--vh);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:110px var(--gut) 90px}
-.s0>*{max-width:min(600px,44vw)}.s0 h1{font-size:clamp(42px,4.9vw,76px)}.s0 h1 em{color:#FF8A95}.s0 p{margin-top:22px;max-width:min(520px,39vw);color:#E4D3D3}
-.big{font-size:clamp(48px,6vw,92px);line-height:1;margin-bottom:20px}
-.say:not(.s0){display:grid;grid-template-columns:1fr 1fr;gap:0 56px;align-items:center;padding:48px var(--gut);background:#0B070A}.say:not(.s0)>*{grid-column:2}.say:not(.s0)>.still{grid-column:1;grid-row:1/9;border-radius:16px;width:100%;aspect-ratio:16/10;object-fit:cover}
-.say:not(.s0)>:nth-child(2){align-self:end}.say:not(.s0)>:last-child{align-self:start}.say:not(.s0)>p{color:#E4D3D3}.s4{padding-bottom:110px!important}.s4 h2{margin-bottom:14px}
-.hud{display:none}
-
-/* ── The film, playing ── */
-.fx .film{height:calc(var(--vh)*6.2)}
-.fx .stage{position:sticky;top:0;height:var(--vh);background:#0B070A}
-.fx .world{will-change:transform;transform:none}.fx .find,.fx .primer,.fx .shine{display:block}
-.fx .car{will-change:transform,opacity}.fx .win{overflow:hidden}.fx .win img{will-change:transform}
-.fx .shine{width:13%;opacity:.0}.fx .shine{-webkit-mask-image:linear-gradient(90deg,#0000,#000 45%,#000 55%,#0000);mask-image:linear-gradient(90deg,#0000,#000 45%,#000 55%,#0000)}.fx .shine img{width:476.92%;filter:brightness(1.75) saturate(.9)}
-.fx .plate,.fx .cone,.fx .floor,.fx .lamp,.fx .shade{will-change:opacity}.fx .tube{will-change:transform,opacity}
-.fx #petals{display:block}
-.fx .shade{height:100%}
-.fx .say,.fx .say:not(.s0){position:absolute;display:block;left:0;top:0;padding:0;background:none;width:min(520px,40vw);will-change:transform,opacity}
-.fx .say:not(.s0)>.still{display:none}.fx .say .big{margin-bottom:18px}
-.fx .s0{left:var(--gut)!important;top:0!important;bottom:0;min-height:0;height:100%;width:min(600px,46vw);display:flex!important;padding:70px 0 90px!important}
-.fx .s1,.fx .s3{left:auto!important;right:var(--gut);top:32%!important}.fx .s2{left:var(--gut)!important;top:32%!important}
-.fx .s3{left:var(--gut)!important;right:auto}
-.fx .s4{left:50%!important;width:min(1240px,92vw)!important;margin-left:calc(min(1240px,92vw)/-2);top:calc(80px + 1.5vh)!important;text-align:center;color:#1E1216;padding:0!important}.fx .s4 .ctas{justify-content:center;margin-top:14px}.fx .s4 .btn{min-height:52px}.fx .say.s4>p{color:#4A2B33;font-weight:500}
-.fx .s4 h2{font-size:clamp(38px,4.5vw,68px);margin-bottom:8px}
-.fx .hud{position:absolute;display:flex;align-items:baseline;gap:34px;left:var(--gut);right:calc(var(--gut) + 60px);bottom:26px;font-size:15px;font-weight:500;color:#fff;transition:color .4s}.fx .hud.sun{color:#fff}
-.hud .pct{font-size:34px;min-width:3.1em}.hud ol{display:flex;gap:26px;flex:1}.hud li{opacity:.5;transition:opacity .3s}.hud li.on{opacity:1}.hud .est b{font-weight:700;font-size:19px;display:inline-block;min-width:3.2em;text-align:right}
-.hud .track{position:absolute;left:0;right:0;top:-8px;height:2px;background:#FFFFFF33}.hud .track i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 50%;will-change:transform}
-
-/* ── Daylight ── */
-.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:84px;padding-bottom:84px}
-.proof b{display:block;font-size:clamp(64px,9vw,136px);line-height:.9;color:#C40F2B}.proof span{display:block;margin-top:16px;font-weight:500;font-size:19px}
-.services{padding:60px 0 120px}.head{margin-bottom:48px}
-.list{position:relative;display:grid;min-height:560px;align-content:center}
-.svc{border-top:1.5px solid #1E12162E;padding:22px 0;width:46%;cursor:pointer}.svc:last-child{border-bottom:1.5px solid #1E12162E}
-.svc>img{position:absolute;right:var(--gut);top:0;width:calc((100vw - 2*var(--gut))*.48);height:100%;object-fit:cover;border-radius:18px;clip-path:inset(0 0 0 100% round 18px);z-index:0;transition:clip-path 0s .6s}
-.svc.on>img{clip-path:inset(0 0 0 0 round 18px);z-index:1;transition:clip-path .6s var(--inout)}
-.svc h3{font-size:clamp(24px,2.3vw,32px);transition:color .25s}.svc.on h3{color:#C40F2B}
-.svc p{margin-top:10px;max-width:34em}.more{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600;color:#C40F2B;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-@media (min-width:900px){.fx .svc p,.fx .svc .more{display:none}.fx .svc.on p{display:block}.fx .svc.on .more{display:inline-flex}.fx .list{height:600px;align-content:start}}
-.dots{display:none}
-.updates{background:#fff;padding:120px 0}.updates .grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:start}
-.intro{position:sticky;top:130px}.intro p{margin:22px 0 30px;max-width:30em}
-.thread{display:grid;gap:26px;justify-items:start}.thread li{max-width:460px}.thread time{display:block;font-size:15px;font-weight:600;color:#7A5A60;margin:0 0 8px 6px}
-.msg{background:#F3E1DF;border-radius:22px 22px 22px 6px;overflow:hidden;transform-origin:0 100%}.msg p{padding:14px 20px 16px;line-height:1.45}
-.me{justify-self:end}.me .msg{background:#C40F2B;color:#fff;border-radius:22px 22px 6px 22px;transform-origin:100% 100%}.me p{font-weight:500}
-.vsl{padding:120px 0;text-align:center}.vsl p{margin:20px auto 0;max-width:36em}
-.player{position:relative;margin-top:48px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;cursor:pointer;background:#0B070A}.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
-.play{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px;border-radius:50%;background:#fff;color:#C40F2B;display:grid;place-items:center;transition:transform .2s var(--out)}
-.player:active .play{transform:scale(.94)}@media (hover:hover) and (pointer:fine){.player:hover .play{transform:scale(1.08)}}
-.promise{display:grid;grid-template-columns:47% 1fr;background:#1C0D12;color:#fff}.pic{position:relative;overflow:hidden;min-height:760px}.pic img{position:absolute;left:0;top:-6%;width:100%;height:112%;max-width:none;object-fit:cover;object-position:50% 62%}
-.txt{padding:110px var(--gut) 110px 72px;align-self:center}.txt h2{font-size:clamp(34px,3.9vw,58px)}.txt ul{margin:44px 0 38px;display:grid;gap:28px}.txt li p{color:#E4CDCF;margin-top:6px;max-width:28em}
-.faq{padding-top:120px;padding-bottom:120px;display:grid;grid-template-columns:5fr 7fr;gap:70px}
-.qa details{border-bottom:1.5px solid #1E12162E}.qa details:first-child{border-top:1.5px solid #1E12162E}
-.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:14px 0;font-weight:600;font-size:20px;line-height:1.35}.qa summary::-webkit-details-marker{display:none}
-.qa summary i{position:relative;flex:none;width:20px;height:20px;color:#C40F2B;transition:transform .3s var(--out)}.qa summary i::before,.qa summary i::after{content:'';position:absolute;left:0;right:0;top:9px;height:2.5px;border-radius:2px;background:currentColor}.qa summary i::after{transform:rotate(90deg)}.qa details[open] summary i{transform:rotate(45deg)}
+.qa details{border-bottom:1.5px solid #241A1C2E}.qa details:first-child{border-top:1.5px solid #241A1C2E}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:14px 0;font-weight:700;font-size:20px;line-height:1.35}.qa summary::-webkit-details-marker{display:none}
+.qa summary i{position:relative;flex:none;width:20px;height:20px;color:#BE1E2D;transition:transform .3s var(--out)}.qa summary i::before,.qa summary i::after{content:'';position:absolute;left:0;right:0;top:9px;height:2.5px;border-radius:2px;background:currentColor}.qa summary i::after{transform:rotate(90deg)}.qa details[open] summary i{transform:rotate(45deg)}
 .qa p{padding:0 40px 26px 0}
-.contact{position:relative;overflow:hidden;background:#3A0F1A;padding:110px var(--gut);min-height:900px;display:flex;align-items:center;justify-content:flex-end}
-.lane{position:absolute;left:0;top:0;width:62%;height:100%;max-width:none;object-fit:cover;object-position:50% 58%;-webkit-mask-image:linear-gradient(90deg,#000 62%,#0000);mask-image:linear-gradient(90deg,#000 62%,#0000)}
-.nb{white-space:nowrap}.find img{filter:brightness(1.4)}
-.box{position:relative;width:min(560px,48%);background:#fff;border-radius:22px;padding:44px 40px}.box h2{font-size:clamp(34px,3.6vw,52px)}.box>p{margin:14px 0 10px}
-.form label{display:block;font-weight:600;font-size:16px;margin:16px 0 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.form :is(input,select,textarea){width:100%;background:#FBF4F3;border:1.5px solid #CDB3B4;border-radius:10px;color:#1E1216;font:400 17px 'Instrument Sans',sans-serif;padding:13px 14px;outline:0;transition:border-color .2s}.form :is(input,select,textarea):focus{border-color:#C40F2B}.form ::placeholder{color:#7D6266}
+.form label{display:block;font-weight:700;font-size:16px;margin:16px 0 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form :is(input,select,textarea){width:100%;background:#FFFFFF;border:1.5px solid #CDB3B4;border-radius:3px;color:#241A1C;font:400 17px 'Zen Kaku Gothic New',sans-serif;padding:13px 14px;outline:0;transition:border-color .2s}.form :is(input,select,textarea):focus{border-color:#BE1E2D}.form ::placeholder{color:#7D6266}
 .form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23333' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px;background-position:right 14px center}
-.form .btn{margin-top:22px}#form-status:not(:empty),#sub-status:not(:empty){margin-top:14px;font-weight:600}
-.foot{background:#1C0D12;color:#fff;padding:84px 0 40px;font-size:17px}.cols{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1.4fr;gap:48px}.cols p,.cols a{color:#EBDADB}.cols a{display:flex;align-items:center;min-height:36px;overflow-wrap:anywhere}.fname{font-size:26px;margin-bottom:14px;max-width:9em}
-#subscribe-form{display:flex;gap:8px}#subscribe-form input{min-width:0;flex:1;height:46px;border-radius:10px;border:1.5px solid #FFFFFF4D;background:none;color:#fff;font:400 16px 'Instrument Sans',sans-serif;padding:0 14px}#subscribe-form ::placeholder{color:#C9A9AB}
-.legal{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:64px;font-size:15px;color:#C9A9AB}.legal>*{min-height:36px;display:inline-flex;align-items:center}
-#stickyBar{display:none}
+.form .btn{margin-top:22px}#form-status:not(:empty),#sub-status:not(:empty){margin-top:14px;font-weight:700}
 #bk{position:fixed;inset:0;z-index:9000;background:#0B070AC7;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .4s;overscroll-behavior:contain}
 #bk.open{opacity:1;visibility:visible;transition:opacity .22s}
-#bk-card{position:relative;width:100%;max-width:580px;max-height:100%;overflow-y:auto;background:#fff;border-radius:22px;padding:42px 38px 34px;transform:translateY(40px);transition:transform .4s var(--drawer);overscroll-behavior:contain}#bk.open #bk-card{transform:none}
+#bk-card{position:relative;width:100%;max-width:580px;max-height:100%;overflow-y:auto;background:#FBF7F0;border-radius:4px;padding:42px 38px 34px;transform:translateY(40px);transition:transform .4s var(--drawer);overscroll-behavior:contain}#bk.open #bk-card{transform:none}
 #bk h2{font-size:34px;padding-right:40px}#bk p{margin-top:10px}#gcal-frame{width:100%;height:560px;border:0;margin-top:16px}#gcal-frame[hidden]{display:none}
 #bk .x{position:absolute;right:12px;top:14px;width:48px;height:48px;display:grid;place-items:center;z-index:2}#bk-done{display:none;padding:14px 0}#bk-done .btn{margin-top:26px}.grab{display:none}
 
-/* Things that come in as you reach them */
+
+/* ── Scenes: a photo and a sheet of paper, with the word between them ── */
+.film{padding-top:calc(var(--nav) + env(safe-area-inset-top))}
+.scene{position:relative;display:grid;grid-template-columns:42% 58%;height:calc(var(--vh) - var(--nav));min-height:560px;background:#FBF7F0;overflow:hidden}
+.scene>img{position:absolute;right:0;top:0;width:58%;height:100%;object-fit:cover}
+.scene .say{grid-column:1;align-self:center;padding:0 64px 0 var(--gut)}
+.scene h1{font-size:clamp(46px,5.5vw,88px);line-height:1.08}.scene h2{font-size:clamp(38px,4.3vw,66px)}.scene p{margin-top:24px;max-width:27em}
+.kanji{position:absolute;left:42%;top:0;writing-mode:vertical-rl;font-size:clamp(76px,8vw,132px);line-height:1;letter-spacing:.02em;color:#BE1E2D;background:#FBF7F0;padding:4.4vh 18px 3.4vh;transform:translateX(-50%);font-weight:800;pointer-events:none;user-select:none;-webkit-user-select:none}
+.one>img{object-position:41% 59%}
+.scene.two{grid-template-columns:50% 50%}.scene.two>img{right:auto;left:0;width:50%;object-position:50% 68%}.scene.two .say{grid-column:2;padding:0 var(--gut) 0 96px}.scene.two .kanji{left:50%}
+.scene.three{grid-template-columns:50% 50%}.scene.three>img{width:50%;object-position:50% 60%}.scene.three .kanji{left:50%}.scene.three .say{padding-right:110px}
+#petals{display:none}
+.fx .film{height:calc(var(--vh)*4.1)}
+.fx .stage{position:sticky;top:calc(var(--nav) + env(safe-area-inset-top));height:calc(var(--vh) - var(--nav) - env(safe-area-inset-top));overflow:hidden;background:#EADFD2}
+.fx .scene{position:absolute;inset:0;height:100%;min-height:0}.fx .one{z-index:3}.fx .two{z-index:2}.fx .three{z-index:1}
+.fx #petals{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:9;pointer-events:none}
+.byobu{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 46%;visibility:hidden}.byobu.on{visibility:visible}
+.leaf{position:absolute;top:0;height:100%;overflow:hidden;will-change:transform;backface-visibility:visible}.leaf>.scene{top:0;bottom:0;right:auto}
+.leaf>i{position:absolute;inset:0;z-index:5;opacity:0;will-change:opacity;background:#4A1C22}.leaf::after{content:'';position:absolute;inset:0;z-index:6;box-shadow:inset 0 0 0 1px #241A1C2E}
+
+/* ── Before and after ── */
+.diff{padding:120px 0 0}
+.ba{position:relative;margin:0 var(--gut);aspect-ratio:1480/925;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;--x:50%}.ba:active{cursor:grabbing}
+.ba img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
+.old{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.edge{position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#FBF7F0}.edge i{position:absolute;left:50%;top:76%;width:60px;height:60px;margin:-30px;border-radius:50%;background:#FBF7F0;transition:transform .2s var(--out)}
+.ba.hold .edge i{transform:scale(1.12)}.edge i::before,.edge i::after{content:'';position:absolute;top:50%;width:11px;height:11px;margin-top:-6px;border:solid #BE1E2D;border-width:2.5px 2.5px 0 0}.edge i::before{left:15px;transform:rotate(-135deg)}.edge i::after{right:15px;transform:rotate(45deg)}
+.tag{position:absolute;top:18px;padding:6px 14px;background:#FBF7F0;font-weight:700;font-size:16px;border-radius:3px}.tag.l{left:18px}.tag.r{right:18px}
+
+/* ── Services: hanging scrolls ── */
+.services{padding:130px 0 120px}.scrolls{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding:0 var(--gut)}
+.kake{position:relative;background:#fff;border-top:9px solid #241A1C;border-bottom:9px solid #241A1C;padding:16px 16px 14px;display:flex;flex-direction:column;box-shadow:0 18px 40px -26px #241A1C80}
+.ph{overflow:hidden;aspect-ratio:4/5;margin-bottom:22px}.ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--out)}
+.kake b{position:absolute;right:28px;top:calc(100% - 100%);writing-mode:vertical-rl;background:#FBF7F0;color:#BE1E2D;font-size:34px;letter-spacing:.04em;padding:18px 9px 16px;line-height:1}
+.kake p{margin:10px 0 8px;font-size:17px;line-height:1.55}.more{display:inline-flex;align-items:center;min-height:46px;margin-top:auto;font-weight:700;color:#BE1E2D;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1.5px;align-self:flex-start}
+@media (hover:hover) and (pointer:fine){.kake:hover .ph img{transform:scale(1.05)}}
+.dots{display:none}
+/* ── Packages ── */
+.packs{background:#F6DEDD;padding:120px 0}.tiers{display:grid;grid-template-columns:1fr 1.14fr 1fr;align-items:center}
+.tier{background:#FBF7F0;padding:40px 36px 36px;display:flex;flex-direction:column}.tier.best{background:#241A1C;color:#FBF7F0;padding:60px 40px 56px;position:relative;z-index:1}
+.tier h3{font-size:32px}.price{font-size:clamp(52px,5vw,76px);margin:12px 0 14px;line-height:1}.best .price{color:#FF9AA2}.tier ul{margin:22px 0 30px}.tier li{padding:11px 0;border-top:1px solid #241A1C33;font-weight:500}.best li{border-color:#FBF7F040}.tier .btn{margin-top:auto}
+.vow{margin-top:44px;font-family:'Shippori Mincho',serif;font-weight:700;font-size:clamp(22px,2.2vw,30px);line-height:1.35;text-align:center;text-wrap:balance}
+.faq{padding-top:120px;padding-bottom:120px;display:grid;grid-template-columns:5fr 7fr;gap:70px}
+.contact{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:820px;background:#F6DEDD}.crest{display:grid;place-items:center;background:#BE1E2D;color:#FBF7F0;writing-mode:vertical-rl;font-size:min(25vw,360px);line-height:1;overflow:hidden}.nb{white-space:nowrap}
+.box{grid-column:2;align-self:center;padding:90px var(--gut) 90px 72px}.box>p{margin:16px 0 14px}
+.foot{padding:76px 0 40px;font-size:17px}.cols{display:grid;grid-template-columns:1.5fr 1.2fr 1fr;gap:48px}.cols a{display:flex;align-items:center;min-height:36px;overflow-wrap:anywhere}.fname{font-size:30px;margin-bottom:12px}
+.legal{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:56px;font-size:15px;color:#6A585A}.legal>*{min-height:36px;display:inline-flex;align-items:center}
+#stickyBar{display:none}
 .fx .rise{opacity:0;transform:translateY(34px)}.fx .rise.seen{opacity:1;transform:none;transition:opacity .6s,transform .9s var(--out);transition-delay:calc(var(--i,0)*80ms)}
-.fx .msg.pop{opacity:0;transform:scale(.72) translateY(20px)}.fx .msg.pop.seen{opacity:1;transform:none;transition:opacity .25s,transform .6s cubic-bezier(.2,1.1,.4,1)}
-@media (prefers-reduced-motion:reduce){#bk-card,#menu .sheet,#menu>a,#menu .go,.btn,.svc>img{transition-duration:.01s!important;transition-delay:0s!important}}
+/* scrolls unroll from their top rod */
+.fx .roll{clip-path:inset(0 0 94% 0)}.fx .roll.seen{clip-path:inset(0 -40px -60px -40px);transition:clip-path 1.1s var(--inout);transition-delay:calc(var(--i,0)*110ms)}
+@media (prefers-reduced-motion:reduce){#bk-card,#menu .sheet,#menu>a,#menu .go,.btn,.ph img{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (min-width:1700px){:root{--gut:calc((100vw - 1560px)/2)}}
 @media (max-width:1180px){.links a:not(.tel){display:none}}
+@media (min-width:900px) and (max-width:1180px){.scrolls{grid-template-columns:1fr 1fr}.ph{aspect-ratio:4/3}.scene .say{padding-right:60px}.scene.two .say{padding-left:70px}.scene.three .say{padding-right:80px}}
 @media (max-width:899px){
-  :root{--gut:20px}body{font-size:17px}h2{font-size:clamp(34px,9.4vw,52px)}
-  #nav .bar{height:66px}.brand{font-size:18px}.links{display:none}#burger{display:block}
-  .btn{min-height:56px}
-  .world{--p:max(150vw,calc(var(--vh)*.62));--ax:50vw;--ay:calc(var(--vh)*.80)}
-  .shade{background:linear-gradient(180deg,#0B070AB3 0,#0B070A66 46%,#0B070A00 62%)}
-  .s0>*,.s0 p{max-width:none}.s0{justify-content:flex-start;padding:calc(84px + env(safe-area-inset-top)) var(--gut) 0;min-height:max(var(--vh),700px)}.s0 h1{font-size:clamp(36px,10.4vw,56px)}.s0 p{margin-top:16px;font-size:16.5px;line-height:1.5}.kicker{margin-bottom:12px;font-size:15px}.ctas{margin-top:22px;gap:10px}.s0 .btn{padding:0 18px;font-size:16px;min-height:54px}
-  .say:not(.s0){display:block;padding:36px var(--gut)}.say:not(.s0)>.still{margin-bottom:24px}.big{font-size:clamp(46px,13.4vw,72px);margin-bottom:14px}
-  .fx .film{height:calc(var(--vh)*5.8)}
-  .fx .say,.fx .say:not(.s0){width:auto;left:var(--gut)!important;right:var(--gut)!important}
-  .fx .s0{height:auto;bottom:auto;padding:calc(80px + env(safe-area-inset-top)) 0 0!important;width:auto}
-  .fx .s1,.fx .s2,.fx .s3{top:auto!important;bottom:calc(86px + env(safe-area-inset-bottom))}.fx .say .big{margin-bottom:12px}.fx .say:not(.s0)>p{font-size:17px;line-height:1.5}
-  .fx .s4{margin:0;top:calc(84px + env(safe-area-inset-top))!important;width:auto!important}.fx .s4 h2{font-size:clamp(38px,11vw,60px);margin-bottom:14px}
-  .fx .hud{left:var(--gut);right:var(--gut);top:calc(66px + env(safe-area-inset-top));bottom:auto;gap:10px;align-items:center;font-size:15px;opacity:0;transition:opacity .3s}.fx .hud.go{opacity:1}
-  .hud .pct{font-size:20px;min-width:2.9em}.hud ol{gap:0;position:relative;height:24px}.hud li{white-space:nowrap;position:absolute;left:0;top:0;opacity:0}.hud .est b{font-size:16px;min-width:2.8em}.hud .track{top:-2px}
-  .proof{padding-top:60px;padding-bottom:52px;grid-template-columns:1fr;gap:0}.proof>div{display:flex;align-items:center;gap:20px;padding:18px 0;border-top:1.5px solid #1E12162E}.proof>div:first-child{border-top:0}.proof b{font-size:clamp(56px,17vw,84px);min-width:2.15em}.proof span{margin:0;font-size:18px;line-height:1.35}
-  .services{padding:40px 0 84px}.head{margin-bottom:28px}
-  .list{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;min-height:0;scroll-padding:0 var(--gut);overscroll-behavior-x:contain}.list::-webkit-scrollbar{display:none}
-  .svc,.svc:last-child{flex:0 0 82%;width:auto;max-width:420px;scroll-snap-align:center;border:0;padding:0;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;cursor:default}
-  .svc>img,.svc.on>img{position:relative;right:auto;width:100%;height:auto;aspect-ratio:5/4;border-radius:0;clip-path:none;transition:none}.svc .t{padding:22px 20px 16px;display:flex;flex-direction:column;flex:1}.svc h3{font-size:25px}.svc.on h3{color:inherit}.svc .more{margin-top:auto;min-height:48px;align-self:flex-start}
-  .dots{display:flex;justify-content:center;gap:8px;margin-top:22px}.dots i{width:8px;height:8px;border-radius:9px;background:#1E121640;transition:transform .3s,background-color .3s}.dots i.on{background:#C40F2B;transform:scale(1.35)}
-  .updates{padding:84px 0}.updates .grid{display:block}.intro{position:static;margin-bottom:44px}.intro .btn{width:100%}.thread li{max-width:88%}
-  .vsl{padding:84px 0;text-align:left}.player{margin:32px calc(var(--gut)*-1) 0;border-radius:0;aspect-ratio:4/3}.play{width:84px;height:84px;margin:-42px}
-  .promise{display:block}.pic{min-height:0;height:118vw;max-height:760px}.txt{padding:54px var(--gut) 84px}.txt .btn{width:100%}
-  .faq{padding-top:84px;padding-bottom:84px;display:block}.faq h2{margin-bottom:34px}.qa summary{font-size:18px;min-height:68px}.qa p{padding-right:16px}
-  .contact{display:block;padding:92vw 14px 96px;min-height:0}.lane{-webkit-mask-image:none;mask-image:none;width:100%;height:128vw;object-position:50% 100%}.box{width:auto;max-width:560px;margin:0 auto;padding:32px 20px 24px}
-  .contact::before{content:'';position:absolute;left:0;right:0;top:90vw;height:38.4vw;background:linear-gradient(180deg,#3A0F1A00,#3A0F1A);z-index:1}.box{z-index:2}
-  .foot{padding:64px 0 calc(92px + env(safe-area-inset-bottom))}.cols{grid-template-columns:minmax(0,1fr);gap:34px}.cols a{min-height:44px}.legal{margin-top:40px}.legal>*{min-height:44px}
-  #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#1C0D12;color:#fff;padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .38s var(--drawer);font-weight:600;font-size:17px}#stickyBar.show{transform:none}
-  #stickyBar>*{flex:1;height:62px;display:flex;align-items:center;justify-content:center}#stickyBar .book{flex:2;background:#C40F2B}#stickyBar .book:active{background:#A50B22}
-  #bk{align-items:flex-end;padding:0}#bk-card{max-width:none;max-height:94%;border-radius:22px 22px 0 0;padding:44px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%)}#bk-card.pull{transition:none!important}#bk h2{font-size:29px}
-  .grab{display:block;position:absolute;left:0;right:0;top:0;height:40px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:#1E121640}
+  :root{--gut:20px;--nav:64px}body{font-size:17px}h2{font-size:clamp(33px,9vw,50px)}.links{display:none}#burger{display:block}.brand{font-size:19px;gap:10px}.seal{width:32px;height:32px;font-size:19px}
+  .top{display:block;margin-bottom:30px}.top p{margin-top:14px}
+  .scene,.scene.two,.scene.three{display:block;min-height:590px}
+  .scene>img{width:100%}.one>img{object-position:46% 100%;height:100%}.scene .say{position:relative;z-index:2;padding:22px var(--gut) 0!important}
+  .scene h1{font-size:clamp(40px,12vw,66px);max-width:6.2em}.scene h2{font-size:clamp(33px,9.4vw,54px)}.scene p{margin-top:14px;line-height:1.5}.one p{max-width:17.5em;font-weight:500}.ctas{margin-top:20px;gap:10px}.scene .btn{min-height:52px;padding:0 20px;font-size:16.5px}.one .btn.line{background:#FBF7F0}
+  .scene.two>img,.scene.three>img{position:absolute;left:0;top:auto;bottom:0;width:100%;height:56%;object-position:50% 74%}.scene.three>img{object-position:50% 66%}
+  .kanji,.scene.two .kanji,.scene.three .kanji{left:auto;right:var(--gut);transform:none;background:none;padding:0;font-size:clamp(60px,18vw,104px)}.one .kanji{top:24px}.scene.two .kanji,.scene.three .kanji{writing-mode:horizontal-tb;top:auto;bottom:calc(56% + 12px);font-size:clamp(50px,14vw,84px)}
+  .fx .film{height:calc(var(--vh)*3.7)}
+  .diff{padding-top:76px}.ba{margin:0;aspect-ratio:1/1}.ba img{object-position:47% 50%}.tag{top:14px;font-size:15px}
+  .services{padding:84px 0}.scrolls{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:30px;overscroll-behavior-x:contain}.scrolls::-webkit-scrollbar{display:none}.kake{flex:0 0 78%;max-width:380px;scroll-snap-align:center}.ph{aspect-ratio:1/1}
+  .dots{display:flex;justify-content:center;gap:9px}.dots i{width:8px;height:8px;border-radius:50%;background:#241A1C38;transition:transform .3s,background-color .3s}.dots i.on{background:#BE1E2D;transform:scale(1.35)}
+  .packs{padding:84px 0}.tiers{display:grid;grid-template-columns:1fr;gap:14px}.tier,.tier.best{padding:32px 24px 26px}.tier.best{order:-1}.price{font-size:60px}
+  .faq{display:block;padding-top:84px;padding-bottom:84px}.faq h2{margin-bottom:30px}.qa summary{font-size:18px;min-height:68px}.qa p{padding-right:16px}
+  .contact{display:block;min-height:0}.crest{writing-mode:horizontal-tb;font-size:30vw;padding:7vw 0 8vw}.box{padding:44px var(--gut) 64px}
+  .foot{padding:60px 0 calc(92px + env(safe-area-inset-bottom))}.cols{grid-template-columns:minmax(0,1fr);gap:30px}.cols a{min-height:44px}.legal{margin-top:36px}.legal>*{min-height:44px}
+  #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#241A1C;color:#fff;padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .38s var(--drawer);font-weight:700;font-size:17px}#stickyBar.show{transform:none}
+  #stickyBar>*{flex:1;height:62px;display:flex;align-items:center;justify-content:center}#stickyBar .book{flex:2;background:#BE1E2D}#stickyBar .book:active{background:#9C1522}
+  #bk{align-items:flex-end;padding:0}#bk-card{max-width:none;max-height:94%;border-radius:10px 10px 0 0;padding:44px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%)}#bk-card.pull{transition:none!important}#bk h2{font-size:30px}
+  .grab{display:block;position:absolute;left:0;right:0;top:0;height:40px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:44px;height:4px;margin-left:-22px;border-radius:9px;background:#241A1C40}
 }
-@media (min-width:600px) and (max-width:899px){.world{--p:max(116vw,calc(var(--vh)*.66))}.s0>*{max-width:560px}.svc,.svc:last-child{flex-basis:56%}.contact{padding-top:70vw}.pic{height:90vw}}
-@media (max-width:899px) and (max-height:640px){.fx .s0 p{display:none}.s0{min-height:620px}.fx .say:not(.s0)>p{font-size:16px}}
-@media (max-width:360px){.fx .hud .est{font-size:0}.fx .hud .est b{font-size:16px}#bk-card,.box{padding-left:16px;padding-right:16px}#subscribe-form .btn{padding:0 14px}.two{grid-template-columns:1fr;gap:0}.brand{font-size:16px}}
-/* a phone turned sideways */
-@media (max-height:520px) and (min-width:640px){.world{--p:92vw;--ax:70vw;--ay:58vh}.s0 h1{font-size:34px}.s0>*{max-width:46vw}.s0 p{display:none}.s0{justify-content:center;padding-top:70px}
-  .fx .s0{height:100%;width:46vw!important;right:auto!important;padding-top:60px!important}.fx .s1,.fx .s2,.fx .s3{width:42vw!important;top:104px!important;bottom:auto!important;right:auto!important}.fx .say:not(.s0)>p{font-size:15.5px;line-height:1.45}.big,.fx .say .big{font-size:38px;margin-bottom:8px}.fx .s4{left:20px!important;right:20px!important;width:auto!important;margin:0;top:70px!important}.fx .s4 h2{font-size:32px;margin:0}.fx .s4>p,.fx .s4 .ctas{display:none}.shade{background:linear-gradient(90deg,#0B070AD9 0,#0B070A8C 34%,#0B070A00 58%)}}
-@media (min-width:1700px){:root{--gut:calc((100vw - 1560px)/2)}.film,#nav{--gut:max(7vw,calc((100vw - 2200px)/2))}}
+@media (min-width:600px) and (max-width:899px){.kake{flex-basis:46%}.ba{aspect-ratio:1480/925}}
+@media (max-width:360px){.form .two{grid-template-columns:1fr;gap:0}.brand{font-size:17px}}
+@media (max-height:520px) and (min-width:640px){:root{--nav:56px}.scene,.scene.two,.scene.three{min-height:300px}.scene .say{width:52%;padding-top:16px!important}.scene h1{font-size:36px}.scene h2{font-size:30px}.scene p{font-size:15.5px;margin-top:8px}.ctas{margin-top:12px}.scene>img,.scene.two>img,.scene.three>img{left:auto;right:0;top:0;bottom:auto;width:46%;height:100%}.one>img{object-position:44% 62%}.kanji,.one .kanji,.scene.two .kanji,.scene.three .kanji{display:none}.crest{font-size:20vw;padding:3vw}}
+@media (max-width:599px) and (max-height:640px){.scene,.scene.two,.scene.three{min-height:500px}.scene h1{font-size:37px}.scene h2{font-size:30px}.scene .say{padding-top:16px!important}.scene p{font-size:15.5px;line-height:1.42;margin-top:9px}.ctas{margin-top:13px;gap:8px}.scene .btn{min-height:46px;padding:0 14px;font-size:15.5px}.scene.two .kanji,.scene.three .kanji{display:none}.one .kanji{top:18px;font-size:52px}}
+@media (max-width:360px) and (max-height:640px){.one .btn.line{display:none}}
 </style>
 <script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 </head>
@@ -204,181 +166,122 @@ em{font-style:inherit}
 <body>
 <header id="nav">
   <nav class="bar" data-label="Navigation">
-    <a href="#film" class="brand">Stateline Restorations</a>
+    <a href="#film" class="brand"><i class="seal" aria-hidden="true">花</i>Hanami Detail House</a>
     <div class="links">
+      <a href="#difference">Before and after</a>
       <a href="#services">Services</a>
-      <a href="#updates">Weekly Updates</a>
-      <a href="#promise">Our Promise</a>
+      <a href="#packages">Packages</a>
       <a href="#contact">Contact</a>
-      <a href="tel:5550162299" class="tel">(555) 016-2299</a>
-      <button type="button" class="btn small" data-book>Book a shop visit</button>
+      <a href="tel:5550147788" class="tel">(555) 014-7788</a>
+      <button type="button" class="btn small" data-book>Book a detail</button>
     </div>
     <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </nav>
 </header>
 <div id="menu">
   <div class="sheet"></div>
+  <a href="#difference">Before and after</a>
   <a href="#services">Services</a>
-  <a href="#updates">Weekly Updates</a>
-  <a href="#vsl">Watch a Build</a>
-  <a href="#promise">Our Promise</a>
+  <a href="#packages">Packages</a>
+  <a href="#faq">Questions</a>
   <a href="#contact">Contact</a>
-  <div class="go"><button type="button" class="btn" data-book>Book a shop visit</button><a class="btn line" href="tel:5550162299">Call (555) 016-2299</a></div>
+  <div class="go"><button type="button" class="btn" data-book>Book a detail</button><a class="btn line" href="tel:5550147788">Call (555) 014-7788</a></div>
 </div>
 
 <div id="scrollport">
 
-<!-- ═══ THE FILM: one car, five lives. Scrolling restores it. ═══ -->
-<section id="film" class="film" data-label="Hero Film">
-  <div class="stage">
-    <div class="world" id="world">
-      <img class="plate" src="photos/state-day.webp" width="2000" height="3125" alt="Cherry red exotic car parked under pink cherry blossoms">
-      <div class="cone"></div><div class="floor"></div>
-      <div class="car find"><img src="photos/state-find.webp" width="1240" height="880" alt=""></div>
-      <div class="car win primer"><img src="photos/state-primer.webp" width="1240" height="880" alt=""></div>
-      <div class="car win cherry"><img src="photos/state-cherry.webp" width="1240" height="880" alt=""></div>
-      <div class="car win shine"><img src="photos/state-cherry.webp" width="1240" height="880" alt=""></div>
-      <div class="lamp l"></div><div class="lamp r"></div>
-      <div class="tube"></div>
+<!-- ═══ THREE SCENES ON A FOLDING SCREEN ═══ -->
+<section id="film" class="film" data-label="Hero">
+  <div class="stage" id="stage">
+    <div class="scene one">
+      <img src="photos/hana-avenue.webp" width="2000" height="1790" alt="Cherry red exotic car on a street lined with cherry blossoms" fetchpriority="high">
+      <div class="say">
+        <h1>Make them stop and look.</h1>
+        <p>In Japan, hanami means stopping to admire the cherry blossoms. We make people do that for your car.</p>
+        <div class="ctas"><button type="button" class="btn" data-book>Book a detail</button><a class="btn line" href="#difference">See the difference</a></div>
+      </div>
+      <b class="kanji" aria-hidden="true">花見</b>
+    </div>
+    <div class="scene two">
+      <img src="photos/hana-lane.webp" width="1400" height="1867" alt="Polished red car on a petal covered path at sunset">
+      <div class="say">
+        <h2>Polished until the sunset shows in it.</h2>
+        <p>Swirls and wash marks scatter light, so red goes flat. We level them out by hand, one panel at a time, until the paint works like a mirror again.</p>
+      </div>
+      <b class="kanji" aria-hidden="true">磨き</b>
+    </div>
+    <div class="scene three">
+      <img src="photos/hana-tail.webp" width="1400" height="1867" alt="Red car from behind, tail lights glowing under paper lanterns">
+      <div class="say">
+        <h2>Then we lock it in.</h2>
+        <p>Ceramic coating bonds to the paint, so rain, pollen and bug guts rinse off. It still looks like pickup day months from now.</p>
+        <div class="ctas"><button type="button" class="btn" data-book="Ceramic coating">Ask about coating</button></div>
+      </div>
+      <b class="kanji" aria-hidden="true">保護</b>
     </div>
     <canvas id="petals" aria-hidden="true"></canvas>
-    <div class="shade"></div>
-
-    <div class="say s0">
-      <div class="kicker">Exotic and classic car restoration</div>
-      <h1>That car in the garage isn't dead. <em>It's just waiting.</em></h1>
-      <p>Frame-off restorations and restomod builds for the cars people swear they'll get to "someday." Book a shop visit, walk the bays, and leave with a real number, not a guess that doubles later.</p>
-      <div class="ctas">
-        <button type="button" class="btn" data-book>Book a shop visit</button>
-        <a class="btn line" href="#vsl">Watch a full build</a>
-      </div>
-    </div>
-    <div class="say s1">
-      <img class="still" src="photos/state-week9.webp" width="1200" height="675" loading="lazy" alt="The car stripped to bare gray primer">
-      <div class="big">23 years</div>
-      <p>is how long the average project car sits untouched. Life gets busy, parts get rare, and "someday" quietly becomes "never." Every bolt we pull is photographed, bagged and catalogued, so your someday finally gets a date.</p>
-    </div>
-    <div class="say s2">
-      <img class="still" src="photos/state-week17.webp" width="1200" height="675" loading="lazy" alt="Half the car in primer, half in cherry red paint">
-      <div class="big">0 shortcuts</div>
-      <p>Panels gapped by hand. Seams metal-finished. Paint wet-sanded and polished until it reads like glass. A restoration is only as honest as the work you can't see, and we photograph all of it.</p>
-    </div>
-    <div class="say s3">
-      <img class="still" src="photos/state-lights.webp" width="1000" height="800" loading="lazy" alt="Tail lights glowing on finished red paint">
-      <div class="big">$0 surprises</div>
-      <p>You approve a fixed, staged budget before we turn a single wrench, then get weekly photo updates from your bay. You'll never wonder what's happening to your car, or your money.</p>
-    </div>
-    <div class="say s4">
-      <img class="still" src="photos/state-hood.webp" width="1000" height="800" loading="lazy" alt="Cherry blossoms reflected in a polished red hood">
-      <h2>From barn find to best in show.</h2>
-      <p>You just watched it happen. Now picture yours.</p>
-      <div class="ctas"><button type="button" class="btn" data-book>Book a shop visit</button></div>
-    </div>
-
-    <div class="hud" id="hud">
-      <div class="pct"><b id="pct">0</b>%</div>
-      <ol><li>The Find</li><li>Tear-Down</li><li>Body and Paint</li><li>The Details</li><li>The Reveal</li></ol>
-      <div class="est">Auction est. <b id="est">$9k</b></div>
-      <div class="track"><i></i></div>
-    </div>
   </div>
 </section>
 
-<!-- ═══ PROOF ═══ -->
-<section id="proof" class="proof wrap" data-label="Proof">
-  <div><b>38</b><span>frame-off builds finished</span></div>
-  <div><b>6</b><span>national show wins</span></div>
-  <div><b>5 yr</b><span>workmanship warranty, in writing</span></div>
+<!-- ═══ BEFORE AND AFTER ═══ -->
+<section id="difference" class="diff" data-label="Before and After">
+  <div class="wrap top"><h2>Same car. <span class="nb">One day apart.</span></h2><p>Drag the line. The left side is a year of road film and automatic car washes.</p></div>
+  <div class="ba" id="ba" role="slider" tabindex="0" aria-label="Before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <img src="photos/hana-after.webp" width="1480" height="925" loading="lazy" alt="The car after paint correction, deep glossy red">
+    <div class="old"><img src="photos/hana-before.webp" width="1480" height="925" loading="lazy" alt="The same car before, hazy and covered in road film"></div>
+    <span class="tag l">Before</span><span class="tag r">After</span>
+    <div class="edge"><i></i></div>
+  </div>
 </section>
 
 <!-- ═══ SERVICES ═══ -->
 <section id="services" class="services" data-label="Services">
-  <div class="wrap head"><h2>One shop.<br>Every part of the car.</h2></div>
-  <div class="list wrap" id="list">
-    <article class="svc on"><img src="photos/state-lamp.webp" width="1000" height="800" loading="lazy" alt="Headlight and front fender in deep cherry red paint"><div class="t"><h3>Full <span class="nb">frame-off</span> restoration</h3><p>Down to the bare frame and back up again. Every part cleaned, repaired or replaced, then built back better than the day it was sold.</p><button type="button" class="more" data-book="Full frame-off restoration">Get a real number</button></div></article>
-    <article class="svc"><img src="photos/state-lights.webp" width="1000" height="800" loading="lazy" alt="Hexagon tail lights glowing amber"><div class="t"><h3>Restomod build</h3><p>The shape you fell for, with brakes, cooling, lighting and power you can trust on a real drive.</p><button type="button" class="more" data-book="Restomod build">Plan my build</button></div></article>
-    <article class="svc"><img src="photos/state-exhaust.webp" width="900" height="720" loading="lazy" alt="Polished exhaust tip set in red bodywork"><div class="t"><h3>Engine and drivetrain</h3><p>Machined, balanced and assembled in house, then run and tuned before it ever goes back in the car.</p><button type="button" class="more" data-book="Engine &amp; drivetrain">Wake my engine</button></div></article>
-    <article class="svc"><img src="photos/state-hood.webp" width="1000" height="800" loading="lazy" alt="Cherry blossoms reflected in a polished red hood"><div class="t"><h3>Paint and body</h3><p>Rust cut out, not covered up. Hand gapped panels under paint we sand and polish flat.</p><button type="button" class="more" data-book="Paint &amp; body">Fix my body work</button></div></article>
-    <article class="svc"><img src="photos/state-glass.webp" width="1000" height="800" loading="lazy" alt="Windshield and roofline with blossoms reflected in the glass"><div class="t"><h3>Interior and trim</h3><p>Seats, dash, glass and brightwork. The part you touch every time you drive it.</p><button type="button" class="more" data-book="Interior &amp; trim">Redo my interior</button></div></article>
+  <div class="wrap top"><h2>Four crafts, done by hand.</h2></div>
+  <div class="scrolls" id="scrolls">
+    <article class="kake"><div class="ph"><img src="photos/hana-exhaust.webp" width="900" height="721" loading="lazy" alt="Spotless exhaust tip and bumper"></div><b aria-hidden="true">洗車</b><h3>Hand wash</h3><p>Two buckets, soft mitts, and no spinning brushes near your paint.</p><button type="button" class="more" data-book="Hand wash">Book a wash</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-hood.webp" width="1000" height="800" loading="lazy" alt="Branches reflected in a polished hood"></div><b aria-hidden="true">磨き</b><h3>Paint correction</h3><p>Swirls and haze polished out, not filled in and hidden until the next wash.</p><button type="button" class="more" data-book="Paint correction">Fix my paint</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-lamp.webp" width="1000" height="798" loading="lazy" alt="Coated front fender and headlight"></div><b aria-hidden="true">保護</b><h3>Ceramic coating</h3><p>A hard, slick layer that keeps the gloss in and the grime off.</p><button type="button" class="more" data-book="Ceramic coating">Protect my car</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-glass.webp" width="1000" height="800" loading="lazy" alt="Clear windshield with blossoms reflected in it"></div><b aria-hidden="true">内装</b><h3>Glass and interior</h3><p>Seats, vents, mats and glass, cleaned down to the stitching.</p><button type="button" class="more" data-book="Glass and interior">Clean my interior</button></article>
   </div>
-  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
 </section>
 
-<!-- ═══ WEEKLY UPDATES ═══ -->
-<section id="updates" class="updates" data-label="Weekly Updates">
-  <div class="wrap grid">
-    <div class="intro"><h2>Your car sends you a photo every week.</h2>
-      <p>Most shops go quiet for months. We text you pictures from your bay every Friday, with what got done and what it cost. If a number needs to change, you approve it first.</p>
-      <button type="button" class="btn" data-book>Reserve my bay</button></div>
-    <ol class="thread">
-      <li><time>Week 1</time><div class="msg"><img src="photos/state-week1.webp" width="1200" height="675" loading="lazy" alt="Faded, dusty car on its first day in the shop"><p>She's in the bay. 412 parts photographed, bagged and labeled.</p></div></li>
-      <li><time>Week 9</time><div class="msg"><img src="photos/state-week9.webp" width="1200" height="675" loading="lazy" alt="The same car in gray primer"><p>Rust is gone and she's in primer. Stage two came in on budget.</p></div></li>
-      <li><time>Week 17</time><div class="msg"><img src="photos/state-week17.webp" width="1200" height="675" loading="lazy" alt="The same car half painted cherry red"><p>First half is in color. Look at that red.</p></div></li>
-      <li class="me"><div class="msg"><p>That's my car?!</p></div></li>
-    </ol>
+<!-- ═══ PACKAGES ═══ -->
+<section id="packages" class="packs" data-label="Packages">
+  <div class="wrap top"><h2>Pick how far you want to go.</h2><p>Prices are for a coupe or sedan. Larger vehicles are quoted before we start.</p></div>
+  <div class="wrap tiers">
+    <article class="tier"><h3>Bud</h3><div class="price">$149</div><p>For a car that's in good shape and needs a reset.</p><ul><li>Hand wash and dry</li><li>Wheels and tires</li><li>Full interior clean</li></ul><button type="button" class="btn line" data-book="Bud package">Book Bud</button></article>
+    <article class="tier best"><h3>Bloom</h3><div class="price">$449</div><p>For paint that lost its shine. Most people choose this one.</p><ul><li>Everything in Bud</li><li>One step paint polish</li><li>Six month sealant</li></ul><button type="button" class="btn" data-book="Bloom package">Book Bloom</button></article>
+    <article class="tier"><h3>Full Bloom</h3><div class="price">$1,295</div><p>For the car you turn around to look at in the parking lot.</p><ul><li>Everything in Bloom</li><li>Full paint correction</li><li>Five year ceramic coating</li></ul><button type="button" class="btn line" data-book="Full Bloom package">Book Full Bloom</button></article>
   </div>
-</section>
-
-<!-- ═══ VIDEO ═══ -->
-<section id="vsl" class="vsl" data-label="Video">
-  <div class="wrap">
-    <h2>A full <span class="nb">frame-off</span> build in four minutes.</h2>
-    <p>Watch a rusted-out barn find go through teardown, metal work, paint and final assembly. It's the exact process your car gets.</p>
-    <div class="player" id="vsl-player" role="button" tabindex="0" aria-label="Play the video">
-      <img src="photos/state-week17.webp" width="1200" height="675" loading="lazy" alt="Car half in primer and half in cherry red">
-      <span class="play"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PROMISE ═══ -->
-<section id="promise" class="promise" data-label="Our Promise">
-  <div class="pic"><img src="photos/state-tail.webp" width="1400" height="1867" loading="lazy" alt="Red exotic car from behind at sunset under cherry trees and lanterns"></div>
-  <div class="txt">
-    <h2>We don't disappear when you drive away.</h2>
-    <ul>
-      <li><h3>A budget that holds still</h3><p>Priced in stages. You sign off on each one before we start it.</p></li>
-      <li><h3>One lead craftsman</h3><p>The same person starts your car, finishes it, and picks up when you call.</p></li>
-      <li><h3>Five years in writing</h3><p>If our work fails, we fix it. That's the whole warranty.</p></li>
-    </ul>
-    <button type="button" class="btn" data-book>Book a shop visit</button>
-  </div>
+  <p class="wrap vow">If you can find a spot we missed at pickup, we fix it while you wait.</p>
 </section>
 
 <!-- ═══ QUESTIONS ═══ -->
 <section id="faq" class="faq wrap" data-label="FAQ">
-  <h2>Before you trailer it over.</h2>
+  <h2>Before you drop it off.</h2>
   <div class="qa">
-    <details open><summary>What does a restoration cost?<i></i></summary><p>It depends on the car and how far you want to go, so we don't guess over the phone. After your shop visit you get a staged budget in writing. You approve it before we touch the car.</p></details>
-    <details><summary>How long will you have my car?<i></i></summary><p>You get a timeline with your budget, and a photo update every week after that. If something moves the date, you hear it from us first.</p></details>
-    <details><summary>It doesn't run. Can you still take it?<i></i></summary><p>That's most of what comes in. Send us photos, and we'll talk through getting it on a trailer to River City.</p></details>
-    <details><summary>Can I do one part now and the rest later?<i></i></summary><p>Yes. The build is planned in stages, so you can finish the body this year and the engine next year without paying for the same work twice.</p></details>
-    <details><summary>Can I come see my car while you work on it?<i></i></summary><p>Please do. Call ahead, and your lead craftsman will walk you around it.</p></details>
+    <details open><summary>How long do you need my car?<i></i></summary><p>Bud takes a morning. Bloom takes a full day. Full Bloom takes two to three days, because the coating has to cure before rain touches it.</p></details>
+    <details><summary>Will polishing hurt my paint?<i></i></summary><p>No. We measure the clear coat first and only take off what's needed to level the scratches. If your paint is too thin, we'll tell you and won't do it.</p></details>
+    <details><summary>Do I still have to wash it after a coating?<i></i></summary><p>Yes, but it takes less time. Dirt has a harder time sticking, so most of it rinses away.</p></details>
+    <details><summary>What if it rains on my appointment?<i></i></summary><p>We work indoors, so your appointment stands.</p></details>
   </div>
 </section>
 
 <!-- ═══ CONTACT ═══ -->
 <section id="contact" class="contact" data-label="Contact">
-  <img class="lane" src="photos/state-lane.webp" width="1400" height="1867" loading="lazy" alt="Red exotic car on a lane covered in pink petals at sunset">
+  <div class="crest" aria-hidden="true">花見</div>
   <div class="box">
-    <h2>Let's wake it up.</h2>
-    <p>Bring photos of the car, or the car itself. We'll walk the process, the timeline and the staged budget together.</p>
+    <h2>Tell us about your car.</h2>
+    <p>We'll reply within one business day with a time and an exact price.</p>
     <form class="form" id="contact-form">
       <div class="two"><div><label for="c-name">Your name</label><input id="c-name" type="text" name="name" required autocomplete="name"></div>
       <div><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" required autocomplete="tel"></div></div>
       <label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email">
-      <label for="c-car">Year and model</label><input id="c-car" type="text" name="business" placeholder="1989 Testarossa, 1969 Charger">
-      <label for="c-service">What does the car need?</label>
-      <select id="c-service" name="service" required>
-        <option value="" disabled selected hidden>Choose one</option>
-        <option>Full frame-off restoration</option>
-        <option>Restomod build</option>
-        <option>Engine &amp; drivetrain</option>
-        <option>Paint &amp; body</option>
-        <option>Interior &amp; trim</option>
-        <option>Not sure, needs an assessment</option>
-      </select>
-      <button type="submit" class="btn wide" id="submit-btn">Reserve my shop visit</button>
+      <label for="c-car">Year, make and model</label><input id="c-car" type="text" name="business">
+      <label for="c-service">What would you like done?</label>
+      <select id="c-service" name="service" required><option value="" disabled selected hidden>Choose one</option><option>Hand wash</option><option>Paint correction</option><option>Ceramic coating</option><option>Glass and interior</option><option>Bud package</option><option>Bloom package</option><option>Full Bloom package</option><option>Not sure yet</option></select>
+      <button type="submit" class="btn wide" id="submit-btn">Get my price</button>
       <div id="form-status" role="status"></div>
     </form>
   </div>
@@ -386,19 +289,17 @@ em{font-style:inherit}
 
 <footer class="foot" data-label="Footer">
   <div class="wrap cols">
-    <div><h3 class="fname">Stateline Restorations</h3><p>Frame-off restorations and restomod builds in River City. The shop is open by appointment.</p></div>
-    <div><h4>Visit the shop</h4><p>77 Foundry Street, River City, FL 33500</p><p>Tue-Sat by appointment</p></div>
-    <div><h4>Talk to us</h4><a href="tel:5550162299">(555) 016-2299</a><a href="mailto:builds@statelinerestorations.com">builds@statelinerestorations.com</a></div>
-    <div><h4>Build reveals by email</h4>
-      <form id="subscribe-form"><input type="email" name="email" placeholder="Your email" required aria-label="Email address"><button type="submit" class="btn small" id="sub-btn">Join</button></form><div id="sub-status" role="status"></div></div>
+    <div><h3 class="fname">Hanami Detail House</h3><p>Hand detailing, paint correction and ceramic coating in River City.</p></div>
+    <div><h4>Visit</h4><p>18 Blossom Lane, River City, FL 33500</p><p>Tue-Sat, 8 AM to 6 PM</p></div>
+    <div><h4>Talk to us</h4><a href="tel:5550147788">(555) 014-7788</a><a href="mailto:hello@hanamidetail.com">hello@hanamidetail.com</a></div>
   </div>
-  <div class="wrap legal"><span>© 2026 Stateline Restorations. All rights reserved.</span><a href="#">Instagram</a><a href="#">Facebook</a><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of service</a><a href="/sms-terms">SMS terms</a><a href="https://brechtland.com">Website by Brechtland</a></div>
+  <div class="wrap legal"><span>© 2026 Hanami Detail House</span><a href="#">Instagram</a><a href="#">Facebook</a><a href="/privacy-policy">Privacy policy</a><a href="/terms">Terms of service</a><a href="/sms-terms">SMS terms</a><a href="https://brechtland.com">Website by Brechtland</a></div>
 </footer>
 </div>
 
 <div id="stickyBar" data-label="Sticky Mobile Bar">
-  <a href="tel:5550162299" class="call">Call</a>
-  <button type="button" class="book" data-book>Book a shop visit</button>
+  <a href="tel:5550147788" class="call">Call</a>
+  <button type="button" class="book" data-book>Book a detail</button>
 </div>
 
 <!-- ═══ BOOKING ═══ -->
@@ -407,29 +308,21 @@ em{font-style:inherit}
     <div class="grab" aria-hidden="true"></div>
     <button type="button" class="x" id="bk-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <div id="bk-ask">
-      <h2 id="bk-title">Book your shop visit</h2>
-      <p>Plan for up to an hour. We'll confirm your time within one business day.</p>
+      <h2 id="bk-title">Book your detail</h2>
+      <p>We'll confirm your time and exact price within one business day.</p>
       <!-- Per-client: paste the client's Google appointment page embed address into data-src and it replaces the form below -->
-      <iframe id="gcal-frame" title="Book a shop visit" data-src="" hidden></iframe>
+      <iframe id="gcal-frame" title="Book a detail" data-src="" hidden></iframe>
       <form id="bk-form" class="form">
         <div class="two"><div><label for="b-name">Your name</label><input id="b-name" name="name" type="text" required autocomplete="name"></div>
         <div><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
         <label for="b-email">Email</label><input id="b-email" name="email" type="email" required autocomplete="email">
-        <label for="b-service">What does the car need?</label>
-        <select id="b-service" name="service" required>
-          <option value="" disabled selected hidden>Choose one</option>
-          <option>Full frame-off restoration</option>
-          <option>Restomod build</option>
-          <option>Engine &amp; drivetrain</option>
-          <option>Paint &amp; body</option>
-          <option>Interior &amp; trim</option>
-          <option>Not sure, needs an assessment</option>
-        </select>
-        <label for="b-details">Year and model, and a day that works</label><textarea id="b-details" name="details" rows="2"></textarea>
-        <button type="submit" class="btn wide">Request my visit</button>
+        <label for="b-service">What would you like done?</label>
+        <select id="b-service" name="service" required><option value="" disabled selected hidden>Choose one</option><option>Hand wash</option><option>Paint correction</option><option>Ceramic coating</option><option>Glass and interior</option><option>Bud package</option><option>Bloom package</option><option>Full Bloom package</option><option>Not sure yet</option></select>
+        <label for="b-details">Your car, and a day that works</label><textarea id="b-details" name="details" rows="2"></textarea>
+        <button type="submit" class="btn wide">Request my spot</button>
       </form>
     </div>
-    <div id="bk-done"><h2>We got it.</h2><p>We'll call or text within one business day to lock in your visit. Bring photos.</p><button type="button" class="btn" id="bk-ok">Done</button></div>
+    <div id="bk-done"><h2>We got it.</h2><p>We'll call or text within one business day to lock in your spot.</p><button type="button" class="btn" id="bk-ok">Done</button></div>
   </div>
 </div>
 <script>
@@ -457,108 +350,88 @@ addEventListener('resize', resize); addEventListener('load', resize);
 
 // ── Menu, nav, call and book bar ──
 const nav = $id('nav'), burger = $id('burger'), mm = $id('menu'), sticky = $id('stickyBar'), film = $id('film');
-const menu = open => { mm.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if(open) nav.classList.remove('solid', 'sun'); else ask(); };
+const menu = open => { mm.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); if(!open) ask(); };
 burger.addEventListener('click', () => menu(!mm.classList.contains('open')));
 mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
-let end = 0, chat = null, chatOff = null, dawn = 0;   // end = where the film finishes
+let end = 0, chat = null, chatOff = null;   // end = where the film finishes
 onSize.push(() => { end = film ? FX ? film.offsetHeight - innerHeight * .12 : innerHeight * .5 : 0; });
 if(!inStudio) onFrame.push(y => {
   if(sticky) sticky.classList.toggle('show', y > (FX && film ? film.offsetHeight - innerHeight * .9 : innerHeight * .9));
   if(chat || (chat = document.querySelector('[data-brechtland-advisor]'))){ const off = small() && y < end - innerHeight * .8; if(off !== chatOff){ chatOff = off; chat.style.visibility = off ? 'hidden' : ''; } }
-  if(mm.classList.contains('open')) return;
-  nav.classList.toggle('solid', y >= end - 10); nav.classList.toggle('sun', dawn > .5);
 });
 document.addEventListener('click', e => {
   const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a || inStudio) return; e.preventDefault(); const id = a.getAttribute('href').slice(1); if(!id) return;
-  const el = $id(id); if(!el) return; const to = id === 'film' ? 0 : topOf(el) - (el.matches('.promise,.contact') ? 0 : small() ? 40 : 30);
+  const el = $id(id); if(!el) return; const to = id === 'film' ? 0 : topOf(el) - (el.matches('.packs,.contact') ? nav.offsetHeight : small() ? 30 : 10);
   port.scrollTo({top: to, behavior: calm || Math.abs(to - port.scrollTop) > innerHeight * 4 ? 'auto' : 'smooth'});
 });
 
+// Drag something sideways with a thumb. It never jumps to the finger, and up or down still scrolls the page.
+function dragX(el, box, get, set, tap, state){
+  let d = null, t = null;
+  const at = ev => { const b = box.getBoundingClientRect(); return (ev.clientX - b.left) / b.width; };
+  el.addEventListener('pointerdown', ev => { if(ev.button || !ev.isPrimary) return; d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false}; state(0); try{ el.setPointerCapture(ev.pointerId); }catch(e){} });
+  el.addEventListener('pointermove', ev => { if(!d) return;
+    if(!d.moved){ const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y); if(x < 3 || (ev.pointerType === 'touch' && y > x)) return; d.moved = true; d.off = at(ev) - get(); state(1); }
+    d.off *= .8; set(at(ev) - d.off); });          // eases under the thumb instead of snapping to it
+  const end = ev => { if(!d) return; const m = d; d = null; if(!m.moved && ev && ev.type === 'pointerup' && Math.hypot(ev.clientX - m.x, ev.clientY - m.y) < 8) tap(at(ev)); state(m.moved ? 2 : 3); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
+  el.addEventListener('touchmove', ev => { if(!t) return; if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; } if(t.side && ev.cancelable) ev.preventDefault(); }, {passive:false});
+}
 function glider(get, set){ let raf = 0; const stop = () => cancelAnimationFrame(raf); return {stop, to(v, ms, then){ stop(); if(calm || inStudio){ set(v); if(then) then(); return; } const from = get(), t0 = performance.now(), step = n => { const k = span(n, t0, t0 + ms); set(mix(from, v, 1 - Math.pow(1 - k, 3))); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); }; raf = requestAnimationFrame(step); }}; }
 
 
-// ── The film. q runs 0 to 5, one step per chapter. ──
+// ── The folding screen. Each scene is copied onto panels that fold back in a zigzag, half to each side. ──
 if(FX && film) (function(){
-  const world = $id('world'), q$ = s => world.querySelector(s), says = [0,1,2,3,4].map(i => film.querySelector('.s' + i)), hud = $id('hud'), pct = $id('pct'), est = $id('est'), bar = hud.querySelector('.track i'), names = Array.from(hud.querySelectorAll('li'));
-  const find = q$('.find'), primer = q$('.primer'), cherry = q$('.cherry'), shine = q$('.shine'), plate = q$('.plate'), cone = q$('.cone'), floor = q$('.floor'), lamps = Array.from(world.querySelectorAll('.lamp')), tube = q$('.tube'), shade = film.querySelector('.shade');
-  const set = (el, k, v) => { if(el['_' + k] !== v){ el['_' + k] = v; el.style[k] = v; } };
-  let W = 1, H = 1, P = 1, run = 1, ax = 0, ay = 0, cam = [];
-  onSize.push(() => { W = innerWidth; H = film.querySelector('.stage').offsetHeight; P = world.offsetWidth; run = film.offsetHeight - H; ax = world.offsetLeft + P * .4675; ay = world.offsetTop + P * .845;
-    const wide = W >= 900 || (H <= 520 && W >= 640), port = !wide;
-    // where the middle of the car sits on screen, and how close the camera is, for each chapter
-    cam = port ? [[.5, .80, .64], [.5, .36, .64], [.5, .36, .68], [1.0, .30, 1.62], [.5, .68, Math.max(.66, W / P)]]
-               : [[.71, .58, .80], [.30, .52, .84], [.70, .52, .84], [1.02, .50, 1.9], [.4675, H <= 520 ? .68 : .66, Math.max(1, W / P)]];
-    if(port){ const fit = W * .96 / (P * .581); cam[0][2] = cam[1][2] = cam[2][2] = fit; cam[4][2] = Math.max(fit, W / P * 1.0); cam[3][2] = fit * 2.5;
-      cam[0][1] = clamp((says[0] ? says[0].offsetHeight + W * .29 : H * .8) / H, .70, .86); }
-    if(port && H < 660){ cam[1][1] = cam[2][1] = .27; cam[3][1] = .2; cam[4][1] = .78; }
-    if(!port && H <= 520){ cam[1] = [.74, .56, .84]; cam[3] = [1.06, .56, 1.7]; cam[4][1] = .72; }
-    // daylight has to fill the screen top to bottom as well
-    const k = cam[4], needUp = k[1] * H / (P * .845), needDn = (1 - k[1]) * H / (P * .7175), needL = k[0] * W / (P * .4675), needR = (1 - k[0]) * W / (P * .5325); k[2] = Math.max(k[2], needUp, needDn, needL, needR) * 1.002; });
-  const inout = k => k * k * (3 - 2 * k);
-  const wipe = (el, v, dir) => { const img = el.firstElementChild, s = (1 - v) * 100 * dir; set(el, 'transform', 'translate3d(' + s.toFixed(3) + '%,0,0)'); set(img, 'transform', 'translate3d(' + (-s).toFixed(3) + '%,0,0)'); set(el, 'visibility', v <= 0 ? 'hidden' : 'visible'); };
-  let last = -1, money = -1, ch = -1;
-  const draw = y => { if(y > run + H + 4 && last === 5) return; const p = clamp(y / run, 0, 1), q = p * 5; last = q;
-    // camera: rests on each chapter, glides between them, always creeping forward a little
-    const h = clamp(q - .5, 0, 4), i = Math.min(3, Math.floor(h)), f = inout(span(h - i, .22, .82)), a = cam[i], b = cam[i + 1], creep = 1 + (i === 3 && f > 0 ? (1 - f) : 1) * .05 * Math.sin((q % 1) * Math.PI) * (q < 4 ? 1 : 0);
-    const x = mix(a[0], b[0], f) * W - ax, yy = mix(a[1], b[1], f) * H - ay, s = Math.exp(mix(Math.log(a[2]), Math.log(b[2]), f)) * creep;
-    set(world, 'transform', 'translate3d(' + x.toFixed(2) + 'px,' + yy.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')');
-    const lit = span(q, .55, 1.05), w1 = inout(span(q, 1.12, 1.78)), w2 = inout(span(q, 2.08, 2.8)), on = span(q, 3.05, 3.3), day = inout(span(q, 3.72, 4.3)); dawn = day;
-    set(find, 'opacity', w1 >= 1 ? '0' : (.8 + .2 * lit).toFixed(3)); set(cone, 'opacity', ((.6 + .4 * lit) * (1 - day)).toFixed(3)); set(floor, 'opacity', ((.4 + .6 * lit) * (1 - day)).toFixed(3));
-    wipe(primer, w2 >= 1 ? 0 : w1, -1); wipe(cherry, w2, 1); set(cherry, 'opacity', (1 - day).toFixed(3)); set(plate, 'opacity', day.toFixed(3)); set(plate, 'visibility', q > 2.9 ? 'visible' : 'hidden');
-    // the light tube rides the edge of each pass
-    const t = w1 > 0 && w1 < 1 ? w1 : w2 > 0 && w2 < 1 ? 1 - w2 : -1; set(tube, 'opacity', t < 0 ? '0' : Math.min(1, Math.min(t, 1 - t) * 14).toFixed(3)); if(t >= 0) set(tube, 'transform', 'translate3d(' + ((.15 + .62 * t) * P).toFixed(1) + 'px,0,0)');
-    lamps.forEach(l => set(l, 'opacity', (on * (1 - day)).toFixed(3)));
-    const g = span(q, 3.15, 3.75), gx = g * 1.25 - .23; set(shine, 'opacity', g > 0 && g < 1 ? (Math.min(1, Math.min(g, 1 - g) * 6) * .85).toFixed(3) : '0');
-    if(g > 0 && g < 1){ const sp = .13 / .62; set(shine, 'transform', 'translate3d(' + (gx / sp * 100).toFixed(2) + '%,0,0)'); set(shine.firstElementChild, 'transform', 'translate3d(' + (-gx * 100).toFixed(3) + '%,0,0)'); }
-    set(shade, 'opacity', small() ? (1 - span(q, .5, .95)).toFixed(3) : (Math.max(1 - span(q, .5, .95), Math.min(span(q, 3.05, 3.4), 1) * .9) * (1 - day)).toFixed(3));
-    says.forEach((el, n) => { if(!el) return; const inn = n ? inout(span(q, n + .1 - (n === 4 ? -.14 : 0), n + .42)) : 1, out = n === 4 ? 0 : inout(span(q, n + (n ? .8 : .55), n + (n ? 1.02 : .92))), o = inn * (1 - out);
-      set(el, 'opacity', o.toFixed(3)); set(el, 'visibility', o < .01 ? 'hidden' : 'visible'); set(el, 'transform', 'translate3d(0,' + ((1 - inn) * 46 - out * 46).toFixed(1) + 'px,0)'); });
-    set(bar, 'transform', 'scaleX(' + p.toFixed(4) + ')'); const m = Math.round(p * 100); if(m !== money){ money = m; pct.textContent = m; est.textContent = '$' + Math.round(mix(9, 135, inout(p))) + 'k'; }
-    const c = Math.min(4, Math.floor(q)); if(c !== ch){ ch = c; names.forEach((l, n) => l.classList.toggle('on', n === c)); }
-    hud.classList.toggle('go', q > .75 && q < 4.05); petals.wake(); };
+  const stage = $id('stage'), scenes = Array.from(stage.querySelectorAll('.scene')); let W = 1, H = 1, run = 1, n = 0, sets = [];
+  const build = () => { sets.forEach(s => s.box.remove()); sets = scenes.slice(0, -1).map((sc, k) => { const box = document.createElement('div'); box.className = 'byobu'; box.setAttribute('aria-hidden', 'true'); box.inert = true; box.style.zIndex = 5 - k; const w = W / n, leaves = [];
+    for(let i = 0; i < n; i++){ const l = document.createElement('div'), c = sc.cloneNode(true), sh = document.createElement('i'); l.className = 'leaf'; l.style.width = Math.ceil(w) + 1 + 'px'; c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); c.style.cssText = 'width:' + W + 'px;left:' + (-i * w) + 'px;visibility:inherit'; l.append(c, sh);
+      const left = i < n / 2, j = left ? i : n - 1 - i; l.style.left = left ? '0' : 'auto'; l.style.right = left ? 'auto' : '0'; l.style.transformOrigin = left ? '0 50%' : '100% 50%'; box.append(l); leaves.push({l, sh, left, j}); }
+    stage.append(box); return {box, leaves, w, sc, k: -1}; }); };
+  // k = 0 flat, 1 folded away
+  const fold = (s, k) => { if(k === s.k) return; s.k = k; const on = k > 0 && k < 1; s.box.classList.toggle('on', on); s.sc.style.visibility = k > 0 ? 'hidden' : 'visible'; if(!on) return;
+    const a = k * 86 * Math.PI / 180, c = Math.cos(a), z = Math.sin(a) * s.w, away = Math.pow(k, 3) * W * .3;
+    s.leaves.forEach(({l, sh, left, j}) => { const odd = j % 2, sg = left ? 1 : -1, x = (j * s.w * c - away) * sg, turn = (odd ? -1 : 1) * sg * k * 86;
+      l.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,' + (odd ? -z : 0).toFixed(2) + 'px) rotateY(' + turn.toFixed(3) + 'deg)'; sh.style.opacity = (Math.sin(a) * (odd ? .08 : .34)).toFixed(3); }); };
+  onSize.push(() => { const w = stage.clientWidth, h = stage.clientHeight; run = film.offsetHeight - innerHeight; if(w !== W || !sets.length){ W = w; n = w < 700 ? 4 : 6; build(); } H = h; });
+  const inout = k => k * k * (3 - 2 * k); let intro = 0;
+  const draw = y => { if(!sets.length) return; const p = clamp(y / run, 0, 1), a = inout(span(p, .06, .44)), b = inout(span(p, .54, .92)); fold(sets[0], Math.max(a, intro)); if(sets[1]) fold(sets[1], b);
+    scenes.forEach((s, i) => { if(i === 1 && sets[1]) { if(b === 0) s.style.visibility = a > 0 ? 'visible' : 'hidden'; } if(i === 2) s.style.visibility = b > 0 ? 'visible' : 'hidden'; }); petals.wake(); };
   onFrame.unshift(draw);
-
-  // ── Petals: they fall once the sun is up, and scrolling is the wind ──
   const petals = (function(){
-    const cv = $id('petals'), cx = cv.getContext('2d'), N = small() ? 22 : 38, sp = [], ps = []; let raf = 0, w = 1, h = 1, d = 1, lastY = 0, wind = 0, then = 0;
+    const cv = $id('petals'), cx = cv.getContext('2d'), N = small() ? 18 : 34, sp = [], ps = []; let raf = 0, w = 1, h = 1, d = 1, lastY = 0, wind = 0, then = 0;
     [0, 1.5, 4].forEach((blur, n) => [['#FBD9DC', '#EFA3AE'], ['#FFE9EA', '#F4B9C1']].forEach(c => { const s = document.createElement('canvas'), x = s.getContext('2d'); s.width = s.height = 96; if(blur && 'filter' in x) x.filter = 'blur(' + blur * 1.6 + 'px)'; x.translate(48, 48); const g = x.createLinearGradient(0, -30, 0, 30); g.addColorStop(0, c[0]); g.addColorStop(1, c[1]); x.fillStyle = g; x.beginPath(); x.moveTo(0, 30); x.bezierCurveTo(-30, 12, -24, -24, -6, -30); x.quadraticCurveTo(0, -20, 6, -30); x.bezierCurveTo(24, -24, 30, 12, 0, 30); x.fill(); sp.push([s, n]); }));
     for(let i = 0; i < N; i++){ const s = sp[i % 6]; ps.push({s: s[0], z: [.8, 1.15, 2.3][s[1]] * (.7 + Math.random() * .5), x: Math.random(), y: Math.random(), v: .05 + Math.random() * .05 + s[1] * .025, r: Math.random() * 6.3, t: Math.random() * 6.3, w: .6 + Math.random() * 1.2}); }
     onSize.push(() => { d = Math.min(2, devicePixelRatio || 1); w = cv.clientWidth; h = cv.clientHeight; cv.width = w * d; cv.height = h * d; });
-    const tick = n => { raf = 0; const y = port.scrollTop, vis = dawn > .02 && y < film.offsetHeight, dt = Math.min(.05, (n - then) / 1000 || .016); then = n; wind = wind * .92 + (y - lastY) * .08; lastY = y; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); if(!vis || document.hidden) return;
+    const tick = n => { raf = 0; const y = port.scrollTop, vis = y < film.offsetHeight, dt = Math.min(.05, (n - then) / 1000 || .016); then = n; wind = wind * .92 + (y - lastY) * .08; lastY = y; cx.setTransform(1, 0, 0, 1, 0, 0); cx.clearRect(0, 0, cv.width, cv.height); if(!vis || document.hidden) return;
       ps.forEach(p => { p.y += (p.v - wind * .006) * dt; p.x += (Math.sin(n / 1400 * p.w + p.t) * .018 + .014 + wind * .0012) * dt * 2; p.r += dt * p.w * .9; if(p.y > 1.08) { p.y = -.08; p.x = Math.random() * 1.1 - .1; } if(p.y < -.1) p.y = 1.06; if(p.x > 1.08) p.x = -.08;
-        const fl = Math.cos(n / 700 * p.w + p.t), k = p.z * .26 * d; cx.globalAlpha = dawn * .95; cx.setTransform(Math.cos(p.r) * k, Math.sin(p.r) * k, -Math.sin(p.r) * k * fl, Math.cos(p.r) * k * fl, p.x * w * d, p.y * h * d); cx.drawImage(p.s, -48, -48); });
+        const fl = Math.cos(n / 700 * p.w + p.t), k = p.z * .26 * d; cx.globalAlpha = .95; cx.setTransform(Math.cos(p.r) * k, Math.sin(p.r) * k, -Math.sin(p.r) * k * fl, Math.cos(p.r) * k * fl, p.x * w * d, p.y * h * d); cx.drawImage(p.s, -48, -48); });
       raf = requestAnimationFrame(tick); };
-    return {wake(){ if(!raf && dawn > .02) { then = performance.now(); raf = requestAnimationFrame(tick); } }};
+    return {wake(){ if(!raf && port.scrollTop < film.offsetHeight) { then = performance.now(); raf = requestAnimationFrame(tick); } }};
   })();
+
+  // The screen opens out once when the page loads.
+  if(port.scrollTop < 5){ intro = .62; const g = glider(() => .62, v => { intro = v < .002 ? 0 : v; draw(port.scrollTop); }); addEventListener('load', () => setTimeout(() => g.to(0, 1500), 120)); setTimeout(() => { if(intro === .62) g.to(0, 1500); }, 2500); }
 })();
 
-// ── Services: rows with a photo beside them on a big screen, thumb swiped cards on a phone ──
-(function(){
-  const rail = $id('list'); if(!rail || inStudio) return; const it = Array.from(rail.querySelectorAll('.svc')), dots = Array.from(rail.parentNode.querySelectorAll('.dots i')); let cur = 0, q = 0, geo = [];
-  const pick = i => { if(i === cur) return; const old = it[cur]; cur = i; it.forEach((s, n) => { s.classList.toggle('on', n === i); s.firstElementChild.style.zIndex = s === old ? 0 : ''; }); dots.forEach((d, n) => d.classList.toggle('on', n === i)); };
-  onSize.push(() => { geo = small() ? it.map(s => s.offsetLeft + s.offsetWidth / 2) : []; });
-  rail.addEventListener('scroll', () => { if(!q) q = requestAnimationFrame(() => { q = 0; if(!geo.length) return; const m = rail.scrollLeft + rail.clientWidth / 2; let b = 0; geo.forEach((g, i) => { if(Math.abs(g - m) < Math.abs(geo[b] - m)) b = i; }); pick(b); }); }, {passive:true});
-  it.forEach((s, i) => { s.addEventListener('click', () => { if(!small()) pick(i); }); s.addEventListener('focusin', () => { if(!small()) pick(i); }); s.querySelector('h3').addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !small()) pick(i); }); });
-})();
+// ── Before and after: drag it with a thumb ──
+(function(){ const ba = $id('ba'); if(!ba) return; let x = .5, used = false; const set = v => { x = clamp(v, 0, 1); ba.style.setProperty('--x', (x * 100).toFixed(2) + '%'); ba.setAttribute('aria-valuenow', Math.round(x * 100)); }, g = glider(() => x, set);
+  dragX(ba, ba, () => x, set, v => g.to(v, 420), s => { used = true; if(s === 0) g.stop(); ba.classList.toggle('hold', s < 2); });
+  ba.addEventListener('keydown', e => { const s = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if(s){ e.preventDefault(); used = true; g.to(clamp(x + s * .06, 0, 1), 120); } });
+  if(FX){ set(.92); when(ba, () => { if(!used) g.to(.42, 1700); }, .5); } })();
 
-// ── Things that arrive as you reach them ──
+// ── Services: thumb swiped on a phone ──
+(function(){ const r = $id('scrolls'); if(!r || inStudio) return; const it = Array.from(r.children), dots = Array.from(r.parentNode.querySelectorAll('.dots i')); let q = 0;
+  r.addEventListener('scroll', () => { if(!q) q = requestAnimationFrame(() => { q = 0; const m = r.scrollLeft + r.clientWidth / 2; let b = 0; it.forEach((c, i) => { if(Math.abs(c.offsetLeft + c.offsetWidth / 2 - m) < Math.abs(it[b].offsetLeft + it[b].offsetWidth / 2 - m)) b = i; }); dots.forEach((d, i) => d.classList.toggle('on', i === b)); }); }, {passive:true}); })();
+
 if(FX){
-  document.querySelectorAll('.head h2,.proof>div,.intro h2,.vsl h2,.vsl .wrap>p,.txt h2,.txt li,.faq h2,.box h2').forEach(el => { const i = el.parentNode.matches('.proof,ul') ? Array.from(el.parentNode.children).indexOf(el) : 0; el.style.setProperty('--i', i); el.classList.add('rise'); when(el, e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('rise', 'seen'), 1500); }, .15); });
-  document.querySelectorAll('.thread .msg').forEach(m => { m.classList.add('pop'); when(m.parentNode, () => { m.classList.add('seen'); setTimeout(() => m.classList.remove('pop', 'seen'), 900); }, .35); });
-  document.querySelectorAll('.proof b').forEach(b => { const m = b.textContent.match(/^(\d+)(.*)$/); if(!m) return; when(b, () => glider(() => 0, v => { b.textContent = Math.round(v) + m[2]; }).to(+m[1], 1300), .5); });
-  const pic = document.querySelector('.pic img'); if(pic) onFrame.push(() => { const r = pic.parentNode.getBoundingClientRect(); if(r.bottom > 0 && r.top < innerHeight) pic.style.transform = 'translate3d(0,' + (((r.top + r.height / 2) / innerHeight - .5) * r.height * -.05).toFixed(1) + 'px,0)'; });
+  document.querySelectorAll('.top h2,.top p,.tier,.vow,.faq h2,.box h2').forEach(el => { el.style.setProperty('--i', el.matches('.tier') ? Array.from(el.parentNode.children).indexOf(el) : 0); el.classList.add('rise'); when(el, e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('rise', 'seen'), 1400); }, .15); });
+  const sc = $id('scrolls'); if(sc){ const k = Array.from(sc.children); k.forEach((e, i) => { e.style.setProperty('--i', i); e.classList.add('roll'); }); when(sc, () => k.forEach(e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('roll', 'seen'), 1900); }), .25); }
 }
 
 // ── Questions: one open at a time ──
 document.querySelectorAll('.qa details').forEach(d => { d.addEventListener('toggle', () => { if(d.open && !inStudio) d.parentNode.querySelectorAll('details').forEach(o => { if(o !== d) o.open = false; }); if(!inStudio) resize(); });
   if(FX) d.addEventListener('toggle', () => { const p = d.querySelector('p'); if(d.open && p.animate) p.animate([{opacity: 0, transform: 'translateY(-10px)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'cubic-bezier(.23,1,.32,1)'}); }); });
-
-// ── Video: loads only when someone asks for it ──
-(function(){ const p = $id('vsl-player'); if(!p) return;
-  const play = () => { if(inStudio) return; /* Per-client: replace YOUR_VIDEO_ID with the client's YouTube video ID */
-    p.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/YOUR_VIDEO_ID?autoplay=1&rel=0&modestbranding=1&playsinline=1" title="Watch a full build" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'; if(window.fbq) fbq('trackCustom', 'VSLPlay'); if(window.gtag) gtag('event', 'play_vsl', {event_category: 'vsl'}); };
-  p.addEventListener('click', play); p.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); play(); } });
-})();
 
 // ── Contact form and email list ──
 (function(){ const f = $id('contact-form'), b = $id('submit-btn'); if(f) f.addEventListener('submit', e => { e.preventDefault(); const t = b.textContent; b.disabled = true; b.textContent = 'Sending...';
@@ -595,28 +468,28 @@ if(!inStudio) resize();
 <!-- BRECHTLAND-ADVISOR:START (generated - run advisor/install-advisor.ps1) -->
 <script>
 window.BRECHTLAND_ADVISOR = {
-  business      : "Stateline Restorations",
-  brand         : "Stateline",
-  owner         : "Wyatt",
-  phoneDisplay  : "(555) 016-2299",
-  phoneTel      : "5550162299",
-  email         : "builds@statelinerestorations.com",
+  business      : "Hanami Detail House",
+  brand         : "Hanami",
+  owner         : "Mika",
+  phoneDisplay  : "(555) 014-7788",
+  phoneTel      : "5550147788",
+  email         : "hello@hanamidetail.com",
   city          : "River City",
-  address       : "77 Foundry Street, River City, FL 33500",
-  hours         : "Tue-Sat by appointment",
+  address       : "18 Blossom Lane, River City, FL 33500",
+  hours         : "Tue-Sat, 8 AM to 6 PM",
 
-  services      : ["Full Restoration", "Paint & Bodywork", "Rust Repair", "Interior Rebuild", "Mechanical / Drivetrain"],
+  services      : ["Hand Wash", "Paint Correction", "Ceramic Coating", "Interior Detail"],
   mobile        : false,
   callbackWindow: "within one business day",
-  accent        : "#C40F2B",
+  accent        : "#BE1E2D",
   accentSoft    : "#FF8A95",
   ink           : "#FFFFFF",
   panel         : "#1C0D12",
   text          : "#FBF1F0",
-  fontDisplay   : "'Archivo', sans-serif",
-  fontBody      : "'Instrument Sans', system-ui, sans-serif",
+  fontDisplay   : "'Shippori Mincho', sans-serif",
+  fontBody      : "'Zen Kaku Gothic New', system-ui, sans-serif",
   bookingUrl    : "",
-  siteId        : "stateline-restoration",
+  siteId        : "hanami-detail",
   endpoint      : "https://script.google.com/macros/s/AKfycbygaRA6kYTeA1LXzhqP75AmcvNSCQAuHsRZx1oRPQd0MU9f9oMykiZXEqXeVbG-5lwC/exec",
   demo          : false,
   bottomOffsetMobile: 84
@@ -661,7 +534,7 @@ window.BRECHTLAND_ADVISOR = {
     ink:          C.ink          || '#0B0B0D',
     panel:        C.panel        || '#161619',
     text:         C.text         || '#F2F0EC',
-    fontDisplay:  C.fontDisplay  || "'Barlow Condensed', 'Archivo', sans-serif",
+    fontDisplay:  C.fontDisplay  || "'Barlow Condensed', 'Shippori Mincho', sans-serif",
     fontBody:     C.fontBody     || "'Barlow', system-ui, sans-serif",
     bottomOffset: C.bottomOffset || 24,
     bottomOffsetMobile: C.bottomOffsetMobile || 82,
@@ -1395,7 +1268,7 @@ window.BRECHTLAND_ADVISOR = {
 #bl-demo-box .primary{background:#C40F2B;color:#fff}
 #bl-demo-box .ghost{background:transparent;color:#C9D1DD;border:1px solid rgba(255,255,255,.22)}
 #bl-demo-box .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#C40F2B;margin-bottom:12px;display:block;font-weight:700}
-@media (min-width:900px){.fx #bl-bar{bottom:92px}}@media (max-width:899px){#bl-bar{display:none}}
+@media (min-width:900px){#bl-bar{bottom:14px}}@media (max-width:899px){#bl-bar{display:none}}
 </style>
 <div id="bl-bar">
   <a id="bl-back" href="/">&larr; All templates</a>
