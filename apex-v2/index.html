@@ -102,13 +102,9 @@ h1{font-size:min(7vw,13.2vh,max(104px,5.4vw));line-height:.96;margin:16px 0 22px
 /* Shade picker */
 .shades{position:relative;background:#17181C}
 .shades .stage{position:relative;height:var(--vh);min-height:640px;overflow:hidden;background:#17181C}
-.car{position:absolute;left:50%;top:47%;width:max(100vw,calc(var(--vh)*1.4));aspect-ratio:1772/1330;transform:translate(-50%,-55%);--x:58%;--t:.7;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.car{position:absolute;left:50%;top:47%;width:max(100vw,calc(var(--vh)*1.4));aspect-ratio:1772/1330;transform:translate(-50%,-55%);--t:.76}
 .car img{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-drag:none}
-.car .tinted{opacity:var(--t);clip-path:polygon(calc(var(--x) + 5.3%) 0,101% 0,101% 101%,calc(var(--x) - 5.3%) 100%)}
-.seam{position:absolute;left:var(--x);top:0;bottom:0;width:0}
-.seam::before{content:'';position:absolute;left:-1.5px;top:33%;bottom:23%;width:3px;background:linear-gradient(180deg,#6CE83C00,#6CE83C 22%,#6CE83C 78%,#6CE83C00);transform:skewX(-8deg)}
-#grip{position:absolute;left:-29px;top:calc(59.5% - 29px);width:58px;height:58px;display:grid;place-items:center;background:#6CE83C;color:#0C0D11;transform:skewX(-8deg);cursor:ew-resize;touch-action:pan-y;transition:transform .16s var(--out)}
-.car.drag #grip{transform:skewX(-8deg) scale(1.1)}
+.car .tinted{opacity:var(--t)}
 .veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0C0D11 0,#0C0D11E6 15%,#0C0D1100 36%),linear-gradient(180deg,#0C0D11B3 0,#0C0D1100 34%)}
 .say{position:absolute;left:var(--gut);right:var(--gut);top:max(104px,13vh);display:flex;align-items:end;justify-content:space-between;gap:40px;pointer-events:none}
 .say h2{font-size:min(4.6vw,8.4vh,68px)}.say p{max-width:17em;font-size:17px;color:var(--soft)}
@@ -149,15 +145,17 @@ html:not(.fx) .glass{top:auto;height:300px;padding-top:34px;background:#0C0D11E0
 .about{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
 .about h2{font-size:clamp(34px,4.3vw,60px)}.about p{margin-top:24px;color:var(--soft);max-width:34em}
 .shot{overflow:hidden;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}.shot img{width:100%}
+.filmkey{color:var(--dim);font-size:16px;margin:-8px 0 20px}
 .filmhead{font-size:clamp(22px,2.2vw,30px);margin:96px 0 18px}
 .film{display:grid;grid-template-columns:270px 1fr 250px;align-items:center;gap:40px;padding:24px 0;border-top:1px solid #EDEFF424}.film:last-child{border-bottom:1px solid #EDEFF424}
 .nm b{display:block;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.2}.nm span,.pc span{color:var(--dim);font-size:15px}
 .pc{display:flex;align-items:center;gap:14px;line-height:1.25}.pc b{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:52px;letter-spacing:-.04em;line-height:1}.pc span{max-width:6.5em}
 .ray{position:relative;height:40px}.ray i{position:absolute;top:0;bottom:0}
-.ray .in,.ray .out{background:repeating-linear-gradient(180deg,#FF7A3D 0 4px,transparent 4px 12px);transform-origin:0 50%}
-.ray .in{left:0;right:50%;-webkit-mask:linear-gradient(90deg,transparent,#000 70%);mask:linear-gradient(90deg,transparent,#000 70%)}.ray .out{left:50%;right:0;opacity:var(--pass);-webkit-mask:linear-gradient(90deg,#000 30%,transparent);mask:linear-gradient(90deg,#000 30%,transparent)}
-.ray .pn{left:50%;width:14px;margin-left:-7px;top:-10px;bottom:-10px;background:#0C0D11;border:2px solid #6CE83C;transform:skewX(-8deg);z-index:1}
-.film.uv .ray .pn{border-color:#A855F7}.film.uv .pc b{color:#C58BFA}.film:first-child .pc b{color:#6CE83C}
+.ray .in,.ray .out{background:repeating-linear-gradient(180deg,#6CE83C 0 4px,transparent 4px 12px);transform-origin:0 50%}
+.ray .in{left:0;right:calc(100% - var(--at))}.ray .out{left:var(--at);right:0;background:repeating-linear-gradient(180deg,#FF7A3D 0 4px,transparent 4px 12px)}
+.ray .pn{left:var(--at);width:14px;margin-left:-7px;top:-10px;bottom:-10px;background:#0C0D11;border:2px solid #EDEFF4;transform:skewX(-8deg);z-index:1}
+.film.uv .ray .in{background:repeating-linear-gradient(180deg,#A855F7 0 4px,transparent 4px 12px)}.film.uv .ray .out{opacity:0}
+.film.uv .pc b{color:#C58BFA}.film:first-child .pc b{color:#6CE83C}
 
 /* Packages */
 .packages{padding:120px 0 130px}
@@ -232,7 +230,7 @@ footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-b
 .fx .estimate.roll{height:calc(var(--vh)*2)}.fx .estimate.roll .stage{position:sticky;top:0}
 .fx .roll .pane2{top:-90px;border-top:4px solid #6CE83C;border-radius:62% 14% 0 0/90px 40px 0 0;will-change:transform;transform:translateY(102%)}
 .fx .film .in{transform:scaleX(0)}.fx .film .out{transform:scaleX(0)}.fx .film .pn{transform:skewX(-8deg) scaleY(0)}.fx .film .pc{opacity:0}
-.fx .film.seen .pn{transform:skewX(-8deg);transition:transform .45s var(--out)}.fx .film.seen .in{transform:none;transition:transform .5s cubic-bezier(.5,0,.8,.6) .25s}.fx .film.seen .out{transform:none;transition:transform .7s var(--out) .74s}.fx .film.seen .pc{opacity:1;transition:opacity .4s .74s}
+.fx .film.seen .in{transform:none;transition:transform .85s cubic-bezier(.5,0,.2,1)}.fx .film.seen .pn{transform:skewX(-8deg);transition:transform .4s var(--out) .7s}.fx .film.seen .out{transform:none;transition:transform .3s var(--out) .95s}.fx .film.seen .pc{opacity:1;transition:opacity .4s .5s}
 .fx .n b{clip-path:inset(calc(100% - var(--fill,0)*100%) -10% -10% -10%)}
 .fx .shot img{transform:scale(1.12) translate3d(0,var(--py,0),0)}
 .fx .rise{opacity:0;transform:translateY(36px)}.fx .rise.seen{opacity:1;transform:none;transition:opacity .5s,transform .8s var(--out);transition-delay:calc(var(--i,0)*70ms)}
@@ -248,7 +246,6 @@ footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-b
   .hero .ctas{display:grid;margin:0 5px;gap:10px}
   .shades .stage{min-height:600px}
   .car{width:max(232vw,calc(var(--vh)*1.02));left:50%;top:calc(var(--vh)*.41);transform:translate(-54.4%,-46.3%)}
-  #grip{width:54px;height:54px;left:-27px;top:calc(56.5% - 27px)}.seam::before{top:32%;bottom:32%}
   .veil{background:linear-gradient(0deg,#0C0D11 0,#0C0D11 35%,#0C0D11CC 38%,#0C0D1100 46%),linear-gradient(180deg,#0C0D11D9 0,#0C0D1100 30%)}
   .say{top:86px;display:block}.say h2{font-size:min(10.2vw,6vh,64px)}.say p{display:none}
   .dash{grid-template-columns:1fr;gap:12px;padding-right:0;bottom:calc(18px + env(safe-area-inset-bottom))}.read{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.num{font-size:min(21vw,11vh,110px)}.legal{margin:0;font-size:16px;min-height:4.1em;display:grid;align-items:center}.legal span{position:static;grid-area:1/1}.dash .btn{margin:2px 5px 0}
@@ -260,7 +257,7 @@ footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-b
   .fx .glass{transform:translateY(calc(var(--d)*(100% - 288px)));transition:none;will-change:transform}html:not(.fx) .glass{height:276px;padding-top:38px}
   .dots{display:flex;justify-content:center;gap:8px;margin-top:20px}.dots i{width:22px;height:5px;background:#EDEFF433;transform:skewX(-20deg);transition:background-color .25s}.dots .on{background:#6CE83C}
   .story{padding:96px 0 90px;clip-path:polygon(0 0,100% 28px,100% 100%,0 calc(100% - 28px))}.about{grid-template-columns:1fr;gap:34px}.about p{margin-top:18px}.shot{margin:0 -20px;clip-path:polygon(0 0,100% 20px,100% 100%,0 calc(100% - 20px))}
-  .filmhead{margin:56px 0 14px;font-size:23px}.film{grid-template-columns:1fr auto;gap:18px 14px;padding:20px 0 24px}.ray{grid-row:2;grid-column:1/-1;height:28px}.pc{display:block;text-align:right}.pc b{font-size:42px;display:block}.pc span{max-width:none;font-size:14px}.nm b{font-size:18px}
+  .filmhead{margin:56px 0 14px;font-size:23px}.filmkey{margin:-4px 0 14px}.film{grid-template-columns:1fr auto;gap:18px 14px;padding:20px 0 24px}.ray{grid-row:2;grid-column:1/-1;height:28px}.pc{display:block;text-align:right}.pc b{font-size:42px;display:block}.pc span{max-width:none;font-size:14px}.nm b{font-size:18px}
   .packages{padding:76px 0 70px}.tiers{grid-template-columns:1fr;gap:16px}.tier,.tier.pop{min-height:0;padding:30px 24px 28px}.tier.pop{order:-1;padding-top:38px}.tier .btn{margin:0 4px;width:calc(100% - 8px)}.tier ul{margin:20px 0 24px;gap:10px}.badge{left:24px}
   .process{padding:0 0 76px}.steps{grid-template-columns:1fr;gap:30px}.step{display:grid;grid-template-columns:96px 1fr;column-gap:18px}.n{grid-row:1/3;font-size:128px;margin:0}.step p{margin-top:8px;font-size:16.5px}.step h3{align-self:end}
   .guarantee{padding:84px 0;clip-path:polygon(0 28px,100% 0,100% calc(100% - 28px),0 100%)}.guarantee p{font-size:18px;margin-top:22px}
@@ -271,7 +268,7 @@ footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-b
   .social{min-height:380px;padding:40px 0;clip-path:polygon(0 0,100% 28px,100% 100%,0 100%)}.socials{gap:0 24px}
   footer{padding:56px 0 calc(72px + env(safe-area-inset-bottom))}.fgrid{grid-template-columns:1fr 1fr;gap:32px 20px}.fgrid>:first-child{grid-column:1/-1}.fgrid>:last-child{grid-column:1/-1}.fbar{margin-top:36px;padding-right:0}
   #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#0C0D11;padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .38s var(--drawer);font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:16px}#stickyBar.show{transform:none}
-  #stickyBar>*{flex:1;height:60px;display:flex;align-items:center;justify-content:center}#stickyBar .call{color:#38E1FF}#stickyBar .book{flex:1.7;background:#6CE83C;color:#0C0D11;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}#stickyBar .book:active{background:#8AF35F}
+  #stickyBar>*{flex:1;text-transform:inherit;height:60px;display:flex;align-items:center;justify-content:center}#stickyBar .call{color:#38E1FF}#stickyBar .book{flex:1.7;background:#6CE83C;color:#0C0D11;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}#stickyBar .book:active{background:#8AF35F}
   #bk{align-items:flex-end;padding:0}#bk-card{max-height:94%;padding:44px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%)}#bk-card.pull{transition:none!important}#bk h2{font-size:27px}.grab{display:block;position:absolute;left:0;right:60px;top:0;height:40px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:46px;height:5px;margin-left:7px;background:#EDEFF44D;transform:skewX(-20deg)}
 }
 @media (max-width:899px) and (max-height:620px){.hero p,.pane2 p{display:none}.pane2 h2{margin-bottom:22px}.shades .stage,.estimate .stage{min-height:560px}.legal{min-height:0;font-size:14px}.num{font-size:52px}.say{top:74px}.say h2{font-size:8.6vw}.car{top:calc(var(--vh)*.36)}.dash{gap:6px}}
@@ -280,7 +277,7 @@ footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-b
 @media (min-width:640px) and (max-height:520px){
   .hero,.shades .stage,.estimate .stage{height:auto;min-height:600px}
   .hero .view,.fx .hero .view{height:100%}
-  .car{width:118vw;top:300px;transform:translate(-50%,-52%)}#grip{top:calc(59.5% - 27px)}.say h2{font-size:44px}.legal{min-height:0}
+  .car{width:118vw;top:300px;transform:translate(-50%,-52%)}.say h2{font-size:44px}.legal{min-height:0}
 }
 </style>
 <script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
@@ -337,7 +334,6 @@ footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-b
     <div class="car" id="car">
       <img src="photos/apex-shade-clear.webp" width="1772" height="1330" alt="Yellow Porsche 911 from the side with factory glass">
       <img class="tinted" src="photos/apex-shade-dark.webp" width="1772" height="1330" alt="The same car with tinted windows">
-      <div class="seam"><button type="button" id="grip" aria-label="Drag to compare factory glass with tint"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></button></div>
     </div>
     <div class="veil"></div>
     <div class="say">
@@ -414,11 +410,12 @@ footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-b
       <div class="shot"><img src="photos/apex-story-car.webp" width="1500" height="860" loading="lazy" alt="Red Ferrari with tinted glass outside the shop at sunset"></div>
     </div>
     <h3 class="filmhead">Four films. Here's how much heat each one stops.</h3>
+    <p class="filmkey">Orange is the heat that still gets through.</p>
     <div class="films">
-      <div class="film" style="--pass:.05"><div class="nm"><b>Apex Ceramic Ultra</b><span>Lifetime warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>95%</b><span>heat blocked</span></div></div>
-      <div class="film" style="--pass:.2"><div class="nm"><b>Apex Pro Nano</b><span>10 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>80%</b><span>heat blocked</span></div></div>
-      <div class="film" style="--pass:.5"><div class="nm"><b>Apex C2 Carbon</b><span>7 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>50%</b><span>heat blocked</span></div></div>
-      <div class="film uv" style="--pass:.86"><div class="nm"><b>Apex Classic</b><span>5 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>99%</b><span>UV blocked, plus privacy</span></div></div>
+      <div class="film" style="--at:95%"><div class="nm"><b>Apex Ceramic Ultra</b><span>Lifetime warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>95%</b><span>heat blocked</span></div></div>
+      <div class="film" style="--at:80%"><div class="nm"><b>Apex Pro Nano</b><span>10 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>80%</b><span>heat blocked</span></div></div>
+      <div class="film" style="--at:50%"><div class="nm"><b>Apex C2 Carbon</b><span>7 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>50%</b><span>heat blocked</span></div></div>
+      <div class="film uv" style="--at:99%"><div class="nm"><b>Apex Classic</b><span>5 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>99%</b><span>UV blocked, plus privacy</span></div></div>
     </div>
   </div>
 </section>
@@ -623,24 +620,21 @@ function dragX(el, box, get, set, tap, state){
 }
 function glider(get, set){ let raf = 0; const stop = () => cancelAnimationFrame(raf); return {stop, to(v, ms, then){ stop(); if(calm || inStudio){ set(v); if(then) then(); return; } const from = get(), t0 = performance.now(), step = n => { const k = span(n, t0, t0 + ms); set(mix(from, v, 1 - Math.pow(1 - k, 3))); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); }; raf = requestAnimationFrame(step); }}; }
 
-// ── Shade picker: the ruler sets how dark, the line on the car compares it with factory glass ──
+// ── Shade picker: drag the ruler and the glass on the car goes lighter or darker ──
 const picker = (function(){
   const car = $id('car'), ruler = $id('ruler'), dash = $id('dash'); if(!car || !ruler || !dash) return null;
   const vlt = $id('vlt'), stops = Array.from(dash.querySelectorAll('[data-vlt]')), notes = Array.from(dash.querySelectorAll('[data-zone]')), front = +dash.dataset.front, rear = +dash.dataset.rear;
-  let k = 2/3, x = .58, touched = false, shown = -1;
+  let k = 2/3, touched = false, shown = -1;
   const setK = v => { k = clamp(v, 0, 1); const n = Math.round(50 - 45 * k); ruler.style.setProperty('--k', (k * 100).toFixed(2) + '%'); car.style.setProperty('--t', (.1 + .9 * Math.pow(k, .75)).toFixed(3));
     if(n === shown) return; shown = n; vlt.textContent = n; ruler.setAttribute('aria-valuenow', n); ruler.setAttribute('aria-valuetext', n + '%');
     const z = n >= front ? 'all' : n >= rear ? 'rear' : 'show'; notes.forEach(s => s.classList.toggle('on', s.dataset.zone === z)); stops.forEach(b => b.classList.toggle('on', +b.dataset.vlt === n)); };
-  // the line stays on screen even where the photo is wider than the phone
-  const setX = v => { const w = car.offsetWidth, l = car.getBoundingClientRect().left; x = clamp(v, (34 - l) / w, (root.clientWidth - 34 - l) / w); car.style.setProperty('--x', (x * 100).toFixed(2) + '%'); };
-  const gk = glider(() => k, setK), gx = glider(() => x, setX), near = v => clamp(Math.round(v * 3), 0, 3) / 3, buzz = () => { if(navigator.vibrate) navigator.vibrate(8); };
-  dragX(ruler, ruler, () => k, setK, v => { gk.to(near(v), 420); }, s => { touched = true; if(s === 0){ gk.stop(); gx.stop(); } if(s === 2){ gk.to(near(k), 260); buzz(); } });
-  dragX(car, car, () => x, setX, v => gx.to(v, 380), s => { touched = true; if(s === 0){ gk.stop(); gx.stop(); } car.classList.toggle('drag', s === 1); });
+  const gk = glider(() => k, setK), near = v => clamp(Math.round(v * 3), 0, 3) / 3, buzz = () => { if(navigator.vibrate) navigator.vibrate(8); };
+  dragX(ruler, ruler, () => k, setK, v => { gk.to(near(v), 420); }, s => { touched = true; if(s === 0){ gk.stop(); } if(s === 2){ gk.to(near(k), 260); buzz(); } });
   stops.forEach(b => b.addEventListener('click', () => { touched = true; gk.to((50 - b.dataset.vlt) / 45, 460); }));
   const keys = (el, f) => el.addEventListener('keydown', e => { const s = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if(s){ e.preventDefault(); touched = true; f(s); } });
-  keys(ruler, s => gk.to(clamp(k + s / 45, 0, 1), 90)); keys($id('grip'), s => gx.to(x + s * .03, 90));
-  if(!inStudio) onSize.push(() => setX(x));
-  return {car, setK, setX, free: () => !touched, name: () => { const b = stops.find(b => +b.dataset.vlt === shown); return shown + '%' + (b ? ' ' + b.lastChild.textContent.trim().toLowerCase() : ''); }, intro: () => { if(touched) return; setK(0); setX(.72); setTimeout(() => { if(!touched){ gk.to(2/3, 1100); gx.to(.545, 1300); } }, 150); }};
+  keys(ruler, s => gk.to(clamp(k + s / 45, 0, 1), 90));
+  setK(k);
+  return {car, setK, free: () => !touched, name: () => { const b = stops.find(b => +b.dataset.vlt === shown); return shown + '%' + (b ? ' ' + b.lastChild.textContent.trim().toLowerCase() : ''); }, intro: () => { if(touched) return; setK(0); setTimeout(() => { if(!touched)gk.to(2/3, 1100); }, 150); }};
 })();
 
 // ── The windows: each photo sits behind glass that rolls down ──
@@ -662,10 +656,10 @@ if(FX) (function(){
   if(hero && shades && picker && hero.nextElementSibling === shades){
     const pane = hero.querySelector('.pane'), view = hero.querySelector('.view'), words = hero.querySelector('.words'); let H = 1, on = false, gone = null;
     onSize.push(() => { hero.classList.remove('tuck'); shades.classList.remove('tuck'); on = shades.querySelector('.stage').offsetHeight <= innerHeight + 4; hero.classList.toggle('tuck', on); shades.classList.toggle('tuck', on); H = hero.offsetHeight; lead = on ? H : 0; shades._lead = on ? H * 1.02 : 0; if(!on){ pane.style.transform = view.style.transform = ''; hero.classList.remove('gone'); } });
-    onFrame.push(y => { if(!on) return; const p = span(y, 0, H), g = p >= 1; if(g && gone) return; if(g !== gone) hero.classList.toggle('gone', gone = g);
+    onFrame.push(y => { if(!on) return; const p = span(y, 0, H * .94), g = p >= 1; if(g && gone) return; if(g !== gone) hero.classList.toggle('gone', gone = g);
       pane.style.transform = 'translate3d(0,' + (p * 1.22 * H).toFixed(1) + 'px,0)'; view.style.transform = 'translate3d(0,' + (p * -.62 * H).toFixed(1) + 'px,0)';
       // as the hero glass drops, the film goes on the car behind it
-      if(picker.free()){ const f = span(p, .45, 1); picker.setK(f * 2/3); picker.setX(mix(.74, .545, ease(f))); } });
+      if(picker.free()){ const f = span(p, .45, 1); picker.setK(f * 2/3); } });
     // no room to pin on a sideways phone: play the same thing once instead
     setTimeout(() => { if(!on) when(picker.car, picker.intro, .4); }, 400);
   } else if(picker) when(picker.car, picker.intro, .4);
@@ -680,7 +674,6 @@ if(FX) (function(){
   document.querySelectorAll('.head h2,.about h2,.about p,.tier,.lesson,.guarantee h2,.guarantee p,.educate h2,.faq h2').forEach(el => { const i = el.parentNode.matches('.tiers,.lessons') ? Array.from(el.parentNode.children).indexOf(el) : 0; el.style.setProperty('--i', i); el.classList.add('rise'); when(el, e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('rise', 'seen'), 1300); }, .15); });
   document.querySelectorAll('[data-count]').forEach(b => { const to = parseInt(b.textContent, 10); if(!to) return; b.style.display = 'inline-block'; b.style.minWidth = b.offsetWidth + 'px'; when(b, () => glider(() => 0, v => { b.textContent = Math.round(v); }).to(to, 1400), .5); });
 })();
-else if(picker && !inStudio) picker.setX(.545);
 
 // ── Questions: one open at a time ──
 document.querySelectorAll('.qa details').forEach(d => { d.addEventListener('toggle', () => { if(d.open && !inStudio) d.parentNode.querySelectorAll('details').forEach(o => { if(o !== d) o.open = false; }); if(!inStudio) resize(); });
