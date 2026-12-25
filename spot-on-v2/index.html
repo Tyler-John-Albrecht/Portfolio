@@ -570,7 +570,12 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 .ba .knob{transition:scale .2s var(--out)}
 .ba .knob svg{width:46%;height:46%}
 #baSlider .knob{width:58px;height:58px}
-#baSlider.drag .knob{scale:1.12}
+#baSlider.drag .knob,.svc .ba.drag .knob{scale:1.12}
+.svc .media .ba .knob{width:46px;height:46px}
+.svc .ba input[type=range]{pointer-events:none}
+.svc .ba .handle{pointer-events:auto;touch-action:pan-y;cursor:ew-resize}
+.svc .ba .handle::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px}
+html .svc .media .ba.mine{transition:none}html .svc .media .ba.mine.glide{transition:--pos .4s var(--out)}
 #baSlider input[type=range]{pointer-events:none}
 .ba:has(input:focus-visible) .knob{outline:3px solid #fff;outline-offset:3px}
 #baSlider .road,#baSlider .van,#baSlider .mist{display:none}
@@ -664,10 +669,9 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
   .rail .svc .copy,.rail .svc.rev-o .copy{flex:1;display:flex;flex-direction:column;padding:42px 20px 24px}
   .svc .copy p{display:none}.svc .copy h3{font-size:26px;margin-bottom:12px}.svc .copy .num{margin-bottom:6px}
   .svc .copy .pts{margin-bottom:20px}.svc .copy .btn{margin:auto 5px 0;justify-content:center}
-  .rail .ba{--pos:86%;transition:--pos 1.3s .25s var(--inout);cursor:default}.rail .on .ba{--pos:16%}
-  .rail .ba{touch-action:auto}
+  .rail .ba{--pos:86%;transition:--pos 1.3s .25s var(--inout);cursor:default}.rail .on .ba{--pos:42%}
+  .rail .ba{touch-action:auto}.rail .ba .handle::after{width:92px;margin-left:-46px}
   .rail .svc .btn{white-space:nowrap;letter-spacing:.05em;padding:16px 12px}
-  .rail .ba input{pointer-events:none}.rail .ba .knob{display:none}
   .dots{display:flex;position:relative;margin:22px -20px 0;height:112px;padding:0 20px}
   .dots .tarmac{position:absolute;left:0;right:0;bottom:12px;height:46px}
   .dots button{flex:1;position:relative;z-index:1;border:0;background:none;padding:0;color:#A9B7C1;font:600 14px 'Oswald',sans-serif}
@@ -755,7 +759,7 @@ html.fx .rv{transition-timing-function:var(--out)}
   html.fx .svc .media,html.fx .svc .copy{opacity:0}
   html.fx .svc.in .media,html.fx .svc.rev-o.in .copy{animation:brake 1s cubic-bezier(.2,.7,.3,1) both}
   html.fx .svc.in .copy,html.fx .svc.rev-o.in .media{animation:brakeR 1s .08s cubic-bezier(.2,.7,.3,1) both}
-  html.fx .svc .ba{--pos:92%;transition:--pos 1.5s .7s var(--inout)}html.fx .svc.in .ba{--pos:42%}@media (min-width:1100px){html.fx .svc .ba{transition-delay:0s}html.fx .svc.in:not(.served) .ba{--pos:92%}html.fx .svc.served .ba{--pos:26%}}html.fx .svc .ba.mine{transition:none}
+  html.fx .svc .ba{--pos:92%;transition:--pos 1.5s .7s var(--inout)}html.fx .svc.in .ba{--pos:42%}@media (min-width:1100px){html.fx .svc .ba{transition-delay:0s}html.fx .svc.in:not(.served) .ba{--pos:92%}html.fx .svc.served .ba{--pos:42%}}
 }
 /* Big screens: the road winds between the rows and the van drives it as you scroll. */
 .track{display:none}
@@ -1572,8 +1576,31 @@ const squeegee = (function(){
   api.show = show; return api;
 })();
 
-// The sliders inside the service rows
-document.querySelectorAll('.svc .ba').forEach(b => { const r = b.querySelector('input[type=range]'); if(r) r.addEventListener('input', () => { b.classList.add('mine'); b.style.setProperty('--pos', r.value + '%'); }); });
+// The sliders inside the service rows. Big screens: press anywhere on the photo.
+// Phones: grab the line to drag it, tap the photo to send it there, swipe anywhere else to change cards.
+document.querySelectorAll('.svc .ba').forEach(b => {
+  const r = b.querySelector('input[type=range]'), h = b.querySelector('.handle'); if(!r || !h) return;
+  let d = null;
+  const at = ev => { const q = b.getBoundingClientRect(); return (ev.clientX - q.left) / q.width * 100; };
+  const now = () => parseFloat(getComputedStyle(b).getPropertyValue('--pos')) || 50;
+  const set = p => { p = clamp(p, 0, 100); b.classList.add('mine'); b.style.setProperty('--pos', p + '%'); r.value = p; };
+  b.addEventListener('pointerdown', ev => {
+    if(ev.button) return;
+    const p = now(), held = h.contains(ev.target);
+    d = {x: ev.clientX, y: ev.clientY, off: held ? at(ev) - p : 0, drag: held || !small(), moved: false};
+    if(!d.drag) return;
+    b.classList.remove('glide'); set(p); b.classList.add('drag');
+    try{ (held ? h : b).setPointerCapture(ev.pointerId); }catch(e){}
+  });
+  b.addEventListener('pointermove', ev => {
+    if(!d) return;
+    if(!d.moved && Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 4) return;
+    d.moved = true; if(d.drag) set(at(ev) - d.off);
+  });
+  b.addEventListener('pointerup', ev => { if(d && !d.moved){ set(now()); b.offsetWidth; b.classList.add('glide'); set(at(ev)); } d = null; b.classList.remove('drag'); });
+  b.addEventListener('pointercancel', () => { d = null; b.classList.remove('drag'); });
+  r.addEventListener('input', () => { b.classList.remove('glide'); set(+r.value); });
+});
 
 // ── Services: stops to tap on a phone (works with motion off too) ──
 const rail = $id('rail');
