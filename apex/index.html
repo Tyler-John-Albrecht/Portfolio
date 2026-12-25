@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Apex Tint Studio | Window Tint Specialists in River City</title>
 <meta name="description" content="River City drivers trust Apex Tint Studio for ceramic window tint, PPF and flat-glass tinting. 95% heat rejection, lifetime warranty. Free quotes.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Apex Tint Studio | Window Tint Specialists in River City">
 <meta property="og:description" content="Ceramic window tint that kills 95% of the heat. Auto, residential & commercial. Lifetime warranty, free quotes.">
-<meta property="og:image" content="photos/apex-hero.jpg">
+<meta property="og:image" content="photos/apex-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230C0D11'/%3E%3Cpath d='M28 72 50 28l22 44H58l-8-17-8 17z' fill='%236CE83C'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -31,1073 +31,679 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,700;1,800;1,900&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#0C0D11">
+<link rel="preload" as="image" href="photos/apex-garage.webp" fetchpriority="high">
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   APEX TINT STUDIO — dark neon tint-shop template, v2
-   DNA: italic display + neon tri-accent, disciplined
-   Palette: ink #0C0D11 · panel #14161C · green #6CE83C
-            purple #A855F7 · cyan #38E1FF
+   APEX TINT STUDIO · the site behaves like a car window.
+   The hero is printed on glass that rolls down as you scroll. Everything under
+   html.fx is motion: it is added by script, never inside Studio and never for
+   visitors who asked for less motion, so the plain page always works on its own.
    ═══════════════════════════════════════════════════════════════ */
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);--soft:#C6CAD4;--dim:#9298A6;--gut:max(32px,calc((100vw - 1280px)/2));--vh:100vh}
+@supports (height:100svh){:root{--vh:100svh}}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Inter',sans-serif;background:#0C0D11;color:#EDEFF4;-webkit-font-smoothing:antialiased;line-height:1.6;
-overflow-x:hidden;}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-ul{list-style:none}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0C0D11}
+#scrollport{position:relative;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+body{font-family:'Inter',sans-serif;font-size:17px;line-height:1.6;color:#EDEFF4;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}a{color:inherit;text-decoration:none}ul{list-style:none}
+a,button,summary{touch-action:manipulation}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 ::selection{background:#6CE83C;color:#0C0D11}
-::-webkit-scrollbar{width:9px}
-::-webkit-scrollbar-track{background:#0C0D11}
-::-webkit-scrollbar-thumb{background:#6CE83C;border-radius:99px;border:2px solid #0C0D11}
-:focus-visible{outline:2px solid #38E1FF;outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid #38E1FF;outline-offset:4px}
+h1,h2,h3,h4,.logo{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,72px)}h3{font-size:22px;font-weight:800;letter-spacing:-.005em;line-height:1.15}
+em{font-style:inherit;color:#6CE83C}em.prp{color:#A855F7}em.cy{color:#38E1FF}
+.wrap{padding:0 var(--gut)}
+.head{margin-bottom:56px}
+.kicker{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.08em}.kicker.cyan{color:#38E1FF}
 
-.wrap{width:min(1180px,92%);margin:0 auto}
-.display{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
-.mono{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
-.kicker{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.3em;color:#6CE83C}
-.kicker.purple{color:#A855F7}
-.kicker.cyan{color:#38E1FF}
+/* Slanted buttons, the house shape */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;background:#6CE83C;color:#0C0D11;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:15px;letter-spacing:.02em;white-space:nowrap;transform:skewX(-8deg);transition:transform .16s var(--out),background-color .2s,color .2s}
+.btn>span{display:block;transform:skewX(8deg)}
+.btn.small{min-height:46px;padding:0 22px;font-size:14px}.btn.wide{width:100%}
+.btn.line{background:#0C0D1199;color:#EDEFF4;box-shadow:inset 0 0 0 2px #EDEFF459}
+.btn:active{transform:skewX(-8deg) scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#8AF35F}.btn.line:hover{background:#6CE83C;color:#0C0D11;box-shadow:none}}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
 
-/* grain */
-body::after{
-  content:'';position:fixed;inset:-50%;width:200%;height:200%;z-index:80;pointer-events:none;opacity:.034;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
+/* Nav */
+#nav{position:fixed;left:0;right:0;top:0;z-index:60;padding-top:env(safe-area-inset-top)}
+#nav::before{content:'';position:absolute;inset:0;background:#0C0D11;transform:translateY(-101%);transition:transform .4s var(--drawer)}
+#nav.solid::before{transform:none}
+#nav .bar{position:relative;display:flex;align-items:center;justify-content:space-between;height:78px;padding:0 var(--gut)}
+.logo{font-size:23px;line-height:1;color:#EDEFF4}.logo b{color:#6CE83C;font-weight:900}.logo small{display:block;font-size:10px;font-weight:800;letter-spacing:.42em;color:#A855F7;margin-top:4px}
+.links{display:flex;align-items:center;gap:30px;font-weight:500;font-size:15px;color:var(--soft)}.links a{position:relative;padding:10px 0;transition:color .2s}
+.links a:not(.tel)::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:2px;background:#6CE83C;transform:scaleX(0);transform-origin:0 50%;transition:transform .3s var(--out)}
+.links a.active{color:#fff}.links a.active::after{transform:none}.links .tel{color:#6CE83C;font-weight:600;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.links a:hover{color:#fff}.links a:not(.tel):hover::after{transform:none}}
+#burger{display:none;position:relative;width:48px;height:48px;margin-right:-10px}
+#burger i{position:absolute;left:10px;width:28px;height:3px;background:#6CE83C;transform:skewX(-20deg);transition:transform .3s var(--out)}#burger i:nth-child(1){top:18px}#burger i:nth-child(2){top:27px}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(4.5px) rotate(45deg)}#burger[aria-expanded=true] i:nth-child(2){transform:translateY(-4.5px) rotate(-45deg)}
+/* the phone menu is a dark window rolling up */
+#menu{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:96px 24px calc(28px + env(safe-area-inset-bottom));visibility:hidden;overflow:hidden;transition:visibility 0s .42s}
+#menu .sheet{position:absolute;left:0;right:0;top:-70px;bottom:0;background:#0C0D11FA;border-radius:62% 14% 0 0/70px 34px 0 0;border-top:3px solid #6CE83C;transform:translateY(101%);transition:transform .42s var(--inout)}
+#menu>a{position:relative;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(32px,10.4vw,46px);line-height:1.3;letter-spacing:-.02em;opacity:0;transform:translateY(40px);transition:opacity .15s,transform .15s}
+#menu .go{position:relative;display:grid;gap:12px;margin:26px 6px 0;opacity:0;transition:opacity .15s}
+#menu.open{visibility:visible;transition:none}#menu.open .sheet{transform:none;transition:transform .62s var(--drawer)}
+#menu.open>a{opacity:1;transform:none;transition:opacity .35s,transform .6s var(--out);transition-delay:.16s}#menu.open>a:nth-of-type(2){transition-delay:.2s}#menu.open>a:nth-of-type(3){transition-delay:.24s}#menu.open>a:nth-of-type(4){transition-delay:.28s}#menu.open>a:nth-of-type(5){transition-delay:.32s}#menu.open .go{opacity:1;transition:opacity .4s .36s}
 
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.rv.in{opacity:1;transform:none}
+/* Hero: a pane of tinted glass with a curved top edge */
+.hero{position:relative;height:var(--vh);min-height:600px;overflow:hidden}
+.lift,.pane{position:absolute;inset:0}
+.pane{overflow:hidden;background:#0C0D11}
+.hero .view{position:absolute;left:13%;top:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 60%}
+.hero .fade{position:absolute;inset:0;background:linear-gradient(90deg,#0C0D11 13%,#0C0D11D9 27%,#0C0D1100 60%),linear-gradient(0deg,#0C0D11 0,#0C0D1100 34%),linear-gradient(180deg,#0C0D11CC 0,#0C0D1100 20%)}
+.hero .words{position:absolute;left:var(--gut);bottom:max(48px,9vh);width:min(780px,62%)}
+h1{font-size:min(7vw,13.2vh,max(104px,5.4vw));line-height:.96;margin:16px 0 22px;letter-spacing:-.035em}h1 span{display:block;white-space:nowrap}
+.hero p{font-size:19px;color:#DDE0E8;max-width:33em;margin-bottom:30px}
 
-/* ── SKEWED BUTTONS + arrow swap ── */
-.btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:10px;
-  font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;
-  font-size:13px;letter-spacing:.06em;padding:16px 28px;transform:skewX(-8deg);
-  transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .25s;cursor:pointer;border:0;
-}
-.btn>span{transform:skewX(8deg);display:inline-flex;align-items:center;gap:9px;position:relative;z-index:2}
-.btn{position:relative;overflow:hidden}
-.btn::after{content:'';position:absolute;top:-12%;bottom:-12%;left:-85%;width:55%;background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.42) 50%,transparent 88%);transform:skewX(-20deg);transition:left .65s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:1}
-.btn:hover::after{left:135%}
-.btn:hover{transform:skewX(-8deg) translateY(-2px)}
-.btn:active{transform:skewX(-8deg) translateY(0) scale(.98)}
-.btn-green{background:#6CE83C;color:#0C0D11;box-shadow:0 0 26px rgba(108,232,60,.3)}
-.btn-green:hover{box-shadow:0 8px 38px rgba(108,232,60,.5)}
-.btn-purple{background:#A855F7;color:#fff;box-shadow:0 0 26px rgba(168,85,247,.3)}
-.btn-purple:hover{box-shadow:0 8px 38px rgba(168,85,247,.5)}
-.btn-cyan{background:#38E1FF;color:#0C0D11;box-shadow:0 0 26px rgba(56,225,255,.3)}
-.btn-cyan:hover{box-shadow:0 8px 38px rgba(56,225,255,.5)}
-.btn-ghost{background:rgba(108,232,60,.04);color:#6CE83C;border:2px solid #6CE83C}
-.btn-ghost:hover{background:#6CE83C;color:#0C0D11;box-shadow:0 8px 32px rgba(108,232,60,.4)}
-.arr{position:relative;width:.9em;height:.9em;overflow:hidden;flex-shrink:0}
-.arr svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.arr svg:nth-child(2){transform:translate(-110%,110%)}
-.btn:hover .arr svg:first-child{transform:translate(110%,-110%)}
-.btn:hover .arr svg:nth-child(2){transform:translate(0,0)}
+/* Shade picker */
+.shades{position:relative;background:#17181C}
+.shades .stage{position:relative;height:var(--vh);min-height:640px;overflow:hidden;background:#17181C}
+.car{position:absolute;left:50%;top:47%;width:max(100vw,calc(var(--vh)*1.4));aspect-ratio:1772/1330;transform:translate(-50%,-55%);--t:.76}
+.car img{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.car .tinted{opacity:var(--t)}
+.veil{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#0C0D11 0,#0C0D11E6 15%,#0C0D1100 36%),linear-gradient(180deg,#0C0D11B3 0,#0C0D1100 34%)}
+.say{position:absolute;left:var(--gut);right:var(--gut);top:max(104px,13vh);display:flex;align-items:end;justify-content:space-between;gap:40px;pointer-events:none}
+.say h2{font-size:min(4.6vw,8.4vh,68px)}.say p{max-width:17em;font-size:17px;color:var(--soft)}
+.dash{position:absolute;left:var(--gut);right:var(--gut);bottom:max(28px,4.5vh);display:grid;grid-template-columns:320px 1fr auto;align-items:end;gap:52px;padding-right:44px}
+.num{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;letter-spacing:-.05em;line-height:.78;font-size:min(8.6vw,17vh,128px);font-variant-numeric:tabular-nums}.num i{color:#6CE83C;font-size:.55em;margin-left:.06em}
+.legal{position:relative;margin-top:16px;font-size:15px;line-height:1.35;font-weight:500;min-height:2.7em}.legal span{position:absolute;inset:0;opacity:0;visibility:hidden}.legal span.on{opacity:1;visibility:inherit}
+.legal [data-zone=all]{color:#6CE83C}.legal [data-zone=rear]{color:#38E1FF}.legal [data-zone=show]{color:#C58BFA}
+.ruler{position:relative;height:60px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.ruler:active{cursor:grabbing}
+.zones{position:absolute;left:0;right:0;top:40px;height:6px;display:flex;gap:4px;transform:skewX(-20deg)}.zones .all{flex:0 0 calc(48.9% - 3px);background:#6CE83C}.zones .rear{flex:0 0 calc(28.9% - 3px);background:#38E1FF}.zones .show{flex:1;background:#A855F7}
+.ticks{position:absolute;left:0;right:0;top:14px;height:18px;background:repeating-linear-gradient(90deg,#EDEFF480 0 1.5px,transparent 1.5px calc((100% - 1.5px)/45));transform:skewX(-8deg)}
+.knob{position:absolute;left:calc(var(--k,66.7%) - 14px);top:4px;width:28px;height:52px;background:#EDEFF4;transform:skewX(-8deg);transition:background-color .2s}.knob::after{content:'';position:absolute;left:50%;top:14px;bottom:14px;width:2px;margin-left:-1px;background:#0C0D11}
+.stops{position:relative;height:50px;margin-top:8px}.stops button{position:absolute;top:0;min-height:48px;text-align:center;font-size:14px;line-height:1.3;color:var(--dim);transform:translateX(-50%);transition:color .2s;white-space:nowrap}
+.stops span{display:block}.stops button b{display:block;color:var(--soft);font-weight:600;font-size:15px}.stops button:nth-child(1){left:0;transform:none;text-align:left}.stops button:nth-child(2){left:33.3%}.stops button:nth-child(3){left:66.7%}.stops button:nth-child(4){left:auto;right:0;transform:none;text-align:right}
+.stops .on,.stops .on b{color:#6CE83C}
 
-/* ── NAV ── */
-#nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .3s,box-shadow .3s,padding .3s;padding:18px 0}
-#nav.scrolled{background:rgba(12,13,17,.94);backdrop-filter:blur(12px);box-shadow:0 8px 34px rgba(0,0,0,.55);padding:11px 0}
-#nav .row{display:flex;align-items:center;justify-content:space-between;gap:20px}
-.logo{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:21px;text-transform:uppercase;letter-spacing:-.01em}
-.logo b{color:#6CE83C;text-shadow:0 0 18px rgba(108,232,60,.5)}
-.logo small{display:block;font-size:9px;font-weight:800;letter-spacing:.44em;color:#A855F7;margin-top:1px}
-.navlinks{display:flex;gap:28px;align-items:center}
-.navlinks a{font-weight:500;font-size:13.5px;color:#C6CAD4;position:relative;padding-bottom:4px;transition:color .25s}
-.navlinks a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:#6CE83C;transition:width .28s}
-.navlinks a:hover,.navlinks a.active{color:#fff}
-.navlinks a:hover::after,.navlinks a.active::after{width:100%}
-#burger{display:none;background:none;border:0;cursor:pointer;width:30px;height:22px;position:relative}
-#burger i{position:absolute;left:0;height:2px;background:#6CE83C;transition:width .4s,transform .4s,opacity .3s;display:block}
-#burger i:nth-child(1){top:0;width:80%}
-#burger i:nth-child(2){top:10px;width:100%}
-#burger i:nth-child(3){top:20px;width:55%}
-#burger:hover i{width:100%}
-#burger.open i:nth-child(1){transform:translateY(10px) rotate(45deg);width:100%}
-#burger.open i:nth-child(2){opacity:0}
-#burger.open i:nth-child(3){transform:translateY(-10px) rotate(-45deg);width:100%}
-#mobileMenu{display:none;flex-direction:column;background:rgba(12,13,17,.97);backdrop-filter:blur(16px);border-top:1px solid rgba(108,232,60,.3);padding:16px 6% 26px}
-#mobileMenu a{padding:14px 0;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:16px;border-bottom:1px solid rgba(255,255,255,.06)}
-#mobileMenu.open{display:flex}
+/* Trust */
+.trust{position:relative;padding:112px 0 20px;background:#0C0D11}
+.trust .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:56px}
+.score{white-space:nowrap;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:clamp(110px,15vw,216px);line-height:.8;letter-spacing:-.06em;font-variant-numeric:tabular-nums}.score i{color:#6CE83C}
+.stars{color:#FFC531;font-size:24px;letter-spacing:3px;line-height:1}.said h2{font-size:clamp(26px,2.7vw,38px);margin:12px 0 16px;max-width:9em}
+.glinks{display:flex;flex-wrap:wrap;gap:6px 26px;font-weight:600;font-size:16px}.glinks a{padding:6px 0;border-bottom:2px solid #6CE83C}
+.facts{display:grid;gap:18px;color:var(--dim);font-size:16px;line-height:1.3}.facts b{display:block;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:28px;color:#EDEFF4;text-transform:uppercase;line-height:1.1}
 
-/* ── HERO ── */
-#hero{position:relative;min-height:100dvh;display:flex;align-items:center;padding:150px 0 130px;clip-path:polygon(0 0,100% 0,100% calc(100% - 70px),0 100%)}
-#hero .bg{position:absolute;inset:0;background:url('photos/apex-hero.jpg') center 40%/cover no-repeat;animation:ken 24s ease-in-out infinite alternate}
-@keyframes ken{from{transform:scale(1)}to{transform:scale(1.06)}}
-/* Hero video sits inside .bg so the gradient below still darkens it for text
-   contrast. The still stays as the underlying fallback: if the video is blocked
-   or still loading, the hero looks exactly as it always did. */
-#hero .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%;border:0;pointer-events:none}
-/* Phones fall back to the still — no video over cell data. */
-@media (max-width:820px){#hero .bgvid{display:none}}
-#hero .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(12,13,17,.97) 4%,rgba(12,13,17,.8) 44%,rgba(12,13,17,.3) 100%)}
-#hero .inner{position:relative;z-index:2;max-width:680px}
-#hero h1{font-size:clamp(40px,6.2vw,76px);margin:16px 0 10px}
-#hero h1 .grn{color:#6CE83C;text-shadow:0 0 30px rgba(108,232,60,.45)}
-#hero .tagline{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;letter-spacing:.32em;font-size:12.5px;color:#38E1FF;margin-bottom:20px}
-#hero p.lead{font-size:16.5px;color:#C6CAD4;max-width:50ch;margin-bottom:32px;font-weight:300}
-#hero p.lead a{color:#A855F7;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.heroCtas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
-.spec-strip{display:flex;gap:26px;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:12px;color:#666B78}
-.spec-strip b{color:#EDEFF4;font-weight:500;display:block;font-size:17px;margin-bottom:1px}
-.spec-strip .grn b{color:#6CE83C}
-.discover{position:absolute;right:34px;bottom:130px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:14px;color:#8A8F9C;font-size:10.5px;letter-spacing:.34em;text-transform:uppercase;writing-mode:vertical-rl}
-.discover .dot{width:9px;height:9px;border-radius:50%;background:#A855F7;box-shadow:0 0 14px #A855F7;animation:drop 1.8s infinite}
-@keyframes drop{0%{transform:translateY(-8px);opacity:0}45%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+/* Work: four windows */
+.work{padding:122px 0 128px;background:#0C0D11}
+.windows{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 var(--gut)}
+.win{position:relative;height:min(68vh,620px);min-height:480px;overflow:hidden;background:#14161C;--d:0;cursor:pointer}
+.win>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.glass{position:absolute;left:-2px;right:-2px;top:-46px;bottom:-2px;padding:74px 26px 0;background:#0C0D11BF;border-top:3px solid #6CE83C;border-radius:58% 12% 0 0/46px 20px 0 0}
+.glass h3{font-size:clamp(20px,1.75vw,25px);min-height:2.3em;display:flex;align-items:flex-end}.glass p{font-size:15.5px;line-height:1.5;color:#DDE0E8;margin:10px 0 8px;min-height:6em}
+.more{min-height:44px;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:14px;color:#6CE83C}.more i{display:inline-block;transition:transform .25s var(--out)}
+html:not(.fx) .glass{top:auto;height:300px;padding-top:34px;background:#0C0D11E0}
+.fx .glass{transform:translateY(calc(var(--d)*(100% - 318px)));transition:transform .85s cubic-bezier(.6,.02,.2,1)}
+.dots{display:none}
 
-/* ── TRUST ── */
-#trust{padding:96px 0 44px;text-align:center}
-#trust h2{font-size:clamp(26px,3.6vw,42px)}
-#trust .sub{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.22em;color:#6CE83C;margin-top:14px}
-.gbadge{display:inline-flex;align-items:center;gap:14px;margin-top:30px;background:#14161C;border:1px solid rgba(255,255,255,.08);padding:14px 28px;border-radius:99px;transition:border-color .3s,box-shadow .3s}
-.gbadge:hover{border-color:rgba(108,232,60,.4);box-shadow:0 0 30px rgba(108,232,60,.1)}
-.gbadge .stars{color:#FFC531;font-size:16px;letter-spacing:2px}
-.gbadge span{font-size:13.5px;color:#C6CAD4;font-weight:500}
-.gbadge b{font-family:'IBM Plex Mono',monospace;color:#EDEFF4}
+/* Films */
+.story{position:relative;padding:150px 0 140px;background:#14161C;clip-path:polygon(0 0,100% 64px,100% 100%,0 calc(100% - 64px))}
+.about{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.about h2{font-size:clamp(34px,4.3vw,60px)}.about p{margin-top:24px;color:var(--soft);max-width:34em}
+.shot{overflow:hidden;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%)}.shot img{width:100%}
+.filmkey{color:var(--dim);font-size:16px;margin:-8px 0 20px}
+.filmhead{font-size:clamp(22px,2.2vw,30px);margin:96px 0 18px}
+.film{display:grid;grid-template-columns:270px 1fr 250px;align-items:center;gap:40px;padding:24px 0;border-top:1px solid #EDEFF424}.film:last-child{border-bottom:1px solid #EDEFF424}
+.nm b{display:block;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:20px;line-height:1.2}.nm span,.pc span{color:var(--dim);font-size:15px}
+.pc{display:flex;align-items:center;gap:14px;line-height:1.25}.pc b{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:52px;letter-spacing:-.04em;line-height:1}.pc span{max-width:6.5em}
+.ray{position:relative;height:40px}.ray i{position:absolute;top:0;bottom:0}
+.ray .in,.ray .out{background:repeating-linear-gradient(180deg,#6CE83C 0 4px,transparent 4px 12px);transform-origin:0 50%}
+.ray .in{left:0;right:calc(100% - var(--at))}.ray .out{left:var(--at);right:0;background:repeating-linear-gradient(180deg,#FF7A3D 0 4px,transparent 4px 12px)}
+.ray .pn{left:var(--at);width:14px;margin-left:-7px;top:-10px;bottom:-10px;background:#0C0D11;border:2px solid #EDEFF4;transform:skewX(-8deg);z-index:1}
+.film.uv .ray .in{background:repeating-linear-gradient(180deg,#A855F7 0 4px,transparent 4px 12px)}.film.uv .ray .out{opacity:0}
+.film.uv .pc b{color:#C58BFA}.film:first-child .pc b{color:#6CE83C}
 
-/* ── GALLERY ── */
-#work{padding:40px 0 110px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:30px}
-.pcard{position:relative;background:#14161C;padding:10px 10px 18px;border:1px solid rgba(255,255,255,.07);transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s;cursor:pointer}
-.pcard:nth-child(odd){transform:rotate(-1.6deg)}
-.pcard:nth-child(even){transform:rotate(1.6deg)}
-.pcard:hover{transform:rotate(0) translateY(-8px);box-shadow:0 22px 50px rgba(0,0,0,.65),0 0 0 1px rgba(108,232,60,.45);z-index:2}
-.pcard .ph{overflow:hidden;height:210px}
-.pcard img{height:100%;width:100%;object-fit:cover;filter:grayscale(.75) saturate(1.1);transition:filter .6s,transform .6s cubic-bezier(.22,1,.36,1)}
-.pcard:hover img{filter:grayscale(0);transform:scale(1.05)}
-.pcard .cap{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:15px 6px 0}
-.pcard .cap b{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em}
-.pcard .cap .arrow{color:#6CE83C;font-size:18px;transition:transform .25s}
-.pcard:hover .arrow{transform:translate(3px,-3px)}
-.pcard::before{content:'';position:absolute;top:-9px;left:50%;transform:translateX(-50%) rotate(-3deg);width:74px;height:18px;background:rgba(108,232,60,.18);border:1px solid rgba(108,232,60,.35)}
+/* Packages */
+.packages{padding:120px 0 130px}
+.tiers{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;align-items:center}
+.tier{position:relative;display:flex;flex-direction:column;background:#14161C;padding:38px 34px 34px;min-height:460px}
+.tier.pop{background:#1A1D25;box-shadow:inset 0 0 0 2px #6CE83C;min-height:530px;padding:52px 38px 38px}
+.tier h3{font-size:clamp(23px,2vw,29px);font-weight:900}.tsub{color:#38E1FF;font-weight:500;font-size:16px;margin-top:6px}
+.tier ul{flex:1;margin:26px 0 30px;display:grid;gap:13px;align-content:start}.tier li{position:relative;padding-left:26px;font-size:16px;line-height:1.45;color:var(--soft)}.tier li::before{content:'';position:absolute;left:2px;top:.36em;width:7px;height:13px;background:#6CE83C;transform:skewX(-20deg)}
+.badge{position:absolute;left:34px;top:-17px;background:#6CE83C;color:#0C0D11;transform:skewX(-8deg);padding:7px 16px;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:14px;line-height:1.4}.badge span{display:block;transform:skewX(8deg)}
 
-/* ── SHADE PICKER ── */
-#shades{padding:110px 0;background:#14161C;clip-path:polygon(0 70px,100% 0,100% 100%,0 100%)}
-.shadegrid{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center;padding-top:40px}
-#shades h2{font-size:clamp(28px,3.8vw,46px);margin:14px 0 18px}
-#shades h2 .grn{color:#6CE83C}
-#shades p{color:#C6CAD4;font-size:15px;font-weight:300;max-width:50ch;margin-bottom:26px}
-.shade-btns{display:flex;gap:10px;flex-wrap:wrap}
-.sbtn{
-  font-family:'IBM Plex Mono',monospace;font-size:13.5px;padding:13px 20px;cursor:pointer;
-  background:#0C0D11;color:#C6CAD4;border:1px solid rgba(255,255,255,.14);transform:skewX(-8deg);
-  transition:all .25s;
-}
-.sbtn>span{display:inline-block;transform:skewX(8deg)}
-.sbtn:hover{border-color:#6CE83C;color:#6CE83C}
-.sbtn.on{background:#6CE83C;color:#0C0D11;border-color:#6CE83C;box-shadow:0 0 22px rgba(108,232,60,.4)}
-.shade-note{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#666B78;margin-top:22px}
-.shade-note b{color:#38E1FF;font-weight:500}
-.glassbox{position:relative;border-radius:6px;overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 30px 70px rgba(0,0,0,.55)}
-.glassbox img{width:100%;height:430px;object-fit:cover}
-.glassbox img#shadeB{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .5s ease;pointer-events:none}
-.glassbox .vlt{
-  position:absolute;right:16px;top:14px;background:rgba(12,13,17,.85);backdrop-filter:blur(8px);
-  border:1px solid rgba(108,232,60,.4);padding:10px 16px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#6CE83C;
-}
+/* Steps */
+.process{padding:0 0 130px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.n{position:relative;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:clamp(130px,15vw,210px);line-height:.82;letter-spacing:-.06em;margin-bottom:26px;user-select:none;-webkit-user-select:none;width:max-content;padding-right:.12em}
+.n i{color:transparent;-webkit-text-stroke:2px #EDEFF44D}.n b{position:absolute;left:0;top:0;padding-right:.12em;color:#6CE83C;font-weight:900}
+.step:nth-child(2) .n b{color:#A855F7}.step:nth-child(3) .n b{color:#38E1FF}
+.step p{color:var(--soft);margin-top:10px;max-width:24em}
 
-/* ── STORY ── */
-#story{padding:120px 0}
-.split{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:center}
-.neonframe{position:relative}
-.neonframe .ph{overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 26px 64px rgba(0,0,0,.6)}
-.neonframe img{filter:grayscale(.7);transition:filter .7s,transform .7s cubic-bezier(.22,1,.36,1)}
-.neonframe:hover img{filter:grayscale(0);transform:scale(1.03)}
-.neonframe::after{content:'';position:absolute;inset:-14px 14px 14px -14px;border:2px solid #A855F7;z-index:-1;box-shadow:0 0 28px rgba(168,85,247,.3)}
-#story h2{font-size:clamp(28px,3.8vw,46px);margin:14px 0 20px}
-#story h2 .grn{color:#6CE83C}
-#story h2 .prp{color:#A855F7}
-#story p{color:#C6CAD4;margin-bottom:15px;font-size:15px;font-weight:300;max-width:54ch}
-.tintlist{margin:24px 0 30px;display:flex;flex-direction:column;gap:13px}
-.tintlist li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.55}
-.tintlist li::before{content:'▸';color:#6CE83C;font-size:16px;text-shadow:0 0 10px #6CE83C;position:absolute;left:0;top:0}
-.tintlist b{color:#38E1FF;font-weight:600}
-.tintlist .mono{color:#666B78;font-size:12.5px}
-.subhead{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:16px;color:#fff;margin:28px 0 8px;letter-spacing:.02em}
+/* Guarantee */
+.guarantee{background:#6CE83C;color:#0C0D11;padding:112px 0;clip-path:polygon(0 48px,100% 0,100% calc(100% - 48px),0 100%)}
+.guarantee em{color:inherit}.guarantee h2{font-size:clamp(35px,5.4vw,82px)}.guarantee p{font-size:19px;font-weight:500;margin-top:28px;max-width:36em}
 
-/* ── ESTIMATE ── */
-#estimate{padding:120px 0;background:#14161C;clip-path:polygon(0 0,100% 70px,100% 100%,0 100%)}
-#estimate .split{grid-template-columns:1.05fr 1fr;padding-top:40px}
-#estimate h2{font-size:clamp(28px,3.6vw,44px);margin:14px 0 20px}
-#estimate h2 .grn{color:#6CE83C}
-#estimate p{color:#C6CAD4;margin-bottom:15px;font-size:15px;font-weight:300;max-width:54ch}
-#estimate p a{color:#38E1FF;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.estframe{position:relative}
-.estframe .ph{overflow:hidden;border:1px solid rgba(255,255,255,.1);box-shadow:0 26px 64px rgba(0,0,0,.6)}
-.estframe img{filter:grayscale(.7);transition:filter .7s,transform .7s cubic-bezier(.22,1,.36,1)}
-.estframe:hover img{filter:grayscale(0);transform:scale(1.03)}
-.estframe::after{content:'';position:absolute;inset:14px -14px -14px 14px;border:2px solid #6CE83C;z-index:-1;box-shadow:0 0 28px rgba(108,232,60,.3)}
+/* Estimate */
+.estimate{position:relative;margin-top:-48px}.estimate .stage{position:relative;height:var(--vh);min-height:640px;overflow:hidden;background:#0C0D11}
+.street{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 84%}
+.pane2{position:absolute;inset:0;background:linear-gradient(90deg,#0C0D11F2 20%,#0C0D118C 68%,#0C0D1166)}
+.pane2 .words{position:absolute;left:var(--gut);top:50%;transform:translateY(-46%);width:min(640px,56%)}.pane2 h2{font-size:clamp(38px,5.4vw,80px)}.pane2 p{font-size:18px;color:#DDE0E8;margin:24px 0 32px}
 
-/* ── EDUCATORS — spotlight cards ── */
-#educate{padding:120px 0;text-align:center}
-#educate h2{font-size:clamp(26px,3.4vw,40px);max-width:800px;margin:14px auto 52px}
-.ecards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
-.ecard{
-  --mx:50%;--my:50%;
-  background:#14161C;border:1px solid rgba(255,255,255,.08);padding:36px 30px;position:relative;overflow:hidden;
-  transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s;display:flex;flex-direction:column;gap:15px;
-}
-.ecard::before{
-  content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;
-  background:radial-gradient(380px circle at var(--mx) var(--my),rgba(108,232,60,.1),transparent 45%);
-}
-.ecard:nth-child(2)::before{background:radial-gradient(380px circle at var(--mx) var(--my),rgba(168,85,247,.12),transparent 45%)}
-.ecard:nth-child(3)::before{background:radial-gradient(380px circle at var(--mx) var(--my),rgba(56,225,255,.1),transparent 45%)}
-.ecard:hover{transform:translateY(-7px);box-shadow:0 22px 50px rgba(0,0,0,.55)}
-.ecard:hover::before{opacity:1}
-.ecard:nth-child(1):hover{border-color:rgba(108,232,60,.5)}
-.ecard:nth-child(2):hover{border-color:rgba(168,85,247,.5)}
-.ecard:nth-child(3):hover{border-color:rgba(56,225,255,.5)}
-.ecard .icon{width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:24px;border:2px solid #6CE83C;color:#6CE83C;transform:skewX(-8deg);box-shadow:0 0 18px rgba(108,232,60,.2)}
-.ecard:nth-child(2) .icon{border-color:#A855F7;color:#A855F7;box-shadow:0 0 18px rgba(168,85,247,.2)}
-.ecard:nth-child(3) .icon{border-color:#38E1FF;color:#38E1FF;box-shadow:0 0 18px rgba(56,225,255,.2)}
-.ecard h3{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:17px;line-height:1.28}
-.ecard p{color:#C6CAD4;font-size:14px;flex:1;font-weight:300}
-.ecard .link{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.1em;color:#6CE83C;display:inline-flex;align-items:center;gap:8px}
-.ecard:nth-child(2) .link{color:#A855F7}
-.ecard:nth-child(3) .link{color:#38E1FF}
-.ecard .link i{font-style:normal;transition:transform .25s}
-.ecard .link:hover i{transform:translateX(4px)}
+/* Lessons, FAQ, social, footer */
+.educate{padding:130px 0 60px}.educate h2{max-width:14em}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;margin-top:56px}
+.lesson{display:flex;flex-direction:column;border-top:3px solid #6CE83C;padding-top:24px}.lesson:nth-child(2){border-color:#A855F7}.lesson:nth-child(3){border-color:#38E1FF}
+.lesson p{color:var(--soft);margin:12px 0 16px;flex:1}.lesson span{font-weight:600;min-height:44px;display:flex;align-items:center;gap:8px}.lesson i{display:inline-block;font-style:normal;transition:transform .25s var(--out)}
+@media (hover:hover) and (pointer:fine){.lesson:hover i,.more:hover i{transform:translateX(6px)}}
+.faq{padding:110px 0 130px}.faq .wrap{display:grid;grid-template-columns:1fr 1.35fr;gap:72px;align-items:start}.faq h2{font-size:clamp(34px,4.3vw,60px)}
+.qa details{border-top:1px solid #EDEFF424}.qa details:last-child{border-bottom:1px solid #EDEFF424}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:72px;padding:14px 0;font-weight:600;font-size:18px;line-height:1.35}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'';flex:none;width:20px;height:20px;background:linear-gradient(#6CE83C,#6CE83C) 50%/100% 3px no-repeat,linear-gradient(#6CE83C,#6CE83C) 50%/3px 100% no-repeat;transition:transform .3s var(--out)}.qa details[open] summary::after{transform:rotate(135deg)}
+.qa p{color:var(--soft);padding:0 44px 26px 0}
+.social{position:relative;overflow:hidden;min-height:min(70vh,560px);display:flex;align-items:flex-end;padding:60px 0;clip-path:polygon(0 0,100% 48px,100% 100%,0 100%)}
+.social>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 58%}.social::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#0C0D11E6,#0C0D1100 60%)}
+.social .wrap{position:relative;z-index:1;width:100%;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px}.social h2{font-size:clamp(32px,3.6vw,52px)}
+.socials{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:600;font-size:17px}.socials a{padding:10px 0;transition:color .2s}
+@media (hover:hover) and (pointer:fine){.socials a:hover,footer a:hover{color:#6CE83C}}
+footer{background:#0C0D11;padding:72px 0 0}.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px}
+footer h4{font-size:15px;font-weight:800;letter-spacing:0;color:#6CE83C;margin-bottom:12px}footer p{color:var(--soft);font-size:16px}.fname{font-size:28px;font-weight:900;max-width:9em}.fname+p{margin-top:16px;max-width:26em}.big{font-weight:600;color:#EDEFF4;white-space:nowrap;padding:8px 0;display:inline-block}
+.fbar{margin-top:56px;border-top:1px solid #EDEFF424;padding:22px 90px 26px 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--dim)}.legal a,.fbar a{padding:8px 0}.fbar .legal{position:static;margin:0;min-height:0;display:flex;flex-wrap:wrap;gap:4px 24px;font-weight:400;font-size:14px}.fbar .legal a{color:inherit}
 
-/* ── SOCIAL ── */
-#social{position:relative;padding:140px 0;text-align:center;overflow:hidden}
-#social .bg{position:absolute;inset:0;background:url('photos/apex-social-bg.jpg') center/cover no-repeat}
-#social .bg::after{content:'';position:absolute;inset:0;background:rgba(12,13,17,.87)}
-#social .inner{position:relative;z-index:2}
-#social h2{font-size:clamp(26px,3.4vw,40px)}
-#social h2 .grn{color:#6CE83C;text-shadow:0 0 22px rgba(108,232,60,.5)}
-.socials{display:flex;gap:14px;justify-content:center;margin-top:34px}
-.socials a{width:50px;height:50px;display:flex;align-items:center;justify-content:center;border:2px solid #6CE83C;color:#6CE83C;font-weight:800;font-size:13px;transform:skewX(-8deg);transition:all .25s}
-.socials a span{transform:skewX(8deg)}
-.socials a:hover{background:#6CE83C;color:#0C0D11;box-shadow:0 0 26px rgba(108,232,60,.55);transform:skewX(-8deg) translateY(-3px)}
-
-/* ── FOOTER ── */
-footer{background:#14161C;border-top:1px solid rgba(255,255,255,.07);padding:80px 0 0}
-.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1.2fr 1fr;gap:44px}
-.fgrid h4{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:.12em;color:#6CE83C;margin-bottom:20px}
-.fgrid p,.fgrid li{color:#9AA0AE;font-size:14px;margin-bottom:11px;font-weight:300;max-width:36ch}
-.fgrid li a{transition:color .25s}
-.fgrid li a:hover{color:#6CE83C}
-.fctas{display:flex;flex-direction:column;gap:12px}
-.fctas .btn{width:100%;padding:13px 18px;font-size:11.5px}
-.fbar{margin-top:64px;border-top:1px solid rgba(255,255,255,.07);padding:22px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#6A7080}
-.fbar .legal{display:flex;gap:22px}
-.fbar a{transition:color .25s}
-.fbar a:hover{color:#A855F7}
-
-@media(max-width:960px){
-  .navlinks{display:none}
-  #burger{display:block}
-  .cards{grid-template-columns:repeat(2,1fr)}
-  .split,#estimate .split,.shadegrid{grid-template-columns:1fr;gap:44px}
-  .ecards{grid-template-columns:1fr}
-  .fgrid{grid-template-columns:1fr 1fr}
-  .discover{display:none}
-}
-@media(max-width:560px){
-  .cards,.fgrid{grid-template-columns:1fr}
-  #hero{clip-path:polygon(0 0,100% 0,100% calc(100% - 34px),0 100%)}
-  .glassbox img{height:300px}
-}
-@media(prefers-reduced-motion:reduce){
-  #hero .bg{animation:none}
-  .discover .dot{animation:none}
-}
-
-/* ═══ CONVERSION KIT ═══ */
-.navphone{font-family:'IBM Plex Mono',monospace;font-size:13px;color:#6CE83C !important}
-.navphone:hover{text-shadow:0 0 12px rgba(108,232,60,.6)}
-.gbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1a1a1a;font-weight:600;font-size:13.5px;padding:12px 22px;border-radius:99px;transition:transform .2s,box-shadow .2s}
-.gbtn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.4)}
-
-/* packages */
-#packages{padding:120px 0}
-#packages .head{text-align:center;max-width:740px;margin:0 auto 60px}
-#packages h2{font-size:clamp(26px,3.6vw,42px)}
-#packages h2 .grn{color:#6CE83C}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
-.tier{background:#14161C;border:1px solid rgba(255,255,255,.09);padding:38px 32px;display:flex;flex-direction:column;position:relative;transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s}
-.tier:hover{transform:translateY(-6px);border-color:rgba(108,232,60,.4)}
-.tier.pop{border-color:#6CE83C;box-shadow:0 0 40px rgba(108,232,60,.12)}
-.tier .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%) skewX(-8deg);background:#6CE83C;color:#0C0D11;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:10.5px;letter-spacing:.1em;padding:6px 16px;white-space:nowrap;box-shadow:0 0 20px rgba(108,232,60,.5)}
-.tier h3{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:19px;margin-bottom:6px}
-.tier .tsub{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#38E1FF;margin-bottom:20px}
-.tier ul{display:flex;flex-direction:column;gap:11px;margin-bottom:28px;flex:1;border-top:1px solid rgba(255,255,255,.08);padding-top:20px}
-.tier li{display:flex;gap:10px;font-size:13.5px;color:#C6CAD4;font-weight:300}
-.tier li::before{content:'✓';color:#6CE83C;font-weight:900;flex-shrink:0}
-.tier .btn{width:100%;margin-top:auto}
-
-/* 3-step process w/ ghost numbers */
-#process{padding:110px 0;background:#14161C;clip-path:polygon(0 60px,100% 0,100% 100%,0 100%)}
-#process .head{text-align:center;max-width:700px;margin:44px auto 60px}
-#process h2{font-size:clamp(26px,3.4vw,40px)}
-#process h2 .grn{color:#6CE83C}
-.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.pstep{position:relative;padding:60px 26px 30px;border:1px solid rgba(255,255,255,.08);background:#0C0D11;overflow:hidden;transition:border-color .3s,transform .3s}
-.pstep:hover{border-color:rgba(108,232,60,.4);transform:translateY(-5px)}
-.pstep .ghost{position:absolute;top:-26px;right:6px;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;font-size:130px;line-height:1;color:rgba(108,232,60,.08);pointer-events:none;user-select:none}
-.pstep h3{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:17px;margin-bottom:10px;position:relative}
-.pstep p{color:#C6CAD4;font-size:13.5px;font-weight:300;position:relative}
-.pstep{cursor:pointer;padding-bottom:52px}
-.pstep h3,.pstep p{transition:transform .35s cubic-bezier(.22,1,.36,1)}
-.pstep:hover h3,.pstep:hover p{transform:translateY(-8px)}
-.pcta{position:absolute;left:26px;bottom:18px;z-index:2;display:inline-flex;align-items:center;gap:8px;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.08em;color:#6CE83C;opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s cubic-bezier(.22,1,.36,1)}
-.pstep:hover .pcta{opacity:1;transform:none}
-.pcta i{font-style:normal;transition:transform .25s}
-.pcta:hover i{transform:translateX(4px)}
-
-/* guarantee */
-#guarantee{padding:100px 0}
-.gwrap{display:flex;gap:30px;align-items:center;background:linear-gradient(120deg,rgba(108,232,60,.1),rgba(56,225,255,.05));border:1px solid rgba(108,232,60,.4);padding:44px 48px;position:relative;overflow:hidden}
-.gwrap::before{content:'';position:absolute;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(108,232,60,.16),transparent 70%)}
-.gseal{width:82px;height:82px;flex-shrink:0;border:3px solid #6CE83C;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;color:#6CE83C;box-shadow:0 0 30px rgba(108,232,60,.3)}
-.gwrap h2{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:clamp(19px,2.4vw,26px);margin-bottom:8px}
-.gwrap h2 .grn{color:#6CE83C}
-.gwrap p{color:#C6CAD4;font-size:14.5px;font-weight:300;max-width:70ch}
-
-/* FAQ */
-#faq{padding:110px 0;background:#14161C;clip-path:polygon(0 0,100% 60px,100% 100%,0 100%)}
-#faq .head{text-align:center;margin:44px 0 50px}
-#faq h2{font-size:clamp(26px,3.4vw,40px)}
-#faq h2 .grn{color:#6CE83C}
-.qa{max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
-.qa details{border:1px solid rgba(255,255,255,.09);background:#0C0D11;overflow:hidden;transition:border-color .3s}
-.qa summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:16px;align-items:center}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:'+';font-family:'Montserrat',sans-serif;font-weight:900;color:#6CE83C;font-size:19px;transition:transform .25s;flex-shrink:0}
-.qa details[open] summary::after{transform:rotate(45deg)}
-.qa details[open]{border-color:rgba(108,232,60,.4)}
-.qa .a{padding:0 24px 22px;color:#9AA0AE;font-size:14px;font-weight:300;max-width:66ch}
-
-/* sticky mobile CTA bar */
+/* Phone bar */
 #stickyBar{display:none}
-@media(max-width:760px){
-  body{padding-bottom:60px}
-  #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:stretch;height:60px;background:rgba(12,13,17,.97);backdrop-filter:blur(12px);border-top:1px solid rgba(108,232,60,.45)}
-  #stickyBar .sb-name{flex:1;display:flex;align-items:center;padding:0 16px;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:12.5px}
-  #stickyBar .sb-name b{color:#6CE83C}
-  #stickyBar a.sb-call{display:flex;align-items:center;padding:0 18px;color:#38E1FF;font-family:'IBM Plex Mono',monospace;font-size:13px;border-left:1px solid rgba(255,255,255,.1)}
-  #stickyBar a.sb-book{display:flex;align-items:center;padding:0 22px;background:#6CE83C;color:#0C0D11;font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:13px}
-}
+/* Booking */
+#bk{position:fixed;inset:0;z-index:9000;background:#05060AD9;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .4s;overscroll-behavior:contain}
+#bk.open{opacity:1;visibility:visible;transition:opacity .22s}
+#bk-card{position:relative;width:100%;max-width:560px;max-height:100%;overflow-y:auto;background:#14161C;border-top:3px solid #6CE83C;padding:40px 36px 32px;transform:translateY(40px);transition:transform .4s var(--drawer);overscroll-behavior:contain}#bk.open #bk-card{transform:none}
+#bk h2{font-size:32px;padding-right:36px}#bk p{color:var(--soft);font-size:16px;margin-top:12px}
+.picked{margin-top:18px;padding:12px 16px;background:#0C0D11;font-weight:600;font-size:16px;color:#6CE83C}
+#bk-form{margin-top:10px}#bk-form label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#bk-form :is(input,select,textarea){width:100%;background:#0C0D11;border:1px solid #EDEFF440;border-radius:0;color:#EDEFF4;font:400 16px 'Inter',sans-serif;padding:13px 14px;outline:0;transition:border-color .2s}#bk-form :is(input,select,textarea):focus{border-color:#6CE83C}#bk-form ::placeholder{color:#8A8F9C}
+#bk-form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px;background-position:right 14px center}
+#bk-form .btn{margin-top:22px}#bk .x{position:absolute;right:10px;top:12px;width:48px;height:48px;display:grid;place-items:center;color:var(--soft);z-index:2}
+#bk-done{display:none;padding:14px 0}#bk-done .btn{margin-top:26px}.grab{display:none}
 
-/* --- sticky bar polish (generated) --- */
-@media(max-width:760px){
-  /* clear the iPhone home indicator instead of sitting under it */
-  body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
-  #stickyBar{height:auto;min-height:60px;
-    padding-bottom:env(safe-area-inset-bottom,0px);
-    transform:translateY(115%);
-    transition:transform .38s cubic-bezier(.16,1,.3,1);
-    will-change:transform;box-shadow:0 -8px 28px rgba(0,0,0,.34)}
-  #stickyBar.sb-show{transform:translateY(0)}
-  #stickyBar .sb-name{flex:1 1 auto;min-width:0;overflow:hidden;
-    white-space:nowrap;text-overflow:ellipsis}
-  #stickyBar a.sb-call,#stickyBar a.sb-book{
-    flex:0 0 auto;min-height:60px;text-decoration:none;
-    -webkit-tap-highlight-color:transparent;
-    transition:filter .18s ease,opacity .18s ease}
-  #stickyBar a.sb-call{gap:7px;justify-content:center}
-  #stickyBar a.sb-call svg{width:15px;height:15px;flex-shrink:0}
-  #stickyBar a.sb-call:active{opacity:.55}
-  #stickyBar a.sb-book:active{filter:brightness(.86)}
+/* Motion */
+.fx .hero.tuck{position:sticky;top:0;z-index:2;pointer-events:none}.fx .hero.gone .lift{visibility:hidden}
+.fx .hero .lift{animation:rollup 1.05s cubic-bezier(.62,.03,.2,1) both}@keyframes rollup{from{transform:translateY(118%)}}
+.fx .hero .pane{top:-20vh;pointer-events:auto;border-radius:66% 16% 0 0/17vh 8vh 0 0;will-change:transform}
+.fx .hero .pane::after{content:'';position:absolute;inset:0;border-radius:inherit;border-top:4px solid #6CE83C;box-shadow:inset 0 34px 34px -34px #6CE83C;pointer-events:none}
+.fx .hero .view{top:20vh;height:calc(100% - 20vh);will-change:transform}
+.fx .hero .words>*{animation:up .8s var(--out) .72s both}.fx .hero h1{animation:none!important}.fx .hero h1 span{animation:up .8s var(--out) .78s both}.fx .hero h1 span:nth-child(2){animation-delay:.85s}.fx .hero h1 span:nth-child(3){animation-delay:.92s}.fx .hero .words p{animation-delay:1s}.fx .hero .ctas{animation-delay:1.08s}
+@keyframes up{from{opacity:0;transform:translateY(46px)}}
+.fx .shades.tuck{margin-top:calc(var(--vh)*-1);height:calc(var(--vh)*2.3)}.fx .shades.tuck .stage{position:sticky;top:0}
+.fx .estimate.roll{height:calc(var(--vh)*2)}.fx .estimate.roll .stage{position:sticky;top:0}
+.fx .roll .pane2{top:-90px;border-top:4px solid #6CE83C;border-radius:62% 14% 0 0/90px 40px 0 0;will-change:transform;transform:translateY(102%)}
+.fx .film .in{transform:scaleX(0)}.fx .film .out{transform:scaleX(0)}.fx .film .pn{transform:skewX(-8deg) scaleY(0)}.fx .film .pc{opacity:0}
+.fx .film.seen .in{transform:none;transition:transform .85s cubic-bezier(.5,0,.2,1)}.fx .film.seen .pn{transform:skewX(-8deg);transition:transform .4s var(--out) .7s}.fx .film.seen .out{transform:none;transition:transform .3s var(--out) .95s}.fx .film.seen .pc{opacity:1;transition:opacity .4s .5s}
+.fx .n b{clip-path:inset(calc(100% - var(--fill,0)*100%) -10% -10% -10%)}
+.fx .shot img{transform:scale(1.12) translate3d(0,var(--py,0),0)}
+.fx .rise{opacity:0;transform:translateY(36px)}.fx .rise.seen{opacity:1;transform:none;transition:opacity .5s,transform .8s var(--out);transition-delay:calc(var(--i,0)*70ms)}
+@media (prefers-reduced-motion:reduce){#bk-card,#menu .sheet,#menu>a,#menu .go,#nav::before,.btn{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (max-width:1180px){.stops button span{opacity:0}.stops .on span{opacity:1}.links a:not(.tel):not([href="#shades"]):not([href="#packages"]){display:none}.dash{grid-template-columns:250px 1fr auto;gap:36px}.windows{grid-template-columns:1fr 1fr}.win{height:440px;min-height:0}.film{grid-template-columns:220px 1fr 230px;gap:26px}}
+@media (max-width:899px){
+  :root{--gut:20px}
+  .links{display:none}#burger{display:block}#nav .bar{height:66px}
+  h2{font-size:clamp(33px,9.8vw,56px)}.head{margin-bottom:32px}
+  .hero{min-height:540px}.hero .view{left:0;height:66%;object-position:63% 50%}.fx .hero .view{height:calc((100% - 20vh)*.66)}
+  .hero .fade{background:linear-gradient(0deg,#0C0D11 37%,#0C0D11C7 46%,#0C0D1100 62%),linear-gradient(180deg,#0C0D11B3 0,#0C0D1100 18%)}
+  .hero .words{right:var(--gut);width:auto;bottom:calc(26px + env(safe-area-inset-bottom))}h1{font-size:min(8.75vw,7.6vh,78px);margin:10px 0 14px}.hero p{font-size:17px;line-height:1.5;margin-bottom:22px}.kicker{font-size:14px;letter-spacing:.02em}
+  .hero .ctas{display:grid;margin:0 5px;gap:10px}
+  .shades .stage{min-height:600px}
+  .car{width:max(232vw,calc(var(--vh)*1.02));left:50%;top:calc(var(--vh)*.41);transform:translate(-54.4%,-46.3%)}
+  .veil{background:linear-gradient(0deg,#0C0D11 0,#0C0D11 35%,#0C0D11CC 38%,#0C0D1100 46%),linear-gradient(180deg,#0C0D11D9 0,#0C0D1100 30%)}
+  .say{top:86px;display:block}.say h2{font-size:min(10.2vw,6vh,64px)}.say p{display:none}
+  .dash{grid-template-columns:1fr;gap:12px;padding-right:0;bottom:calc(18px + env(safe-area-inset-bottom))}.read{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}.num{font-size:min(21vw,11vh,110px)}.legal{margin:0;font-size:16px;min-height:4.1em;display:grid;align-items:center}.legal span{position:static;grid-area:1/1}.dash .btn{margin:2px 5px 0}
+  .stops{height:46px;margin-top:4px}
+  .fx .shades.tuck{height:calc(var(--vh)*2.15)}
+  .trust{padding:76px 0 8px}.trust .wrap{grid-template-columns:1fr;gap:24px}.score{font-size:35vw}.said h2{max-width:none;font-size:27px}.facts{grid-template-columns:auto auto auto;justify-content:space-between;gap:10px;font-size:14px;margin-top:14px;padding-top:24px;border-top:1px solid #EDEFF424}.facts b{font-size:20px}
+  .work{padding:92px 0 76px}.windows{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut);scroll-padding:0 var(--gut);overscroll-behavior-x:contain}.windows::-webkit-scrollbar{display:none}
+  .win{flex:0 0 min(84vw,420px);height:min(66vh,520px);min-height:430px;scroll-snap-align:center;cursor:auto}.glass{padding:66px 22px 0}.glass h3{font-size:24px;min-height:0}.glass p{min-height:4.6em;font-size:16px}
+  .fx .glass{transform:translateY(calc(var(--d)*(100% - 288px)));transition:none;will-change:transform}html:not(.fx) .glass{height:276px;padding-top:38px}
+  .dots{display:flex;justify-content:center;gap:8px;margin-top:20px}.dots i{width:22px;height:5px;background:#EDEFF433;transform:skewX(-20deg);transition:background-color .25s}.dots .on{background:#6CE83C}
+  .story{padding:96px 0 90px;clip-path:polygon(0 0,100% 28px,100% 100%,0 calc(100% - 28px))}.about{grid-template-columns:1fr;gap:34px}.about p{margin-top:18px}.shot{margin:0 -20px;clip-path:polygon(0 0,100% 20px,100% 100%,0 calc(100% - 20px))}
+  .filmhead{margin:56px 0 14px;font-size:23px}.filmkey{margin:-4px 0 14px}.film{grid-template-columns:1fr auto;gap:18px 14px;padding:20px 0 24px}.ray{grid-row:2;grid-column:1/-1;height:28px}.pc{display:block;text-align:right}.pc b{font-size:42px;display:block}.pc span{max-width:none;font-size:14px}.nm b{font-size:18px}
+  .packages{padding:76px 0 70px}.tiers{grid-template-columns:1fr;gap:16px}.tier,.tier.pop{min-height:0;padding:30px 24px 28px}.tier.pop{order:-1;padding-top:38px}.tier .btn{margin:0 4px;width:calc(100% - 8px)}.tier ul{margin:20px 0 24px;gap:10px}.badge{left:24px}
+  .process{padding:0 0 76px}.steps{grid-template-columns:1fr;gap:30px}.step{display:grid;grid-template-columns:96px 1fr;column-gap:18px}.n{grid-row:1/3;font-size:128px;margin:0}.step p{margin-top:8px;font-size:16.5px}.step h3{align-self:end}
+  .guarantee{padding:84px 0;clip-path:polygon(0 28px,100% 0,100% calc(100% - 28px),0 100%)}.guarantee p{font-size:18px;margin-top:22px}
+  .estimate{margin-top:-28px}.estimate .stage{min-height:600px}.street{height:58%;object-position:58% 60%}.pane2{top:34%;background:#0C0D11EB}.pane2 .words{left:var(--gut);right:var(--gut);width:auto;top:auto;bottom:calc(92px + env(safe-area-inset-bottom));transform:none}.pane2 h2{font-size:min(10vw,6vh,60px)}.pane2 p{font-size:16.5px;line-height:1.5;margin:14px 0 20px}.pane2 .ctas{display:grid;margin:0 5px;gap:10px}
+  .fx .roll .pane2{top:26%;border-radius:62% 14% 0 0/54px 24px 0 0}.fx .estimate.roll{height:calc(var(--vh)*1.7)}
+  .educate{padding:76px 0 20px}.lessons{grid-template-columns:1fr;gap:30px;margin-top:34px}.lesson{padding-top:18px}.lesson p{margin:8px 0 6px}
+  .faq{padding:60px 0 76px}.faq .wrap{grid-template-columns:1fr;gap:28px}.qa summary{font-size:17px;min-height:66px}.qa p{padding-right:20px;font-size:16.5px}
+  .social{min-height:380px;padding:40px 0;clip-path:polygon(0 0,100% 28px,100% 100%,0 100%)}.socials{gap:0 24px}
+  footer{padding:56px 0 calc(72px + env(safe-area-inset-bottom))}.fgrid{grid-template-columns:1fr 1fr;gap:32px 20px}.fgrid>:first-child{grid-column:1/-1}.fgrid>:last-child{grid-column:1/-1}.fbar{margin-top:36px;padding-right:0}
+  #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;background:#0C0D11;padding-bottom:env(safe-area-inset-bottom);transform:translateY(110%);transition:transform .38s var(--drawer);font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:16px}#stickyBar.show{transform:none}
+  #stickyBar>*{flex:1;text-transform:inherit;height:60px;display:flex;align-items:center;justify-content:center}#stickyBar .call{color:#38E1FF}#stickyBar .book{flex:1.7;background:#6CE83C;color:#0C0D11;clip-path:polygon(9px 0,100% 0,100% 100%,0 100%)}#stickyBar .book:active{background:#8AF35F}
+  #bk{align-items:flex-end;padding:0}#bk-card{max-height:94%;padding:44px 20px calc(24px + env(safe-area-inset-bottom));transform:translateY(102%)}#bk-card.pull{transition:none!important}#bk h2{font-size:27px}.grab{display:block;position:absolute;left:0;right:60px;top:0;height:40px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:46px;height:5px;margin-left:7px;background:#EDEFF44D;transform:skewX(-20deg)}
 }
-/* very small screens: drop the wordmark, split the two actions evenly */
-@media(max-width:380px){
-  #stickyBar .sb-name{display:none}
-  #stickyBar a.sb-call,#stickyBar a.sb-book{flex:1 1 50%;justify-content:center}
+@media (max-width:899px) and (max-height:620px){.hero p,.pane2 p{display:none}.pane2 h2{margin-bottom:22px}.shades .stage,.estimate .stage{min-height:560px}.legal{min-height:0;font-size:14px}.num{font-size:52px}.say{top:74px}.say h2{font-size:8.6vw}.car{top:calc(var(--vh)*.36)}.dash{gap:6px}}
+@media (max-width:360px){.two{grid-template-columns:1fr;gap:0}.facts b{font-size:17px}.facts{font-size:13px}.stops button{font-size:13px}}
+/* A phone on its side: rooms grow to fit instead of squeezing */
+@media (min-width:640px) and (max-height:520px){
+  .hero,.shades .stage,.estimate .stage{height:auto;min-height:600px}
+  .hero .view,.fx .hero .view{height:100%}
+  .car{width:118vw;top:300px;transform:translate(-50%,-52%)}.say h2{font-size:44px}.legal{min-height:0}
 }
-@media(prefers-reduced-motion:reduce){
-  #stickyBar{transition:none}
-}
-/* --- end sticky bar polish --- */
-
-/* booking modal */
-#bkOverlay{position:fixed;inset:0;z-index:100;background:rgba(5,6,9,.82);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}
-#bkOverlay.open{display:flex}
-.bk-card{width:min(560px,100%);max-height:94vh;overflow-y:auto;background:#14161C;border:1px solid rgba(108,232,60,.45);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 44px rgba(108,232,60,.1);padding:36px 34px;position:relative}
-.bk-close{position:absolute;top:12px;right:14px;width:36px;height:36px;background:rgba(12,13,17,.8);border:1px solid rgba(255,255,255,.14);color:#C6CAD4;font-size:22px;line-height:1;cursor:pointer;transition:color .25s,border-color .25s}
-.bk-close:hover{color:#6CE83C;border-color:rgba(108,232,60,.5)}
-.bk-card h3{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;font-size:21px;margin-bottom:6px}
-.bk-card h3 span{color:#6CE83C}
-.bk-card .bk-sub{font-size:13.5px;color:#9AA0AE;font-weight:300;margin-bottom:24px}
-#bkForm{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-#bkForm input,#bkForm select,#bkForm textarea{width:100%;font-family:'Inter',sans-serif;font-size:14px;color:#EDEFF4;background:#0C0D11;border:1px solid rgba(255,255,255,.14);padding:13px 15px;outline:none;transition:border-color .25s,box-shadow .25s;appearance:none}
-#bkForm input:focus,#bkForm select:focus,#bkForm textarea:focus{border-color:#6CE83C;box-shadow:0 0 0 3px rgba(108,232,60,.12)}
-#bkForm .full{grid-column:1/-1}
-#bkForm textarea{min-height:90px;resize:vertical}
-#bkForm select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236CE83C' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
-#bkForm .btn{width:100%;justify-content:center}
-#bkSuccess{display:none;text-align:center;padding:30px 0 10px}
-#bkSuccess .ok{width:70px;height:70px;margin:0 auto 20px;border:3px solid #6CE83C;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#6CE83C;box-shadow:0 0 30px rgba(108,232,60,.3)}
-#bkSuccess h4{font-family:'Montserrat',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:18px;margin-bottom:8px}
-#bkSuccess p{color:#9AA0AE;font-size:14px;font-weight:300}
-#bkErr{display:none;grid-column:1/-1;color:#ff6b6b;font-size:13px}
-@media(max-width:560px){#bkForm{grid-template-columns:1fr}.psteps,.tiers{grid-template-columns:1fr}.gwrap{flex-direction:column;text-align:center;padding:36px 26px}}
-@media(min-width:561px) and (max-width:960px){.tiers{grid-template-columns:1fr;max-width:440px;margin:0 auto}.psteps{grid-template-columns:1fr}}
 </style>
-<!-- BRECHTLAND-MOBILE-CHROME:START (generated) -->
-<!-- Paints the phone's status-bar strip in the site colour. Without it iOS
-     renders page content up there next to the clock, which reads as the page
-     spilling out above the header. -->
-<meta name="theme-color" content="#0C0D11">
-<style>
-/* --- no horizontal scroll (generated) --- */
-/* Nothing should ever pan sideways on a phone. `clip` is used where supported
-   because it stops the pan WITHOUT creating a scroll container - unlike
-   `hidden`, which silently breaks position:sticky on descendants. `hidden` is
-   the fallback for older browsers. Note: overflow-x on <body> alone is not
-   enough - iOS Safari still allows the pan unless <html> carries it too. */
-html,body{max-width:100%;overflow-x:hidden}
-@supports (overflow:clip){html,body{overflow-x:clip}}
-/* --- end no horizontal scroll --- */
-</style>
-<!-- BRECHTLAND-MOBILE-CHROME:END -->
-<style id="scroll-container-fix">
-/* iOS Safari paints the strip behind the phone's clock from the SCROLLING
-   CONTENT layer and leaves position:fixed layers out of it. With <body> as the
-   scroller, page photos render up there and no header styling can cover them.
-   Moving the scroll into a container removes that layer, so the strip falls
-   back to the page background. Everything position:fixed must stay OUTSIDE
-   #scrollport - a fixed element inside a scrolling container is trapped in
-   that layer. */
-html,body{height:100%;overflow:hidden;background:#0C0D11;}
-#scrollport{height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
-/* The page behind a modal can no longer scroll to reveal a tall form, so the
-   modal needs its own internal scroll. */
-#bkOverlay{overscroll-behavior:contain;}
-#bkOverlay > div{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-</style>
+<script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 </head>
-<body>
 
-<!-- ═══ NAV ═══ -->
+<body>
 <header id="nav">
-  <nav data-label="Navigation">
-    <div class="wrap row">
-      <a href="#hero" class="logo">APEX<b>TINT</b><small>STUDIO</small></a>
-      <div class="navlinks">
-        <a href="#work">Our Work</a>
-        <a href="#shades">Shade Picker</a>
-        <a href="#packages">Packages</a>
-        <a href="#estimate">Free Estimate</a>
-        <a href="#contact">Contact</a>
-        <a href="tel:5550123480" class="navphone">(555) 012-3480</a>
-        <a href="#estimate" class="btn btn-green" style="padding:11px 20px" data-book><span>Book a Service</span></a>
-      </div>
-      <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-    </div>
-    <div id="mobileMenu">
+  <nav class="bar" data-label="Navigation">
+    <a href="#hero" class="logo">APEX<b>TINT</b><small>STUDIO</small></a>
+    <div class="links">
       <a href="#work">Our Work</a>
       <a href="#shades">Shade Picker</a>
       <a href="#story">Tint Options</a>
-      <a href="#estimate">Free Estimate</a>
+      <a href="#packages">Packages</a>
       <a href="#contact">Contact</a>
-      <a href="tel:5550123480" style="color:#6CE83C">Call (555) 012-3480</a>
+      <a href="tel:5550123480" class="tel">(555) 012-3480</a>
+      <button type="button" class="btn small" data-book><span>Book a Service</span></button>
     </div>
+    <button id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
   </nav>
 </header>
-
-<!-- ═══ HERO ═══ -->
-<div id="scrollport">
-<section id="hero" data-label="Hero">
-  <div class="bg" role="img" aria-label="Black Porsche 911 with tinted windows in a neon-lit garage">
-  <video class="bgvid" autoplay muted loop playsinline preload="auto" poster="photos/apex-hero.jpg" aria-hidden="true">
-    <source src="photos/apex-hero-video.mp4" type="video/mp4">
-  </video>
+<div id="menu">
+  <div class="sheet"></div>
+  <a href="#work">Our Work</a>
+  <a href="#shades">Shade Picker</a>
+  <a href="#story">Tint Options</a>
+  <a href="#packages">Packages</a>
+  <a href="#contact">Contact</a>
+  <div class="go"><button type="button" class="btn" data-book><span>Book a Service</span></button><a class="btn line" href="tel:5550123480"><span>Call (555) 012-3480</span></a></div>
 </div>
-  <div class="wrap inner">
-    <div class="kicker rv">Apex Tint Studio</div>
-    <h1 class="display rv" style="transition-delay:.07s">Top <span class="grn">Window Tint</span> Specialists in River City</h1>
-    <div class="tagline rv" style="transition-delay:.14s">Auto / Residential / Commercial</div>
-    <p class="lead rv" style="transition-delay:.21s">Your black interior hits 140° by noon — and factory glass does nothing to stop it. River City drivers turn to Apex for ceramic tint that kills 95% of the heat, at the <a href="#story">best price in town, guaranteed</a>.</p>
-    <div class="heroCtas rv" style="transition-delay:.28s">
-      <a href="#estimate" class="btn btn-cyan" data-book><span>Schedule Online
-        <span class="arr" aria-hidden="true">
-          <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.8"/></svg>
-          <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.8"/></svg>
-        </span>
-      </span></a>
-      <a href="tel:5550123480" class="btn btn-green"><span>Call (555) 012-3480</span></a>
-      <a href="#shades" class="btn btn-purple"><span>Try the Shade Picker</span></a>
-    </div>
-    <div class="spec-strip rv" style="transition-delay:.35s">
-      <div class="grn"><b><span data-count="95">0</span>%</b>heat rejection</div>
-      <div><b><span data-count="9">0</span> yrs</b>tinting experience</div>
-      <div><b>Licensed</b>&amp; insured</div>
-      <div><b>River City</b>&amp; surrounding areas</div>
-    </div>
-  </div>
-  <div class="discover">Discover more <span class="dot"></span></div>
-</section>
 
-<!-- ═══ TRUST ═══ -->
-<section id="trust" data-label="Trust & Reviews">
-  <div class="wrap">
-    <h2 class="display rv">The Leading Window Tinting Center in River City</h2>
-    <div class="sub rv" style="transition-delay:.08s">We have mastered the art of window tinting in all aspects</div>
-    <div class="gbadge rv" style="transition-delay:.16s">
-      <span class="stars" aria-label="Five stars">★★★★★</span>
-      <span><b><span data-count="163">0</span>+</b> verified Google reviews</span>
-    </div>
-    <div class="rv" style="margin-top:18px;transition-delay:.22s;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
-      <a href="https://g.page/" target="_blank" rel="noopener" class="gbtn">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
-        Read our reviews on Google ↗
-      </a>
-<a href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener" class="gbtn">
-<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#FBBC05" d="M12 2l2.9 5.88 6.5.94-4.7 4.58 1.11 6.47L12 16.9l-5.81 3.05 1.11-6.47-4.7-4.58 6.5-.94L12 2z"/></svg>
-Leave us a Google review
-</a>
-    </div>
-  </div>
-</section>
+<div id="scrollport">
 
-<!-- ═══ GALLERY ═══ -->
-<section id="work" data-label="Work Gallery">
-  <div class="wrap">
-    <div class="cards">
-      <div class="pcard rv">
-        <div class="ph"><img src="photos/apex-gallery-automotive.jpg" loading="lazy" alt="Automotive window tint installation"></div>
-        <div class="cap"><b>Automotive Tinting</b><span class="arrow">↗</span></div>
-      </div>
-      <div class="pcard rv" style="transition-delay:.07s">
-        <div class="ph"><img src="photos/apex-gallery-ceramic.jpg" loading="lazy" alt="Heat rejecting ceramic tint in the install bay"></div>
-        <div class="cap"><b>Ceramic Heat Rejection</b><span class="arrow">↗</span></div>
-      </div>
-      <div class="pcard rv" style="transition-delay:.14s">
-        <div class="ph"><img src="photos/apex-gallery-commercial.jpg" loading="lazy" alt="Commercial flat glass tinting"></div>
-        <div class="cap"><b>Commercial Tinting</b><span class="arrow">↗</span></div>
-      </div>
-      <div class="pcard rv" style="transition-delay:.21s">
-        <div class="ph"><img src="photos/apex-gallery-residential.jpg" loading="lazy" alt="Residential window tinting at golden hour"></div>
-        <div class="cap"><b>Residential Tinting</b><span class="arrow">↗</span></div>
+<!-- ═══ HERO: printed on a car window that rolls down as you scroll ═══ -->
+<section id="hero" class="hero" data-label="Hero">
+  <div class="lift"><div class="pane">
+    <img class="view" src="photos/apex-garage.webp" width="2364" height="1330" alt="Black Porsche 911 with tinted windows in a garage lit by green and purple neon" fetchpriority="high">
+    <div class="fade"></div>
+    <div class="words">
+      <div class="kicker cyan">Auto / Residential / Commercial</div>
+      <h1><span>Top <em>Window Tint</em></span> <span>Specialists in</span> <span>River City</span></h1>
+      <p>Your black interior hits 140° by noon. Factory glass does nothing to stop it. Our ceramic tint kills 95% of the heat, at the best price in town, guaranteed.</p>
+      <div class="ctas">
+        <button type="button" class="btn" data-book><span>Schedule Online</span></button>
+        <a class="btn line" href="#shades"><span>Try the Shade Picker</span></a>
       </div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <!-- ═══ SHADE PICKER ═══ -->
-<section id="shades" data-label="Interactive Shade Picker">
-  <div class="wrap shadegrid">
-    <div>
-      <div class="kicker rv">Try before you tint</div>
-      <h2 class="display rv" style="transition-delay:.07s">Pick your <span class="grn">shade.</span> See it live.</h2>
-      <p class="rv" style="transition-delay:.14s">VLT means "visible light transmission" — the lower the number, the darker the glass. Tap a shade and watch the car change. When you find the one, book it and we'll match it exactly.</p>
-      <div class="shade-btns rv" style="transition-delay:.21s">
-        <button class="sbtn" data-vlt="50"><span>50% — Factory look</span></button>
-        <button class="sbtn" data-vlt="35"><span>35% — Daily driver</span></button>
-        <button class="sbtn on" data-vlt="20"><span>20% — The favorite</span></button>
-        <button class="sbtn" data-vlt="5"><span>5% — Limo</span></button>
-      </div>
-      <p class="shade-note rv" style="transition-delay:.28s">FL legal limit: <b>28% front sides</b> · 15% rear — we'll keep you street-legal.</p>
+<section id="shades" class="shades" data-label="Interactive Shade Picker">
+  <div class="stage">
+    <div class="car" id="car">
+      <img src="photos/apex-shade-clear.webp" width="1772" height="1330" alt="Yellow Porsche 911 from the side with factory glass">
+      <img class="tinted" src="photos/apex-shade-dark.webp" width="1772" height="1330" alt="The same car with tinted windows">
     </div>
-    <div class="glassbox rv" style="transition-delay:.14s">
-      <img id="shadeA" src="photos/apex-shade-picker-20.jpg" loading="lazy" alt="Porsche 911 side profile — tint shade preview">
-      <img id="shadeB" src="photos/apex-shade-picker-20.jpg" alt="" aria-hidden="true">
-      <div class="vlt" id="shadeVlt">20% VLT</div>
+    <div class="veil"></div>
+    <div class="say">
+      <h2>Pick your <em>shade.</em> See it live.</h2>
+      <p>The number is how much light gets through. Lower is darker.</p>
+    </div>
+    <div class="dash" id="dash" data-front="28" data-rear="15">
+      <div class="read">
+        <div class="num"><b id="vlt">20</b><i>%</i></div>
+        <div class="legal">
+          <span data-zone="all">Street legal on every window</span>
+          <span data-zone="rear" class="on">Legal on rear glass. Front sides stay at 28%.</span>
+          <span data-zone="show">Darker than Florida allows. Ask about medical exemptions.</span>
+        </div>
+      </div>
+      <div class="dial">
+        <div class="ruler" id="ruler" role="slider" tabindex="0" aria-label="Tint shade, percent of light that gets through" aria-valuemin="5" aria-valuemax="50" aria-valuenow="20" aria-valuetext="20%">
+          <div class="zones"><i class="all"></i><i class="rear"></i><i class="show"></i></div>
+          <div class="ticks"></div>
+          <div class="knob"></div>
+        </div>
+        <div class="stops">
+          <button type="button" data-vlt="50"><b>50%</b><span>Factory look</span></button>
+          <button type="button" data-vlt="35"><b>35%</b><span>Daily driver</span></button>
+          <button type="button" data-vlt="20" class="on"><b>20%</b><span>The favorite</span></button>
+          <button type="button" data-vlt="5"><b>5%</b><span>Limo</span></button>
+        </div>
+      </div>
+      <button type="button" class="btn" data-book data-shade><span>Book This Shade</span></button>
     </div>
   </div>
 </section>
 
-<!-- ═══ STORY ═══ -->
-<section id="story" data-label="About & Tint Options">
-  <div class="wrap split">
-    <div class="neonframe rv">
-      <div class="ph"><img src="photos/apex-story.jpg" loading="lazy" alt="Ferrari at sunset in front of the tint studio"></div>
+<!-- ═══ TRUST ═══ -->
+<section id="trust" class="trust" data-label="Trust &amp; Reviews">
+  <div class="wrap">
+    <div class="score"><b data-count="163">163</b><i>+</i></div>
+    <div class="said">
+      <div class="stars" aria-label="Five stars">★★★★★</div>
+      <h2>Google reviews and counting</h2>
+      <div class="glinks">
+        <a href="https://g.page/" target="_blank" rel="noopener">Read our reviews</a>
+        <a href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener">Leave us one</a>
+      </div>
     </div>
-    <div>
-      <div class="kicker purple rv">Where installation exceeds expectations</div>
-      <h2 class="display rv" style="transition-delay:.07s"><span class="grn">Apex Tint</span> <span class="prp">Studio</span> — Get the Right Tint Once and Be Done</h2>
-      <p class="rv" style="transition-delay:.14s">When you hand an installer your keys, you're trusting them with a $40,000 machine. Most shops treat tint like a commodity — we treat it like a craft. Every install is measured, plotted, and hand-finished so the film disappears into the glass like it came from the factory.</p>
-      <div class="subhead rv" style="transition-delay:.21s">Four levels of window tint:</div>
-      <ul class="tintlist rv" style="transition-delay:.28s">
-        <li><b>Apex Ceramic Ultra</b> — 95% heat rejection <span class="mono">· lifetime warranty</span></li>
-        <li><b>Apex Pro Nano</b> — 80% heat rejection <span class="mono">· 10-yr warranty</span></li>
-        <li><b>Apex C2 Carbon</b> — 50% heat rejection <span class="mono">· 7-yr warranty</span></li>
-        <li><b>Apex Classic</b> — privacy &amp; UV protection <span class="mono">· 5-yr warranty</span></li>
-      </ul>
-      <a href="#estimate" class="btn btn-ghost rv" style="transition-delay:.35s"><span>See All Tint Options</span></a>
+    <ul class="facts">
+      <li><b>95%</b>heat rejection</li>
+      <li><b>9 yrs</b>tinting experience</li>
+      <li><b>Licensed</b>and insured</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ WORK: every photo sits behind a window that rolls down ═══ -->
+<section id="work" class="work" data-label="Work Gallery">
+  <div class="wrap head"><h2>Cars. Homes. <em>Storefronts.</em></h2></div>
+  <div class="windows" id="windows">
+    <article class="win on"><img src="photos/apex-work-auto.webp" width="1772" height="1330" loading="lazy" alt="Installer smoothing tint film onto a car window" style="object-position:52% 50%"><div class="glass"><h3>Automotive Tinting</h3><p>Every window measured, plotted and hand finished. Most cars done in about two hours.</p><button type="button" class="more" data-book="Full vehicle — ceramic">Tint my car <i>→</i></button></div></article>
+    <article class="win"><img src="photos/apex-work-ceramic.webp" width="1772" height="1330" loading="lazy" alt="Blue BMW M4 under heat lamps in the install bay" style="object-position:46% 50%"><div class="glass"><h3>Ceramic Heat Rejection</h3><p>Our top film stops 95% of the heat and never touches your GPS, phone or toll tag signal.</p><button type="button" class="more" data-book="Full vehicle — ceramic">Get ceramic <i>→</i></button></div></article>
+    <article class="win"><img src="photos/apex-work-commercial.webp" width="1772" height="1330" loading="lazy" alt="Installer tinting the glass front of an office" style="object-position:22% 50%"><div class="glass"><h3>Commercial Tinting</h3><p>Offices and storefronts. Less glare on the screens, less heat through the glass.</p><button type="button" class="more" data-book="Home or office glass">Tint my building <i>→</i></button></div></article>
+    <article class="win"><img src="photos/apex-work-residential.webp" width="1772" height="1330" loading="lazy" alt="Modern home with large windows at sunset" style="object-position:34% 50%"><div class="glass"><h3>Residential Tinting</h3><p>Keep the view. Lose the glare, the fading and the afternoon heat.</p><button type="button" class="more" data-book="Home or office glass">Tint my home <i>→</i></button></div></article>
+  </div>
+  <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+</section>
+
+<!-- ═══ TINT OPTIONS: what gets through each film ═══ -->
+<section id="story" class="story" data-label="About &amp; Tint Options">
+  <div class="wrap">
+    <div class="about">
+      <div>
+        <h2>Get the right tint once <em class="prp">and be done.</em></h2>
+        <p>When you hand an installer your keys, you're trusting them with a $40,000 machine. Most shops treat tint like a commodity. We treat it like a craft: measured, plotted and hand finished, so the film disappears into the glass like it came from the factory.</p>
+      </div>
+      <div class="shot"><img src="photos/apex-story-car.webp" width="1500" height="860" loading="lazy" alt="Red Ferrari with tinted glass outside the shop at sunset"></div>
+    </div>
+    <h3 class="filmhead">Four films. Here's how much heat each one stops.</h3>
+    <p class="filmkey">Orange is the heat that still gets through.</p>
+    <div class="films">
+      <div class="film" style="--at:95%"><div class="nm"><b>Apex Ceramic Ultra</b><span>Lifetime warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>95%</b><span>heat blocked</span></div></div>
+      <div class="film" style="--at:80%"><div class="nm"><b>Apex Pro Nano</b><span>10 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>80%</b><span>heat blocked</span></div></div>
+      <div class="film" style="--at:50%"><div class="nm"><b>Apex C2 Carbon</b><span>7 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>50%</b><span>heat blocked</span></div></div>
+      <div class="film uv" style="--at:99%"><div class="nm"><b>Apex Classic</b><span>5 year warranty</span></div><div class="ray"><i class="in"></i><i class="pn"></i><i class="out"></i></div><div class="pc"><b>99%</b><span>UV blocked, plus privacy</span></div></div>
     </div>
   </div>
 </section>
 
 <!-- ═══ PACKAGES ═══ -->
-<section id="packages" data-label="Tint Packages">
+<section id="packages" class="packages" data-label="Tint Packages">
   <div class="wrap">
-    <div class="head">
-      <div class="kicker rv">Pick your protection level</div>
-      <h2 class="display rv" style="transition-delay:.07s">Three packages. <span class="grn">Zero guesswork.</span></h2>
-    </div>
+    <div class="head"><h2>Three packages. <em>Zero guesswork.</em></h2></div>
     <div class="tiers">
-      <div class="tier rv">
-        <h3>Apex Classic</h3>
-        <div class="tsub">PRIVACY &amp; UV</div>
-        <ul>
-          <li>Dyed film, full vehicle</li>
-          <li>99% UV blocked — protects skin &amp; interior</li>
-          <li>Factory-look privacy shades</li>
-          <li>5-year film warranty</li>
-        </ul>
-        <a href="#" class="btn btn-ghost" data-book><span>Get My Quote</span></a>
+      <div class="tier">
+        <h3>Apex Classic</h3><div class="tsub">Privacy and UV</div>
+        <ul><li>Dyed film, full vehicle</li><li>99% UV blocked, protects skin and interior</li><li>Factory look privacy shades</li><li>5 year film warranty</li></ul>
+        <button type="button" class="btn line wide" data-book="Not sure — need advice"><span>Get My Quote</span></button>
       </div>
-      <div class="tier pop rv" style="transition-delay:.08s">
-        <span class="badge">Most Popular</span>
-        <h3>Apex Pro Nano</h3>
-        <div class="tsub">HEAT + PRIVACY</div>
-        <ul>
-          <li>Nano-carbon film, full vehicle</li>
-          <li>80% infrared heat rejection</li>
-          <li>99% UV blocked, zero purple fade</li>
-          <li>No signal interference — GPS &amp; toll tags fine</li>
-          <li>10-year film warranty</li>
-        </ul>
-        <a href="#" class="btn btn-green" data-book><span>Get My Quote</span></a>
+      <div class="tier pop">
+        <div class="badge"><span>Most Popular</span></div>
+        <h3>Apex Pro Nano</h3><div class="tsub">Heat and privacy</div>
+        <ul><li>Nano carbon film, full vehicle</li><li>80% infrared heat rejection</li><li>99% UV blocked, zero purple fade</li><li>GPS and toll tags work fine</li><li>10 year film warranty</li></ul>
+        <button type="button" class="btn wide" data-book="Full vehicle — carbon"><span>Get My Quote</span></button>
       </div>
-      <div class="tier rv" style="transition-delay:.16s">
-        <h3>Apex Ceramic Ultra</h3>
-        <div class="tsub">MAXIMUM EVERYTHING</div>
-        <ul>
-          <li>Multi-layer ceramic, full vehicle</li>
-          <li>95% infrared heat rejection</li>
-          <li>Windshield strip included</li>
-          <li>Lifetime film &amp; labor warranty</li>
-        </ul>
-        <a href="#" class="btn btn-ghost" data-book><span>Get My Quote</span></a>
+      <div class="tier">
+        <h3>Apex Ceramic Ultra</h3><div class="tsub">Maximum everything</div>
+        <ul><li>Multi layer ceramic, full vehicle</li><li>95% infrared heat rejection</li><li>Windshield strip included</li><li>Lifetime film and labor warranty</li></ul>
+        <button type="button" class="btn line wide" data-book="Full vehicle — ceramic"><span>Get My Quote</span></button>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ═══ PROCESS ═══ -->
-<section id="process" data-label="3-Step Process">
+<section id="process" class="process" data-label="3-Step Process">
   <div class="wrap">
-    <div class="head">
-      <div class="kicker cyan rv">Easier than a car wash</div>
-      <h2 class="display rv" style="transition-delay:.07s">Tinted in <span class="grn">three steps</span></h2>
-    </div>
-    <div class="psteps">
-      <div class="pstep rv">
-        <span class="ghost" aria-hidden="true">01</span>
-        <h3>Pick Your Shade</h3>
-        <p>Use the shade picker above or try the swatches in-shop. We'll confirm your pick is street-legal before anything touches the glass.</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.08s">
-        <span class="ghost" aria-hidden="true">02</span>
-        <h3>Drop It Off</h3>
-        <p>Most full vehicles are done in about two hours. Wait in the lounge or grab lunch — we'll text you the second it's ready.</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.16s">
-        <span class="ghost" aria-hidden="true">03</span>
-        <h3>Drive Out Cooler</h3>
-        <p>You leave with aftercare instructions, your warranty in writing, and a car that no longer doubles as an oven.</p>
-      </div>
+    <div class="head"><h2>Tinted in <em>three steps</em></h2></div>
+    <div class="steps">
+      <div class="step"><div class="n"><i>1</i><b>1</b></div><h3>Pick Your Shade</h3><p>Use the shade picker above or try the swatches in the shop. We confirm it's street legal before anything touches the glass.</p></div>
+      <div class="step"><div class="n"><i>2</i><b>2</b></div><h3>Drop It Off</h3><p>Most full vehicles take about two hours. Wait in the lounge or grab lunch. We'll text you the second it's ready.</p></div>
+      <div class="step"><div class="n"><i>3</i><b>3</b></div><h3>Drive Out Cooler</h3><p>You leave with aftercare instructions, your warranty in writing, and a car that no longer doubles as an oven.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ═══ GUARANTEE ═══ -->
-<section id="guarantee" data-label="Guarantee">
+<section id="guarantee" class="guarantee" data-label="Guarantee">
   <div class="wrap">
-    <div class="gwrap rv">
-      <div class="gseal" aria-hidden="true">✓</div>
-      <div>
-        <h2>The <span class="grn">Apex Guarantee</span></h2>
-        <p>If an edge lifts, a bubble forms, or your film ever fades purple, we replace the panel free — no arguing, no receipts hunt, no fine print. That's the warranty, in writing, for as long as you own the car.</p>
-      </div>
-    </div>
+    <h2>If it bubbles, lifts or fades purple, <em>we replace the panel free.</em></h2>
+    <p><b>The Apex Guarantee.</b> No arguing, no receipts hunt, no fine print. In writing, for as long as you own the car.</p>
   </div>
 </section>
 
-<!-- ═══ ESTIMATE ═══ -->
-<section id="estimate" data-label="Free Estimate">
-  <div class="wrap split">
-    <div>
-      <div class="kicker rv">No pressure. No guesswork.</div>
-      <h2 class="display rv" style="transition-delay:.07s">Start With a <span class="grn">Free Price Estimate</span></h2>
-      <p class="rv" style="transition-delay:.14s">Nobody likes calling a shop and getting a runaround on price. Tell us what you drive and what you want out of your tint — heat, privacy, looks, or all three — and we'll give you an exact number before you commit to anything.</p>
-      <p class="rv" style="transition-delay:.21s">Most quotes take under 5 minutes. Call <a href="tel:5550123480">(555) 012-3480</a> and talk to an installer, not a call center.</p>
-      <div class="heroCtas rv" style="margin-top:28px;transition-delay:.28s">
-        <a href="tel:5550123480" class="btn btn-green"><span>Call (555) 012-3480
-          <span class="arr" aria-hidden="true">
-            <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.8"/></svg>
-            <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.8"/></svg>
-          </span>
-        </span></a>
-        <a href="#contact" class="btn btn-purple"><span>Request a Quote</span></a>
-      </div>
-    </div>
-    <div class="estframe rv" style="transition-delay:.14s">
-      <div class="ph"><img src="photos/apex-estimate.jpg" loading="lazy" alt="AMG GT with fresh ceramic window tint at dusk"></div>
-    </div>
+<!-- ═══ ESTIMATE: the window rolls back up ═══ -->
+<section id="estimate" class="estimate" data-label="Free Estimate">
+  <div class="stage">
+    <img class="street" src="photos/apex-street.webp" width="1772" height="1330" loading="lazy" alt="Yellow AMG GT with tinted windows driving through the city at dusk">
+    <div class="pane2"><div class="words">
+      <h2>Start with a <em>free price estimate</em></h2>
+      <p>Tell us what you drive and what you want: heat, privacy, looks or all three. You get an exact number before you commit to anything. Most quotes take under 5 minutes, and you talk to an installer, not a call center.</p>
+      <div class="ctas"><button type="button" class="btn" data-book><span>Get My Free Estimate</span></button><a class="btn line" href="tel:5550123480"><span>Call (555) 012-3480</span></a></div>
+    </div></div>
   </div>
 </section>
 
 <!-- ═══ EDUCATORS ═══ -->
-<section id="educate" data-label="Education & YouTube">
+<section id="educate" class="educate" data-label="Education &amp; YouTube">
   <div class="wrap">
-    <div class="kicker cyan rv">More than installers</div>
-    <h2 class="display rv" style="transition-delay:.07s">We Are Educators and Influencers in All Things Window Tinting</h2>
-    <div class="ecards">
-      <div class="ecard rv">
-        <div class="icon">▤</div>
-        <h3>Flat Glass Tint Classes</h3>
-        <p>Want to learn the trade? We run hands-on classes for flat-glass tinting on commercial and residential properties, right here at our River City shop. Education grows the industry — and we're all-in on it.</p>
-        <a href="#contact" class="link">Reserve a seat <i>→</i></a>
-      </div>
-      <div class="ecard rv" style="transition-delay:.08s">
-        <div class="icon">◈</div>
-        <h3>Auto Tint Training for Shops</h3>
-        <p>Detailing shop looking to add tint to your menu? We train installers on proper automotive film work — plotting, shrinking, and finishing — so you can offer tint with confidence and keep customers in-house.</p>
-        <a href="#contact" class="link">Ask about training <i>→</i></a>
-      </div>
-      <div class="ecard rv" style="transition-delay:.16s">
-        <div class="icon">▶</div>
-        <h3>The Apex YouTube Channel</h3>
-        <p>Tips, teardowns, and full installs on camera. Whether you're an installer sharpening your process or a customer deciding if tint is worth it, the channel shows exactly how we work.</p>
-        <a href="#" class="link">Subscribe <i>→</i></a>
-      </div>
+    <h2>More than installers. <em class="cy">We teach it too.</em></h2>
+    <div class="lessons">
+      <a class="lesson" href="#contact"><h3>Flat Glass Tint Classes</h3><p>Hands on classes for commercial and residential glass, right here at our River City shop.</p><span>Reserve a seat <i>→</i></span></a>
+      <a class="lesson" href="#contact"><h3>Auto Tint Training for Shops</h3><p>Plotting, shrinking and finishing, so your detail shop can offer tint and keep the customer in house.</p><span>Ask about training <i>→</i></span></a>
+      <a class="lesson" href="#"><h3>The Apex YouTube Channel</h3><p>Tips, teardowns and full installs on camera. See exactly how we work before you book.</p><span>Subscribe <i>→</i></span></a>
     </div>
   </div>
 </section>
 
 <!-- ═══ FAQ ═══ -->
-<section id="faq" data-label="FAQs">
+<section id="faq" class="faq" data-label="FAQs">
   <div class="wrap">
-    <div class="head">
-      <div class="kicker rv">Before you ask</div>
-      <h2 class="display rv" style="transition-delay:.07s">Tint questions, <span class="grn">straight answers</span></h2>
-    </div>
+    <h2>Tint questions, <em>straight answers</em></h2>
     <div class="qa">
-      <details class="rv">
-        <summary>Is dark tint legal in Florida?</summary>
-        <div class="a">Front side windows must allow 28%+ of light through; rear sides and back glass can go to 15%. We know the rules cold and will keep your car street-legal — or walk you through the medical exemption process if you qualify.</div>
-      </details>
-      <details class="rv">
-        <summary>How long does installation take?</summary>
-        <div class="a">A full sedan takes about two hours; SUVs and trucks slightly longer. Windshield strips and two-front matches are usually under an hour. You'll get a firm time when you book.</div>
-      </details>
-      <details class="rv">
-        <summary>When can I roll my windows down?</summary>
-        <div class="a">Give the film 3–5 days to cure before rolling windows down. The haze and tiny water pockets you might see in the first week are normal — they evaporate as the film sets.</div>
-      </details>
-      <details class="rv">
-        <summary>Will tint mess with my defroster or radio?</summary>
-        <div class="a">No. Our films install over defroster lines without affecting them, and unlike old metallic films, ceramic and carbon films don't interfere with GPS, cell, toll tags, or keyless entry.</div>
-      </details>
-      <details class="rv">
-        <summary>What does the warranty actually cover?</summary>
-        <div class="a">Bubbling, peeling, cracking, and color change — covered for the life of the film on your vehicle, parts and labor. If something's wrong, we fix the panel. Done.</div>
-      </details>
+      <details open><summary>Is dark tint legal in Florida?</summary><p>Front side windows must allow 28%+ of light through; rear sides and back glass can go to 15%. We know the rules cold and will keep your car street legal, or walk you through the medical exemption process if you qualify.</p></details>
+      <details><summary>How long does installation take?</summary><p>A full sedan takes about two hours; SUVs and trucks slightly longer. Windshield strips and two front matches are usually under an hour. You'll get a firm time when you book.</p></details>
+      <details><summary>When can I roll my windows down?</summary><p>Give the film 3 to 5 days to cure before rolling windows down. The haze and tiny water pockets you might see in the first week are normal. They evaporate as the film sets.</p></details>
+      <details><summary>Will tint mess with my defroster or radio?</summary><p>No. Our films install over defroster lines without affecting them, and unlike old metallic films, ceramic and carbon films don't interfere with GPS, cell, toll tags or keyless entry.</p></details>
+      <details><summary>What does the warranty actually cover?</summary><p>Bubbling, peeling, cracking and color change, covered for the life of the film on your vehicle, parts and labor. If something's wrong, we fix the panel. Done.</p></details>
     </div>
   </div>
 </section>
 
 <!-- ═══ SOCIAL ═══ -->
-<section id="social" data-label="Social Media">
-  <div class="bg" role="img" aria-label="White McLaren 720S"></div>
-  <div class="wrap inner">
-    <h2 class="display rv">Follow <span class="grn">Apex Tint Studio</span> on Social Media</h2>
-    <div class="socials rv" style="transition-delay:.1s">
-      <a href="#" aria-label="Facebook"><span>FB</span></a>
-      <a href="#" aria-label="Instagram"><span>IG</span></a>
-      <a href="#" aria-label="YouTube"><span>YT</span></a>
-      <a href="#" aria-label="TikTok"><span>TT</span></a>
-      <a href="#" aria-label="Google"><span>G</span></a>
-    </div>
+<section id="social" class="social" data-label="Social Media">
+  <img src="photos/apex-social.webp" width="2364" height="1330" loading="lazy" alt="Dark McLaren under a single light in a garage">
+  <div class="wrap">
+    <h2>Follow <em>Apex Tint Studio</em></h2>
+    <div class="socials"><a href="#">Instagram</a><a href="#">YouTube</a><a href="#">TikTok</a><a href="#">Facebook</a><a href="#">Google</a></div>
   </div>
 </section>
 
 <!-- ═══ FOOTER ═══ -->
-<footer id="contact" data-label="Footer & Contact">
+<footer id="contact" data-label="Footer &amp; Contact">
   <div class="wrap">
     <div class="fgrid">
-      <div>
-        <a href="#hero" class="logo">APEX<b>TINT</b><small>STUDIO</small></a>
-        <p style="margin-top:18px">Apex Tint Studio opened its doors with one obsession: window film installed so clean you forget it's aftermarket. Automotive, residential, and commercial tinting for River City and surrounding areas — done right the first time.</p>
-      </div>
-      <div>
-        <h4>Quick Links</h4>
-        <ul>
-          <li><a href="#work">Our work</a></li>
-          <li><a href="#shades">Shade picker</a></li>
-          <li><a href="#story">Tint options</a></li>
-          <li><a href="#estimate">Free estimate</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Visit the Studio</h4>
-        <p>4820 Fairway Blvd, Suite C<br>River City, FL 33500</p>
-        <p><b style="color:#EDEFF4">Hours:</b> Mon–Sat, 9:00 AM – 6:00 PM<br>Sunday: closed</p>
-        <p>Phone: <a href="tel:5550123480" style="color:#38E1FF">(555) 012-3480</a></p>
-      </div>
-      <div class="fctas">
-        <h4>Get Started</h4>
-        <a href="#" class="btn btn-green" data-book><span>Book Appointment</span></a>
-        <a href="#" class="btn btn-purple" data-book><span>Get a Quote</span></a>
-        <a href="tel:5550123480" class="btn btn-cyan"><span>Call the Shop</span></a>
-      </div>
+      <div><h3 class="fname">Apex Tint Studio</h3><p>Automotive, residential and commercial tinting for River City and surrounding areas. Done right the first time.</p></div>
+      <div><h4>Visit the Studio</h4><p>4820 Fairway Blvd, Suite C<br>River City, FL 33500</p></div>
+      <div><h4>Hours</h4><p>Mon–Sat, 9:00 AM – 6:00 PM<br>Sunday: closed</p></div>
+      <div><h4>Call the Shop</h4><p><a class="big" href="tel:5550123480">(555) 012-3480</a></p></div>
     </div>
-    <div class="fbar">
-      <span>© 2026 Apex Tint Studio. All rights reserved.</span>
-      <span class="legal">
-        <a href="#">Privacy policy</a>
-        <a href="#">Terms of service</a>
-        <a href="https://brechtland.com">Website by Brechtland</a>
-      </span>
-    </div>
+    <div class="fbar"><span>© 2026 Apex Tint Studio. All rights reserved.</span><span class="legal"><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="https://brechtland.com">Website by Brechtland</a></span></div>
   </div>
 </footer>
 </div><!-- /scrollport -->
 
-<!-- ═══ STICKY MOBILE CTA ═══ -->
 <div id="stickyBar" data-label="Sticky Mobile Bar">
-  <span class="sb-name">APEX<b>TINT</b></span>
-  <a href="tel:5550123480" class="sb-call">Call</a>
-  <a href="#" class="sb-book" data-book>Book Now</a>
+  <a href="tel:5550123480" class="call">Call</a>
+  <button type="button" class="book" data-book>Book Now</button>
 </div>
-<script>
-/* --- sticky bar behaviour (generated) --- */
-(function(){
-  var bar = document.getElementById('stickyBar');
-  if (!bar) return;
 
-  // tap-to-call reads faster with a glyph than the word alone
-  var call = bar.querySelector('.sb-call');
-  if (call && !call.querySelector('svg')) {
-    call.insertAdjacentHTML('afterbegin',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>');
-  }
-
-  // stay out of the way over the hero, slide up once they start reading
-  function update(){
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var trigger = Math.max(320, window.innerHeight * 0.7);
-    if (y >= trigger) bar.classList.add('sb-show');
-    else bar.classList.remove('sb-show');
-  }
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-})();
-</script>
-
-<!-- ═══ BOOKING MODAL ═══ -->
-<div id="bkOverlay" role="dialog" aria-modal="true" aria-label="Booking request" data-label="Booking Modal">
-  <div class="bk-card">
-    <button class="bk-close" id="bkClose" type="button" aria-label="Close">×</button>
-    <h3>Book with <span>Apex Tint Studio</span></h3>
-    <p class="bk-sub">Tell us about your vehicle — we'll confirm your appointment and exact quote within one business day.</p>
-    <form id="bkForm">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="tel" name="phone" placeholder="Phone number" required>
-      <input type="email" name="email" class="full" placeholder="Email address" required>
-      <select name="service" class="full" required>
-        <option value="" disabled selected hidden>What are we tinting?</option>
-        <option>Full vehicle — ceramic</option>
-        <option>Full vehicle — carbon</option>
-        <option>Two fronts to match</option>
-        <option>Windshield strip</option>
-        <option>Home or office glass</option>
-        <option>Not sure — need advice</option>
-      </select>
-      <textarea name="details" class="full" placeholder="Year, make & model — plus anything we should know"></textarea>
-      <div id="bkErr">Something went wrong — please try again or call us directly.</div>
-      <button type="submit" class="btn btn-green full" id="bkSubmit"><span>Send Booking Request</span></button>
-    </form>
-    <div id="bkSuccess">
-      <div class="ok">✓</div>
-      <h4>Request received</h4>
-      <p>We'll text or call you within one business day to lock in your appointment. Talk soon.</p>
+<!-- ═══ BOOKING ═══ -->
+<div id="bk" role="dialog" aria-modal="true" aria-labelledby="bk-title" data-label="Booking Modal">
+  <div id="bk-card">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="x" id="bk-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="bk-ask">
+      <h2 id="bk-title">Book with <em>Apex Tint Studio</em></h2>
+      <p>Tell us about your vehicle. We'll confirm your appointment and exact quote within one business day.</p>
+      <div class="picked" id="bk-shade" hidden></div>
+      <form id="bk-form">
+        <div class="two"><div><label for="b-name">Your name</label><input id="b-name" name="name" type="text" required autocomplete="name"></div>
+        <div><label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" required autocomplete="tel"></div></div>
+        <label for="b-email">Email</label><input id="b-email" name="email" type="email" required autocomplete="email">
+        <label for="b-service">What are we tinting?</label>
+        <select id="b-service" name="service" required>
+          <option value="" disabled selected hidden>Choose one</option>
+          <option>Full vehicle — ceramic</option>
+          <option>Full vehicle — carbon</option>
+          <option>Two fronts to match</option>
+          <option>Windshield strip</option>
+          <option>Home or office glass</option>
+          <option>Not sure — need advice</option>
+        </select>
+        <label for="b-details">Year, make and model</label><textarea id="b-details" name="details" rows="2" placeholder="Plus anything we should know"></textarea>
+        <button type="submit" class="btn wide"><span>Send Booking Request</span></button>
+      </form>
     </div>
+    <div id="bk-done"><h2>Request received</h2><p>We'll text or call you within one business day to lock in your appointment. Talk soon.</p><button type="button" class="btn" id="bk-ok"><span>Done</span></button></div>
   </div>
 </div>
-
 <script>
-// sticky nav + scrollspy
-const nav = document.getElementById('nav');
-const spyLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"]'));
-addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', scrollY > 40);
-  let cur = null;
-  spyLinks.forEach(a => {
-    const sec = document.querySelector(a.getAttribute('href'));
-    if(sec && sec.getBoundingClientRect().top < innerHeight * .4) cur = a;
-  });
-  spyLinks.forEach(a => a.classList.toggle('active', a === cur));
-}, {passive:true});
+const $id = id => document.getElementById(id);
+// Inside Studio the page must hold still: what is on screen there is what gets exported.
+const inStudio = (() => { try { return !!(window.frameElement && window.frameElement.id === 'preview'); } catch(e){ return false; } })();
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+const FX = !inStudio && !calm;
+const port = $id('scrollport'), root = document.documentElement;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k;
+const span = (v, a, b) => clamp((v - a) / (b - a), 0, 1);
+const small = () => innerWidth < 900;
+const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+root.classList.toggle('fx', FX);
+const when = (el, f, t) => { if(el) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); f(el); } }), {threshold: t || .2}).observe(el); };
 
-// burger
-const burger = document.getElementById('burger');
-const mm = document.getElementById('mobileMenu');
-burger.addEventListener('click', () => {
-  const open = mm.classList.toggle('open');
-  burger.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', open);
+// ── One frame loop for everything tied to scrolling. Nothing runs while the page is still. ──
+const onFrame = [], onSize = [];
+let queued = false;
+const ask = () => { if(!queued){ queued = true; requestAnimationFrame(() => { queued = false; const y = port.scrollTop; onFrame.forEach(f => f(y)); }); } };
+port.addEventListener('scroll', ask, {passive:true});
+const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
+const resize = () => { onSize.forEach(f => f()); ask(); };
+addEventListener('resize', resize); addEventListener('load', resize);
+
+// ── Menu, nav, call and book bar ──
+const nav = $id('nav'), burger = $id('burger'), mm = $id('menu'), sticky = $id('stickyBar');
+const menu = open => { mm.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.addEventListener('click', () => menu(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+let lead = 0;                                   // extra scroll the hero window takes to roll down
+let chat = null, chatOff = null;
+const spy = Array.from(nav.querySelectorAll('.links a[href^="#"]'));
+if(!inStudio) onFrame.push(y => {
+  if(sticky) sticky.classList.toggle('show', y > lead + innerHeight * .9);
+  // on phones the chat button waits until the picker is behind you, so it never sits on the controls
+  if(chat || (chat = document.querySelector('[data-brechtland-advisor]'))){ const off = small() && y < lead + innerHeight * .9; if(off !== chatOff){ chatOff = off; chat.style.visibility = off ? 'hidden' : ''; } }
+  nav.classList.toggle('solid', y > lead + innerHeight * .5);
+  spy.forEach(a => { const s = document.querySelector(a.getAttribute('href')), b = s && s.getBoundingClientRect(); a.classList.toggle('active', !!b && b.top < innerHeight * .4 && b.bottom > innerHeight * .4); });
 });
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); burger.classList.remove('open'); }));
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a || inStudio) return; e.preventDefault(); const id = a.getAttribute('href').slice(1); if(!id) return;
+  const el = $id(id); if(!el) return; const to = id === 'hero' ? 0 : topOf(el) + (el._lead || 0);
+  port.scrollTo({top: to, behavior: calm || Math.abs(to - port.scrollTop) > innerHeight * 5 ? 'auto' : 'smooth'});
+});
 
-// reveals
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:.12});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-setTimeout(() => {
-  if(!document.querySelector('.rv.in')) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-}, 1500);
-
-// counters
-function runCounter(el){
-  const target = +el.dataset.count, dur = 1200, t0 = performance.now();
-  const step = now => {
-    const p = Math.min((now - t0) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-    if(p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
+// Drag something sideways with a thumb. It never jumps to the finger, and up or down still scrolls the page.
+function dragX(el, box, get, set, tap, state){
+  let d = null, t = null;
+  const at = ev => { const b = box.getBoundingClientRect(); return (ev.clientX - b.left) / b.width; };
+  el.addEventListener('pointerdown', ev => { if(ev.button || !ev.isPrimary) return; d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false}; state(0); try{ el.setPointerCapture(ev.pointerId); }catch(e){} });
+  el.addEventListener('pointermove', ev => { if(!d) return;
+    if(!d.moved){ const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y); if(x < 3 || (ev.pointerType === 'touch' && y > x)) return; d.moved = true; d.off = at(ev) - get(); state(1); }
+    d.off *= .8; set(at(ev) - d.off); });          // eases under the thumb instead of snapping to it
+  const end = ev => { if(!d) return; const m = d; d = null; if(!m.moved && ev && ev.type === 'pointerup' && Math.hypot(ev.clientX - m.x, ev.clientY - m.y) < 8) tap(at(ev)); state(m.moved ? 2 : 3); };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  el.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
+  el.addEventListener('touchmove', ev => { if(!t) return; if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; } if(t.side && ev.cancelable) ev.preventDefault(); }, {passive:false});
 }
-const cio = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ runCounter(e.target); cio.unobserve(e.target); } });
-}, {threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
-setTimeout(() => {
-  document.querySelectorAll('[data-count]').forEach(el => {
-    if(el.textContent === '0' && el.dataset.count !== '0') el.textContent = el.dataset.count;
-  });
-}, 2500);
+function glider(get, set){ let raf = 0; const stop = () => cancelAnimationFrame(raf); return {stop, to(v, ms, then){ stop(); if(calm || inStudio){ set(v); if(then) then(); return; } const from = get(), t0 = performance.now(), step = n => { const k = span(n, t0, t0 + ms); set(mix(from, v, 1 - Math.pow(1 - k, 3))); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); }; raf = requestAnimationFrame(step); }}; }
 
-// shade picker — real photos per VLT, crossfaded
-const SHADES = {
-  50: 'photos/apex-shade-picker.jpg',
-  35: 'photos/apex-shade-picker-35.jpg',
-  20: 'photos/apex-shade-picker-20.jpg',
-  5:  'photos/apex-shade-picker-5.jpg'
-};
-Object.values(SHADES).forEach(s => { const i = new Image(); i.src = s; });
-const shadeA = document.getElementById('shadeA');
-const shadeB = document.getElementById('shadeB');
-const vltLabel = document.getElementById('shadeVlt');
-function setShade(vlt){
-  vltLabel.textContent = vlt + '% VLT';
-  const url = SHADES[vlt];
-  if(shadeA.getAttribute('src') === url) return;
-  shadeB.src = url;
-  const show = () => {
-    shadeB.style.opacity = '1';
-    setTimeout(() => { shadeA.src = url; shadeB.style.opacity = '0'; }, 520);
-  };
-  if(shadeB.complete) show(); else shadeB.onload = show;
+// ── Shade picker: drag the ruler and the glass on the car goes lighter or darker ──
+const picker = (function(){
+  const car = $id('car'), ruler = $id('ruler'), dash = $id('dash'); if(!car || !ruler || !dash) return null;
+  const vlt = $id('vlt'), stops = Array.from(dash.querySelectorAll('[data-vlt]')), notes = Array.from(dash.querySelectorAll('[data-zone]')), front = +dash.dataset.front, rear = +dash.dataset.rear;
+  let k = 2/3, touched = false, shown = -1;
+  const setK = v => { k = clamp(v, 0, 1); const n = Math.round(50 - 45 * k); ruler.style.setProperty('--k', (k * 100).toFixed(2) + '%'); car.style.setProperty('--t', (.1 + .9 * Math.pow(k, .75)).toFixed(3));
+    if(n === shown) return; shown = n; vlt.textContent = n; ruler.setAttribute('aria-valuenow', n); ruler.setAttribute('aria-valuetext', n + '%');
+    const z = n >= front ? 'all' : n >= rear ? 'rear' : 'show'; notes.forEach(s => s.classList.toggle('on', s.dataset.zone === z)); stops.forEach(b => b.classList.toggle('on', +b.dataset.vlt === n)); };
+  const gk = glider(() => k, setK), near = v => clamp(Math.round(v * 3), 0, 3) / 3, buzz = () => { if(navigator.vibrate) navigator.vibrate(8); };
+  dragX(ruler, ruler, () => k, setK, v => { gk.to(near(v), 420); }, s => { touched = true; if(s === 0){ gk.stop(); } if(s === 2){ gk.to(near(k), 260); buzz(); } });
+  stops.forEach(b => b.addEventListener('click', () => { touched = true; gk.to((50 - b.dataset.vlt) / 45, 460); }));
+  const keys = (el, f) => el.addEventListener('keydown', e => { const s = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key]; if(s){ e.preventDefault(); touched = true; f(s); } });
+  keys(ruler, s => gk.to(clamp(k + s / 45, 0, 1), 90));
+  setK(k);
+  return {car, setK, free: () => !touched, name: () => { const b = stops.find(b => +b.dataset.vlt === shown); return shown + '%' + (b ? ' ' + b.lastChild.textContent.trim().toLowerCase() : ''); }, intro: () => { if(touched) return; setK(0); setTimeout(() => { if(!touched)gk.to(2/3, 1100); }, 150); }};
+})();
+
+// ── The windows: each photo sits behind glass that rolls down ──
+(function(){
+  const rail = $id('windows'); if(!rail || inStudio) return; const wins = Array.from(rail.querySelectorAll('.win')), dots = Array.from(rail.parentNode.querySelectorAll('.dots i')); let geo = [], cur = -1, q = 0;
+  const pick = i => { if(i === cur) return; cur = i; wins.forEach((w, n) => { w.classList.toggle('on', n === i); if(!small()) w.style.setProperty('--d', n === i ? 1 : 0); }); dots.forEach((d, n) => d.classList.toggle('on', n === i)); };
+  const draw = () => { if(!small() || !geo.length) return; const mid = rail.scrollLeft + rail.clientWidth / 2, gap = geo[1] - geo[0] || 1; let best = 0; geo.forEach((g, i) => { const a = Math.abs(g - mid) / gap; if(a < Math.abs(geo[best] - mid) / gap) best = i; if(FX && open) wins[i].style.setProperty('--d', (1 - ease(clamp(a * 1.15 - .06, 0, 1))).toFixed(4)); }); pick(best); };
+  let open = !FX;
+  const size = () => { if(small()) geo = wins.map(w => w.offsetLeft + w.offsetWidth / 2); else { geo = []; const c = Math.max(0, cur); cur = -1; if(open) pick(c); } draw(); };
+  onSize.push(size); rail.addEventListener('scroll', () => { if(!q) q = requestAnimationFrame(() => { q = 0; draw(); }); }, {passive:true});
+  wins.forEach((w, i) => { w.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse' && !small()) pick(i); }); w.addEventListener('click', () => { if(!small()) pick(i); }); w.addEventListener('focusin', () => { if(!small()) pick(i); }); });
+  // The first one rolls down on its own when it comes into view, which shows people what to do with the rest.
+  if(FX) when(rail, () => { open = true; if(small()){ const g = glider(() => 0, v => { if(cur < 1) wins[0].style.setProperty('--d', v.toFixed(4)); }); const mid = rail.scrollLeft; if(mid < 20) g.to(1, 900, draw); else draw(); } else { cur = -1; pick(Math.max(0, wins.findIndex(w => w.matches(':hover')))); } }, .45);
+})();
+
+// ── Scroll driven glass ──
+if(FX) (function(){
+  const hero = $id('hero'), shades = $id('shades'), est = $id('estimate');
+  if(hero && shades && picker && hero.nextElementSibling === shades){
+    const pane = hero.querySelector('.pane'), view = hero.querySelector('.view'), words = hero.querySelector('.words'); let H = 1, on = false, gone = null;
+    onSize.push(() => { hero.classList.remove('tuck'); shades.classList.remove('tuck'); on = shades.querySelector('.stage').offsetHeight <= innerHeight + 4; hero.classList.toggle('tuck', on); shades.classList.toggle('tuck', on); H = hero.offsetHeight; lead = on ? H : 0; shades._lead = on ? H * 1.02 : 0; if(!on){ pane.style.transform = view.style.transform = ''; hero.classList.remove('gone'); } });
+    onFrame.push(y => { if(!on) return; const p = span(y, 0, H * .94), g = p >= 1; if(g && gone) return; if(g !== gone) hero.classList.toggle('gone', gone = g);
+      pane.style.transform = 'translate3d(0,' + (p * 1.22 * H).toFixed(1) + 'px,0)'; view.style.transform = 'translate3d(0,' + (p * -.62 * H).toFixed(1) + 'px,0)';
+      // as the hero glass drops, the film goes on the car behind it
+      if(picker.free()){ const f = span(p, .45, 1); picker.setK(f * 2/3); } });
+    // no room to pin on a sideways phone: play the same thing once instead
+    setTimeout(() => { if(!on) when(picker.car, picker.intro, .4); }, 400);
+  } else if(picker) when(picker.car, picker.intro, .4);
+  if(est){ const pane = est.querySelector('.pane2'), pic = est.querySelector('.street'), stage = est.querySelector('.stage'); let top = 0, H = 1, on = false;
+    onSize.push(() => { est.classList.remove('roll'); on = stage.offsetHeight <= innerHeight + 4; est.classList.toggle('roll', on); H = stage.offsetHeight; top = topOf(est); est._lead = on ? est.offsetHeight - H - 4 : 0; if(!on) pane.style.transform = pic.style.transform = ''; });
+    onFrame.push(y => { if(!on || y < top - H || y > top + H * 2.2) return; const run = est._lead, p = span(y, top - H * (small() ? .62 : .25), top + run * .82); pane.style.transform = 'translate3d(0,' + ((1 - p) * 102).toFixed(2) + '%,0)'; pic.style.transform = 'scale(' + (1.14 - .14 * p).toFixed(4) + ')'; }); }
+  // Step numbers fill from the bottom, the shop photo drifts, the film table fires row by row
+  const nums = Array.from(document.querySelectorAll('.n b')), shot = document.querySelector('.shot');
+  onFrame.push(() => { const h = innerHeight; nums.forEach((b, i) => { const r = b.parentNode.getBoundingClientRect(); if(r.bottom > -50 && r.top < h + 50) b.style.setProperty('--fill', span(h * .94 - r.top - (small() ? 0 : i * h * .12), 0, h * .36).toFixed(3)); });
+    if(shot){ const r = shot.getBoundingClientRect(); if(r.bottom > 0 && r.top < h) shot.style.setProperty('--py', (((r.top + r.height / 2) / h - .5) * -28).toFixed(1) + 'px'); } });
+  document.querySelectorAll('.film').forEach(f => when(f, e => e.classList.add('seen'), .6));
+  document.querySelectorAll('.head h2,.about h2,.about p,.tier,.lesson,.guarantee h2,.guarantee p,.educate h2,.faq h2').forEach(el => { const i = el.parentNode.matches('.tiers,.lessons') ? Array.from(el.parentNode.children).indexOf(el) : 0; el.style.setProperty('--i', i); el.classList.add('rise'); when(el, e => { e.classList.add('seen'); setTimeout(() => e.classList.remove('rise', 'seen'), 1300); }, .15); });
+  document.querySelectorAll('[data-count]').forEach(b => { const to = parseInt(b.textContent, 10); if(!to) return; b.style.display = 'inline-block'; b.style.minWidth = b.offsetWidth + 'px'; when(b, () => glider(() => 0, v => { b.textContent = Math.round(v); }).to(to, 1400), .5); });
+})();
+
+// ── Questions: one open at a time ──
+document.querySelectorAll('.qa details').forEach(d => { d.addEventListener('toggle', () => { if(d.open && !inStudio) d.parentNode.querySelectorAll('details').forEach(o => { if(o !== d) o.open = false; }); if(!inStudio) resize(); });
+  if(FX) d.addEventListener('toggle', () => { const p = d.querySelector('p'); if(d.open && p.animate) p.animate([{opacity: 0, transform: 'translateY(-10px)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: 'cubic-bezier(.23,1,.32,1)'}); }); });
+
+// ── Booking ──
+const bk = $id('bk'), card = $id('bk-card'); let from = null, shade = '';
+function openBk(service, withShade){
+  from = document.activeElement; menu(false); $id('bk-ask').style.display = ''; $id('bk-done').style.display = 'none';
+  const s = $id('b-service'); if(service && Array.from(s.options).some(o => o.value === service)) s.value = service;
+  if(withShade && picker) shade = picker.name(); const tag = $id('bk-shade'); tag.hidden = !shade; tag.textContent = shade ? 'Your shade: ' + shade : '';
+  card.style.transform = ''; bk.classList.add('open'); document.body.style.overflow = 'hidden'; if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => $id('b-name').focus(), 80);
 }
-document.querySelectorAll('.sbtn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.sbtn').forEach(b => b.classList.remove('on'));
-    btn.classList.add('on');
-    setShade(+btn.dataset.vlt);
-  });
+function closeBk(){ if(!bk.classList.contains('open')) return; bk.classList.remove('open'); card.style.transform = ''; document.body.style.overflow = ''; if(from && from.focus) from.focus({preventScroll:true}); }
+document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(el.dataset.book, el.hasAttribute('data-shade')); }));
+$id('bk-close').addEventListener('click', closeBk); $id('bk-ok').addEventListener('click', closeBk);
+bk.addEventListener('click', e => { if(e.target === bk) closeBk(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeBk(); menu(false); } });
+$id('bk-form').addEventListener('submit', e => {
+  e.preventDefault(); const v = id => $id(id).value;
+  window.BrechtlandLead.send({name: v('b-name'), phone: v('b-phone'), customerEmail: v('b-email'), service: v('b-service'), note: (shade ? 'Shade: ' + shade + '. ' : '') + v('b-details'), source: 'Booking form'});
+  $id('bk-ask').style.display = 'none'; $id('bk-done').style.display = 'block';
 });
-
-// spotlight tracking on educator cards
-document.querySelectorAll('.ecard').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const r = card.getBoundingClientRect();
-    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  });
-});
-
-// booking modal + sticky bar
-const bkOv = document.getElementById('bkOverlay');
-const stickyBar = document.getElementById('stickyBar');
-function openBk(){ bkOv.classList.add('open'); document.body.style.overflow = 'hidden'; stickyBar.style.display = 'none'; }
-function closeBk(){ bkOv.classList.remove('open'); document.body.style.overflow = ''; stickyBar.style.display = ''; }
-document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(); }));
-document.getElementById('bkClose').addEventListener('click', closeBk);
-bkOv.addEventListener('click', e => { if(e.target === bkOv) closeBk(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && bkOv.classList.contains('open')) closeBk(); });
-
-const bkForm = document.getElementById('bkForm');
-bkForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const btn = document.getElementById('bkSubmit');
-  btn.disabled = true; btn.querySelector('span').textContent = 'Sending…';
-  window.BrechtlandLead.send({
-    name: bkForm.name.value, phone: bkForm.phone.value,
-    customerEmail: bkForm.email.value,
-    service: bkForm.service.value, note: bkForm.details.value,
-    source: 'Booking form'
-  }, () => {
-    bkForm.style.display = 'none';
-    document.getElementById('bkSuccess').style.display = 'block';
-  });
-});
-
-// process steps: hover-reveal booking CTA (bento pattern)
-document.querySelectorAll('.pstep').forEach(s => {
-  if(s.querySelector('.pcta')) return;
-  const a = document.createElement('a');
-  a.href = '#'; a.className = 'pcta';
-  a.innerHTML = 'Get started <i>→</i>';
-  a.addEventListener('click', e => { e.preventDefault(); openBk(); });
-  s.appendChild(a);
-});
-</script>
-<script>
-/* FAQ accordion — one panel open at a time (works on all browsers). */
-(function(){
-  document.querySelectorAll('.qa details').forEach(function(d){
-    d.addEventListener('toggle', function(){
-      if(!d.open) return;
-      d.closest('.qa').querySelectorAll('details').forEach(function(o){ if(o!==d) o.open=false; });
-    });
-  });
-})();
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script id="scrollport-shim">
-/* The page's scripts listen for scroll on window and read pageYOffset. Neither
-   fires now that #scrollport is the scroller, so re-broadcast its scroll and
-   map the usual position reads onto it - keeps the sticky bar, the shrinking
-   header and anchor links working. */
-(function(){
-  var sp=document.getElementById('scrollport'); if(!sp) return;
-  sp.addEventListener('scroll',function(){window.dispatchEvent(new Event('scroll'));},{passive:true});
-  try{
-    Object.defineProperty(window,'pageYOffset',{get:function(){return sp.scrollTop;},configurable:true});
-    Object.defineProperty(window,'scrollY',{get:function(){return sp.scrollTop;},configurable:true});
-    Object.defineProperty(document.documentElement,'scrollTop',{
-      get:function(){return sp.scrollTop;},set:function(v){sp.scrollTop=v;},configurable:true});
-  }catch(e){}
-  window.scrollTo=function(x,y){
-    if(typeof x==='object'&&x){sp.scrollTo(x);return;}
-    sp.scrollTop=(y===undefined?x:y)||0;
-  };
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
-    var id=a.getAttribute('href').slice(1); if(!id) return;
-    var el=document.getElementById(id); if(!el) return;
-    e.preventDefault(); sp.scrollTo({top:el.offsetTop,behavior:'smooth'});
-  },true);
-})();
+// Pull the sheet down by its grip to put it away; a quick flick counts.
+(function(){ const g = card.querySelector('.grab'); let d = null; if(!g) return;
+  g.addEventListener('pointerdown', ev => { d = {y: ev.clientY, t: performance.now(), n: 0}; card.classList.add('pull'); try{ g.setPointerCapture(ev.pointerId); }catch(e){} });
+  g.addEventListener('pointermove', ev => { if(!d) return; const n = ev.clientY - d.y; d.n = n > 0 ? n : n * .18; card.style.transform = 'translateY(' + d.n + 'px)'; });
+  const up = () => { if(!d) return; const fast = d.n / Math.max(1, performance.now() - d.t) > .5, far = d.n > card.offsetHeight * .3; d = null; card.classList.remove('pull'); card.offsetHeight; card.style.transform = ''; if(fast || far) closeBk(); };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up); })();
+if(!inStudio) resize();
 </script>
 <!-- BRECHTLAND-ADVISOR:START (generated - run advisor/install-advisor.ps1) -->
 <script>
@@ -1902,6 +1508,7 @@ window.BRECHTLAND_ADVISOR = {
 #bl-demo-box .primary{background:#00E5FF;color:#04212A}
 #bl-demo-box .ghost{background:transparent;color:#C9D1DD;border:1px solid rgba(255,255,255,.22)}
 #bl-demo-box .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#00E5FF;margin-bottom:12px;display:block;font-weight:700}
+@media (max-width:899px){#bl-bar{display:none}}
 </style>
 <div id="bl-bar">
   <a id="bl-back" href="/">&larr; All templates</a>
@@ -1936,6 +1543,12 @@ window.BRECHTLAND_ADVISOR = {
   });
   var ov = document.getElementById('bl-demo-ov');
   if(ov) ov.addEventListener('click', function(ev){ if(ev.target === ov) ov.classList.remove('show'); });
+})();
+</script>
+<script>
+(function(){
+  var f=document.querySelector('footer .legal');
+  if(f && innerWidth<900) f.insertAdjacentHTML('beforeend','<a href="/">\u2190 All templates</a>');
 })();
 </script>
 </body>
