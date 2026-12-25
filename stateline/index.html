@@ -460,9 +460,9 @@ if(FX && film) (function(){
   const near = (has, i) => { for(let k = 0; k < N; k++){ if(has(i + k)) return i + k; if(has(i - k)) return i - k; } return -1; };
   const paint = () => {
     const i = Math.round(at * (N - 1)); let n = 0;
-    for(let k = 0; k < 40 && n < 9; k++){ const j = i + k * dir; if(j >= 0 && j < N && blobs[j]){ open(j); n++; } }
+    for(let k = 0; k < 22 && n < 9; k++){ const j = i + k * dir; if(j >= 0 && j < N && blobs[j]){ open(j); n++; } }
     const b = near(j => blobs[j], i); if(b >= 0) open(b);
-    pics.forEach((im, j) => { if(Math.abs(j - i) > 34 && blobs[j] && j !== drawn){ if(im.close) im.close(); pics.delete(j); } });
+    pics.forEach((im, j) => { if(Math.abs(j - i) > 22 && blobs[j] && j !== drawn){ if(im.close) im.close(); pics.delete(j); } });
     const p = near(j => pics.has(j), i); if(p < 0 || p === drawn) return; drawn = p;
     const im = pics.get(p), iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, s = Math.max(box.w / iw, box.h / ih), k = cv.width / W;
     cx.setTransform(k, 0, 0, k, 0, 0); cx.imageSmoothingQuality = 'high'; cx.fillStyle = '#05070D'; cx.fillRect(0, 0, W, H); cx.save(); cx.beginPath(); cx.rect(box.x, box.y, box.w, box.h); cx.clip();
