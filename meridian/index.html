@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Meridian Auto Atelier | Ceramic Coating & Paint Correction, River City</title>
 <meta name="description" content="A private detailing atelier for people who notice. Ceramic coating, paint correction, and collection care for River City's finest vehicles. By appointment only.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Meridian Auto Atelier | Ceramic Coating & Paint Correction, River City">
 <meta property="og:description" content="A private detailing atelier for people who notice. One car at a time, behind closed doors. By appointment only.">
-<meta property="og:image" content="photos/meridian-hero.jpg">
+<meta property="og:image" content="photos/meridian-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23101114'/%3E%3Ctext x='50' y='68' font-family='sans-serif' font-weight='700' font-size='52' fill='%23F1EFE9' text-anchor='middle'%3EM%3Ctspan fill='%23E8FF3C'%3E.%3C/tspan%3E%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -31,715 +31,337 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 
+<meta name="theme-color" content="#101114">
+<link rel="preload" as="image" href="photos/meridian-hero-poster.webp" fetchpriority="high">
 <style>
 /* ═══════════════════════════════════════════════════════════════
-   MERIDIAN AUTO ATELIER — quiet-luxury "panel OS" template
-   DNA: panel grid hero · arrow-swap hovers · acid accent
-   Palette: ink #101114 · ivory #F1EFE9 · acid #E8FF3C
+   MERIDIAN 2 · a private lounge you navigate, not a page you scroll.
+   One room fills the screen at a time and the dashboard is how you move.
+   html.app switches that on (script, never inside Studio). Without it every
+   room simply stacks as a normal page, so everything can be edited.
+   html.fx adds motion. Visitors who asked for less motion get instant changes.
    ═══════════════════════════════════════════════════════════════ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:'Space Grotesk',sans-serif;background:#F1EFE9;color:#101114;-webkit-font-smoothing:antialiased;line-height:1.55;
-overflow-x:hidden;}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-ul{list-style:none}
-::selection{background:#E8FF3C;color:#101114}
-::-webkit-scrollbar{width:9px}
-::-webkit-scrollbar-track{background:#101114}
-::-webkit-scrollbar-thumb{background:#E8FF3C;border-radius:99px;border:2px solid #101114}
-:focus-visible{outline:2px solid #E8FF3C;outline-offset:3px;border-radius:4px}
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);--g:clamp(16px,3.4vw,64px);--top:calc(84px + env(safe-area-inset-top));--bot:104px;--h:100vh;--h:100svh;--u:min(1vw,1.72svh)}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#101114}
+body{font-family:"Space Grotesk",sans-serif;font-size:17px;line-height:1.5;color:#F1EFE9;-webkit-font-smoothing:antialiased}
+#scrollport{position:relative;height:100%;overflow-y:auto;overflow-x:hidden}
+img{display:block;max-width:100%}p,figure,blockquote{margin:0}a{color:inherit;text-decoration:none}cite{font-style:normal}
+a,button,summary{touch-action:manipulation}button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(34px,calc(var(--u)*4.3),84px);line-height:1.04}h2:focus{outline:0}
+h2 em{font-style:normal;background:#E8FF3C;color:#101114;padding:0 .12em .04em;border-radius:.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+h3{font-size:clamp(23px,calc(var(--u)*1.9),36px);line-height:1.1;letter-spacing:-.025em}
+:focus-visible{outline:2px solid #E8FF3C;outline-offset:3px}.light :focus-visible,#booking-card :focus-visible{outline-color:#101114}::selection{background:#E8FF3C;color:#101114}
+.ar{position:relative;display:inline-block;width:13px;height:13px;overflow:hidden;flex:none}.ar svg{position:absolute;inset:0;width:13px;height:13px;transition:transform .4s var(--out)}.ar svg:nth-child(2){transform:translate(-110%,110%)}
+@media (hover:hover) and (pointer:fine){:is(a,button):hover>.ar svg:nth-child(1){transform:translate(110%,-110%)}:is(a,button):hover>.ar svg:nth-child(2){transform:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;background:#E8FF3C;color:#101114;font-weight:600;font-size:16.5px;line-height:1.2;padding:19px 28px;border:0;border-radius:10px;transition:transform .16s var(--out),background .2s,color .2s}
+.btn.line{background:#1A1B2099;color:#F1EFE9;box-shadow:inset 0 0 0 1px #F1EFE94D;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.btn.dark{background:#101114;color:#F1EFE9}.btn.wide{display:flex;width:100%}
+.btn:active,.tile:active,.dk:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#F2FF8F}.btn.line:hover{background:#F1EFE9;color:#101114}.btn.dark:hover{background:#2A2C31}}
 
-.wrap{width:min(1240px,92%);margin:0 auto}
-.caps{font-size:11px;font-weight:500;letter-spacing:.32em;text-transform:uppercase}
-.mono{font-family:'IBM Plex Mono',monospace}
-h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
+/* Glass tiles along the top */
+#nav{position:fixed;left:0;right:0;top:0;z-index:60;display:flex;gap:4px;padding:calc(10px + env(safe-area-inset-top)) 10px 0;pointer-events:none}
+.tile{pointer-events:auto;height:64px;display:flex;align-items:center;gap:14px;border:0;border-radius:10px;padding:0 22px;color:#F1EFE9;background:#14151ACC;box-shadow:inset 0 0 0 1px #F1EFE91A;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .16s var(--out),background .25s}
+.gap{flex:1}.sq{width:64px;padding:0;position:relative}.sq i{position:absolute;left:21px;height:2px;width:22px;background:#E8FF3C;transition:transform .35s var(--out),opacity .2s}.sq i:nth-child(1){top:24px;width:15px}.sq i:nth-child(2){top:31px}.sq i:nth-child(3){top:38px;width:10px}
+.sq[aria-expanded=true] i:nth-child(1){width:22px;transform:translateY(7px) rotate(45deg)}.sq[aria-expanded=true] i:nth-child(2){opacity:0}.sq[aria-expanded=true] i:nth-child(3){width:22px;transform:translateY(-7px) rotate(-45deg)}
+.brand .em{font-size:23px;font-weight:600;letter-spacing:-.04em}.brand i,.mark i{font-style:normal;color:#E8FF3C}.nm{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.35}.nm small{display:block;font-size:11.5px;font-weight:400;color:#B9BBB4}
+.num{font-weight:500}#next{display:none}#next small{font-size:14px;color:#B9BBB4}#next b{font-weight:500}
+@media (hover:hover) and (pointer:fine){.tile:hover{background:#24262D}}
 
-/* film grain — breaks digital flatness */
-body::after{
-  content:'';position:fixed;inset:-50%;width:200%;height:200%;z-index:80;pointer-events:none;opacity:.032;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Rooms */
+#scrollport>section,#scrollport>footer{position:relative;min-height:var(--h);overflow:hidden;background:#101114}
+#scrollport>.light{background:#F1EFE9;color:#4B4D47}.light h2,.light h3{color:#101114}
+.back{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#10111466 0,#10111400 26%,#10111400 38%,#101114D9 78%,#101114 100%)}
+.in{position:relative;min-height:var(--h);padding:calc(var(--top) + 3vh) var(--g) var(--bot);display:flex;flex-direction:column;gap:clamp(22px,4svh,48px)}
+.in.end{justify-content:flex-end}
+.hid{position:absolute;z-index:2;left:var(--g);top:calc(var(--top) + 10px);font-size:clamp(26px,calc(var(--u)*2.3),42px);text-shadow:0 0 30px #101114}
+.lead p{margin-top:16px;font-size:clamp(16.5px,calc(var(--u)*1.15),21px);max-width:33em;text-wrap:pretty}.dark .lead p,.fine p{color:#DAD9D3}
+
+/* Front door */
+.film{position:absolute;inset:0;background:#101114}.film img,.film video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:62% 50%}.film video{opacity:0;transition:opacity .9s}.film.on video{opacity:1}
+#home .shade{background:radial-gradient(ellipse at 50% 48%,#101114A6 0,#10111480 42%,#1011144D 72%,#101114A6 100%),linear-gradient(180deg,#10111499,#10111400 24%,#10111400 66%,#101114E6)}
+.words{position:absolute;left:0;right:0;top:47%;transform:translateY(-50%);padding:0 24px;text-align:center}
+h1{font-size:clamp(43px,calc(var(--u)*6.6),124px);line-height:1;letter-spacing:-.045em;max-width:12em;margin:0 auto}
+.words p{margin:26px auto 0;max-width:34em;font-size:clamp(16.5px,calc(var(--u)*1.2),21px);color:#E6E4DE;text-wrap:balance}
+#home .ctas{position:absolute;left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}#home .btn{min-width:212px;height:64px}
+
+/* Dashboard */
+.xgrid{position:relative;min-height:var(--h);padding:var(--top) 10px 10px;display:grid;gap:4px;grid-template:2.1fr 1.75fr .78fr/repeat(12,1fr);grid-template-areas:"a1 a1 a1 a1 a1 a1 a2 a2 a2 a3 a3 a3" "a4 a4 a4 a5 a5 a5 a6 a6 a6 a3 a3 a3" "a7 a7 a8 a8 a9 a9 b1 b1 b2 b2 b3 b3"}
+.xp{position:relative;overflow:hidden;border:0;border-radius:10px;background:#1A1B20;box-shadow:inset 0 0 0 1px #F1EFE914;color:#F1EFE9;padding:22px 24px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;text-align:left;transition:background .25s}
+.xp b{position:relative;font-weight:500;font-size:clamp(20px,calc(var(--u)*1.55),30px);line-height:1.12;letter-spacing:-.025em}.xp span{position:relative;color:#CFCEC8;font-size:16px;margin-top:5px}.xp small{position:absolute;left:24px;top:20px;font-size:15px;color:#E8FF3C;z-index:1}
+.xp .ar{position:absolute;right:20px;top:22px;color:#E8FF3C;z-index:1}.xp img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:transform .9s var(--out),filter .5s}
+.pic::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#10111440 0,#10111400 34%,#101114D9 100%)}.pic::before{z-index:1}.pic b,.pic span{z-index:2}
+.a1{grid-area:a1}.a2{grid-area:a2}.a3{grid-area:a3}.a4{grid-area:a4}.a5{grid-area:a5}.a6{grid-area:a6}.a7{grid-area:a7}.a8{grid-area:a8}.a9{grid-area:a9}.b1{grid-area:b1}.b2{grid-area:b2}.b3{grid-area:b3;background:#E8FF3C;color:#101114}.b3 .ar{color:#101114}
+.a1 img{object-position:50% 62%}.a3 img{object-position:52% 50%}.a4 img{object-position:50% 40%}.a6 img{object-position:20% 60%}
+@media (hover:hover) and (pointer:fine){.xp:hover{background:#26282F}.b3:hover{background:#F2FF8F}.pic:hover img{transform:scale(1.045)}}
+
+/* What is Meridian */
+#atelier .back{object-position:50% 60%}#atelier .in,#membership .in{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:clamp(30px,5vw,110px)}#atelier .lead{flex:1 1 46%;max-width:14.5em;font-size:clamp(17px,calc(var(--u)*2.9),58px)}#atelier h2,#membership h2{font-size:clamp(34px,calc(var(--u)*3.7),74px)}
+.nums{flex:0 1 min(46%,760px);display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.nums>div{background:#14151AD9;border-radius:10px;padding:22px 20px 24px;box-shadow:inset 0 0 0 1px #F1EFE91A;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}.nums b{display:block;font-weight:500;font-size:clamp(28px,calc(var(--u)*2.3),44px);letter-spacing:-.04em;line-height:1.1;white-space:nowrap}.nums span{display:block;margin-top:12px;font-size:clamp(15.5px,calc(var(--u)*1.05),20px);line-height:1.42;color:#CFCEC8}
+
+/* Before and after */
+.split{min-height:var(--h);display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr)}.split .lead{padding:calc(var(--top) + 3vh) clamp(28px,4vw,80px) var(--bot) var(--g);align-self:center}#proof h2{font-size:clamp(34px,calc(var(--u)*4.4),86px)}.split .lead p{margin-top:30px}
+.ba{--pos:50%;position:relative;overflow:hidden;min-height:60vh;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;background:#1A1B20}.ba img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:46% 30%;pointer-events:none;-webkit-user-drag:none}.ba .was{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba .line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#F1EFE9;pointer-events:none}.grip{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#F1EFE9;display:grid;place-items:center;transition:scale .2s var(--out)}.drag .grip{scale:.9}
+.ba .tag{position:absolute;bottom:var(--bot);padding:9px 15px;border-radius:8px;background:#14151AD9;color:#F1EFE9;font-size:15px;font-weight:500;transition:opacity .2s}.tag.b{left:20px}.tag.a{right:20px}.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;margin:0}.ba:has(input:focus-visible){outline:3px solid #101114;outline-offset:-3px}
+
+/* Services: four tall bays, the one you point at opens */
+.bays{display:flex;gap:4px;min-height:var(--h)}.bay{position:relative;flex:1 1 0;min-width:0;overflow:hidden;background:#1A1B20;transition:flex-grow .7s var(--out)}.bay img{position:absolute;left:50%;top:0;width:max(100%,48vw);height:100%;max-width:none;object-fit:cover;transform:translateX(-50%)}.bay:first-child img{height:86%}.bay::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#101114B3 0,#10111400 24%,#10111400 40%,#101114E6 82%)}
+.info{position:absolute;z-index:1;left:0;right:0;bottom:var(--bot);padding:0 clamp(20px,2.2vw,44px)}.info p{margin:14px 0 22px;font-size:17px;max-width:25em;color:#DAD9D3}
+
+/* Packages */
+.tiers{flex:1;display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:4px;align-items:stretch;max-height:680px}.tier{position:relative;display:flex;flex-direction:column;border-radius:12px;background:#FFFFFF;padding:clamp(24px,3.6svh,42px) clamp(22px,2.4vw,44px)}.tier.pop{background:#101114;color:#C9CBC4}.tier.pop h3{color:#F1EFE9}.tier h3{font-size:clamp(26px,calc(var(--u)*2.4),44px)}.tsub{margin-top:6px;font-size:16.5px}.tier ul{list-style:none;padding:0;margin:clamp(16px,3svh,34px) 0;display:grid;gap:clamp(7px,1.3svh,14px);font-size:clamp(16px,calc(var(--u)*1.05),19px);line-height:1.35}.tier li{padding-left:24px;position:relative}.tier li::before{content:'';position:absolute;left:0;top:.56em;width:11px;height:2px;background:#101114}.pop li::before{background:#E8FF3C}.tier .btn{margin-top:auto}.badge{position:absolute;right:20px;top:20px;font-size:14px;font-weight:500;color:#101114;background:#E8FF3C;border-radius:7px;padding:5px 11px}
+/* How it works */
+.steps{flex:1;display:grid;grid-template-columns:repeat(3,1fr)}.step{position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:0 clamp(20px,2.6vw,52px) 1vh;border-left:1px solid #C9C6BC}.step:first-child{border:0;padding-left:0}.step i{font:500 clamp(110px,calc(var(--u)*13),260px)/.8 "IBM Plex Mono",monospace;letter-spacing:-.08em;color:#DDDAD0;margin:0 0 auto -.06em;font-style:normal}.step h3{font-size:clamp(26px,calc(var(--u)*2.5),48px);margin-bottom:12px}.step p{min-height:7.6em;font-size:clamp(16.5px,calc(var(--u)*1.1),20px);max-width:26em}
+/* Guarantee */
+#guarantee .back{left:34%;width:66%;object-position:54% 50%}#guarantee .shade{background:linear-gradient(90deg,#101114 34%,#10111400 62%),linear-gradient(180deg,#10111400 40%,#101114B3)}.say{font-size:clamp(50px,calc(var(--u)*8.4),160px);line-height:.95;letter-spacing:-.05em;max-width:8.6em}.fine p{max-width:38em;font-size:clamp(16.5px,calc(var(--u)*1.15),21px)}
+/* Recent work */
+.shots{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:4px;min-height:var(--h)}.shots figure{position:relative;overflow:hidden;background:#1A1B20}.shots img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;transition:filter .7s,transform 1.1s var(--out)}.shots figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#101114B3 0,#10111400 24%,#10111400 60%,#101114CC)}.shots figcaption{position:absolute;z-index:1;left:clamp(20px,2.2vw,44px);bottom:var(--bot);color:#CFCEC8;font-size:17px}.shots b{display:block;font-weight:500;font-size:clamp(28px,calc(var(--u)*2.6),48px);line-height:1.1;letter-spacing:-.035em;color:#F1EFE9}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){.shots img{filter:grayscale(1) brightness(.8)}.shots figure:hover img{filter:none;transform:scale(1.03)}}
+/* Owner stories */
+#reviews .back{object-position:50% 70%}#reviews .shade{background:linear-gradient(180deg,#101114B3,#10111480 40%,#101114F2)}.big{font-size:clamp(27px,calc(var(--u)*3.4),68px);line-height:1.12;letter-spacing:-.035em;max-width:21em;text-wrap:balance}.big cite{display:block;margin-top:22px;font-size:17px;letter-spacing:0;color:#CFCEC8}.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.q{background:#14151AD9;border-radius:10px;padding:26px 26px 24px;box-shadow:inset 0 0 0 1px #F1EFE91A;font-size:clamp(16px,calc(var(--u)*1),18.5px);line-height:1.48}.q figcaption{margin-top:14px;color:#B9BBB4;font-size:15.5px}.gb{display:flex;gap:28px;margin-top:-14px}.gb a{padding:8px 0;font-weight:500;border-bottom:1px solid #F1EFE966;font-size:16px}.gb a:hover{border-color:#E8FF3C}
+/* Membership */
+#membership .back{object-position:30% 60%}#membership .shade{background:linear-gradient(180deg,#10111473,#10111400 30%,#10111473 60%,#101114EB)}#membership .lead{max-width:44em}.memo{flex:0 0 min(400px,34%);background:#F1EFE9;color:#101114;border-radius:12px;padding:14px 26px 26px}.memo ul{list-style:none;margin:0 0 22px;padding:0}.memo li{padding:16px 0;border-bottom:1px solid #CFCCC1;font-weight:500}
+/* Questions */
+.two2{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,130px);align-content:center;align-items:start}.qa details{border-top:1px solid #C9C6BC}.qa details:last-child{border-bottom:1px solid #C9C6BC}.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:clamp(16px,2.7svh,30px) 0;font-weight:500;font-size:clamp(18px,calc(var(--u)*1.5),27px);line-height:1.25;letter-spacing:-.02em;color:#101114;cursor:pointer}.qa summary::-webkit-details-marker{display:none}.qa summary::after{content:'';flex:0 0 14px;height:14px;background:linear-gradient(#101114,#101114) 50%/14px 1.5px no-repeat,linear-gradient(#101114,#101114) 50%/1.5px 14px no-repeat;transition:transform .35s var(--out)}.qa [open] summary::after{transform:rotate(135deg)}.qa .a{padding:0 40px clamp(18px,3svh,32px) 0;font-size:clamp(16.5px,calc(var(--u)*1.1),19.5px);max-width:42em}
+/* Visit */
+.mark{font-weight:500;font-size:min(21.5vw,46svh);line-height:.78;letter-spacing:-.065em;text-transform:uppercase;white-space:nowrap;width:max-content;margin:auto 0 0 -.05em}.cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;font-size:clamp(16.5px,calc(var(--u)*1.1),19.5px);color:#CFCEC8}.cols b{display:block;font-weight:500;color:#F1EFE9;margin-bottom:8px}.cols p{max-width:27em}.cols p+p{margin-top:8px}.tel{color:#E8FF3C;font-size:1.25em}.soc a{margin-right:22px;border-bottom:1px solid #F1EFE966}.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;font-size:14.5px;color:#A9ABA4;border-top:1px solid #F1EFE926;padding-top:18px}.legal a{margin-left:22px}
+
+/* Dock */
+#dock{display:none}
+html.app #scrollport{overflow:hidden}
+html.app #scrollport>section,html.app #scrollport>footer{position:absolute;inset:0;min-height:0;height:100%;visibility:hidden}
+html.app #scrollport>.on,html.app #scrollport>.go{visibility:visible}
+html.app #scrollport>.go{z-index:2}
+html.app :is(.split,.bays,.shots,.xgrid){height:100%;min-height:0}html.app .in{height:100%;min-height:0;overflow-y:auto;scrollbar-width:none}html.app .in::-webkit-scrollbar{display:none}
+html.app .in.end::before{content:'';margin-top:auto}html.app .in.end{justify-content:flex-start}html.app #atelier .in.end::before,html.app #membership .in.end::before{display:none}
+html.app[data-at]:not([data-at=home]):not([data-at=dashboard]) #next{display:flex}html.app[data-at]:not([data-at=home]):not([data-at=dashboard]) .num{display:none}
+html.app #dock{position:fixed;z-index:55;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));display:flex;gap:4px;transform:translate(-50%,130px);visibility:hidden;transition:transform .5s var(--drawer),visibility 0s .5s}
+html.app[data-at]:not([data-at=home]):not([data-at=dashboard]) #dock{transform:translate(-50%,0);visibility:visible;transition:transform .5s .12s var(--drawer)}
+.dk{height:56px;display:flex;align-items:center;justify-content:center;gap:12px;border:0;border-radius:10px;padding:0 24px;font-weight:500;font-size:16px;color:#F1EFE9;background:#14151AE6;box-shadow:inset 0 0 0 1px #F1EFE91F;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:transform .16s var(--out),background .2s}.dk svg{color:#E8FF3C}.dk.go{background:#E8FF3C;color:#101114;font-weight:600}.dk.ph{display:none}
+@media (hover:hover) and (pointer:fine){.dk:hover{background:#2A2C34}.dk.go:hover{background:#F2FF8F}}
+html.app .xgrid>[hidden]{display:none}
+
+@media (hover:hover) and (pointer:fine) and (min-width:900px){
+  .more{max-height:0;overflow:hidden;visibility:hidden;opacity:0;transition:max-height .6s var(--out),opacity .3s}.more .btn{margin:1px}
+  .bay:is(:hover,:focus-within),.bays:not(:hover):not(:focus-within) .bay:first-child{flex-grow:2.1}
+  .bay:is(:hover,:focus-within) .more,.bays:not(:hover):not(:focus-within) .bay:first-child .more{visibility:inherit;opacity:1;max-height:250px;transition:max-height .6s var(--out),opacity .4s .18s}
+  .info .more{width:min(400px,40vw)}
 }
+/* Booking */
+#booking-modal{position:fixed;inset:0;z-index:9000;background:#050608D9;display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .4s;overscroll-behavior:contain}
+#booking-modal.open{opacity:1;visibility:visible;transition:opacity .22s}
+#booking-card{position:relative;width:100%;max-width:560px;max-height:100%;overflow-y:auto;background:#F1EFE9;color:#4A4C46;border-radius:16px;padding:36px 36px 30px;transform:translateY(24px);transition:transform .32s var(--out);overscroll-behavior:contain}
+#booking-modal.open #booking-card{transform:none}#booking-card h2{font-size:33px;color:#101114;margin:0 40px 10px 0}#booking-card p{font-size:16px;line-height:1.5}
+#booking-form{margin-top:14px}#booking-form label{display:block;font-weight:500;font-size:15px;color:#101114;margin:11px 0 5px}
+#booking-form input,#booking-form select,#booking-form textarea{display:block;width:100%;background:#FFFFFF;border:1px solid #C6C2B4;border-radius:9px;color:#101114;font:400 16px "Space Grotesk",sans-serif;padding:12px 13px;outline:0;transition:border-color .2s,box-shadow .2s}
+#booking-form select{-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23101114' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-size:12px;background-position:right 14px center}
+#booking-form :is(input,select,textarea):focus{border-color:#101114;box-shadow:0 0 0 3px #E8FF3C}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#booking-form .btn{margin-top:18px}
+#booking-card .x{position:absolute;right:10px;top:10px;width:46px;height:46px;border:0;background:none;display:grid;place-items:center;cursor:pointer;z-index:2;color:#101114}
+#booking-success{display:none;text-align:center;padding:20px 0}#booking-success h2{margin:0 0 10px!important}#booking-success .tick{width:72px;height:72px;margin:0 auto 18px;border-radius:14px;background:#E8FF3C;color:#101114;font-size:36px;line-height:72px}#booking-success .btn{margin-top:26px}.grab{display:none}
 
-/* reveal choreography — staggered via inline delay */
-.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1)}
-.rv.in{opacity:1;transform:none}
 
-/* ── ARROW-SWAP BUTTON (signature interaction) ── */
-.pill{
-  display:inline-flex;align-items:center;gap:14px;background:#E8FF3C;color:#101114;
-  font-weight:600;font-size:14.5px;padding:16px 26px 16px 30px;border-radius:10px;border:0;cursor:pointer;
-  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s;
+/* ── Phones and tablets ── */
+@media (max-width:899px){
+  :root{--g:18px;--top:calc(68px + env(safe-area-inset-top));--bot:calc(84px + env(safe-area-inset-bottom))}
+  #nav{padding:calc(8px + env(safe-area-inset-top)) 8px 0}.tile{height:52px;padding:0 16px}.sq{width:52px;padding:0}.sq i{left:15px}.sq i:nth-child(1){top:18px}.sq i:nth-child(2){top:25px}.sq i:nth-child(3){top:32px}.brand{gap:12px}.brand .em{font-size:21px}
+  .num{width:52px;padding:0;justify-content:center}.num span{display:none}.num svg{color:#E8FF3C}
+  html.app[data-at]:not([data-at=home]):not([data-at=dashboard]) .nm{display:none}#next{max-width:62vw}#next b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .words{top:46%;padding:0 20px}h1{font-size:clamp(40px,12.6vw,88px)}.words p{margin-top:20px;font-size:16.5px;max-width:23em}
+  #home .shade{background:linear-gradient(180deg,#101114A6 0,#1011144D 20%,#10111480 46%,#1011144D 72%,#101114F2 100%)}.film img,.film video{object-position:58% 50%}
+  #home .ctas{padding:0 8px;bottom:calc(10px + env(safe-area-inset-bottom))}#home .btn{flex:1 1 auto;min-width:0;height:60px;padding:0 14px;white-space:nowrap;font-size:16px}
+  .xgrid{padding:var(--top) 8px calc(8px + env(safe-area-inset-bottom));grid-template:1.55fr 1.55fr 1.1fr .8fr .56fr .56fr .62fr/repeat(6,minmax(0,1fr));grid-template-areas:"a1 a1 a1 a1 a1 a1" "a2 a2 a2 a3 a3 a3" "a4 a4 a4 a5 a5 a5" "a6 a6 a6 a6 a6 a6" "a7 a7 a8 a8 a9 a9" "b1 b1 b1 b2 b2 b2" "b3 b3 b3 b3 b3 b3"}
+  .xp{padding:12px 14px}.xp b{font-size:19px}.xp span{font-size:15px;margin-top:2px}.a1 span,.a3 span{display:none}.xp small{left:14px;top:12px;font-size:14.5px}.xp .ar{right:14px;top:14px}.xp:not(.pic){justify-content:center;align-items:center;text-align:center}.xp:not(.pic) b{font-size:15.5px;letter-spacing:-.015em}.xp:not(.pic):not(.b3) .ar{display:none}.b3{flex-direction:row;gap:12px}.b3 .ar{position:relative;right:auto;top:auto}.xp.b3 b{font-size:17px;font-weight:600}
+  .in{padding:calc(var(--top) + 18px) var(--g) calc(var(--bot) + 6px);gap:clamp(14px,2.6svh,26px)}h2,#atelier h2,#membership h2{font-size:clamp(30px,8.6vw,54px)}.lead p{margin-top:10px;font-size:16.5px;line-height:1.42}
+  #atelier .in,#membership .in{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:20px}html.app #atelier .in.end::before,html.app #membership .in.end::before{display:block}#atelier .lead,#membership .lead{flex:none;max-width:none;font-size:inherit}
+  .back{bottom:auto;height:52%}#atelier .back{object-position:50% 60%}#atelier .shade{background:linear-gradient(180deg,#10111466 0,#10111400 18%,#10111400 32%,#101114F2 46%,#101114 52%)}
+  .nums{flex:none}.nums>div{padding:14px 11px 15px}.nums b{font-size:clamp(20px,6vw,34px)}.nums span{margin-top:7px;font-size:14.5px;line-height:1.32}
+  .split{grid-template:auto minmax(0,1fr)/minmax(0,1fr)}.split .lead{padding:calc(var(--top) + 18px) var(--g) 20px}#proof h2{font-size:clamp(27px,7.8vw,50px)}.split .lead p{margin-top:12px}.ba .tag{bottom:calc(var(--bot) + 2px);font-size:14.5px;padding:8px 13px}.tag.b{left:12px}.tag.a{right:12px}
+  .hid{top:calc(var(--top) + 14px);right:var(--g);font-size:clamp(25px,7vw,44px)}
+  .swipe{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}.swipe::-webkit-scrollbar{display:none}.swipe>*{scroll-snap-align:center;scroll-snap-stop:always}
+  .bays,.shots{gap:4px}.bay,.shots figure{flex:0 0 89vw;min-height:var(--h)}html.app .bay,html.app .shots figure{min-height:0}.bay img{width:100%;left:0;transform:none}.info{bottom:calc(var(--bot) + 8px);padding:0 18px}.bay h3{font-size:32px}.info p{margin:10px 0 18px;font-size:16.5px;line-height:1.45}.info .btn{width:100%}.shots figcaption{left:18px;bottom:calc(var(--bot) + 8px)}.shots b{font-size:36px}
+  .bay:nth-child(3) img{object-position:62% 50%}.shots figure:nth-child(1) img{object-position:46% 50%}
+  .tiers{gap:6px;margin:0 calc(var(--g)*-1);padding:0 6vw;max-height:none;min-height:0}.tier{flex:0 0 86vw;padding:20px 20px 18px}.tier h3{font-size:27px}.tsub{margin-top:2px;font-size:16px}.tier ul{margin:clamp(14px,2.6svh,26px) 0;gap:clamp(7px,1.6svh,15px);font-size:clamp(16px,2.15svh,19px)}.tier .btn{padding:17px 12px}.badge{top:22px;right:16px}#packages h2{font-size:clamp(28px,7.9vw,50px)}
+  .steps{grid-template:repeat(3,minmax(0,1fr))/1fr}.step{border:0;border-top:1px solid #C9C6BC;padding:14px 0 10px;justify-content:center;overflow:hidden}.step i{position:absolute;right:-.02em;top:10px;font-size:clamp(44px,12.5vw,84px);margin:0}.step h3{position:relative;font-size:25px;margin-bottom:6px}.step p{min-height:0;position:relative;font-size:16px;line-height:1.42}
+  .say{font-size:clamp(46px,14.6vw,100px)}#guarantee .back{left:0;width:100%;object-position:50% 50%}#guarantee .shade{background:linear-gradient(180deg,#10111400 30%,#101114 52%)}.fine p{font-size:16.5px;line-height:1.45}
+  #reviews .in{gap:18px}.big{font-size:clamp(23px,6.7vw,44px)}.big cite{margin-top:12px;font-size:16px}.quotes{gap:6px;margin:0 calc(var(--g)*-1);padding:0 var(--g);flex:none}.q{flex:0 0 82vw;padding:18px 18px 16px;font-size:16px;line-height:1.42}.q figcaption{margin-top:10px;font-size:15px}.gb{margin:0;gap:22px}.gb a{font-size:15.5px;padding:6px 0}#reviews .back{height:46%;object-position:46% 50%}#reviews .shade{background:linear-gradient(180deg,#10111466,#10111400 24%,#101114D9 40%,#101114 46%)}
+  #membership .back{height:44%;object-position:20% 60%}#membership .shade{background:linear-gradient(180deg,#10111466 0,#10111400 18%,#10111400 26%,#101114E6 38%,#101114 44%)}.memo{flex:none;padding:4px 18px 18px}.memo li{padding:12px 0}.memo ul{margin-bottom:16px}
+  .two2{grid-template-columns:minmax(0,1fr);gap:20px;align-content:start}html:not(.app) .in{min-height:0}.qa summary{padding:15px 0;font-size:18px}.qa .a{padding:0 20px 16px 0;font-size:16.5px;line-height:1.45}
+  .mark{font-size:20.5vw}.cols{grid-template-columns:1fr 1fr;gap:20px 18px;font-size:16px}.cols>div:first-child{grid-column:1/-1}.cols b{margin-bottom:4px}.tel{font-size:1.1em}.soc a{margin-right:14px}.legal{font-size:14px;gap:4px 14px;padding-top:14px}.legal a{margin:0 14px 0 0;display:inline-block;padding:4px 0}
+  html.app #dock{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));transform:translateY(130px)}html.app[data-at]:not([data-at=home]):not([data-at=dashboard]) #dock{transform:none}.dk,.dk.ph{display:flex;flex:1 1 0;flex-direction:column;gap:2px;height:60px;padding:0 4px;font-size:14.5px;line-height:1.2}.dk.go{flex:1.5 1 0;font-size:16.5px}
+  html.app:not([data-at=home]):not(.chat) [data-brechtland-advisor]{visibility:hidden}html.chat #dock{visibility:hidden!important}
 }
-.pill:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(232,255,60,.32)}
-.pill:active{transform:translateY(0) scale(.98)}
-.pill{position:relative;overflow:hidden}
-.pill::after{content:'';position:absolute;top:-12%;bottom:-12%;left:-85%;width:55%;background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.5) 50%,transparent 88%);transform:skewX(-20deg);transition:left .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
-.pill:hover::after{left:135%}
-.pill.dark{background:#101114;color:#F1EFE9}
-.pill.dark:hover{box-shadow:0 14px 34px rgba(16,17,20,.28)}
-.arr{position:relative;width:1em;height:1em;overflow:hidden;flex-shrink:0}
-.arr svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s cubic-bezier(.22,1,.36,1)}
-.arr svg:nth-child(2){transform:translate(-110%,110%)}
-.pill:hover .arr svg:first-child,a:hover>.arr svg:first-child{transform:translate(110%,-110%)}
-.pill:hover .arr svg:nth-child(2),a:hover>.arr svg:nth-child(2){transform:translate(0,0)}
-
-.underlink{position:relative;font-size:13.5px;font-weight:500;padding-bottom:3px}
-.underlink::after{content:'';position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transition:background .3s}
-.underlink:hover{color:#E8FF3C}
-
-/* ═══ HERO — PANEL OS ═══ */
-#hero{position:relative;height:100dvh;min-height:660px;color:#F1EFE9;overflow:hidden}
-#hero video.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:ken 26s ease-in-out infinite alternate}
-@keyframes ken{from{transform:scale(1)}to{transform:scale(1.05)}}
-#hero .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(16,17,20,.18) 0%,rgba(16,17,20,.82) 100%)}
-.os{position:relative;z-index:60;height:100%;display:flex;flex-direction:column;padding:14px;gap:3px;pointer-events:none}
-.os-top>*,.os-bot>*,.os-mid{pointer-events:auto}
-.os-top{display:flex;gap:3px;height:84px}
-.panel{
-  background:rgba(16,17,20,.66);backdrop-filter:blur(10px);
-  border:1px solid rgba(241,239,233,.1);border-radius:11px;
-  box-shadow:inset 0 1px 0 rgba(241,239,233,.06);
+@media (max-width:899px) and (max-height:700px){.say{font-size:clamp(40px,13vw,90px)}.step p{font-size:15.5px;line-height:1.36}.step h3{font-size:22px;margin-bottom:3px}.tier ul{gap:4px;margin:10px 0}.tier{padding:16px 18px 14px}.tier .btn{padding:15px 12px}.in{padding-top:calc(var(--top) + 12px)}.big{font-size:22px}.q{padding:14px 16px 12px}#proof h2{font-size:26px}.memo li{padding:9px 0}}
+@media (max-width:899px) and (max-height:600px){#atelier .lead p,.step i{display:none}.step{padding:8px 0}.step p{font-size:15px;line-height:1.3}.step h3{font-size:20px}.memo li{padding:7px 0}.gb{display:none}.cols>div:first-child{display:none}.fine p{font-size:15.5px;line-height:1.38}}
+@media (max-width:350px){#next small{display:none}#next b{font-size:16px}.nm,.dk svg{display:none}#home .btn{font-size:14.5px;padding:0 8px;gap:8px}#home .btn.line svg{display:none}.xp:not(.pic) b{font-size:14px}.nums b{font-size:18px}.nums>div{padding:12px 8px}}
+@media (min-width:768px) and (max-width:899px){#home .ctas{padding-right:92px}}
+@media (min-width:600px) and (max-width:899px){.bay,.shots figure{flex-basis:60vw}.tier{flex-basis:56vw}.q{flex-basis:46vw}h2,#atelier h2,#membership h2,#packages h2,#proof h2{font-size:46px}}
+/* Phone on its side */
+@media (max-width:950px) and (max-height:479px){.words p,.lead p{display:none}h1{font-size:44px}.xgrid{grid-template:1.3fr 1.3fr .8fr/repeat(12,1fr);grid-template-areas:"a1 a1 a1 a1 a2 a2 a2 a2 a3 a3 a3 a3" "a4 a4 a4 a4 a5 a5 a5 a5 a6 a6 a6 a6" "a7 a7 a8 a8 a9 a9 b1 b1 b2 b2 b3 b3"}.xp span,.xp small{display:none}.split{grid-template:minmax(0,1fr)/1fr 1fr}.dk,.dk.ph{flex-direction:row;height:44px;gap:8px}:root{--bot:60px}.steps{grid-template:auto/repeat(3,1fr);gap:16px}.step i{display:none}.info p{margin:4px 0 8px;font-size:15px}.info .btn{width:auto;padding:10px 18px}.bay h3{font-size:24px}h2,#atelier h2,#membership h2,#packages h2,#proof h2{font-size:26px}.say{font-size:44px}}
+/* Short, wide laptops */
+@media (min-width:900px) and (max-height:760px){:root{--bot:92px}.in{gap:22px;padding-top:calc(var(--top) + 12px)}.nums span,.q{font-size:15.5px}.nums>div,.q{padding:16px 18px}.fine p,.lead p{font-size:16.5px}}
+@media (min-width:900px) and (max-width:1180px){.nm small{display:none}.xp{padding:16px 18px}.xp:not(.pic) b{font-size:17px}.xp .ar{right:14px;top:14px}.nums{flex-basis:52%}}
+/* A client without every section: the remaining tiles close the gaps. */
+.xgrid.few{display:flex;flex-wrap:wrap}.few .xp{flex:1 1 15%}.few .pic{flex:1 1 30%;min-height:26%}
+@media (max-width:899px){.few .xp{flex-basis:30%}.few .pic{flex-basis:45%;min-height:17%}.few .b3{flex-basis:100%}}
+@media (max-width:767px){
+  #booking-modal{align-items:flex-end;padding:0}#booking-card{max-height:92%;padding:38px 20px calc(22px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;transform:translateY(102%);transition:transform .42s var(--drawer)}#booking-card.pull{transition:none!important}#booking-card h2{font-size:29px}
+  .grab{display:block;position:absolute;left:0;right:56px;top:0;height:38px;touch-action:none}.grab::after{content:'';position:absolute;left:50%;top:12px;width:44px;height:5px;margin-left:6px;border-radius:9px;background:#C6C2B4}
 }
-.tile{width:84px;height:84px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .3s,background .3s}
-a.tile:hover{border-color:#E8FF3C;background:rgba(16,17,20,.85)}
-.tile-logo{font-weight:700;font-size:26px;letter-spacing:-.04em}
-.tile-logo span{color:#E8FF3C}
-.tile-soc{font-size:12px;font-weight:600;letter-spacing:.12em;color:#B9BBB4}
-a.tile-soc:hover{color:#E8FF3C}
-.os-top .gap{flex:1}
-.tile-info{width:auto;min-width:212px;flex-direction:column;align-items:flex-end;gap:3px;padding:0 22px}
-.tile-info .loc{font-size:11px;color:#8A8C86;letter-spacing:.08em}
-.tile-info .val{font-size:16.5px;font-weight:500}
-.tile-info .val b{color:#E8FF3C;font-weight:600}
-
-/* ── MD-style header lockup ── */
-#heroBurger{cursor:pointer;flex-shrink:0}
-#heroBurger .hb{position:relative;width:26px;height:18px;display:block}
-#heroBurger .hb i{position:absolute;left:0;height:2px;background:#E8FF3C;transition:width .4s,transform .4s,opacity .3s;display:block}
-#heroBurger .hb i:nth-child(1){top:0;width:80%}
-#heroBurger .hb i:nth-child(2){top:8px;width:100%}
-#heroBurger .hb i:nth-child(3){top:16px;width:55%}
-#heroBurger:hover .hb i{width:100%}
-#heroBurger.open .hb i:nth-child(1){transform:translateY(8px) rotate(45deg);width:100%}
-#heroBurger.open .hb i:nth-child(2){opacity:0}
-#heroBurger.open .hb i:nth-child(3){transform:translateY(-8px) rotate(-45deg);width:100%}
-.tile-brand{height:84px;display:flex;align-items:center;gap:16px;padding:0 24px;transition:border-color .3s}
-.tile-brand:hover{border-color:#E8FF3C}
-.tile-brand b{font-weight:700;font-size:28px;letter-spacing:-.04em;color:#F1EFE9}
-.tile-brand b span{color:#E8FF3C}
-.tile-brand em{font-style:normal;display:flex;flex-direction:column;line-height:1.4}
-.tile-brand em small{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#F1EFE9;font-weight:500}
-.tile-brand em small+small{color:#8A8C86;letter-spacing:.24em;font-size:10.5px}
-.tile-lang{height:84px;width:auto;display:flex;align-items:center;gap:12px;padding:0 24px;font-size:13px;font-weight:500}
-.tile-lang a{color:#8A8C86;transition:color .25s;letter-spacing:.08em}
-.tile-lang a.on,.tile-lang a:hover{color:#E8FF3C}
-.tile-lang i{width:1px;height:16px;background:rgba(241,239,233,.25)}
-
-/* ── Explore state machine ── */
-.xbtn{position:relative;background:transparent;color:#F1EFE9;border:1px solid rgba(241,239,233,.4);border-radius:10px;padding:16px 26px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14.5px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
-.xbtn:hover{transform:translateY(-2px);border-color:#E8FF3C;box-shadow:0 10px 30px rgba(232,255,60,.15)}
-.xbtn:active{transform:scale(.98)}
-.x-track{position:relative;display:block;height:1.3em;min-width:112px;overflow:hidden}
-.x-face{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .3s}
-.x-face i{font-style:normal;font-size:15px}
-.x-face.x-close{transform:translateY(130%);opacity:0}
-.xbtn[data-state="close"] .x-explore{transform:translateY(-130%);opacity:0}
-.xbtn[data-state="close"] .x-close{transform:translateY(0);opacity:1;color:#E8FF3C}
-.os-mid{transition:opacity .4s}
-body.menu-open .os-mid{opacity:0;pointer-events:none}
-@media(max-width:640px){.tile-brand em{display:none}.tile-lang{padding:0 16px}}
-.os-mid{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 6%}
-.os-mid .caps{color:#C9CBC4;margin-bottom:22px;display:block}
-.os-mid h1{font-size:clamp(40px,6.6vw,82px);font-weight:500;line-height:1.03;max-width:880px;margin:0 auto}
-.os-mid p{max-width:52ch;margin:24px auto 0;color:#C9CBC4;font-size:16.5px;font-weight:300}
-.os-bot{display:flex;align-items:center;justify-content:center;position:relative;padding:10px 8px 6px}
-.scrollcue{position:absolute;left:14px;bottom:14px;display:flex;align-items:center;gap:10px;color:#8A8C86;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase}
-.scrollcue i{display:block;width:26px;height:1px;background:#E8FF3C;animation:cue 2.2s ease-in-out infinite}
-@keyframes cue{0%,100%{transform:scaleX(.4);opacity:.5}50%{transform:scaleX(1);opacity:1}}
-
-/* ═══ STATEMENT ═══ */
-#statement{padding:170px 0 110px}
-#statement .caps{color:#8A8C86;margin-bottom:34px;display:block}
-#statement h2{font-size:clamp(30px,4.5vw,60px);font-weight:500;line-height:1.1;max-width:1000px}
-#statement h2 em{font-style:normal;background:#E8FF3C;padding:.02em .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:100px;background:rgba(16,17,20,.12);border-radius:16px;overflow:hidden}
-.stat-cell{background:#F1EFE9;padding:42px 36px;transition:background .3s}
-.stat-cell:hover{background:#ECEAE2}
-.stat-cell .num{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:clamp(36px,3.8vw,54px);font-weight:500;letter-spacing:-.04em}
-.stat-cell .num span{color:#8A8C86;font-size:.55em}
-.stat-cell p{color:#6E7069;font-size:14px;margin-top:10px;max-width:34ch}
-
-/* ═══ SERVICES ═══ */
-#services{padding:60px 0 140px}
-#services .caps{color:#8A8C86;margin-bottom:14px;display:block}
-#services h2{font-size:clamp(28px,3.6vw,48px);font-weight:500;margin-bottom:64px}
-.srow{
-  display:grid;grid-template-columns:90px 1.15fr 1.5fr 120px 52px;gap:28px;align-items:center;
-  padding:34px 22px;border-top:1px solid rgba(16,17,20,.14);position:relative;
-  transition:background .35s,color .35s,padding .35s;cursor:pointer;
-}
-.srow:last-of-type{border-bottom:1px solid rgba(16,17,20,.14)}
-.srow:hover{background:#101114;color:#F1EFE9;padding-left:36px}
-.srow .snum{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;color:#8A8C86}
-.srow h3{font-size:clamp(20px,2.3vw,29px);font-weight:500;letter-spacing:-.02em}
-.srow .sdesc{font-size:14px;color:#6E7069;transition:color .35s;max-width:52ch}
-.srow:hover .sdesc{color:#B9BBB4}
-.srow .speek{width:120px;height:76px;border-radius:9px;overflow:hidden;opacity:0;transform:scale(.92) rotate(-2deg);transition:opacity .35s,transform .35s}
-.srow:hover .speek{opacity:1;transform:none}
-.srow .speek img{width:100%;height:100%;object-fit:cover}
-.srow .sarrow{width:46px;height:46px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;justify-self:end;transition:background .3s,color .3s,border-color .3s}
-.srow:hover .sarrow{background:#E8FF3C;color:#101114;border-color:#E8FF3C}
-
-/* ═══ QUOTE BAND ═══ */
-#band{position:relative;padding:120px 0 96px;color:#F1EFE9;text-align:center;overflow:hidden}
-#band .bg{position:absolute;inset:0;background:url('photos/meridian-quote-bg.jpg') center 40%/cover no-repeat}
-#band .dim{position:absolute;inset:0;background:rgba(16,17,20,.78)}
-#band .inner{position:relative;z-index:2}
-#band blockquote{font-size:clamp(24px,3.3vw,42px);font-weight:400;line-height:1.24;max-width:22ch;margin:0 auto 30px}
-#band blockquote b{color:#E8FF3C;font-weight:500}
-#band cite{font-style:normal;font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:#B9BBB4}
-#band .stars{color:#E8FF3C;letter-spacing:6px;font-size:15px;margin-bottom:26px;display:block}
-#band .kick{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:#E8FF3C;margin-bottom:18px;display:block}
-/* Three supporting quotes, each answering a different reason someone
-   hesitates - the work, handing over the keys, and the price. */
-.bandgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:44px auto 0;max-width:1000px;text-align:left}
-.bq{background:rgba(26,27,32,.72);border:1px solid rgba(241,239,233,.10);border-radius:12px;padding:22px 22px 20px;backdrop-filter:blur(6px)}
-.bq p{font-size:14.5px;line-height:1.6;font-weight:300;color:#E7E5DE}
-.bq p b{color:#E8FF3C;font-weight:500}
-.bq cite{display:block;margin-top:14px}
-#band .gbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
-@media(max-width:900px){
-  #band{padding:96px 0 84px}
-  .bandgrid{grid-template-columns:1fr;max-width:520px;gap:12px}
-}
-
-/* ═══ MEMBERSHIP ═══ */
-#membership{padding:150px 0}
-.memgrid{display:grid;grid-template-columns:1fr .94fr;gap:80px;align-items:center}
-#membership .caps{color:#8A8C86;margin-bottom:16px;display:block}
-#membership h2{font-size:clamp(28px,3.8vw,50px);font-weight:500;margin-bottom:24px}
-#membership p{color:#4A4C46;font-size:15.5px;margin-bottom:16px;max-width:56ch}
-#membership .cap-note{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#101114;background:rgba(232,255,60,.55);display:inline-block;padding:7px 13px;border-radius:7px;margin-top:6px}
-.memcard{background:#101114;color:#F1EFE9;border-radius:18px;padding:48px 44px;position:relative;overflow:hidden;box-shadow:0 34px 80px rgba(16,17,20,.24)}
-.memcard::before{content:'';position:absolute;top:-90px;right:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(232,255,60,.2),transparent 70%)}
-.memcard .caps{color:#E8FF3C;margin-bottom:24px;display:block}
-.memcard .price{font-family:'IBM Plex Mono',monospace;font-size:46px;font-weight:500;letter-spacing:-.04em}
-.memcard .price small{font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:400;color:#8A8C86;letter-spacing:0}
-.memcard ul{margin:30px 0 36px;display:flex;flex-direction:column;gap:15px}
-.memcard li{display:flex;gap:13px;font-size:14.5px;color:#C9CBC4;font-weight:300}
-.memcard li::before{content:'—';color:#E8FF3C;flex-shrink:0}
-
-/* ═══ GALLERY ═══ */
-#gallery{padding:0 0 150px}
-.gal{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:14px}
-.gal figure{position:relative;overflow:hidden;border-radius:14px;height:440px;background:#101114}
-.gal img{height:100%;width:100%;object-fit:cover;filter:grayscale(1) contrast(1.04);transform:scale(1.01);transition:filter .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
-.gal figure:hover img{filter:grayscale(0);transform:scale(1.055)}
-.gal figcaption{
-  position:absolute;left:14px;bottom:12px;background:rgba(16,17,20,.86);backdrop-filter:blur(8px);color:#F1EFE9;
-  font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  padding:10px 16px;border-radius:8px;transform:translateY(6px);opacity:.85;transition:transform .4s,opacity .4s;
-}
-.gal figure:hover figcaption{transform:none;opacity:1}
-
-/* ═══ FOOTER ═══ */
-footer{background:#101114;color:#F1EFE9;padding:130px 0 0;position:relative;overflow:hidden}
-footer .fmark{
-  font-size:clamp(58px,10vw,150px);font-weight:600;letter-spacing:-.05em;line-height:.95;margin-bottom:80px;
-}
-footer .fmark span{color:#E8FF3C}
-.fcols{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:48px;padding-bottom:80px}
-.fcols .caps{color:#8A8C86;margin-bottom:20px;display:block}
-.fcols p,.fcols li{color:#B9BBB4;font-size:14.5px;font-weight:300;margin-bottom:11px;max-width:34ch}
-.fcols li a{transition:color .25s}
-.fcols li a:hover{color:#E8FF3C}
-.fbar{border-top:1px solid rgba(241,239,233,.1);padding:24px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:#6E7069}
-.fbar .legal{display:flex;gap:22px}
-.fbar a{transition:color .25s}
-.fbar a:hover{color:#E8FF3C}
-
-@media(max-width:960px){
-  .memgrid{grid-template-columns:1fr;gap:50px}
-  .gal{grid-template-columns:1fr 1fr}
-  .gal figure:first-child{grid-column:1/-1;height:340px}
-  .fcols{grid-template-columns:1fr 1fr}
-  .srow{grid-template-columns:56px 1fr 52px}
-  .srow .sdesc,.srow .speek{display:none}
-  .stats{grid-template-columns:1fr}
-  .tile-info{display:none}
-  .os-top .tile-soc{display:none}
-}
-@media(max-width:560px){
-  .gal{grid-template-columns:1fr}
-  .fcols{grid-template-columns:1fr}
-  .os{padding:10px}
-  .scrollcue{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  #hero video.bg{animation:none}
-  .scrollcue i{animation:none}
-}
-
-/* ═══ CONVERSION KIT — panel-OS voice ═══ */
-/* scroll-appearing glass topbar */
-#topnav{position:fixed;top:0;left:0;right:0;z-index:60;padding:12px 14px;transform:translateY(-110%);transition:transform .4s cubic-bezier(.22,1,.36,1)}
-#topnav.show{transform:none}
-#topnav .bar{display:flex;align-items:center;gap:18px;background:rgba(16,17,20,.82);backdrop-filter:blur(12px);border:1px solid rgba(241,239,233,.12);border-radius:12px;padding:10px 10px 10px 20px;box-shadow:0 14px 40px rgba(0,0,0,.35);color:#F1EFE9}
-#topnav .tn-logo{font-weight:700;font-size:18px}
-#topnav .tn-logo span{color:#E8FF3C}
-#topnav .tn-links{display:flex;gap:22px;margin-left:auto;align-items:center}
-#topnav .tn-links a{font-size:13px;color:#C9CBC4;transition:color .25s}
-#topnav .tn-links a:hover{color:#E8FF3C}
-#topnav .tn-phone{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:#E8FF3C}
-#topnav .pill{padding:11px 18px;font-size:13px}
-#tnBurger{display:none;background:none;border:0;cursor:pointer;width:28px;height:20px;position:relative;margin-left:auto}
-#tnBurger i{position:absolute;left:0;height:2px;background:#E8FF3C;transition:width .4s,transform .4s,opacity .3s;display:block}
-#tnBurger i:nth-child(1){top:0;width:80%}
-#tnBurger i:nth-child(2){top:9px;width:100%}
-#tnBurger i:nth-child(3){top:18px;width:55%}
-#tnBurger.open i:nth-child(1){transform:translateY(9px) rotate(45deg);width:100%}
-#tnBurger.open i:nth-child(2){opacity:0}
-#tnBurger.open i:nth-child(3){transform:translateY(-9px) rotate(-45deg);width:100%}
-/* ── EXPLORE DASHBOARD (panel grid) ── */
-#mobileMenu{position:fixed;inset:0;z-index:59;background:rgba(13,14,17,.97);backdrop-filter:blur(18px);overflow-y:auto;padding:122px 14px 96px;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s;display:flex;align-items:flex-start;justify-content:center}
-#mobileMenu.open{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
-.xgrid{display:grid;width:min(1240px,100%);grid-template-columns:repeat(12,1fr);grid-template-rows:288px 200px 104px 104px 56px;gap:10px}
-.xp{position:relative;border-radius:12px;overflow:hidden;background:#1A1B20;border:1px solid rgba(241,239,233,.09);opacity:0;transform:translateY(20px) scale(.985);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1),border-color .3s}
-#mobileMenu.open .xp{opacity:1;transform:none}
-#mobileMenu.leaving .xp{opacity:0;transform:translateY(-16px) scale(.99);transition-delay:0s !important;transition-duration:.3s}
-.xp:nth-child(1){transition-delay:.05s}.xp:nth-child(2){transition-delay:.1s}.xp:nth-child(3){transition-delay:.15s}.xp:nth-child(4){transition-delay:.2s}.xp:nth-child(5){transition-delay:.25s}.xp:nth-child(6){transition-delay:.29s}.xp:nth-child(7){transition-delay:.33s}.xp:nth-child(8){transition-delay:.36s}.xp:nth-child(9){transition-delay:.39s}.xp:nth-child(10){transition-delay:.42s}.xp:nth-child(11){transition-delay:.45s}
-a.xp:hover{border-color:rgba(232,255,60,.5)}
-.xp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,1,.36,1)}
-a.xp:hover img{transform:scale(1.05)}
-.xp-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,14,17,.05) 30%,rgba(13,14,17,.85))}
-.xp-body{position:absolute;left:20px;right:20px;bottom:16px;z-index:2;color:#F1EFE9}
-.xp-body h3{font-size:clamp(18px,1.8vw,24px);font-weight:600;letter-spacing:-.02em}
-.xp-body p{font-size:13px;color:#C9CBC4;margin-top:4px;max-width:46ch;font-weight:300}
-.xp-arr{position:absolute;top:16px;right:18px;z-index:2;color:#E8FF3C;font-size:19px;transition:transform .25s}
-a.xp:hover .xp-arr{transform:translate(3px,-3px)}
-.xp-tag{position:absolute;top:14px;left:18px;z-index:2;color:#E8FF3C;font-size:10px;letter-spacing:.32em;text-transform:uppercase;font-weight:500}
-.xp-main{grid-column:1/9;grid-row:1}
-.xp-cotw{grid-column:9/13;grid-row:1/3}
-.xp-sv{grid-column:1/5;grid-row:2}
-.xp-pk{grid-column:5/9;grid-row:2}
-.xp-act{grid-row:3;background:#E8FF3C;color:#101114;display:flex;align-items:center;gap:14px;padding:0 22px;font-weight:600;font-size:15px}
-.xp-act .xp-ico{width:34px;height:34px;border:1.5px solid #101114;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-.xp-act .xp-arr{position:static;margin-left:auto;color:#101114}
-.xp-act:hover{border-color:#101114}
-.xp-mini{grid-row:5;display:flex;align-items:center;justify-content:center;font-size:13px;color:#C9CBC4;font-weight:500}
-a.xp-mini:hover{color:#E8FF3C}
-.xp-m1{grid-column:1/3}.xp-m2{grid-column:3/5}.xp-m3{grid-column:5/9}.xp-m4{grid-column:9/13}
-.xp-a1{grid-column:1/5}.xp-a2{grid-column:5/9}.xp-a3{grid-column:9/13}
-/* Row 4: same shape as the action tiles but secondary, so the yellow
-   Reserve tile stays the one thing your eye lands on. */
-.xp-alt{grid-row:4;background:#1A1B20;color:#F1EFE9;display:flex;align-items:center;gap:14px;padding:0 22px;font-weight:600;font-size:15px}
-.xp-alt .xp-ico{width:34px;height:34px;border:1.5px solid rgba(232,255,60,.55);color:#E8FF3C;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
-.xp-alt .xp-arr{position:static;margin-left:auto}
-.xp-s1{grid-column:1/5}.xp-s2{grid-column:5/9}.xp-s3{grid-column:9/13}
-@media(max-width:900px){
-  #mobileMenu{padding:110px 12px 84px}
-  .xgrid{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:auto}
-  .xp{grid-column:1/-1 !important;grid-row:auto !important}
-  .xp-photo{height:190px}
-  .xp-cotw{height:250px}
-  .xp-act,.xp-alt{height:76px}
-  .xp-mini{height:52px;grid-column:span 1 !important;background:#1A1B20}
-  .xp-m3,.xp-m4{grid-column:1/-1 !important}
-}
-@media(max-width:860px){#topnav .tn-links{display:none}#tnBurger{display:block}}
-
-/* packages */
-#packages{padding:20px 0 150px}
-#packages .caps{color:#8A8C86;margin-bottom:16px;display:block}
-#packages h2{font-size:clamp(28px,3.6vw,48px);font-weight:500;letter-spacing:-.025em;margin-bottom:60px}
-.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
-.tier{background:#fff;border:1px solid rgba(16,17,20,.1);border-radius:16px;padding:40px 34px;display:flex;flex-direction:column;position:relative;transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s}
-.tier:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(16,17,20,.12)}
-.tier.pop{background:#101114;color:#F1EFE9;box-shadow:0 30px 70px rgba(16,17,20,.24)}
-.tier .badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#E8FF3C;color:#101114;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;padding:7px 16px;border-radius:99px;white-space:nowrap}
-.tier h3{font-size:21px;font-weight:600;letter-spacing:-.02em;margin-bottom:4px}
-.tier .tsub{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:#8A8C86;margin-bottom:22px;text-transform:uppercase;letter-spacing:.1em}
-.tier.pop .tsub{color:#E8FF3C}
-.tier ul{display:flex;flex-direction:column;gap:12px;margin-bottom:30px;flex:1;border-top:1px solid rgba(138,140,134,.25);padding-top:22px}
-.tier li{display:flex;gap:12px;font-size:13.5px;color:#4A4C46;font-weight:400}
-.tier.pop li{color:#C9CBC4;font-weight:300}
-.tier li::before{content:'—';color:#B9BBB4;flex-shrink:0}
-.tier.pop li::before{color:#E8FF3C}
-.tier .pill{width:100%;justify-content:center;margin-top:auto}
-
-/* 3-step process, ghost numbers */
-#process{padding:0 0 150px}
-#process .caps{color:#8A8C86;margin-bottom:16px;display:block}
-#process h2{font-size:clamp(28px,3.6vw,48px);font-weight:500;letter-spacing:-.025em;margin-bottom:64px}
-.psteps{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(16,17,20,.12);border-radius:16px;overflow:hidden}
-.pstep{position:relative;background:#F1EFE9;padding:64px 34px 44px;overflow:hidden;transition:background .3s}
-.pstep:hover{background:#ECEAE2}
-.pstep .ghost{position:absolute;top:-30px;right:2px;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:150px;line-height:1;color:rgba(16,17,20,.05);pointer-events:none;user-select:none}
-.pstep h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin-bottom:12px;position:relative}
-.pstep p{color:#6E7069;font-size:14px;position:relative;max-width:36ch}
-.pstep{cursor:pointer;padding-bottom:70px}
-.pstep h3,.pstep p{transition:transform .4s cubic-bezier(.22,1,.36,1)}
-.pstep:hover h3,.pstep:hover p{transform:translateY(-7px)}
-.pcta{position:absolute;left:34px;bottom:26px;z-index:2;display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:13.5px;color:#101114;border-bottom:1px solid #101114;padding-bottom:2px;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .4s cubic-bezier(.22,1,.36,1)}
-.pstep:hover .pcta{opacity:1;transform:none}
-.pcta i{font-style:normal;transition:transform .25s}
-.pcta:hover{color:#000;border-color:#E8FF3C}
-.pcta:hover i{transform:translateX(4px)}
-
-/* guarantee */
-#guaranteeBlock{padding:0 0 150px}
-.gwrap{display:flex;gap:34px;align-items:center;background:#101114;color:#F1EFE9;border-radius:18px;padding:52px 54px;position:relative;overflow:hidden}
-.gwrap::before{content:'';position:absolute;top:-90px;right:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(232,255,60,.18),transparent 70%)}
-.gseal{width:84px;height:84px;flex-shrink:0;border:2px solid #E8FF3C;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;color:#E8FF3C}
-.gwrap h2{font-size:clamp(20px,2.6vw,30px);font-weight:500;letter-spacing:-.02em;margin-bottom:10px}
-.gwrap h2 em{font-style:normal;color:#E8FF3C}
-.gwrap p{color:#C9CBC4;font-size:15px;font-weight:300;max-width:70ch}
-
-/* FAQ */
-#faq{padding:0 0 150px}
-#faq .caps{color:#8A8C86;margin-bottom:16px;display:block}
-#faq h2{font-size:clamp(28px,3.6vw,48px);font-weight:500;letter-spacing:-.025em;margin-bottom:56px}
-.qa{display:flex;flex-direction:column}
-.qa details{border-top:1px solid rgba(16,17,20,.14)}
-.qa details:last-child{border-bottom:1px solid rgba(16,17,20,.14)}
-.qa summary{list-style:none;cursor:pointer;padding:26px 8px;font-weight:500;font-size:17px;display:flex;justify-content:space-between;gap:18px;align-items:center;letter-spacing:-.01em}
-.qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:'+';font-weight:400;color:#101114;font-size:22px;transition:transform .25s;flex-shrink:0}
-.qa details[open] summary::after{transform:rotate(45deg)}
-.qa .a{padding:0 8px 28px;color:#6E7069;font-size:14.5px;max-width:64ch}
-.gbtn{display:inline-flex;align-items:center;gap:10px;background:#101114;color:#F1EFE9;font-weight:500;font-size:13.5px;padding:13px 24px;border-radius:10px;transition:transform .2s,box-shadow .2s}
-.gbtn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(16,17,20,.25)}
-
-/* sticky mobile CTA */
-#stickyBar{display:none}
-@media(max-width:760px){
-  body{padding-bottom:60px}
-  #stickyBar{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;align-items:stretch;height:60px;background:rgba(16,17,20,.97);backdrop-filter:blur(12px);border-top:1px solid rgba(232,255,60,.5);color:#F1EFE9}
-  #stickyBar .sb-name{flex:1;display:flex;align-items:center;padding:0 16px;font-weight:600;font-size:13.5px}
-  #stickyBar .sb-name span{color:#E8FF3C}
-  #stickyBar a.sb-call{display:flex;align-items:center;padding:0 18px;color:#C9CBC4;font-family:'IBM Plex Mono',monospace;font-size:13px;border-left:1px solid rgba(241,239,233,.12)}
-  #stickyBar a.sb-book{display:flex;align-items:center;padding:0 22px;background:#E8FF3C;color:#101114;font-weight:600;font-size:13.5px}
-}
-
-/* --- sticky bar polish (generated) --- */
-@media(max-width:760px){
-  /* clear the iPhone home indicator instead of sitting under it */
-  body{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
-  #stickyBar{height:auto;min-height:60px;
-    padding-bottom:env(safe-area-inset-bottom,0px);
-    transform:translateY(115%);
-    transition:transform .38s cubic-bezier(.16,1,.3,1);
-    will-change:transform;box-shadow:0 -8px 28px rgba(0,0,0,.34)}
-  #stickyBar.sb-show{transform:translateY(0)}
-  #stickyBar .sb-name{flex:1 1 auto;min-width:0;overflow:hidden;
-    white-space:nowrap;text-overflow:ellipsis}
-  #stickyBar a.sb-call,#stickyBar a.sb-book{
-    flex:0 0 auto;min-height:60px;text-decoration:none;
-    -webkit-tap-highlight-color:transparent;
-    transition:filter .18s ease,opacity .18s ease}
-  #stickyBar a.sb-call{gap:7px;justify-content:center}
-  #stickyBar a.sb-call svg{width:15px;height:15px;flex-shrink:0}
-  #stickyBar a.sb-call:active{opacity:.55}
-  #stickyBar a.sb-book:active{filter:brightness(.86)}
-}
-/* very small screens: drop the wordmark, split the two actions evenly */
-@media(max-width:380px){
-  #stickyBar .sb-name{display:none}
-  #stickyBar a.sb-call,#stickyBar a.sb-book{flex:1 1 50%;justify-content:center}
-}
-@media(prefers-reduced-motion:reduce){
-  #stickyBar{transition:none}
-}
-/* --- end sticky bar polish --- */
-
-/* booking modal */
-#bkOverlay{position:fixed;inset:0;z-index:100;background:rgba(16,17,20,.7);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:18px}
-#bkOverlay.open{display:flex}
-.bk-card{width:min(560px,100%);max-height:94vh;overflow-y:auto;background:#F1EFE9;color:#101114;border-radius:18px;box-shadow:0 40px 100px rgba(0,0,0,.5);padding:40px 38px;position:relative}
-.bk-close{position:absolute;top:14px;right:16px;width:36px;height:36px;border-radius:50%;background:rgba(16,17,20,.06);border:0;color:#101114;font-size:22px;line-height:1;cursor:pointer;transition:background .25s}
-.bk-close:hover{background:#E8FF3C}
-.bk-card h3{font-size:23px;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
-.bk-card .bk-sub{font-size:13.5px;color:#6E7069;margin-bottom:26px}
-#bkForm{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-#bkForm input,#bkForm select,#bkForm textarea{width:100%;font-family:'Space Grotesk',sans-serif;font-size:14px;color:#101114;background:#fff;border:1px solid rgba(16,17,20,.16);border-radius:10px;padding:13px 15px;outline:none;transition:border-color .25s,box-shadow .25s;appearance:none}
-#bkForm input:focus,#bkForm select:focus,#bkForm textarea:focus{border-color:#101114;box-shadow:0 0 0 3px rgba(232,255,60,.4)}
-#bkForm .full{grid-column:1/-1}
-#bkForm textarea{min-height:90px;resize:vertical}
-#bkForm select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23101114' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 15px center}
-#bkForm .pill{width:100%;justify-content:center}
-#bkSuccess{display:none;text-align:center;padding:30px 0 10px}
-#bkSuccess .ok{width:70px;height:70px;margin:0 auto 20px;background:#E8FF3C;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;color:#101114}
-#bkSuccess h4{font-size:19px;font-weight:600;margin-bottom:8px}
-#bkSuccess p{color:#6E7069;font-size:14px}
-#bkErr{display:none;grid-column:1/-1;color:#c0392b;font-size:13px}
-@media(max-width:560px){#bkForm{grid-template-columns:1fr}}
-@media(max-width:960px){.tiers,.psteps{grid-template-columns:1fr}.gwrap{flex-direction:column;text-align:center;padding:40px 28px}}
+@media (min-width:900px){html[data-at=dashboard] [data-brechtland-advisor]{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
 </style>
-<!-- BRECHTLAND-MOBILE-CHROME:START (generated) -->
-<!-- Paints the phone's status-bar strip in the site colour. Without it iOS
-     renders page content up there next to the clock, which reads as the page
-     spilling out above the header. -->
-<meta name="theme-color" content="#101114">
-<style>
-/* --- no horizontal scroll (generated) --- */
-/* Nothing should ever pan sideways on a phone. `clip` is used where supported
-   because it stops the pan WITHOUT creating a scroll container - unlike
-   `hidden`, which silently breaks position:sticky on descendants. `hidden` is
-   the fallback for older browsers. Note: overflow-x on <body> alone is not
-   enough - iOS Safari still allows the pan unless <html> carries it too. */
-html,body{max-width:100%;overflow-x:hidden}
-@supports (overflow:clip){html,body{overflow-x:clip}}
-/* --- end no horizontal scroll --- */
-</style>
-<!-- BRECHTLAND-MOBILE-CHROME:END -->
-<style id="scroll-container-fix">
-/* iOS Safari paints the strip behind the phone's clock from the SCROLLING
-   CONTENT layer and leaves position:fixed layers out of it. With <body> as the
-   scroller, page photos render up there and no header styling can cover them.
-   Moving the scroll into a container removes that layer, so the strip falls
-   back to the page background. Everything position:fixed must stay OUTSIDE
-   #scrollport - a fixed element inside a scrolling container is trapped in
-   that layer. */
-html,body{height:100%;overflow:hidden;background:#101114;}
-/* The site never scrolls. #scrollport is a fixed stage and each top-level
-   section is a full-viewport panel; only one is visible at a time and the
-   Explore dashboard is how you move between them. A panel scrolls INSIDE
-   itself when its content is taller than the phone - that is the only
-   scrolling anywhere on the page. */
-#scrollport{position:fixed;inset:0;overflow:hidden;background:#F1EFE9;}
-#scrollport > section,#scrollport > footer{
-  position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;
-  -webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .5s;
-}
-/* In the old scrolling layout each section borrowed its top spacing from
-   whatever sat above it. Standing alone, several opened flush against the top
-   edge - the FAQ kicker was touching y=0. Panels are viewport-height now, so a
-   tighter uniform value also shows more content before you have to scroll. */
-#scrollport > section:not(#hero),#scrollport > footer{padding-top:88px}
-@media(max-width:767px){#scrollport > section:not(#hero),#scrollport > footer{padding-top:68px}}
-#scrollport > section.pan-on,#scrollport > footer.pan-on{
-  opacity:1;visibility:visible;pointer-events:auto;
-  transition:opacity .5s cubic-bezier(.22,1,.36,1),visibility 0s;
-}
-/* Back to the dashboard - mirrors the Explore pill, bottom centre. */
-#panBack{position:fixed;left:50%;transform:translateX(-50%) translateY(14px);
-  bottom:calc(22px + env(safe-area-inset-bottom,0px));z-index:75;
-  display:none;align-items:center;gap:10px;background:#E8FF3C;color:#101114;
-  border:0;border-radius:10px;padding:14px 24px;cursor:pointer;
-  font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14.5px;
-  box-shadow:0 14px 36px rgba(0,0,0,.45);opacity:0;
-  transition:opacity .35s ease,transform .35s cubic-bezier(.22,1,.36,1);
-  touch-action:manipulation}
-#panBack.on{display:flex;opacity:1;transform:translateX(-50%) translateY(0)}
-@media(hover:hover) and (pointer:fine){#panBack:hover{filter:brightness(1.06)}}
-@media(max-width:767px){
-  /* Clears the sticky Call/Reserve bar AND the portfolio's back link,
-     both of which live in the bottom strip on a phone. */
-  #panBack{bottom:calc(140px + env(safe-area-inset-bottom,0px));font-size:13.5px;padding:12px 20px}
-}
-/* The page behind a modal can no longer scroll to reveal a tall form, so the
-   modal needs its own internal scroll. */
-#bkOverlay{overscroll-behavior:contain;}
-#bkOverlay > div{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
-</style>
+<script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s){document.documentElement.classList.add("app");document.documentElement.dataset.at="home"}})()</script>
 </head>
+
 <body>
+<nav id="nav" data-label="Navigation">
+  <button id="burger" class="tile sq" type="button" aria-label="Open the dashboard" aria-expanded="false"><i></i><i></i><i></i></button>
+  <a href="#home" class="tile brand"><b class="em">M<i>.</i></b><span class="nm">Meridian<small>Auto Atelier</small></span></a>
+  <span class="gap"></span>
+  <a href="tel:5550137741" class="tile num" aria-label="Call the studio"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.500v3a1.800 1.800 0 0 1-2 1.800A17.500 17.500 0 0 1 2.700 5a1.800 1.800 0 0 1 1.800-2h3a1 1 0 0 1 1 .8l.8 3.400-2 1.900a14 14 0 0 0 7.600 7.600l1.900-2 3.400.8a1 1 0 0 1 .8 1z"/></svg><span>(555) 013-7741</span></a>
+  <button id="next" class="tile" type="button"><small>Next</small><b></b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></button>
+</nav>
 
-<!-- ═══ SCROLL TOPBAR ═══ -->
-<div id="topnav" data-label="Scroll Topbar">
-  <div class="bar">
-    <a href="#hero" class="tn-logo">M<span>.</span></a>
-    <div class="tn-links">
-      <a href="#services">Services</a>
-      <a href="#packages">Packages</a>
-      <a href="#membership">Membership</a>
-      <a href="#gallery">Work</a>
-      <a href="tel:5550137741" class="tn-phone">(555) 013-7741</a>
+<div id="booking-modal" role="dialog" aria-modal="true" aria-labelledby="bk-title" data-label="Booking Form">
+  <div id="booking-card">
+    <div class="grab" aria-hidden="true"></div>
+    <button type="button" class="x" id="bk-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div id="booking-form-state">
+      <h2 id="bk-title">Reserve a consultation</h2>
+      <p>Tell us about the car. We'll reply within one business day with the earliest open bay.</p>
+      <form id="booking-form">
+        <div class="two">
+          <div><label for="b-name">Your name *</label><input type="text" id="b-name" required autocomplete="name"></div>
+          <div><label for="b-phone">Phone *</label><input type="tel" id="b-phone" required autocomplete="tel"></div>
+        </div>
+        <label for="b-email">Email *</label><input type="email" id="b-email" required autocomplete="email">
+        <label for="b-service">What does the car need?</label>
+        <select id="b-service">
+          <option value="Not sure, needs an assessment">Not sure, needs an assessment</option>
+          <option value="Ceramic coating">Ceramic coating</option>
+          <option value="Paint correction">Paint correction</option>
+          <option value="Interior care">Interior care</option>
+          <option value="The Essential">The Essential</option>
+          <option value="The Correction">The Correction</option>
+          <option value="The Atelier Day">The Atelier Day</option>
+          <option value="Collection Care membership">Collection Care membership</option>
+        </select>
+        <label for="b-vehicle">Year, make &amp; model</label><input type="text" id="b-vehicle">
+        <label for="b-message">Anything we should know about the paint?</label><textarea id="b-message" rows="2"></textarea>
+        <button type="submit" class="btn wide">Send Reservation Request</button>
+      </form>
     </div>
-    <button id="tnBurger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
-    <a href="#" class="pill" data-book style="margin-left:8px">Reserve</a>
-  </div>
-</div>
-<div id="mobileMenu" data-label="Explore Menu" aria-hidden="true">
-  <div class="xgrid">
-    <a href="#statement" class="xp xp-photo xp-main">
-      <img src="photos/meridian-gallery-1.jpg" alt="Bugatti Chiron in the Meridian showroom">
-      <div class="xp-body">
-        <h3>What is Meridian?</h3>
-        <p>A private detailing atelier for people who notice — one car at a time, behind closed doors. More than a detail, it's a standard.</p>
-      </div>
-      <span class="xp-arr" aria-hidden="true">↗</span>
-    </a>
-    <a href="#gallery" class="xp xp-photo xp-cotw">
-      <img src="photos/meridian-gallery-2.jpg" alt="McLaren 720S under studio light">
-      <span class="xp-tag">Car of the week</span>
-      <div class="xp-body">
-        <h3>720S · Annual Care</h3>
-        <p>Fresh out of the studio.</p>
-      </div>
-      <span class="xp-arr" aria-hidden="true">↗</span>
-    </a>
-    <a href="#services" class="xp xp-photo xp-sv">
-      <img src="photos/meridian-peek-correction.jpg" alt="Machine polishing a dark blue hood">
-      <div class="xp-body"><h3>Services</h3></div>
-      <span class="xp-arr" aria-hidden="true">↗</span>
-    </a>
-    <a href="#packages" class="xp xp-photo xp-pk">
-      <img src="photos/meridian-peek-ceramic.jpg" alt="Ceramic coating beading on black paint">
-      <div class="xp-body"><h3>Packages</h3></div>
-      <span class="xp-arr" aria-hidden="true">↗</span>
-    </a>
-    <a href="#" class="xp xp-act xp-a1" data-book><span class="xp-ico" aria-hidden="true">✦</span><b>Reserve a Consultation</b><span class="xp-arr" aria-hidden="true">↗</span></a>
-    <a href="#process" class="xp xp-act xp-a2"><span class="xp-ico" aria-hidden="true">◈</span><b>How It Works</b><span class="xp-arr" aria-hidden="true">↗</span></a>
-    <a href="#guaranteeBlock" class="xp xp-act xp-a3"><span class="xp-ico" aria-hidden="true">◆</span><b>The Guarantee</b><span class="xp-arr" aria-hidden="true">↗</span></a>
-    <a href="#faq" class="xp xp-alt xp-s1"><span class="xp-ico" aria-hidden="true">?</span><b>Questions</b><span class="xp-arr" aria-hidden="true">↗</span></a>
-    <a href="#band" class="xp xp-alt xp-s2"><span class="xp-ico" aria-hidden="true">★</span><b>Owner Stories</b><span class="xp-arr" aria-hidden="true">↗</span></a>
-    <a href="#contact" class="xp xp-alt xp-s3"><span class="xp-ico" aria-hidden="true">◎</span><b>Visit the Studio</b><span class="xp-arr" aria-hidden="true">↗</span></a>
-    <a href="#" class="xp xp-mini xp-m1" aria-label="Instagram">Instagram</a>
-    <a href="#" class="xp xp-mini xp-m2" aria-label="Facebook">Facebook</a>
-    <a href="tel:5550137741" class="xp xp-mini xp-m3">(555) 013-7741</a>
-    <div class="xp xp-mini xp-m4">Tue–Sat · by appointment</div>
+    <div id="booking-success">
+      <div class="tick">✓</div>
+      <h2>Request received</h2>
+      <p>We'll be in touch within one business day to confirm your consultation. Thank you.</p>
+      <button type="button" class="btn" id="bk-done">Done</button>
+    </div>
   </div>
 </div>
 
-<!-- ═══ HERO — PANEL OS ═══ -->
+<div id="dock">
+  <button type="button" class="dk" id="toDash"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM15 4h5v7h-5zM4 15h7v5H4zM15 15h5v5h-5z"/></svg><span>Dashboard</span></button>
+  <a href="tel:5550137741" class="dk ph"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.500v3a1.800 1.800 0 0 1-2 1.800A17.500 17.500 0 0 1 2.700 5a1.800 1.800 0 0 1 1.800-2h3a1 1 0 0 1 1 .8l.8 3.400-2 1.900a14 14 0 0 0 7.600 7.600l1.900-2 3.400.8a1 1 0 0 1 .8 1z"/></svg><span>Call</span></a>
+  <button type="button" class="dk ph" id="toChat"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.500 11.700a8 8 0 0 1-8.500 7.800 9 9 0 0 1-3.700-.8L3.500 20.500l1.700-4.300A7.700 7.700 0 0 1 4 11.700 8 8 0 0 1 12.300 4a8 8 0 0 1 8.200 7.700z"/></svg><span>Chat</span></button>
+  <button type="button" class="dk go" data-book><span>Reserve</span></button>
+</div>
+
 <div id="scrollport">
-<section id="hero" data-label="Hero">
-  <video class="bg" autoplay muted loop playsinline poster="photos/meridian-hero.jpg" aria-label="Dark Porsche 911 on a rain-soaked street at night">
-    <source src="photos/meridian-hero-loop.mp4" type="video/mp4">
-  </video>
-  <div class="dim"></div>
-  <div class="os">
-    <div class="os-top">
-      <button class="panel tile" id="heroBurger" aria-label="Menu" aria-expanded="false"><span class="hb"><i></i><i></i><i></i></span></button>
-      <a href="#hero" class="panel tile-brand" aria-label="Meridian Auto Atelier home">
-        <b>M<span>.</span></b>
-        <em><small>Meridian</small><small>Auto Atelier</small></em>
-      </a>
-      <div class="gap"></div>
-      <div class="panel tile-lang" aria-label="Language">
-        <a href="#" class="on" aria-current="true">EN</a><i></i><a href="#" title="Spanish version — enabled per client">ES</a>
-      </div>
-    </div>
-    <div class="os-mid">
-      <div>
-        <span class="caps rv">Meridian Auto Atelier</span>
-        <h1 class="rv" style="transition-delay:.08s">Where obsession meets the paint.</h1>
-        <p class="rv" style="transition-delay:.16s">Ceramic protection, single-panel paint correction, and standing care for the vehicles you actually care about. One car at a time, behind closed doors.</p>
-      </div>
-    </div>
-    <div class="os-bot" style="gap:14px">
-      <a href="#" class="pill rv" data-book style="transition-delay:.24s">Reserve a Consultation
-        <span class="arr" aria-hidden="true">
-          <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.6"/></svg>
-          <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.6"/></svg>
-        </span>
-      </a>
-      <button class="xbtn rv" id="exploreBtn" data-state="explore" style="transition-delay:.3s" aria-expanded="false" aria-label="Explore menu">
-        <span class="x-track">
-          <span class="x-face x-explore">Explore <i>☰</i></span>
-          <span class="x-face x-close">Close <i>✕</i></span>
-        </span>
-      </button>
+
+<section id="home" class="dark on" data-label="Hero">
+  <div class="film"><img src="photos/meridian-hero-poster.webp" alt="Black sports car parked on a wet city street at night" width="1216" height="684"><video id="film" muted loop playsinline preload="none" aria-hidden="true"><source src="photos/meridian-hero-slow.mp4" type="video/mp4"></video></div>
+  <div class="shade"></div>
+  <div class="words">
+    <h1>Where obsession meets the paint.</h1>
+    <p>Ceramic protection, single-panel paint correction, and standing care for the vehicles you actually care about. One car at a time, behind closed doors.</p>
+  </div>
+  <div class="ctas"><button type="button" class="btn" data-book>Reserve a Consultation<i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></button><a href="#dashboard" class="btn line">Explore<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h7v7H4zM15 4h5v7h-5zM4 15h7v5H4zM15 15h5v5h-5z"/></svg></a></div>
+</section>
+
+<section id="dashboard" class="dark" data-label="Explore Dashboard">
+  <div class="xgrid">
+    <a href="#atelier" class="xp a1 pic"><img src="photos/meridian-chiron.webp" loading="lazy" alt="" width="1400" height="1051"><b>What is Meridian?</b><span>A private detailing atelier for people who notice.</span><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#services" class="xp a2 pic"><img src="photos/meridian-svc-correction.webp" loading="lazy" alt="" width="900" height="1177"><b>Services</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#gallery" class="xp a3 pic"><img src="photos/meridian-720s.webp" loading="lazy" alt="" width="1000" height="760"><small>Car of the week</small><b>720S</b><span>Fresh out of the studio</span><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#packages" class="xp a4 pic"><img src="photos/meridian-svc-ceramic.webp" loading="lazy" alt="" width="1100" height="826"><b>Packages</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#proof" class="xp a5 pic"><img src="photos/meridian-ba-after.webp" loading="lazy" alt="" width="1120" height="1312"><b>Before &amp; after</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#membership" class="xp a6 pic"><img src="photos/meridian-garage.webp" loading="lazy" alt="" width="1600" height="1201"><b>Membership</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#process" class="xp a7"><b>How it works</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#guarantee" class="xp a8"><b>The guarantee</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#reviews" class="xp a9"><b>Owner stories</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#faq" class="xp b1"><b>Questions</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <a href="#contact" class="xp b2"><b>Visit the studio</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></a>
+    <button type="button" class="xp b3" data-book><b>Reserve</b><i class="ar" aria-hidden="true"><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg><svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.5"/></svg></i></button>
+  </div>
+</section>
+
+<section id="atelier" class="dark" data-label="What Is Meridian">
+  <img class="back" src="photos/meridian-chiron.webp" loading="lazy" alt="White Bugatti Chiron in a private showroom after full correction" width="1400" height="1051"><div class="shade"></div>
+  <div class="in end">
+    <div class="lead"><h2>A private detailing atelier for people who notice.</h2><p>One car at a time, behind closed doors. More than a detail, it's a standard.</p></div>
+    <div class="nums"><div><b>14 yrs</b><span>Correcting and coating paint, nothing else.</span></div><div><b>612+</b><span>Cars delivered, each logged panel by panel.</span></div><div><b>1 a day</b><span>One car per bay. Yours is never rushed.</span></div></div>
+  </div>
+</section>
+
+<section id="proof" class="light" data-label="Before &amp; After Slider">
+  <div class="split">
+    <div class="lead"><h2>Swirl marks don't come from bad luck. They come from <em>a shop in a hurry.</em></h2><p>Drag the line across the hood. Every scratch on the left came from a rushed wash.</p></div>
+    <div class="ba" id="ba">
+      <img src="photos/meridian-ba-after.webp" loading="lazy" alt="The same blue hood after paint correction, deep and clear" width="1120" height="1312">
+      <div class="was"><img src="photos/meridian-ba-before.webp" loading="lazy" alt="Blue hood covered in fine swirl marks" width="1120" height="1312"></div>
+      <div class="tag b">Before</div><div class="tag a">Corrected</div>
+      <div class="line"><div class="grip"><svg viewBox="0 0 18 14" width="18" fill="none"><path d="M5 1L1 7L5 13M13 1L17 7L13 13" stroke="#101114" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after paint correction comparison slider">
     </div>
   </div>
 </section>
 
-<!-- ═══ STATEMENT ═══ -->
-<section id="statement" data-label="Statement & Numbers">
-  <div class="wrap">
-    <span class="caps rv">The difference is in the hours</span>
-    <h2 class="rv">Swirl marks don't come from bad luck. They come from <em>a shop in a hurry.</em></h2>
-    <div class="stats rv">
-      <div class="stat-cell">
-        <div class="num"><span data-count="14">0</span><span>yrs</span></div>
-        <p>Correcting and coating paint — from daily drivers to concours entries.</p>
-      </div>
-      <div class="stat-cell">
-        <div class="num"><span data-count="612">0</span><span>+</span></div>
-        <p>Vehicles delivered under our ceramic programs, each logged panel by panel.</p>
-      </div>
-      <div class="stat-cell">
-        <div class="num"><span data-count="1">0</span><span>/day</span></div>
-        <p>One vehicle per bay per day. Your car is never rushed to make room.</p>
-      </div>
-    </div>
+<section id="services" class="dark" data-label="Services">
+  <h2 class="hid">Four disciplines, practiced daily.</h2>
+  <div class="bays swipe">
+    <article class="bay"><img src="photos/meridian-svc-ceramic.webp" loading="lazy" alt="Water bead standing on coated black paint" width="1100" height="826"><div class="info"><h3>Ceramic Coating</h3><div class="more"><p>Certified multi-year ceramic, applied after full decontamination and machine polish. Never over defects.</p><button type="button" class="btn line" data-book="Ceramic coating">Ask about ceramic</button></div></div></article>
+    <article class="bay"><img src="photos/meridian-svc-correction.webp" loading="lazy" alt="Machine polisher correcting a dark blue hood" width="900" height="1177"><div class="info"><h3>Paint Correction</h3><div class="more"><p>Measured, staged machine polishing that removes swirl, haze, and etching while preserving your clear coat.</p><button type="button" class="btn line" data-book="Paint correction">Ask about correction</button></div></div></article>
+    <article class="bay"><img src="photos/meridian-svc-interior.webp" loading="lazy" alt="Tan leather interior of a classic sports car" width="1100" height="826"><div class="info"><h3>Interior Atelier</h3><div class="more"><p>Leather conditioning, alcantara care, and deep textile extraction. The cabin, back to delivery day.</p><button type="button" class="btn line" data-book="Interior care">Ask about interiors</button></div></div></article>
+    <article class="bay"><img src="photos/meridian-laferrari.webp" loading="lazy" alt="Red supercar in a private collection" width="1000" height="1335"><div class="info"><h3>Collection Care</h3><div class="more"><p>A standing program for multi-car garages. We keep the fleet ready. You just drive.</p><a href="#membership" class="btn line">See membership</a></div></div></article>
   </div>
 </section>
 
-<!-- ═══ SERVICES ═══ -->
-<section id="services" data-label="Services">
-  <div class="wrap">
-    <span class="caps rv">What we do</span>
-    <h2 class="rv">Four disciplines. Practiced daily.</h2>
-    <a href="#membership" class="srow rv">
-      <span class="snum">/ 01</span>
-      <h3>Ceramic Coating</h3>
-      <span class="sdesc">Multi-year certified ceramic systems, applied after full decontamination and machine polish — never over defects.</span>
-      <span class="speek"><img src="photos/meridian-peek-ceramic.jpg" loading="lazy" alt=""></span>
-      <span class="sarrow" aria-hidden="true">↗</span>
-    </a>
-    <a href="#membership" class="srow rv">
-      <span class="snum">/ 02</span>
-      <h3>Paint Correction</h3>
-      <span class="sdesc">Measured, staged machine polishing that removes swirl, haze, and etching while preserving clear coat for the decades ahead.</span>
-      <span class="speek"><img src="photos/meridian-peek-correction.jpg" loading="lazy" alt=""></span>
-      <span class="sarrow" aria-hidden="true">↗</span>
-    </a>
-    <a href="#membership" class="srow rv">
-      <span class="snum">/ 03</span>
-      <h3>Interior Atelier</h3>
-      <span class="sdesc">Leather conditioning, alcantara care, and deep textile extraction — the cabin brought back to delivery-day condition.</span>
-      <span class="speek"><img src="photos/meridian-peek-interior.jpg" loading="lazy" alt=""></span>
-      <span class="sarrow" aria-hidden="true">↗</span>
-    </a>
-    <a href="#membership" class="srow rv">
-      <span class="snum">/ 04</span>
-      <h3>Collection Care</h3>
-      <span class="sdesc">A standing maintenance program for multi-car garages. We keep the fleet ready; you just drive.</span>
-      <span class="speek"><img src="photos/meridian-peek-collection.jpg" loading="lazy" alt=""></span>
-      <span class="sarrow" aria-hidden="true">↗</span>
-    </a>
-  </div>
-</section>
-
-<!-- ═══ PACKAGES ═══ -->
-<section id="packages" data-label="Service Packages">
-  <div class="wrap">
-    <span class="caps rv">Three ways in</span>
-    <h2 class="rv">Every car leaves the same way. Perfect.</h2>
-    <div class="tiers">
-      <div class="tier rv">
+<section id="packages" class="light" data-label="Service Packages">
+  <div class="in">
+    <h2>Every car leaves the same way. <em>Perfect.</em></h2>
+    <div class="tiers swipe" id="tiers">
+      <div class="tier">
         <h3>The Essential</h3>
         <div class="tsub">Maintenance detail</div>
         <ul>
           <li>Two-bucket hand wash &amp; dry</li>
           <li>Wheel, arch &amp; glass detail</li>
-          <li>Interior reset — vacuum, wipe-down, glass</li>
+          <li>Interior reset: vacuum, wipe-down, glass</li>
           <li>Spray sealant, 3 months of protection</li>
         </ul>
-        <a href="#" class="pill dark" data-book>Request This Service</a>
+        <button type="button" class="btn dark wide" data-book="The Essential">Request The Essential</button>
       </div>
-      <div class="tier pop rv" style="transition-delay:.08s">
+      <div class="tier pop">
         <span class="badge">Most Reserved</span>
         <h3>The Correction</h3>
         <div class="tsub">Paint correction + ceramic</div>
         <ul>
           <li>Full decontamination &amp; clay treatment</li>
-          <li>Staged machine polish — swirl &amp; haze removal</li>
+          <li>Staged machine polish: swirl &amp; haze removal</li>
           <li>Certified multi-year ceramic system</li>
           <li>Panel-by-panel photo log, delivered to you</li>
           <li>Aftercare kit &amp; wash guidance</li>
         </ul>
-        <a href="#" class="pill" data-book>Request This Service</a>
+        <button type="button" class="btn wide" data-book="The Correction">Request The Correction</button>
       </div>
-      <div class="tier rv" style="transition-delay:.16s">
+      <div class="tier">
         <h3>The Atelier Day</h3>
         <div class="tsub">Inside &amp; out, one bay, one day</div>
         <ul>
@@ -748,444 +370,260 @@ html,body{height:100%;overflow:hidden;background:#101114;}
           <li>Deep textile extraction</li>
           <li>Engine bay detail</li>
         </ul>
-        <a href="#" class="pill dark" data-book>Request This Service</a>
+        <button type="button" class="btn dark wide" data-book="The Atelier Day">Request The Atelier Day</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══ PROCESS ═══ -->
-<section id="process" data-label="3-Step Process">
-  <div class="wrap">
-    <span class="caps rv">How it works</span>
-    <h2 class="rv">Three steps. No surprises.</h2>
-    <div class="psteps rv">
-      <div class="pstep">
-        <span class="ghost" aria-hidden="true">01</span>
-        <h3>Consultation</h3>
-        <p>Bring the car by, or send photos. We inspect the paint under proper light and tell you exactly what it needs — and what it doesn't.</p>
-      </div>
-      <div class="pstep">
-        <span class="ghost" aria-hidden="true">02</span>
-        <h3>The work</h3>
-        <p>Your car gets its own bay and its own day. Every stage is photographed and logged, so you see precisely what happened to your paint.</p>
-      </div>
-      <div class="pstep">
-        <span class="ghost" aria-hidden="true">03</span>
-        <h3>The walkaround</h3>
-        <p>We inspect the result together, panel by panel, before you pay. You leave with the photo log, the aftercare kit, and the guarantee in writing.</p>
-      </div>
+<section id="process" class="light" data-label="How It Works">
+  <div class="in">
+    <h2>Three steps. No surprises.</h2>
+    <div class="steps">
+      <div class="step"><i aria-hidden="true">01</i><h3>Consultation</h3><p>Bring the car by, or send photos. We inspect the paint under proper light and tell you exactly what it needs, and what it doesn't.</p></div>
+      <div class="step"><i aria-hidden="true">02</i><h3>The work</h3><p>Your car gets its own bay and its own day. Every stage is photographed and logged, so you see precisely what happened to your paint.</p></div>
+      <div class="step"><i aria-hidden="true">03</i><h3>The walkaround</h3><p>We inspect the result together, panel by panel, before you pay. You leave with the photo log, the aftercare kit, and the guarantee in writing.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ═══ GUARANTEE ═══ -->
-<section id="guaranteeBlock" data-label="Guarantee">
-  <div class="wrap">
-    <div class="gwrap rv">
-      <div class="gseal" aria-hidden="true">✓</div>
-      <div>
-        <h2>If you can find a flaw, <em>we haven't finished.</em></h2>
-        <p>Every service ends with a joint walkaround under inspection lighting. Point at anything — a hologram, a missed seam, a smear on glass — and it gets corrected before payment. That's the whole guarantee, and it's in writing.</p>
-      </div>
+<section id="guarantee" class="dark" data-label="Guarantee">
+  <img class="back" src="photos/meridian-svc-ceramic.webp" loading="lazy" alt="" width="1100" height="826"><div class="shade"></div>
+  <div class="in end">
+    <h2 class="say">If you can find a flaw, we haven't finished.</h2>
+    <div class="fine"><p>Every service ends with a joint walkaround under inspection lighting. Point at anything: a hologram, a missed seam, a smear on glass. It gets corrected before payment. That's the whole guarantee, and it's in writing.</p></div>
+  </div>
+</section>
+
+<section id="gallery" class="dark" data-label="Recent Work">
+  <h2 class="hid">Fresh out of the studio.</h2>
+  <div class="shots swipe">
+    <figure><img src="photos/meridian-720s.webp" loading="lazy" alt="Dark blue McLaren 720S in the studio" width="1000" height="760"><figcaption><b>720S</b>Annual care</figcaption></figure>
+    <figure><img src="photos/meridian-chiron.webp" loading="lazy" alt="White Bugatti Chiron in a private showroom" width="1400" height="1051"><figcaption><b>Chiron</b>Correction + ceramic</figcaption></figure>
+    <figure><img src="photos/meridian-laferrari.webp" loading="lazy" alt="Red LaFerrari in a collector's private gallery" width="1000" height="1335"><figcaption><b>LaFerrari</b>Collection care</figcaption></figure>
+  </div>
+</section>
+
+<section id="reviews" class="dark" data-label="Owner Stories">
+  <img class="back" src="photos/meridian-dock.webp" loading="lazy" alt="" width="1600" height="900"><div class="shade"></div>
+  <div class="in end">
+    <blockquote class="big">“I've had this car detailed in three cities. Meridian is the first shop where I couldn't find a single thing to point at.”<cite>GT owner, River City</cite></blockquote>
+    <div class="quotes swipe">
+      <figure class="q"><blockquote>“They sent photos at every stage. I knew exactly what was happening to my car without having to chase anyone for an update.”</blockquote><figcaption>911 Turbo owner</figcaption></figure>
+      <figure class="q"><blockquote>“One car in the bay at a time. Mine wasn't sitting outside waiting its turn. It was behind a closed door the whole time.”</blockquote><figcaption>Aston Martin owner</figcaption></figure>
+      <figure class="q"><blockquote>“The quote was the price. No upsell when I arrived, no line items I didn't agree to. It cost what they said it would.”</blockquote><figcaption>Range Rover owner</figcaption></figure>
+    </div>
+    <div class="gb"><a href="https://g.page/" target="_blank" rel="noopener">Read Our Google Reviews</a><a href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener">Leave Us a Review</a></div>
+  </div>
+</section>
+
+<section id="membership" class="dark" data-label="Membership">
+  <img class="back" src="photos/meridian-garage.webp" loading="lazy" alt="Private garage with four sports cars under fitted covers" width="1600" height="1201"><div class="shade"></div>
+  <div class="in end">
+    <div class="lead"><h2>Members skip the queue.</h2><p>Standing care for the garage you keep. We hold your place and have every car ready before you ask.</p></div>
+    <div class="memo"><ul><li>Priority booking, always</li><li>Scheduled care for every car you own</li><li>Photo log kept per vehicle</li></ul><button type="button" class="btn wide" data-book="Collection Care membership">Ask About Membership</button></div>
+  </div>
+</section>
+
+<section id="faq" class="light" data-label="FAQs">
+  <div class="in two2">
+    <h2>Quiet answers to fair questions.</h2>
+    <div class="qa">
+      <details><summary>Why one car per bay per day?</summary><div class="a">Because rushing is how swirl marks happen. A booked day means your car is never moved aside for a walk-in, never polished against a clock, and never handed to whoever's free. One craftsman starts it and finishes it.</div></details>
+      <details><summary>Is ceramic coating actually worth it?</summary><div class="a">On corrected paint, yes. Washing gets dramatically easier, and UV, contaminants, and water spots stop bonding to the surface. On uncorrected paint, no, which is why we never apply ceramic over defects, even when asked.</div></details>
+      <details><summary>How far in advance should I book?</summary><div class="a">Maintenance details usually book within the week. Corrections and Atelier Days run two to three weeks out. Members skip the queue entirely, and that's most of what the membership is.</div></details>
+      <details><summary>Do you work on daily drivers, or just exotics?</summary><div class="a">Both. The standard doesn't change with the badge. A well-kept daily gets the same light, the same process, and the same walkaround as a Chiron.</div></details>
     </div>
   </div>
 </section>
 
-<!-- ═══ QUOTE BAND ═══ -->
-<section id="band" data-label="Owner Stories">
-  <div class="bg" role="img" aria-label="Dark green Porsche 911 GT3 on a rain-soaked Paris street"></div>
-  <div class="dim"></div>
-  <div class="wrap inner">
-    <span class="kick rv">Owner stories</span>
-    <span class="stars rv" aria-label="Five stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-    <blockquote class="rv" style="transition-delay:.08s">"I've had this car detailed in three cities. Meridian is the first shop where I <b>couldn't find a single thing</b> to point at."</blockquote>
-    <cite class="rv" style="transition-delay:.16s">&mdash; GT owner, River City</cite>
-
-    <div class="bandgrid">
-      <div class="bq rv" style="transition-delay:.22s">
-        <p>"They sent photos at every stage. I knew exactly what was happening to my car without having to <b>chase anyone for an update</b>."</p>
-        <cite>&mdash; 911 Turbo owner</cite>
-      </div>
-      <div class="bq rv" style="transition-delay:.28s">
-        <p>"One car in the bay at a time. Mine wasn't sitting outside waiting its turn &mdash; it was <b>behind a closed door the whole time</b>."</p>
-        <cite>&mdash; Aston Martin owner</cite>
-      </div>
-      <div class="bq rv" style="transition-delay:.34s">
-        <p>"The quote was the price. No upsell when I arrived, no line items I didn't agree to. <b>It cost what they said it would.</b>"</p>
-        <cite>&mdash; Range Rover owner</cite>
-      </div>
+<footer id="contact" class="dark" data-label="Footer &amp; Contact">
+  <div class="in end">
+    <div class="mark" aria-hidden="true">Meridian<i>.</i></div>
+    <div class="cols">
+      <div><b>The atelier</b><p>A private detailing studio for people who notice. Every service is by appointment, every vehicle photographed and logged.</p></div>
+      <div><b>Visit</b><p>18 Commerce Row, Studio B<br>River City, FL 33500</p><p>Tue–Sat, by appointment</p></div>
+      <div><b>Begin</b><p><a class="tel" href="tel:5550137741">(555) 013-7741</a></p><p class="soc"><a href="#">Instagram</a><a href="#">Facebook</a></p></div>
     </div>
-
-    <div class="gbtns rv" style="transition-delay:.4s">
-      <a href="https://g.page/" target="_blank" rel="noopener" class="gbtn">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
-        Read our reviews on Google &#8599;
-      </a>
-      <a href="https://search.google.com/local/writereview?placeid=PLACE_ID" target="_blank" rel="noopener" class="gbtn">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="#FBBC05" d="M12 2l2.9 5.88 6.5.94-4.7 4.58 1.11 6.47L12 16.9l-5.81 3.05 1.11-6.47-4.7-4.58 6.5-.94L12 2z"/></svg>
-        Leave us a Google review
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ MEMBERSHIP ═══ -->
-
-<!-- ═══ FAQ ═══ -->
-<section id="faq" data-label="FAQs">
-  <div class="wrap">
-    <span class="caps rv">Asked before reserving</span>
-    <h2 class="rv">Quiet answers to fair questions.</h2>
-    <div class="qa rv">
-      <details>
-        <summary>Why one car per bay per day?</summary>
-        <div class="a">Because rushing is how swirl marks happen. A booked day means your car is never moved aside for a walk-in, never polished against a clock, and never handed to whoever's free. One craftsman starts it and finishes it.</div>
-      </details>
-      <details>
-        <summary>Is ceramic coating actually worth it?</summary>
-        <div class="a">On corrected paint, yes — washing gets dramatically easier and UV, contaminants, and water spots stop bonding to the surface. On uncorrected paint, no — which is why we never apply ceramic over defects, even when asked.</div>
-      </details>
-      <details>
-        <summary>How far in advance should I book?</summary>
-        <div class="a">Maintenance details usually book within the week. Corrections and Atelier Days run two to three weeks out. Members skip the queue entirely — that's most of what the membership is.</div>
-      </details>
-      <details>
-        <summary>Do you work on daily drivers, or just exotics?</summary>
-        <div class="a">Both. The standard doesn't change with the badge — a well-kept daily gets the same light, the same process, and the same walkaround as a Chiron.</div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ GALLERY ═══ -->
-<section id="gallery" data-label="Gallery">
-  <div class="wrap">
-    <div class="gal">
-      <figure class="rv">
-        <img src="photos/meridian-gallery-1.jpg" loading="lazy" alt="Bugatti Chiron in the private showroom after full correction">
-        <figcaption>Chiron · Correction + Ceramic</figcaption>
-      </figure>
-      <figure class="rv" style="transition-delay:.08s">
-        <img src="photos/meridian-gallery-2.jpg" loading="lazy" alt="McLaren 720S under single studio light">
-        <figcaption>720S · Annual Care</figcaption>
-      </figure>
-      <figure class="rv" style="transition-delay:.16s">
-        <img src="photos/meridian-gallery-3.jpg" loading="lazy" alt="LaFerrari in a collector's private gallery">
-        <figcaption>LaFerrari · Collection Care</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOOTER ═══ -->
-<footer id="contact" data-label="Footer & Contact">
-  <div class="wrap">
-    <div class="fmark rv">MERIDIAN<span>.</span></div>
-    <div class="fcols">
-      <div>
-        <span class="caps">The Atelier</span>
-        <p>A private detailing studio for people who notice. Every service is by appointment, every vehicle photographed and logged, every result guaranteed in writing.</p>
-      </div>
-      <div>
-        <span class="caps">Explore</span>
-        <ul>
-          <li><a href="#services">Services</a></li>
-          <li><a href="#membership">Membership</a></li>
-          <li><a href="#gallery">Recent work</a></li>
-        </ul>
-      </div>
-      <div>
-        <span class="caps">Visit</span>
-        <p>18 Commerce Row, Studio B<br>River City, FL 33500</p>
-        <p>Tue–Sat, by appointment</p>
-      </div>
-      <div>
-        <span class="caps">Begin</span>
-        <p>Phone: <a href="tel:5550137741" style="color:#E8FF3C">(555) 013-7741</a></p>
-        <p style="margin-top:20px"><a href="tel:5550137741" class="pill" style="padding:14px 22px;font-size:13.5px">Reserve a Consultation
-          <span class="arr" aria-hidden="true">
-            <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.6"/></svg>
-            <svg viewBox="0 0 13 13" fill="none"><path d="M1 12 12 1M12 1H3M12 1v9" stroke="currentColor" stroke-width="1.6"/></svg>
-          </span>
-        </a></p>
-      </div>
-    </div>
-    <div class="fbar">
-      <span>© 2026 Meridian Auto Atelier. All rights reserved.</span>
-      <span class="legal">
-        <a href="#">Privacy policy</a>
-        <a href="#">Terms of service</a>
-        <a href="https://brechtland.com">Website by Brechtland</a>
-      </span>
-    </div>
+    <div class="legal"><span>© 2026 Meridian Auto Atelier. All rights reserved.</span><span><a href="#">Privacy policy</a><a href="#">Terms of service</a><a href="https://brechtland.com">Website by Brechtland</a></span></div>
   </div>
 </footer>
-</div><!-- /scrollport -->
 
-<!-- ═══ STICKY MOBILE CTA ═══ -->
-<button id="panBack" type="button" aria-label="Back to dashboard">
-  <span aria-hidden="true">↙</span> Back to Dashboard
-</button>
-<div id="stickyBar" data-label="Sticky Mobile Bar">
-  <span class="sb-name">MERIDIAN<span>.</span></span>
-  <a href="tel:5550137741" class="sb-call">Call</a>
-  <a href="#" class="sb-book" data-book>Reserve</a>
 </div>
 <script>
-/* --- sticky bar behaviour (generated) --- */
-(function(){
-  var bar = document.getElementById('stickyBar');
-  if (!bar) return;
-
-  // tap-to-call reads faster with a glyph than the word alone
-  var call = bar.querySelector('.sb-call');
-  if (call && !call.querySelector('svg')) {
-    call.insertAdjacentHTML('afterbegin',
-      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" ' +
-      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-      '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.4 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.6a2 2 0 0 1 1.7 2z"/></svg>');
-  }
-
-  // stay out of the way over the hero, slide up once they start reading
-  function update(){
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var trigger = Math.max(320, window.innerHeight * 0.7);
-    if (y >= trigger) bar.classList.add('sb-show');
-    else bar.classList.remove('sb-show');
-  }
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
+const $id = id => document.getElementById(id);
+// Inside Studio the page must hold still: what is on screen there is what gets exported.
+const inStudio = (() => { try { return !!(window.frameElement && window.frameElement.id === 'preview'); } catch(e){ return false; } })();
+const FX = !inStudio && !matchMedia('(prefers-reduced-motion:reduce)').matches && !!document.body.animate;
+const root = document.documentElement, port = $id('scrollport');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, k) => a + (b - a) * k;
+const span = (v, a, b) => clamp((v - a) / (b - a), 0, 1), ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+const menu = () => {}, resize = () => {};
+root.classList.toggle('app', !inStudio); root.classList.toggle('fx', FX);
+// ── Before / after ──
+const polish = (function(){
+  const ba = $id('ba'), range = $id('baRange'); if(!ba || !range) return null;
+  let pos = 50, raf = 0, d = null, t = null, touched = false, shown = false; const tb = ba.querySelector('.tag.b'), ta = ba.querySelector('.tag.a');
+  const set = p => { pos = clamp(p, 0, 100); ba.style.setProperty('--pos', pos + '%'); range.value = pos; tb.style.opacity = pos < 24 ? 0 : ''; ta.style.opacity = pos > 76 ? 0 : ''; };
+  const at = ev => { const b = ba.getBoundingClientRect(); return (ev.clientX - b.left) / b.width * 100; };
+  const glide = (to, ms, then) => { cancelAnimationFrame(raf); const from = pos, t0 = performance.now(); const step = n => { const k = span(n, t0, t0 + ms); set(mix(from, to, ease(k))); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); }; raf = requestAnimationFrame(step); };
+  ba.addEventListener('pointerdown', ev => { if(ev.button || !ev.isPrimary) return; cancelAnimationFrame(raf); touched = true; d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false}; try{ ba.setPointerCapture(ev.pointerId); }catch(e){} });
+  ba.addEventListener('pointermove', ev => { if(!d) return;
+    if(!d.moved){ const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y); if(x < 3 || (ev.pointerType === 'touch' && y > x)) return; d.moved = true; d.off = at(ev) - pos; ba.classList.add('drag'); }
+    d.off *= .72; set(at(ev) - d.off); });               // the line catches up with the thumb, so it never jumps
+  const end = () => { d = null; ba.classList.remove('drag'); };
+  ba.addEventListener('pointerup', ev => { if(d && !d.moved && Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 8) glide(at(ev), 300); end(); }); ba.addEventListener('pointercancel', end);
+  ba.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
+  ba.addEventListener('touchmove', ev => { if(!t) return; if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; } if(t.side && ev.cancelable) ev.preventDefault(); }, {passive:false});
+  range.addEventListener('input', () => { touched = true; set(+range.value); });
+  return {ba, set, show: () => { if(shown || touched) return; shown = true; glide(88, 620, () => { if(!touched) glide(54, 1300); }); }};
 })();
-</script>
 
-<!-- ═══ BOOKING MODAL ═══ -->
-<div id="bkOverlay" role="dialog" aria-modal="true" aria-label="Reservation request" data-label="Booking Modal">
-  <div class="bk-card">
-    <button class="bk-close" id="bkClose" type="button" aria-label="Close">×</button>
-    <h3>Reserve a consultation</h3>
-    <p class="bk-sub">Tell us about the car. We'll reply within one business day with the earliest available bay.</p>
-    <form id="bkForm">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="tel" name="phone" placeholder="Phone number" required>
-      <input type="email" name="email" class="full" placeholder="Email address" required>
-      <select name="service" class="full" required>
-        <option value="" disabled selected hidden>What does the car need?</option>
-        <option>The Essential — maintenance detail</option>
-        <option>The Correction — paint correction + ceramic</option>
-        <option>The Atelier Day — inside &amp; out</option>
-        <option>Collection Care membership</option>
-        <option>Not sure — needs an assessment</option>
-      </select>
-      <textarea name="details" class="full" placeholder="Year, make & model — and anything we should know about the paint"></textarea>
-      <div id="bkErr">Something went wrong — please try again or call us directly.</div>
-      <button type="submit" class="pill full" id="bkSubmit">Send Reservation Request</button>
-    </form>
-    <div id="bkSuccess">
-      <div class="ok">✓</div>
-      <h4>Request received</h4>
-      <p>We'll be in touch within one business day to confirm your consultation. Thank you.</p>
-    </div>
-  </div>
-</div>
+// ═══ ROOMS ═══ One room fills the screen. Tiles open into rooms, rooms fold back into their tile.
+if(!inStudio) (function(){
+  const DRAWER = 'cubic-bezier(.32,.72,0,1)', OUT = 'cubic-bezier(.23,1,.32,1)';
+  const rooms = Array.from(port.children).filter(e => e.id), ids = rooms.map(r => r.id), dash = $id('dashboard'), grid = dash && dash.querySelector('.xgrid');
+  const has = id => ids.includes(id), hub = dash ? 'dashboard' : ids[0];
+  const tileOf = id => grid && grid.querySelector('.xp[href="#' + id + '"]');
+  const nameOf = id => { const t = tileOf(id), b = t && !t.querySelector('small') && t.querySelector('b'); return b ? b.textContent : ($id(id).dataset.label || id); };
+  const line = ids.filter(i => i !== 'home' && i !== 'dashboard');       // the order Next walks through
+  let at = 'home', running = [], clean = null;
 
-<script>
-// reveal on scroll — staggered, with graceful fallback
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:.12});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-setTimeout(() => {
-  if(!document.querySelector('.rv.in')) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-}, 1500);
+  // A tile whose room was switched off goes away, and so does any link to it.
+  if(grid){ let gone = 0; grid.querySelectorAll('a[href^="#"]').forEach(a => { const i = a.getAttribute('href').slice(1); if(i && !has(i)){ a.hidden = true; gone++; } }); grid.classList.toggle('few', gone > 0); }
+  document.querySelectorAll('#scrollport a[href^="#"]:not(.xp)').forEach(a => { const i = a.getAttribute('href').slice(1); if(i && !has(i)) a.hidden = true; });
 
-// stat counters — mono, tabular, eased
-function runCounter(el){
-  const target = +el.dataset.count, dur = 1300, t0 = performance.now();
-  const step = now => {
-    const p = Math.min((now - t0) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-    if(p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-const cio = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ runCounter(e.target); cio.unobserve(e.target); } });
-}, {threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
-// fallback: if observers never fire, set final values
-setTimeout(() => {
-  document.querySelectorAll('[data-count]').forEach(el => {
-    if(el.textContent === '0' && el.dataset.count !== '0') el.textContent = el.dataset.count;
-  });
-}, 2500);
+  // The monogram follows the business name unless somebody already changed it.
+  (function(){ const m = document.querySelector('.brand .em'), n = document.querySelector('.brand .nm'), l = n && n.textContent.trim()[0]; if(m && l && m.firstChild && m.firstChild.nodeValue === 'M' && l.toUpperCase() !== 'M') m.firstChild.nodeValue = l.toUpperCase(); })();
 
-// scroll topbar — appears after the hero
-const topnav = document.getElementById('topnav');
-addEventListener('scroll', () => {
-  topnav.classList.toggle('show', scrollY > innerHeight * .85);
-}, {passive:true});
+  const film = $id('film');
+  const roll = () => { if(!film || !FX || (navigator.connection && navigator.connection.saveData)) return; if(at === 'home' && !document.hidden){ const p = film.play(); if(p) p.catch(() => {}); } else film.pause(); };
+  if(film) film.addEventListener('playing', () => film.parentNode.classList.add('on'), {once:true});
+  document.addEventListener('visibilitychange', roll);
+  if(document.readyState === 'complete') roll(); else addEventListener('load', roll);
 
-// explore menu — one overlay, three triggers (hero burger, Explore button, scroll-topnav burger)
-const tnBurger = document.getElementById('tnBurger');
-const mm = document.getElementById('mobileMenu');
-const heroBurger = document.getElementById('heroBurger');
-/* ── Panel navigation ───────────────────────────────────────────────
-   Only one section is on screen at a time. The hero is home; every other
-   panel gets the Back to Dashboard pill. Reveal animations are driven by
-   the panel opening rather than by scroll position, because nothing
-   scrolls any more. */
-const panStage = document.getElementById('scrollport');
-const panBack  = document.getElementById('panBack');
-const panels   = panStage ? Array.from(panStage.children).filter(
-                   el => el.id && /^(SECTION|FOOTER)$/.test(el.tagName)) : [];
-function showPanel(id){
-  const target = document.getElementById(id) || document.getElementById('hero');
-  if(!target) return;
-  panels.forEach(p => p.classList.toggle('pan-on', p === target));
-  target.scrollTop = 0;
-  // the .rv elements normally wait for a scroll that will never come
-  target.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-  const home = target.id === 'hero';
-  panBack.classList.toggle('on', !home);
-  document.getElementById('stickyBar').classList.toggle('sb-show', !home);
-  history.replaceState(null, '', home ? location.pathname : '#' + target.id);
-}
-if(panBack) panBack.addEventListener('click', () => setMenu(true));
+  const settle = () => { const r = running; running = []; r.forEach(a => a.cancel()); if(clean){ const c = clean; clean = null; c(); } };
+  const play = (el, frames, ms, easing, delay) => { const a = el.animate(frames, {duration: ms, easing: easing || OUT, delay: delay || 0, fill: 'both'}); running.push(a); return a; };
+  const text = room => Array.from(room.querySelectorAll('.hid,.in>h2,.lead,.nums>div,.info,.tier,.step,.big,.q,.gb,.memo,.fine,.qa details,.mark,.cols>div,.legal,figcaption'));
+  const rise = (room, wait) => text(room).slice(0, 14).forEach((e, i) => play(e, [{opacity: 0, transform: 'translateY(26px)'}, {opacity: 1, transform: 'none'}], 720, OUT, wait + i * 42));
 
-const exploreBtn = document.getElementById('exploreBtn');
-function setMenu(open){
-  mm.classList.toggle('open', open);
-  document.body.classList.toggle('menu-open', open);
-  heroBurger.classList.toggle('open', open);
-  tnBurger.classList.toggle('open', open);
-  exploreBtn.dataset.state = open ? 'close' : 'explore';
-  heroBurger.setAttribute('aria-expanded', open);
-  exploreBtn.setAttribute('aria-expanded', open);
-  document.body.style.overflow = open ? 'hidden' : '';
-}
-const menuOpen = () => mm.classList.contains('open');
-heroBurger.addEventListener('click', () => setMenu(!menuOpen()));
-exploreBtn.addEventListener('click', () => setMenu(!menuOpen()));
-tnBurger.addEventListener('click', () => setMenu(!menuOpen()));
-// seamless "page change": panels animate out, the jump happens behind the
-// opaque overlay, then the overlay fades to reveal the destination
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', e => {
-  if(a.hasAttribute('data-book')) return;           // booking modal flow closes the menu itself
-  const id = a.getAttribute('href') || '';
-  if(id.startsWith('#') && id.length > 1){
-    e.preventDefault();
-    mm.classList.add('leaving');
-    setTimeout(() => {
-      setMenu(false);
-      showPanel(id.slice(1));
-      mm.classList.remove('leaving');
-    }, 330);
-  } else {
-    setMenu(false);
+  // The picture on the tile grows with the tile, then gives way to the room behind it.
+  function cover(tile, b, room){
+    const v = document.createElement('div'), img = tile.querySelector('img'); v.setAttribute('aria-hidden', 'true');
+    v.style.cssText = 'position:absolute;inset:0;z-index:5;pointer-events:none;background:' + getComputedStyle(tile).backgroundColor;
+    let from = null;
+    if(img){ const c = img.cloneNode(); c.removeAttribute('loading'); const same = Array.from(room.querySelectorAll('img')).find(i => i.getAttribute('src') === img.getAttribute('src')), q = room.getBoundingClientRect(), z = same ? same.getBoundingClientRect() : q;
+      const L = z.left - q.left, T = z.top - q.top, k = Math.max(b.width / z.width, b.height / z.height);          // lands exactly on the same photo in the room
+      c.style.cssText = 'position:absolute;left:' + L + 'px;top:' + T + 'px;width:' + z.width + 'px;height:' + z.height + 'px;max-width:none;object-fit:cover;object-position:' + getComputedStyle(same || img).objectPosition; v.appendChild(c);
+      from = {el: c, t: 'translate(' + (b.left + b.width / 2 - L - z.width / 2) + 'px,' + (b.top + b.height / 2 - T - z.height / 2) + 'px) scale(' + k + ')'}; }
+    return {v, from};
   }
-}));
-document.addEventListener('keydown', e => {
-  if(e.key !== 'Escape') return;
-  if(menuOpen()) { setMenu(false); return; }
-  const cur = panels.find(p => p.classList.contains('pan-on'));
-  if(cur && cur.id !== 'hero') showPanel('hero');
-});
-showPanel((location.hash || '#hero').slice(1));
+  const cut = b => 'inset(' + Math.max(0, b.top) + 'px ' + Math.max(0, port.clientWidth - b.right) + 'px ' + Math.max(0, port.clientHeight - b.bottom) + 'px ' + Math.max(0, b.left) + 'px round 10px)', FULL = 'inset(0px 0px 0px 0px round 0px)';
 
-// booking modal + sticky bar
-const bkOv = document.getElementById('bkOverlay');
-const stickyBar = document.getElementById('stickyBar');
-function openBk(){
-  setMenu(false);
-  bkOv.classList.add('open'); document.body.style.overflow = 'hidden'; stickyBar.style.display = 'none';
+  function go(id, how){
+    if(!has(id) || id === at) return;
+    settle();
+    const was = at, A = $id(was), B = $id(id), tile = id === hub ? tileOf(was) : was === hub ? tileOf(id) : null, rect = tile && !tile.hidden ? tile.getBoundingClientRect() : null;
+    at = id; root.dataset.at = id; const bg = $id('burger'); bg.setAttribute('aria-expanded', id === hub); bg.setAttribute('aria-label', id === hub ? 'Close the dashboard' : 'Open the dashboard');
+    if(id !== 'home' && id !== hub){ const n = line[line.indexOf(id) + 1]; $id('next').lastElementChild.previousElementSibling.textContent = n ? nameOf(n) : 'Dashboard'; }
+    B.querySelectorAll('.swipe').forEach(s => { s.scrollLeft = 0; }); const pane = B.querySelector('.in'); if(pane) pane.scrollTop = 0;
+    B.querySelectorAll('img[loading=lazy]').forEach(i => { i.loading = 'eager'; });
+    B.classList.add('on'); roll();
+    const done = () => { rooms.forEach(r => { r.classList.toggle('on', r === B); r.classList.remove('go'); }); };
+    if(how !== 'back' && how !== 'first') try{ history.pushState({at: id}, '', id === 'home' ? location.pathname + location.search : '#' + id); }catch(e){}
+    if(how !== 'first'){ const f = B.querySelector('h1,h2') || B; f.tabIndex = -1; f.focus({preventScroll: true}); }
+    const arrived = () => { if(id === 'proof' && FX && polish) polish.show(); };
+    if(!FX || how === 'first'){ done(); arrived(); return; }
+
+    if(rect && id !== hub){                                            // tile → room
+      const c = cover(tile, rect, B); B.classList.add('go'); B.appendChild(c.v); clean = () => { c.v.remove(); done(); };
+      const main = play(B, [{clipPath: cut(rect)}, {clipPath: FULL}], 640, DRAWER);
+      if(c.from) play(c.from.el, [{transform: c.from.t}, {transform: 'none'}], 640, DRAWER);
+      play(c.v, [{opacity: 1}, {opacity: 1, offset: .3}, {opacity: 0}], 560, 'linear');
+      play(grid, [{transform: 'none', opacity: 1}, {transform: 'scale(.965)', opacity: .35}], 640, DRAWER);
+      rise(B, 230); finish(main, 1400);
+    } else if(rect){                                                   // room → its tile
+      const c = cover(tile, rect, A); A.classList.add('go'); A.appendChild(c.v); clean = () => { c.v.remove(); done(); };
+      const main = play(A, [{clipPath: FULL}, {clipPath: cut(rect)}], 520, DRAWER);
+      if(c.from) play(c.from.el, [{transform: 'none'}, {transform: c.from.t}], 520, DRAWER);
+      play(c.v, [{opacity: 0}, {opacity: 1, offset: .5}, {opacity: 1}], 440, 'linear');
+      play(grid, [{transform: 'scale(.965)', opacity: .35}, {transform: 'none', opacity: 1}], 520, DRAWER);
+      finish(main, 0);
+    } else if(id === hub || was === hub){                              // front door ↔ dashboard
+      const up = id === hub, D = up ? B : A; D.classList.add('go'); clean = done;
+      const tiles = Array.from(D.querySelectorAll('.xp:not([hidden])'));
+      const main = play(D, up ? [{opacity: 0}, {opacity: 1}] : [{opacity: 1}, {opacity: 0}], up ? 260 : 300, 'ease-out');
+      if(up) tiles.forEach((t, i) => play(t, [{opacity: 0, transform: 'translateY(34px) scale(.97)'}, {opacity: 1, transform: 'none'}], 620, OUT, 60 + i * 30));
+      else tiles.forEach((t, i) => play(t, [{opacity: 1, transform: 'none'}, {opacity: 0, transform: 'translateY(18px)'}], 220, OUT, (tiles.length - i) * 7));
+      finish(main, up ? 1100 : 0);
+    } else {                                                           // next door
+      const dir = ids.indexOf(id) > ids.indexOf(was) ? 1 : -1; B.classList.add('go'); clean = done;
+      const main = play(B, [{transform: 'translateX(' + dir * 100 + '%)'}, {transform: 'none'}], 680, DRAWER);
+      play(A, [{transform: 'none', opacity: 1}, {transform: 'translateX(' + dir * -26 + '%)', opacity: .5}], 680, DRAWER);
+      rise(B, 200); finish(main, 1400);
+    }
+    function finish(main, tail){ const mine = running; main.onfinish = () => { if(running !== mine) return; arrived(); if(!tail) settle(); else setTimeout(() => { if(running === mine) settle(); }, tail - 600); }; }
+  }
+  const step = d => { if(at === 'home') return d > 0 && go(hub); if(at === hub) return d < 0 && has('home') && go('home'); const n = line[line.indexOf(at) + d]; go(n || hub); };
+
+  document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if(!a) return; const i = a.getAttribute('href').slice(1); e.preventDefault(); if(has(i)) go(i); });
+  $id('burger').addEventListener('click', () => go(at === hub ? 'home' : hub));
+  $id('toDash').addEventListener('click', () => go(hub)); $id('next').addEventListener('click', () => step(1));
+
+  const busy = () => $id('booking-modal').classList.contains('open') || root.classList.contains('chat') || !!document.querySelector('#bl-demo-ov.show');
+  document.addEventListener('keydown', e => { if(busy() || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if(e.key === 'Escape'){ if(at !== 'home') go(at === hub ? 'home' : hub); } else if(e.key === 'ArrowRight' || e.key === 'PageDown') step(1); else if(e.key === 'ArrowLeft' || e.key === 'PageUp') step(-1); });
+
+  // The page never scrolls, so a scroll or a swipe walks to the next room instead.
+  const roomLeft = (t, d) => { for(let e = t; e && e !== port; e = e.parentElement){ if(e.scrollHeight > e.clientHeight + 2 && /auto|scroll/.test(getComputedStyle(e).overflowY) && (d > 0 ? e.scrollTop + e.clientHeight < e.scrollHeight - 2 : e.scrollTop > 2)) return true; } return false; };
+  let sum = 0, last = 0, rest = 0;
+  port.addEventListener('wheel', e => { if(busy() || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const n = performance.now(); if(n - last > 160) sum = 0; const quiet = n - last > 160; last = n; if(roomLeft(e.target, e.deltaY)){ sum = 0; rest = n; return; } if(n < rest + 900 && !(quiet && n > rest + 700)) return; sum += e.deltaY; if(Math.abs(sum) > 50){ rest = n; const d = Math.sign(sum); sum = 0; step(d); } }, {passive:true});
+  let t0 = null;
+  port.addEventListener('touchstart', e => { const t = e.touches[0]; t0 = e.touches.length === 1 && !busy() ? {x: t.clientX, y: t.clientY, n: performance.now(), up: roomLeft(e.target, 1), down: roomLeft(e.target, -1)} : null; }, {passive:true});
+  port.addEventListener('touchend', e => { if(!t0) return; const t = e.changedTouches[0], x = t.clientX - t0.x, y = t.clientY - t0.y, s = t0; t0 = null; if(Math.abs(y) < 56 || Math.abs(y) < Math.abs(x) * 1.6 || performance.now() - s.n > 700) return; if(y < 0 ? s.up : s.down) return; step(y < 0 ? 1 : -1); }, {passive:true});
+
+  addEventListener('popstate', () => { const i = location.hash.slice(1); go(has(i) ? i : 'home', 'back'); });
+  const start = location.hash.slice(1); if(has(start) && start !== 'home') go(start, 'first'); else root.dataset.at = 'home';
+  if(FX && at === 'home'){ const h = $id('home'); [h.querySelector('h1'), h.querySelector('.words p'), h.querySelector('.ctas')].forEach((e, i) => e && e.animate([{opacity: 0, transform: 'translateY(22px)'}, {opacity: 1, transform: 'none'}], {duration: 900, delay: 120 + i * 90, easing: OUT, fill: 'backwards'})); }
+
+  // Chat in the phone bar opens the assistant.
+  $id('toChat').addEventListener('click', () => { const h = document.querySelector('[data-brechtland-advisor]'), s = h && h.shadowRoot, w = s && s.querySelector('.wrap'); if(!w) return; root.classList.add('chat'); s.querySelector('.launch').click(); new MutationObserver((m, o) => { if(!w.classList.contains('open')){ root.classList.remove('chat'); o.disconnect(); } }).observe(w, {attributes: true, attributeFilter: ['class']}); });
+})();
+// One answer open at a time, so the questions never outgrow the screen.
+document.querySelectorAll('.qa details').forEach((d, i, all) => d.addEventListener('toggle', () => { if(d.open) all.forEach(o => { if(o !== d) o.open = false; }); }));
+
+// ── Booking ──
+const bk = $id('booking-modal'), card = $id('booking-card'); let from = null;
+function openBooking(service){
+  from = document.activeElement; menu(false); $id('booking-form-state').style.display = 'block'; $id('booking-success').style.display = 'none';
+  if(service){ const s = $id('b-service'); if(Array.from(s.options).some(o => o.value === service)) s.value = service; }
+  card.style.transform = ''; bk.classList.add('open'); document.body.style.overflow = 'hidden'; if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => $id('b-name').focus(), 80);
 }
-function closeBk(){ bkOv.classList.remove('open'); document.body.style.overflow = ''; stickyBar.style.display = ''; }
-document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(); }));
-document.getElementById('bkClose').addEventListener('click', closeBk);
-bkOv.addEventListener('click', e => { if(e.target === bkOv) closeBk(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && bkOv.classList.contains('open')) closeBk(); });
-
-const bkForm = document.getElementById('bkForm');
-bkForm.addEventListener('submit', e => {
-  e.preventDefault();
-  const btn = document.getElementById('bkSubmit');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  window.BrechtlandLead.send({
-    name: bkForm.name.value, phone: bkForm.phone.value,
-    customerEmail: bkForm.email.value,
-    service: bkForm.service.value, note: bkForm.details.value,
-    source: 'Booking form'
-  }, () => {
-    bkForm.style.display = 'none';
-    document.getElementById('bkSuccess').style.display = 'block';
-  });
+function closeBooking(){ if(!bk.classList.contains('open')) return; bk.classList.remove('open'); card.style.transform = ''; document.body.style.overflow = ''; if(from && from.focus) from.focus({preventScroll:true}); }
+document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', () => { const open = () => openBooking(el.dataset.book); open(); }));
+$id('bk-close').addEventListener('click', closeBooking); $id('bk-done').addEventListener('click', closeBooking);
+bk.addEventListener('click', e => { if(e.target === bk) closeBooking(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeBooking(); menu(false); } });
+$id('booking-form').addEventListener('submit', e => {
+  e.preventDefault(); const v = id => $id(id).value;
+  window.BrechtlandLead.send({name: v('b-name'), phone: v('b-phone'), customerEmail: v('b-email'), service: v('b-service'), vehicle: v('b-vehicle'), note: v('b-message'), source: 'Booking form'});
+  $id('booking-form-state').style.display = 'none'; $id('booking-success').style.display = 'block';
 });
-
-// process steps: hover-reveal reserve CTA (bento pattern)
-document.querySelectorAll('.pstep').forEach(s => {
-  if(s.querySelector('.pcta')) return;
-  const a = document.createElement('a');
-  a.href = '#'; a.className = 'pcta';
-  a.innerHTML = 'Reserve a consultation <i>→</i>';
-  a.addEventListener('click', e => { e.preventDefault(); openBk(); });
-  s.appendChild(a);
-});
+// Pull the sheet down by its grip to put it away; a quick flick counts.
+(function(){ const g = card.querySelector('.grab'); let d = null; if(!g) return;
+  g.addEventListener('pointerdown', ev => { d = {y: ev.clientY, t: performance.now(), n: 0}; card.classList.add('pull'); try{ g.setPointerCapture(ev.pointerId); }catch(e){} });
+  g.addEventListener('pointermove', ev => { if(!d) return; const n = ev.clientY - d.y; d.n = n > 0 ? n : n * .18; card.style.transform = 'translateY(' + d.n + 'px)'; });
+  const up = () => { if(!d) return; const fast = d.n / Math.max(1, performance.now() - d.t) > .5, far = d.n > card.offsetHeight * .3; d = null; card.classList.remove('pull'); card.offsetHeight; card.style.transform = ''; if(fast || far) closeBooking(); };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up); })();
+resize();
 </script>
 <script>
-/* FAQ accordion — one panel open at a time (works on all browsers). */
-(function(){
-  document.querySelectorAll('.qa details').forEach(function(d){
-    d.addEventListener('toggle', function(){
-      if(!d.open) return;
-      d.closest('.qa').querySelectorAll('details').forEach(function(o){ if(o!==d) o.open=false; });
-    });
-  });
-})();
-</script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<script id="scrollport-shim">
-/* The page's scripts listen for scroll on window and read pageYOffset. Neither
-   fires now that #scrollport is the scroller, so re-broadcast its scroll and
-   map the usual position reads onto it - keeps the sticky bar, the shrinking
-   header and anchor links working. */
-(function(){
-  var sp=document.getElementById('scrollport'); if(!sp) return;
-  sp.addEventListener('scroll',function(){window.dispatchEvent(new Event('scroll'));},{passive:true});
-  try{
-    Object.defineProperty(window,'pageYOffset',{get:function(){return sp.scrollTop;},configurable:true});
-    Object.defineProperty(window,'scrollY',{get:function(){return sp.scrollTop;},configurable:true});
-    Object.defineProperty(document.documentElement,'scrollTop',{
-      get:function(){return sp.scrollTop;},set:function(v){sp.scrollTop=v;},configurable:true});
-  }catch(e){}
-  window.scrollTo=function(x,y){
-    if(typeof x==='object'&&x){sp.scrollTo(x);return;}
-    sp.scrollTop=(y===undefined?x:y)||0;
-  };
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
-    var id=a.getAttribute('href').slice(1); if(!id) return;
-    var el=document.getElementById(id); if(!el) return;
-    e.preventDefault(); sp.scrollTo({top:el.offsetTop,behavior:'smooth'});
-  },true);
+/* Long business names shrink to fit the footer. Off inside Studio. */
+(function fitMark(){
+  var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){} if(s) return;
+  var m=document.querySelector('.mark');if(!m) return;
+  function fit(){m.style.fontSize='';var c=getComputedStyle(m.parentNode),r=(m.parentNode.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight))/m.offsetWidth;if(r<1) m.style.fontSize=parseFloat(getComputedStyle(m).fontSize)*r+'px'}
+  fit();addEventListener('resize',fit);if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
 })();
 </script>
 <!-- BRECHTLAND-ADVISOR:START (generated - run advisor/install-advisor.ps1) -->
@@ -1992,6 +1430,7 @@ window.BRECHTLAND_ADVISOR = {
 #bl-demo-box .primary{background:#00E5FF;color:#04212A}
 #bl-demo-box .ghost{background:transparent;color:#C9D1DD;border:1px solid rgba(255,255,255,.22)}
 #bl-demo-box .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#00E5FF;margin-bottom:12px;display:block;font-weight:700}
+html[data-at=dashboard] #bl-bar{display:none}@media (max-width:899px){#bl-bar{display:none}}
 </style>
 <div id="bl-bar">
   <a id="bl-back" href="/">&larr; All templates</a>
@@ -2027,6 +1466,9 @@ window.BRECHTLAND_ADVISOR = {
   var ov = document.getElementById('bl-demo-ov');
   if(ov) ov.addEventListener('click', function(ev){ if(ev.target === ov) ov.classList.remove('show'); });
 })();
+</script>
+<script>
+(function(){var f=document.querySelector('footer .legal span:last-child');if(f && innerWidth<900) f.insertAdjacentHTML('beforeend','<a href="/">\u2190 All templates</a>')})();
 </script>
 </body>
 </html>
