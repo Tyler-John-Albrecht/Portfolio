@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Evergreen Auto Spa | Premium Auto Detailing in River City</title>
 <meta name="description" content="River City's top-rated auto detailing studio. Paint correction, ceramic coating, interior deep-clean, and headlight restoration — a showroom finish, done by hand, done once.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Evergreen Auto Spa | Premium Auto Detailing in River City">
 <meta property="og:description" content="A showroom finish, done by hand. Paint correction, ceramic coating, interior deep-clean and more — River City's most-trusted detail studio.">
-<meta property="og:image" content="photos/evergreen-hero.jpg">
+<meta property="og:image" content="photos/evergreen-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231A1D1B'/%3E%3Cpath d='M50 22c14 10 22 22 22 34a22 22 0 1 1-44 0c0-12 8-24 22-34z' fill='%230E9C20'/%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -17,13 +17,7 @@
   "name": "Evergreen Auto Spa",
   "description": "Premium auto detailing: full details, paint correction, ceramic coating, paint protection, headlight restoration, and odor removal. Done by hand, done once.",
   "telephone": "+15550188220",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "1160 Cypress Bend Rd",
-    "addressLocality": "River City",
-    "addressRegion": "FL",
-    "postalCode": "33500"
-  },
+  "address": "1160 Cypress Bend Rd, River City, FL 33500",
   "openingHours": "Mo-Sa 08:00-18:00",
   "priceRange": "$$"
 }
@@ -117,7 +111,7 @@ ul{list-style:none}
 
 /* ── HERO ── */
 #hero{position:relative;min-height:92vh;display:flex;align-items:center;padding:140px 0 120px;color:#fff}
-#hero .bg{position:absolute;inset:0;background:url('photos/evergreen-hero.jpg') center 55%/cover no-repeat}
+#hero .bg{position:absolute;inset:0;background:url('photos/evergreen-hero.webp') center 55%/cover no-repeat}
 /* Hero video sits inside .bg so the gradient below still darkens it for text
    contrast. The still stays as the underlying fallback: if the video is blocked,
    hidden, or still loading, the hero looks exactly as it always did. */
@@ -476,6 +470,287 @@ html,body{height:100%;overflow:hidden;background:#12150F;}
 #bkOverlay{overscroll-behavior:contain;}
 #bkOverlay > div{max-height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;}
 </style>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   EVERGREEN 2 · same look, new order, foam.
+   Everything under html.fx is motion. The class is added by script, never inside
+   Studio and never for visitors who asked their phone for less motion, so the plain
+   page underneath always works on its own.
+   ═══════════════════════════════════════════════════════════════ */
+:root{--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1);--drawer:cubic-bezier(.32,.72,0,1);--pop:cubic-bezier(.34,1.56,.64,1)}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+a,button,.btn{touch-action:manipulation}
+.btn,.gbtn,#stickyBar a{user-select:none;-webkit-user-select:none}
+.btn{font-size:15px;transition:transform .16s var(--out),box-shadow .2s,background .2s,color .2s}
+.btn:active{transform:skewX(-10deg) scale(.96)}
+.gbtn:active{transform:scale(.97)}
+@media (hover:none){.btn:hover{transform:skewX(-10deg)}.btn:active{transform:skewX(-10deg) scale(.96)}.btn::after{display:none}.gbtn:hover{transform:none}.gbtn:active{transform:scale(.97)}}
+#nav{padding-top:calc(16px + env(safe-area-inset-top))}#nav.scrolled{padding-top:calc(10px + env(safe-area-inset-top))}
+#nav::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:#0E9C20;transform:scaleX(var(--read,0));transform-origin:0 50%}
+#burger{width:44px;height:44px;margin-right:-7px}
+#burger i{left:7px}#burger i:nth-child(1){top:11px;width:24px}#burger i:nth-child(2){top:21px;width:30px}#burger i:nth-child(3){top:31px;width:17px}
+#burger:hover i{width:30px}#burger.open i:nth-child(1),#burger.open i:nth-child(3){width:30px}
+
+/* Hero */
+#hero{display:block;min-height:0;padding:0}
+#hero .stage{position:relative;width:100%;min-height:92vh;display:flex;align-items:center;padding:140px 0 120px}
+#beforeafter{clip-path:none}
+#hero .bg{background-image:none!important}
+#hero .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%}
+#hero .bg::after{z-index:1}
+video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
+#hero p.lead{font-weight:400}
+#hero .foam,#hero .sponge,#hero .rubhint{display:none}
+
+@media (min-width:821px){#hero .inner{margin-left:max(4%,calc((100% - 1180px)/2))}}
+
+/* Before / after: the line is a squeegee */
+.ba{touch-action:pan-y;cursor:ew-resize}
+.ba .before-img{filter:grayscale(.35) brightness(.78)}
+.ba .after-wrap{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba .handle{left:var(--pos,50%);width:8px;margin-left:-4px;background:linear-gradient(90deg,#111 0 3px,#0E9C20 3px);box-shadow:0 0 22px rgba(0,0,0,.5)}
+.ba .knob{width:58px;height:58px;transition:scale .2s var(--out)}
+.ba.drag .knob{scale:1.12}
+.ba .knob svg{width:24px;height:24px}
+.ba input[type=range]{pointer-events:none}
+.ba:has(input:focus-visible) .knob{outline:3px solid #fff;outline-offset:3px}
+.ba .suds{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:96px;margin-left:-92px;z-index:2;pointer-events:none;opacity:0;transition:opacity .35s;
+  background-size:100% 100%}
+.ba.sweep .suds{opacity:1;transition-duration:.12s}
+.ba .lab{transition:opacity .25s}
+
+/* Services */
+.scard .cap span{font-size:14px;font-weight:400;color:#DDE2DD}
+.scard .cap b{font-size:20px}
+.scard .cap a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:14px;color:#15D42E}
+.scard .cap a i{font-style:normal;margin-left:8px;transition:transform .2s var(--out)}
+.scard{cursor:default}
+@media (hover:hover){.scard .cap a:hover i{transform:translateX(5px)}}
+.scard.baswap .swaphint{font-size:12px;letter-spacing:.02em}
+.scard.baswap .ba-a{opacity:1;clip-path:inset(0 0 0 100%);transition:clip-path 1.1s var(--inout),filter .6s,transform .6s var(--out)}
+.scard.baswap:hover .ba-a,.scard.baswap.on .ba-a{clip-path:inset(0 0 0 0)}
+.scard.baswap.on .ba-a{transition-delay:.55s,0s,0s}
+.dots{display:none}
+
+/* Packages */
+.tier{overflow:visible}
+.tier>*{position:relative;z-index:1}
+.tier .badge{position:absolute;z-index:2}
+.tier .tsub{font-size:13px;letter-spacing:.02em;text-transform:none}
+.tier li{font-size:15px}
+.tier h3{font-size:22px}
+.tier .water{display:none}
+
+/* Focus, why, process */
+.focuscard p,.why p,.pstep p,.qa .a,.rev p{font-size:15.5px;font-weight:400}
+.kick{letter-spacing:.2em;font-size:13px}
+.why .wic svg{width:32px;height:32px}
+.ribbon .ric svg{width:28px;height:28px}.apptside .aic svg{width:27px;height:27px}.gseal svg{width:42px;height:42px}
+.ribbon p,.gwrap p,.apptside p{font-size:15.5px;font-weight:400}
+.ribbon a{font-size:14px}
+.apptside .fine{font-size:13.5px;color:#E3F5E4}
+.apptside .hours{font-size:14px}
+.pstep .pcta{opacity:1;transform:none;font-size:14px}
+.pstep:hover h3,.pstep:hover p{transform:none}
+.psteps{position:relative}
+.hose{display:none}
+#reviews{padding:120px 0 40px}
+.revticker{touch-action:pan-y;cursor:grab}.revticker.held{cursor:grabbing}
+.rev{user-select:none;-webkit-user-select:none}
+.rev .who span{font-size:13px;color:#6E756E}
+.fbar{font-size:13px;color:#9BA39C}
+
+/* Menu pours down */
+#mobileMenu{display:flex;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .28s var(--inout),visibility 0s .28s;position:absolute;left:0;right:0;top:100%;background:#1A1D1B}
+#mobileMenu.open{visibility:visible;clip-path:inset(0 0 0 0);transition:clip-path .5s var(--drawer)}
+#mobileMenu a{font-size:22px;padding:15px 0;opacity:0;transform:translateY(-14px);transition:opacity .1s,transform .1s}
+#mobileMenu.open a{opacity:1;transform:none;transition:opacity .3s,transform .45s var(--out)}
+#mobileMenu.open a:nth-child(2){transition-delay:.05s}#mobileMenu.open a:nth-child(3){transition-delay:.09s}#mobileMenu.open a:nth-child(4){transition-delay:.125s}#mobileMenu.open a:nth-child(n+5){transition-delay:.155s}
+@media (min-width:961px){#mobileMenu{display:none}}
+#nav.menu{background:#1A1D1B}#nav.sudsy{background:rgba(26,29,27,.97)}
+
+/* Booking */
+#bkOverlay{display:flex;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .32s}
+#bkOverlay.open{opacity:1;visibility:visible;transition:opacity .22s}
+.bk-card{transform:translateY(24px) scale(.97);transition:transform .3s var(--out)}
+#bkOverlay.open .bk-card{transform:none}
+#bkForm input,#bkForm select,#bkForm textarea{font-size:16px}
+.bk-close{width:44px;height:44px}
+.bk-card .grab{display:none}
+
+/* ── Phones ── */
+@media (max-width:820px){
+  #hero{background:#141814}
+  #hero .stage{display:flex;align-items:flex-end;min-height:100svh;padding:84px 0 26px;background:#141814}
+  #hero .bg{inset:0;background-color:#141814}
+  #hero .bg img{height:54svh;object-position:76% 50%}
+  #hero .bg::after{background:linear-gradient(180deg,rgba(20,24,20,.62) 0,rgba(20,24,20,0) 15svh,rgba(20,24,20,0) 35svh,rgba(20,24,20,.82) 48svh,#141814 54svh)}
+  #hero .inner{max-width:none}
+  #hero .kick{display:none}
+  #hero h1{font-size:clamp(35px,10.9vw,52px);line-height:1.08;letter-spacing:0;margin:0}
+  #hero .tagline{font-size:13.5px;letter-spacing:.06em;margin:8px 0 10px}
+  #hero p.lead{font-size:15px;line-height:1.5;margin-bottom:18px;color:#DDE2DD}
+  .heroCtas{flex-wrap:nowrap;gap:12px;margin:0 4px 18px}
+  .heroCtas .btn{flex:1;justify-content:center;padding:15px 8px}
+  .ecochips{gap:0;flex-wrap:nowrap;justify-content:space-between;font-family:'Inter',sans-serif;font-size:12.5px}
+  .ecochips b{font-size:18px;font-family:'Oswald',sans-serif}
+}
+@media (max-width:820px) and (max-height:600px){#hero p.lead{display:none}}
+@media (max-width:767px){
+  body{padding-bottom:0}
+  .wrap{width:auto;padding:0 20px}
+  h2.display{font-size:clamp(31px,8.8vw,42px)!important}
+  #beforeafter .wrap{padding:0}
+  #beforeafter .head{padding:0 20px;margin:0 0 20px}
+  .ba{height:min(56svh,480px)}
+  .ba .lab{font-size:20px;top:16px}.ba .lab.b{left:20px}.ba .lab.a{right:20px}
+  .ba-note{font-size:13px;padding:0 20px;margin-top:14px}
+
+  #services{padding:80px 0 70px;overflow:hidden}
+  #services .head{margin:20px 0 26px}
+  .rail-nav{display:none}
+  .rail{gap:12px;margin:0 -20px;padding:6px 11vw 18px}
+  .rail .scard{flex:0 0 78vw;height:min(60svh,430px);scroll-snap-align:center;scroll-snap-stop:always}
+  .scard .cap b{font-size:25px}.scard .cap span{font-size:15px}
+  .scard .plus{display:none}
+  .dots{display:flex;justify-content:center;margin-top:8px}
+  .dots button{width:36px;height:44px;border:0;background:none;display:flex;align-items:center;justify-content:center;padding:0}
+  .dots i{width:12px;height:12px;border-radius:50% 50% 50% 0;rotate:135deg;background:rgba(255,255,255,.24);transition:scale .35s var(--pop),background .2s}
+  .dots .on i{background:#15D42E;scale:1.5}
+
+  #packages{padding:80px 0}#packages .head,#why .head,#process .head{margin-bottom:44px}
+  .tiers{gap:30px}.tier{padding:32px 24px 26px}
+  .tier .btn{width:auto;margin:auto 6px 0}
+  #reviews{padding:80px 0 20px}#reviews .head{margin-bottom:26px}
+  #reviews .gbtn{width:100%;justify-content:center;padding:15px 22px;font-size:15px}
+  .revticker{margin:0 -20px}.revticker::before,.revticker::after{width:26px}
+  .revtrack .rev{width:300px}
+  #focus{padding:104px 0 80px}#focus .head{margin-bottom:34px}
+  .focusgrid .ph img{height:300px}.focuscard{padding:104px 24px 34px}
+  #why{padding:0 0 80px}
+  .whygrid{gap:30px}
+  .why{display:grid;grid-template-columns:62px 1fr;column-gap:18px;row-gap:4px;text-align:left}
+  .why .wic{width:62px;height:62px;grid-row:1/3}.why h3{font-size:19px;align-self:end}.why p{max-width:none}
+  #process{padding:0 0 80px}
+  .psteps{padding-left:40px;gap:18px}
+  .pstep .ghost{font-size:96px;top:-12px}
+  .gbadge{padding:13px 18px;gap:10px;white-space:nowrap}.gbadge span{font-size:14px}
+  .pstep{padding:26px 22px 60px}.pstep h3{font-size:21px}.pcta{left:22px;bottom:18px}
+  #guarantee{padding-bottom:80px}#faq{padding-bottom:80px}#faq .head{margin-bottom:30px}
+  .qa summary{font-size:16.5px;padding:18px 20px}.qa .a{padding:0 20px 20px}
+  .apptside .btn{flex:1 1 100%;justify-content:center;margin:0 6px}
+  footer{padding:60px 0 70px}
+  .fgrid{grid-template-columns:1fr 1fr;gap:34px 24px}.fgrid>div:first-child,.fgrid>div:last-child{grid-column:1/-1}
+  .fgrid li a{display:inline-block;padding:4px 0}
+  .fbar{margin-top:40px}
+
+  #bkOverlay{align-items:flex-end;padding:0;backdrop-filter:none}
+  .bk-card{width:100%;max-height:92%!important;border-radius:16px 16px 0 0;padding:36px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(102%);transition:transform .42s var(--drawer);overscroll-behavior:contain}
+  .bk-card.pull{transition:none!important}
+  .bk-card .grab{display:block;position:absolute;top:0;left:0;right:56px;height:40px;touch-action:none}
+  .bk-card .grab::after{content:'';position:absolute;top:12px;left:50%;width:44px;height:5px;margin-left:6px;border-radius:9px;background:#C9CFC9}
+  #bkForm .btn{width:auto;margin:0 6px}
+  #stickyBar:not(.sb-show)~[data-brechtland-advisor]{visibility:hidden}
+}
+
+/* ═══════════════════════════ MOTION ═══════════════════════════ */
+/* 1. The hero is pinned: foam pours over it, gets rubbed off, and pours again to carry you to the before/after. */
+html.wash #hero{height:200svh;min-height:0;display:block;padding:0;pointer-events:none;z-index:3;background:none}
+html.wash #hero .stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;display:flex;align-items:center;padding:80px 0 0;pointer-events:auto;touch-action:pan-y;background:none}
+html.wash #hero .stage.under{pointer-events:none}
+html.wash #hero .stage.under .bg,html.wash #hero .stage.under .inner{visibility:hidden}
+html.wash #hero .stage.gone{visibility:hidden}
+html.wash #hero .foam{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+html.wash #hero .foam.off{display:none}
+html.wash #hero .sponge{display:block;position:absolute;left:0;top:0;width:104px;height:66px;margin:-33px 0 0 -52px;z-index:5;pointer-events:none;opacity:0;border-radius:14px 14px 10px 10px;
+  background:radial-gradient(circle at 22% 62%,rgba(0,0,0,.2) 0 4px,transparent 5px),radial-gradient(circle at 48% 74%,rgba(0,0,0,.18) 0 5px,transparent 6px),radial-gradient(circle at 74% 58%,rgba(0,0,0,.2) 0 4px,transparent 5px),radial-gradient(circle at 60% 88%,rgba(0,0,0,.16) 0 3px,transparent 4px),linear-gradient(180deg,#15D42E 0 34%,#0E9C20 34%);box-shadow:0 16px 28px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.4)}
+html.wash #hero .rubhint{display:flex;align-items:center;gap:10px;position:absolute;z-index:5;left:50%;top:21svh;transform:translate(-50%,10px);padding:13px 20px;border-radius:99px;background:#1A1D1B;color:#fff;font:600 15px 'Inter',sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--out);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+html.wash #hero .rubhint.on{opacity:1;transform:translate(-50%,0)}
+html.wash #hero .rubhint i{width:22px;height:22px;border-radius:50%;background:#15D42E;animation:rub 1.1s ease-in-out infinite alternate}
+@keyframes rub{from{transform:translateX(-4px)}to{transform:translateX(9px)}}
+html.wash #hero .gleam{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-100%)}
+html.wash #hero .clean .gleam{animation:gleam 1.1s var(--inout)}
+@keyframes gleam{to{transform:translateX(100%)}}
+html.wash #beforeafter{margin-top:-200svh;padding:0;z-index:1;position:relative;clip-path:none}
+html.wash #beforeafter::after{content:'';display:block;height:100svh}
+html.wash #beforeafter .pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 40px}
+html.wash #beforeafter .pin>.wrap{width:min(1180px,92%)}
+html.wash #advantage{z-index:4}
+@media (min-width:768px){html.wash #hero .rubhint{left:76%;top:50%}html.wash #beforeafter .ba{height:min(56svh,560px)}html.wash #beforeafter .head{margin:0 0 28px}}
+@media (max-width:820px){html.wash #hero .stage{align-items:flex-end;padding:84px 0 26px}}
+@media (max-width:767px){html.wash #beforeafter .pin{justify-content:flex-start}html.wash #beforeafter .pin>.wrap{width:auto}html.wash #beforeafter .head .sub{display:none}html.wash .ba{height:min(calc(100svh - 270px),520px);min-height:290px}}
+
+/* 2. Headings are squeegeed on. */
+html.fx #scrollport>section{overflow-x:clip}
+html.fx h2.display{position:relative;opacity:1;transform:none;clip-path:polygon(-14% -10%,-6% -10%,-14% 110%,-22% 110%);transition:clip-path 1s var(--inout)}
+html.fx h2.display.in{clip-path:polygon(-14% -10%,114% -10%,106% 110%,-22% 110%)}
+html.fx h2.display::after{content:'';position:absolute;top:-10%;bottom:-10%;left:-10%;width:9px;background:#0E9C20;transform:skewX(-10deg);transition:left 1s var(--inout),opacity .2s .85s}
+html.fx h2.display.in::after{left:110%;opacity:0}
+html.fx .rv{transition-timing-function:var(--out)}
+
+/* 3. The ribbon unrolls. */
+html.fx .ribbon.rv{opacity:1;transform:none;clip-path:polygon(0 0,0 0,-40px 100%,-40px 100%);transition:clip-path 1.1s var(--inout)}
+html.fx .ribbon.rv.in{clip-path:polygon(0 0,100% 0,calc(100% - var(--cut,40px)) 100%,0 100%)}
+@media (max-width:960px){html.fx .ribbon{--cut:0px}}
+html.fx .ribbon.rv>*{opacity:0;transform:translateX(-30px);transition:opacity .5s .55s,transform .8s .55s var(--out)}
+html.fx .ribbon.rv.in>*{opacity:1;transform:none}
+
+/* 4. Services: cards lean with your swipe and come into colour in the middle. */
+@media (max-width:767px){
+  .rail .scard img{filter:grayscale(.9) brightness(.62);transform:none}
+  .rail .scard.on img{filter:none}
+  html.fx .rail .scard{will-change:transform}
+  html.fx .rail .scard .cap{transform:translateY(16px);opacity:.55;transition:transform .5s var(--out),opacity .4s}
+  html.fx .rail .scard.on .cap{transform:none;opacity:1}
+}
+
+/* 5. Packages fill with water: the deeper the clean, the higher it goes. */
+html.fx .tier .water{display:block;position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+html.fx .tier .water svg{position:absolute;left:0;top:0;width:200%;height:calc(100% + 24px);transform:translate(0,100%);transition:transform 2s .15s var(--out)}
+html.fx .tier.in .water svg{transform:translate(0,calc(100% - var(--lvl)))}
+html.fx .tier .water path{fill:#0E9C20;fill-opacity:.13;animation:swell 5s linear infinite paused}
+html.fx .tier .water path+path{fill-opacity:.09;animation-duration:7.5s;animation-direction:reverse}
+html.fx .tier.live .water path{animation-play-state:running}
+@keyframes swell{to{transform:translateX(-50%)}}
+html.fx .tier li::before{transform:scale(0) rotate(-50deg);transition:transform .5s var(--pop);transition-delay:calc(var(--n)*90ms + .45s)}
+html.fx .tier.in li::before{transform:none}
+html.fx .tier .badge{transform:translateX(-50%) skewX(-10deg) translateY(-34px);opacity:0;transition:transform .7s .5s var(--pop),opacity .2s .5s}
+html.fx .tier.in .badge{transform:translateX(-50%) skewX(-10deg);opacity:1}
+
+/* 6. Bubbles, hose, stamp, pin. */
+html.fx .why .wic{transform:scale(0);transition:transform .8s var(--pop),background .3s,color .3s}
+html.fx .why.in .wic{transform:none}
+html.fx .why .wic svg *{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s .35s var(--inout)}
+html.fx .why.in .wic svg *{stroke-dashoffset:0}
+html.fx .hose{display:block;position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:0}
+html.fx .hose path{fill:none;stroke-linecap:round}
+html.fx .hose .bed{stroke:#E7EAE7;stroke-width:9}
+html.fx .hose .run{stroke:#0E9C20;stroke-width:9;stroke-dasharray:1;stroke-dashoffset:1}
+html.fx .hose .hi{stroke:#fff;stroke-opacity:.4;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1}
+html.fx .pstep{z-index:1}
+html.fx .pstep .ghost{transition:color .5s,transform .8s var(--pop)}
+html.fx .pstep.wet .ghost{color:rgba(14,156,32,.17);transform:scale(1.06)}
+@media (min-width:768px){html.fx .psteps{padding-top:64px}}
+html.fx .gwrap .gseal{transform:scale(2.6) rotate(-28deg);opacity:0;transition:transform .5s .45s cubic-bezier(.5,0,.9,.5),opacity .15s .45s}
+html.fx .gwrap.in .gseal{transform:rotate(-8deg);opacity:1}
+html.fx .gwrap.in>div:last-child{animation:thud .35s .94s var(--out)}
+@keyframes thud{30%{transform:translateY(5px)}}
+html.fx #focus .ph{opacity:1;transform:none;clip-path:polygon(0 0,0 0,-20% 100%,-20% 100%);transition:clip-path 1.2s var(--inout)}
+html.fx #focus .ph.in{clip-path:polygon(0 -20%,140% -20%,120% 130%,-20% 130%)}
+html.fx #focus .ph img{scale:1.2;transition:scale 1.6s var(--out)}html.fx #focus .ph.in img{scale:1}
+html.fx #focus .ph{overflow:hidden}
+html.fx .mapside .pin{transform:translateY(-90px);opacity:0;transition:transform .8s .2s var(--pop),opacity .25s .2s}
+html.fx .mapside.in .pin{transform:none;opacity:1}
+html.fx .stars i{display:inline-block;font-style:normal;opacity:0;transform:scale(.4) rotate(-40deg);transition:opacity .2s,transform .5s var(--pop);transition-delay:calc(var(--n)*90ms + .2s)}
+html.fx .in .stars i{opacity:1;transform:none}
+html.fx .revtrack{animation:none}
+
+@media (prefers-reduced-motion:reduce){
+  .revticker{overflow-x:auto}
+  .bk-card,#mobileMenu,#mobileMenu a{transition-duration:.01s!important}
+}
+</style>
+<script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 </head>
 <body>
 
@@ -509,17 +784,19 @@ html,body{height:100%;overflow:hidden;background:#12150F;}
 <!-- ═══ HERO ═══ -->
 <div id="scrollport">
 <section id="hero" data-label="Hero">
+  <div class="stage">
   <div class="bg" role="img" aria-label="Green BMW M3 parked on a sun-dappled forest road">
-    <video class="bgvid" autoplay muted loop playsinline preload="auto" poster="photos/evergreen-hero.jpg" aria-hidden="true">
+    <img src="photos/evergreen-hero.webp" alt="" fetchpriority="high">
+    <video class="bgvid" data-play="wide" muted loop playsinline preload="none" aria-hidden="true">
       <source src="photos/evergreen-hero-video.mp4" type="video/mp4">
     </video>
   </div>
   <div class="wrap inner">
-    <div class="kick rv" style="color:#15D42E">Premium auto detailing</div>
-    <h1 class="display rv" style="transition-delay:.07s">Fall in love with <span class="grn">your car</span> again</h1>
-    <div class="tagline rv" style="transition-delay:.14s">River City's most-trusted detail studio</div>
-    <p class="lead rv" style="transition-delay:.21s">Swirl marks in the paint. A stain in the cupholder. That smell you've stopped noticing. We bring your car back to the day you drove it home — corrected, protected, and detailed by hand, panel by panel.</p>
-    <div class="heroCtas rv" style="transition-delay:.28s">
+    <div class="kick" style="color:#15D42E">Premium auto detailing</div>
+    <h1 class="display">Fall in love with <span class="grn">your car</span> again</h1>
+    <div class="tagline">River City's most-trusted detail studio</div>
+    <p class="lead">Swirl marks in the paint. A stain in the cupholder. That smell you've stopped noticing. We bring your car back to the day you drove it home — corrected, protected, and detailed by hand, panel by panel.</p>
+    <div class="heroCtas">
       <a href="#" class="btn btn-green" data-book><span>Book Now
         <span class="arr" aria-hidden="true">
           <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -528,49 +805,48 @@ html,body{height:100%;overflow:hidden;background:#12150F;}
       </span></a>
       <a href="#services" class="btn btn-line"><span>View Services</span></a>
     </div>
-    <div class="ecochips rv" style="transition-delay:.35s">
+    <div class="ecochips">
       <div class="grn"><b><span data-count="100">0</span>%</b>finished by hand</div>
       <div><b><span data-count="480">0</span>+</b>5-star reviews</div>
       <div><b>Licensed</b>&amp; insured · River City</div>
     </div>
   </div>
+  </div>
+</section>
+
+<!-- ═══ BEFORE / AFTER ═══ -->
+<section id="beforeafter" data-label="Before & After Slider">
+  <div class="pin"><div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kick" style="color:#15D42E">Proof, not promises</span>
+        <h2 class="display rv">Drag to see the <span class="grn">difference</span></h2>
+      </div>
+      <p class="sub">Same car, same day, one Evergreen full detail. Slide the handle and judge for yourself.</p>
+    </div>
+    <div class="ba" id="baSlider">
+      <img class="before-img" src="photos/evergreen-ba-before.webp" alt="Interior console before detailing — dusty and worn">
+      <div class="after-wrap" id="baAfter">
+        <img src="photos/evergreen-ba-after.webp" alt="Interior console after Evergreen detail — spotless">
+      </div>
+      <span class="lab b" aria-hidden="true">Before</span>
+      <span class="lab a" aria-hidden="true">After</span>
+      <div class="handle" id="baHandle"><div class="knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></div></div>
+      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after comparison slider">
+    </div>
+    <p class="ba-note">One interior, one Evergreen detail. <b>Drag the handle</b> and judge for yourself.</p>
+  </div></div>
 </section>
 
 <!-- ═══ STANDARD RIBBON ═══ -->
 <section id="advantage" data-label="The Evergreen Standard">
   <div class="wrap">
     <div class="ribbon rv">
-      <div class="ric" aria-hidden="true">✦</div>
+      <div class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 5.200 3.800 8.400 9 9-5.200.6-8.400 3.800-9 9-.6-5.200-3.800-8.400-9-9 5.200-.6 8.400-3.800 9-9z"/></svg></div>
       <div>
         <h2>The Evergreen Standard</h2>
         <p>One shop, one standard, every car. No rushed volume work, no rotating crew — the same trained hands that start your detail finish it. Correction, coating, interior: done right the first time, or we make it right before you pay.</p>
         <a href="#focus">Learn more →</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FOCUS ═══ -->
-<section id="focus" data-label="About / Our Focus">
-  <div class="wrap">
-    <div class="head">
-      <h2 class="display rv">A focus on our clients and the cars they love</h2>
-    </div>
-    <div class="focusgrid">
-      <div class="ph rv">
-        <img src="photos/evergreen-focus.jpg" loading="lazy" alt="Detailer deep-cleaning a door panel">
-      </div>
-      <div class="focuscard rv" style="transition-delay:.1s">
-        <span class="kick">Auto detailing in River City</span>
-        <h3>Clean cars. Zero shortcuts.</h3>
-        <p>Evergreen Auto Spa is built on one idea: every car gets the detail its owner would give it if they had the time, the tools, and the training. We correct paint, revive interiors, and protect finishes — by hand, under proper lighting, without the shortcuts a volume shop takes.</p>
-        <p>From weekend supercars to the family SUV, the standard never changes. Book once and you'll see why our customers stop shopping around.</p>
-        <a href="#visit" class="btn btn-line grn" style="margin-top:12px"><span>Book Now
-          <span class="arr" aria-hidden="true">
-            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
-          </span>
-        </span></a>
       </div>
     </div>
   </div>
@@ -591,33 +867,29 @@ html,body{height:100%;overflow:hidden;background:#12150F;}
     </div>
     <div class="rail" id="rail">
       <div class="scard rv">
-        <img src="photos/evergreen-service-protection.jpg" loading="lazy" alt="Water beading on freshly sealed paint">
-        <span class="plus">+</span>
-        <div class="cap"><b>1-Year Paint Protection</b><span>Sealant that outlasts the seasons</span></div>
+        <img src="photos/evergreen-service-protection.webp" loading="lazy" alt="Water beading on freshly sealed paint">
+        <div class="cap"><b>1-Year Paint Protection</b><span>Sealant that outlasts the seasons</span><br><a href="#" data-book="The Full Detail">Book it<i aria-hidden="true">→</i></a></div>
       </div>
       <div class="scard rv baswap" style="transition-delay:.06s">
-        <img class="ba-b" src="photos/evergreen-service-headlights-before.jpg" loading="lazy" alt="Hazy oxidized headlight before restoration">
-        <img class="ba-a" src="photos/evergreen-service-headlights-after.jpg" loading="lazy" alt="Crystal clear restored headlight">
-        <span class="plus">+</span>
-        <span class="swaphint">Hover — before / after</span>
-        <div class="cap"><b>Headlight Restoration</b><span>See clearly, pass inspection</span></div>
+        <img class="ba-b" src="photos/evergreen-service-headlights-before.webp" loading="lazy" alt="Hazy oxidized headlight before restoration">
+        <img class="ba-a" src="photos/evergreen-service-headlights-after.webp" loading="lazy" alt="Crystal clear restored headlight">
+        <span class="swaphint">Before / after</span>
+        <div class="cap"><b>Headlight Restoration</b><span>See clearly, pass inspection</span><br><a href="#" data-book="Headlight restoration">Book it<i aria-hidden="true">→</i></a></div>
       </div>
       <div class="scard rv" style="transition-delay:.12s">
-        <img src="photos/evergreen-service-odor.jpg" loading="lazy" alt="Fresh clean interior with door open">
-        <span class="plus">+</span>
-        <div class="cap"><b>Ozone Odor Removal</b><span>Smoke and pet smells, gone for good</span></div>
+        <img src="photos/evergreen-service-odor.webp" loading="lazy" alt="Fresh clean interior with door open">
+        <div class="cap"><b>Ozone Odor Removal</b><span>Smoke and pet smells, gone for good</span><br><a href="#" data-book="Ozone odor removal">Book it<i aria-hidden="true">→</i></a></div>
       </div>
       <div class="scard rv" style="transition-delay:.18s">
-        <img src="photos/evergreen-service-steam.jpg" loading="lazy" alt="Detailer deep-cleaning a leather seat">
-        <span class="plus">+</span>
-        <div class="cap"><b>Interior Deep Clean</b><span>Every seam, vent and stitch</span></div>
+        <img src="photos/evergreen-service-steam.webp" loading="lazy" alt="Detailer deep-cleaning a leather seat">
+        <div class="cap"><b>Interior Deep Clean</b><span>Every seam, vent and stitch</span><br><a href="#" data-book="The Full Detail">Book it<i aria-hidden="true">→</i></a></div>
       </div>
       <div class="scard rv" style="transition-delay:.24s">
-        <img src="photos/evergreen-service-ceramic.jpg" loading="lazy" alt="Glossy ceramic-coated hood reflecting clouds">
-        <span class="plus">+</span>
-        <div class="cap"><b>Ceramic Coating</b><span>Years of gloss, one appointment</span></div>
+        <img src="photos/evergreen-service-ceramic.webp" loading="lazy" alt="Glossy ceramic-coated hood reflecting clouds">
+        <div class="cap"><b>Ceramic Coating</b><span>Years of gloss, one appointment</span><br><a href="#" data-book="The Evergreen">Book it<i aria-hidden="true">→</i></a></div>
       </div>
     </div>
+    <div class="dots"><button type="button"><i></i></button><button type="button"><i></i></button><button type="button"><i></i></button><button type="button"><i></i></button><button type="button"><i></i></button></div>
   </div>
 </section>
 
@@ -638,7 +910,7 @@ html,body{height:100%;overflow:hidden;background:#12150F;}
           <li>Glass, wheels &amp; tires</li>
           <li>3-month spray sealant</li>
         </ul>
-        <a href="#" class="btn btn-line grn" data-book><span>Book This Package</span></a>
+        <a href="#" class="btn btn-line grn" data-book="The Refresh"><span>Book This Package</span></a>
       </div>
       <div class="tier pop rv" style="transition-delay:.08s">
         <span class="badge">Most Popular</span>
@@ -651,7 +923,7 @@ html,body{height:100%;overflow:hidden;background:#12150F;}
           <li>Engine bay detail</li>
           <li>1-year paint sealant</li>
         </ul>
-        <a href="#" class="btn btn-green" data-book><span>Book This Package</span></a>
+        <a href="#" class="btn btn-green" data-book="The Full Detail"><span>Book This Package</span></a>
       </div>
       <div class="tier rv" style="transition-delay:.16s">
         <h3>The Evergreen</h3>
@@ -662,132 +934,8 @@ html,body{height:100%;overflow:hidden;background:#12150F;}
           <li>Multi-year ceramic coating</li>
           <li>Ozone odor treatment included</li>
         </ul>
-        <a href="#" class="btn btn-line grn" data-book><span>Book This Package</span></a>
+        <a href="#" class="btn btn-line grn" data-book="The Evergreen"><span>Book This Package</span></a>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ WHY ═══ -->
-<section id="why" data-label="Why Trust Us">
-  <div class="wrap">
-    <div class="head">
-      <span class="kick rv">The Evergreen difference</span>
-      <h2 class="display rv">Why we're River City's most trusted detailer</h2>
-    </div>
-    <div class="whygrid">
-      <div class="why rv">
-        <div class="wic" aria-hidden="true">👤</div>
-        <h3>Owner Operated</h3>
-        <p>The person detailing your car owns the name on the door. Every vehicle gets the best-tailored care there is — because reputation rides on it.</p>
-      </div>
-      <div class="why rv" style="transition-delay:.07s">
-        <div class="wic" aria-hidden="true">🖐</div>
-        <h3>Finished By Hand</h3>
-        <p>No conveyor tunnels, no rushed volume work. Every car is washed, corrected, and finished by hand — the only way to a true, swirl-free gloss.</p>
-      </div>
-      <div class="why rv" style="transition-delay:.14s">
-        <div class="wic" aria-hidden="true">⚙</div>
-        <h3>Latest Products &amp; Technology</h3>
-        <p>We re-invest in the newest tools, coatings, and training every year — so your car gets this decade's detail, not last one's.</p>
-      </div>
-      <div class="why rv" style="transition-delay:.21s">
-        <div class="wic" aria-hidden="true">✔</div>
-        <h3>Satisfaction Guarantee</h3>
-        <p>Quality over quantity, every time. If a panel isn't right, we re-do it before you pay — that's the whole policy.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ PROCESS ═══ -->
-<section id="process" data-label="3-Step Process">
-  <div class="wrap">
-    <div class="head">
-      <span class="kick rv">Zero effort on your part</span>
-      <h2 class="display rv">Three steps to a car you'll show off</h2>
-    </div>
-    <div class="psteps">
-      <div class="pstep rv">
-        <span class="ghost" aria-hidden="true">01</span>
-        <h3>Book It</h3>
-        <p>Pick a package online or call the shop. You'll get a confirmed time slot and a locked quote — not a "we'll see when you get here."</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.08s">
-        <span class="ghost" aria-hidden="true">02</span>
-        <h3>Drop It Off</h3>
-        <p>Hand us the keys and go live your day. Most details finish same-day, and we text you photos the moment it's done.</p>
-      </div>
-      <div class="pstep rv" style="transition-delay:.16s">
-        <span class="ghost" aria-hidden="true">03</span>
-        <h3>Fall In Love Again</h3>
-        <p>Walk around it. Sit in it. Smell it. If anything's not right, we fix it on the spot — before you pay a dime.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ BEFORE / AFTER ═══ -->
-<section id="beforeafter" data-label="Before & After Slider">
-  <div class="wrap">
-    <div class="head">
-      <div>
-        <span class="kick rv" style="color:#15D42E">Proof, not promises</span>
-        <h2 class="display rv">Drag to see the <span class="grn">difference</span></h2>
-      </div>
-      <p class="sub rv">Same car, same day, one Evergreen full detail. Slide the handle and judge for yourself.</p>
-    </div>
-    <div class="ba rv" id="baSlider">
-      <img class="before-img" src="photos/evergreen-ba-before.jpg" loading="lazy" alt="Interior console before detailing — dusty and worn">
-      <div class="after-wrap" id="baAfter">
-        <img src="photos/evergreen-ba-after.jpg" loading="lazy" alt="Interior console after Evergreen detail — spotless">
-      </div>
-      <span class="lab b" aria-hidden="true">Before</span>
-      <span class="lab a" aria-hidden="true">After</span>
-      <div class="handle" id="baHandle"><div class="knob">◂▸</div></div>
-      <input type="range" min="0" max="100" value="50" id="baRange" aria-label="Before and after comparison slider">
-    </div>
-    <p class="ba-note">One interior, one Evergreen detail. <b>Drag the handle</b> and judge for yourself.</p>
-  </div>
-</section>
-
-<!-- ═══ GUARANTEE ═══ -->
-<section id="guarantee" data-label="Guarantee">
-  <div class="wrap">
-    <div class="gwrap rv">
-      <div class="gseal" aria-hidden="true">✓</div>
-      <div>
-        <h2>The <span>Walk-Around Guarantee</span></h2>
-        <p>Every detail ends with a walk-around before you pay. Spot something we missed — a streak, a crumb, a smudge — and it gets fixed right then, free. And for 30 days after any full detail, quick touch-ups are on the house. Just drive back.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ FAQ ═══ -->
-<section id="faq" data-label="FAQs">
-  <div class="wrap">
-    <div class="head">
-      <span class="kick rv">Honest answers</span>
-      <h2 class="display rv">What people ask before booking</h2>
-    </div>
-    <div class="qa">
-      <details class="rv">
-        <summary>What makes a real detail different from a $30 car wash?</summary>
-        <div class="a">Everything. A car wash rinses the surface. A detail is decontamination, paint correction, interior extraction, and protection — done by hand, under lighting that shows every flaw. A wash lasts a week. A detail you feel for months.</div>
-      </details>
-      <details class="rv">
-        <summary>How long does a full detail take?</summary>
-        <div class="a">The Refresh runs about 90 minutes. The Full Detail is half a day. The Evergreen with ceramic coating is a full day, because coating cures on our clock — not the calendar's.</div>
-      </details>
-      <details class="rv">
-        <summary>Can you really get smoke smell out?</summary>
-        <div class="a">Yes — and not by masking it. Hot-water extraction pulls residue out of the fabric, then ozone treatment breaks down the odor molecules themselves. It's the difference between covering a smell and removing it.</div>
-      </details>
-      <details class="rv">
-        <summary>Do I need to bring anything?</summary>
-        <div class="a">Just the car and the keys. Clear out anything valuable or personal beforehand — everything else (mats, seats, trunk) is our job.</div>
-      </details>
     </div>
   </div>
 </section>
@@ -840,6 +988,135 @@ Leave us a Google review
   </div>
 </section>
 
+<!-- ═══ FOCUS ═══ -->
+<section id="focus" data-label="About / Our Focus">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="display rv">A focus on our clients and the cars they love</h2>
+    </div>
+    <div class="focusgrid">
+      <div class="ph rv">
+        <img src="photos/evergreen-focus.webp" loading="lazy" alt="Detailer deep-cleaning a door panel">
+      </div>
+      <div class="focuscard rv" style="transition-delay:.1s">
+        <span class="kick">Auto detailing in River City</span>
+        <h3>Clean cars. Zero shortcuts.</h3>
+        <p>Evergreen Auto Spa is built on one idea: every car gets the detail its owner would give it if they had the time, the tools, and the training. We correct paint, revive interiors, and protect finishes — by hand, under proper lighting, without the shortcuts a volume shop takes.</p>
+        <p>From weekend supercars to the family SUV, the standard never changes. Book once and you'll see why our customers stop shopping around.</p>
+        <a href="#" class="btn btn-line grn" data-book style="margin-top:12px"><span>Book Now
+          <span class="arr" aria-hidden="true">
+            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+            <svg viewBox="0 0 14 10" fill="none"><path d="M0 5h12M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>
+          </span>
+        </span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WHY ═══ -->
+<section id="why" data-label="Why Trust Us">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick rv">The Evergreen difference</span>
+      <h2 class="display rv">Why we're River City's most trusted detailer</h2>
+    </div>
+    <div class="whygrid">
+      <div class="why rv">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div>
+        <h3>Owner Operated</h3>
+        <p>The person detailing your car owns the name on the door. Every vehicle gets the best-tailored care there is — because reputation rides on it.</p>
+      </div>
+      <div class="why rv" style="transition-delay:.07s">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11V4a1.5 1.5 0 0 1 3 0v7V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6 7-2.6 0-4-1.200-5.300-3.300L3.300 14a1.500 1.500 0 0 1 2.500-1.600L8 15"/></svg></div>
+        <h3>Finished By Hand</h3>
+        <p>No conveyor tunnels, no rushed volume work. Every car is washed, corrected, and finished by hand — the only way to a true, swirl-free gloss.</p>
+      </div>
+      <div class="why rv" style="transition-delay:.14s">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6.500 6.800 6.500 11.300A6.500 6.500 0 0 1 12 21a6.500 6.500 0 0 1-6.500-6.700C5.500 9.800 12 3 12 3z"/><path d="M9 15a3 3 0 0 0 3 3"/></svg></div>
+        <h3>Latest Products &amp; Technology</h3>
+        <p>We re-invest in the newest tools, coatings, and training every year — so your car gets this decade's detail, not last one's.</p>
+      </div>
+      <div class="why rv" style="transition-delay:.21s">
+        <div class="wic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.500 2.800V11c0 5-3.200 8.400-7.500 10-4.300-1.600-7.500-5-7.500-10V5.800z"/><path d="m8.500 12 2.500 2.500 4.500-5"/></svg></div>
+        <h3>Satisfaction Guarantee</h3>
+        <p>Quality over quantity, every time. If a panel isn't right, we re-do it before you pay — that's the whole policy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROCESS ═══ -->
+<section id="process" data-label="3-Step Process">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick rv">Zero effort on your part</span>
+      <h2 class="display rv">Three steps to a car you'll show off</h2>
+    </div>
+    <div class="psteps">
+      <div class="pstep rv">
+        <span class="ghost" aria-hidden="true">01</span>
+        <h3>Book It</h3>
+        <p>Pick a package online or call the shop. You'll get a confirmed time slot and a locked quote — not a "we'll see when you get here."</p>
+        <a href="#" class="pcta" data-book>Book it now <i>→</i></a>
+      </div>
+      <div class="pstep rv" style="transition-delay:.08s">
+        <span class="ghost" aria-hidden="true">02</span>
+        <h3>Drop It Off</h3>
+        <p>Hand us the keys and go live your day. Most details finish same-day, and we text you photos the moment it's done.</p>
+        <a href="#" class="pcta" data-book>Book it now <i>→</i></a>
+      </div>
+      <div class="pstep rv" style="transition-delay:.16s">
+        <span class="ghost" aria-hidden="true">03</span>
+        <h3>Fall In Love Again</h3>
+        <p>Walk around it. Sit in it. Smell it. If anything's not right, we fix it on the spot — before you pay a dime.</p>
+        <a href="#" class="pcta" data-book>Book it now <i>→</i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ GUARANTEE ═══ -->
+<section id="guarantee" data-label="Guarantee">
+  <div class="wrap">
+    <div class="gwrap rv">
+      <div class="gseal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div>
+      <div>
+        <h2>The <span>Walk-Around Guarantee</span></h2>
+        <p>Every detail ends with a walk-around before you pay. Spot something we missed — a streak, a crumb, a smudge — and it gets fixed right then, free. And for 30 days after any full detail, quick touch-ups are on the house. Just drive back.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══ -->
+<section id="faq" data-label="FAQs">
+  <div class="wrap">
+    <div class="head">
+      <span class="kick rv">Honest answers</span>
+      <h2 class="display rv">What people ask before booking</h2>
+    </div>
+    <div class="qa">
+      <details class="rv">
+        <summary>What makes a real detail different from a $30 car wash?</summary>
+        <div class="a">Everything. A car wash rinses the surface. A detail is decontamination, paint correction, interior extraction, and protection — done by hand, under lighting that shows every flaw. A wash lasts a week. A detail you feel for months.</div>
+      </details>
+      <details class="rv">
+        <summary>How long does a full detail take?</summary>
+        <div class="a">The Refresh runs about 90 minutes. The Full Detail is half a day. The Evergreen with ceramic coating is a full day, because coating cures on our clock — not the calendar's.</div>
+      </details>
+      <details class="rv">
+        <summary>Can you really get smoke smell out?</summary>
+        <div class="a">Yes — and not by masking it. Hot-water extraction pulls residue out of the fabric, then ozone treatment breaks down the odor molecules themselves. It's the difference between covering a smell and removing it.</div>
+      </details>
+      <details class="rv">
+        <summary>Do I need to bring anything?</summary>
+        <div class="a">Just the car and the keys. Clear out anything valuable or personal beforehand — everything else (mats, seats, trunk) is our job.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ VISIT / APPOINTMENT ═══ -->
 <section id="visit" data-label="Map & Appointment">
   <div class="visitgrid">
@@ -847,11 +1124,11 @@ Leave us a Google review
       <iframe title="Map to Evergreen Auto Spa" src="https://www.openstreetmap.org/export/embed.html?bbox=-82.55%2C27.90%2C-82.35%2C28.02&layer=mapnik" loading="lazy"></iframe>
       <div class="pin">
         <b>Evergreen Auto Spa</b>
-        <p>1160 Cypress Bend Rd<br>River City, FL 33500</p>
+        <p>1160 Cypress Bend Rd, River City, FL 33500</p>
       </div>
     </div>
     <div class="apptside">
-      <div class="aic" aria-hidden="true">📅</div>
+      <div class="aic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg></div>
       <h2 class="display">Schedule an appointment</h2>
       <p>Ready to fall in love with your car again? Book online or call — most details are scheduled within the week, and your quote is locked before we start.</p>
       <div class="hours">Mon–Sat · 8:00 AM – 6:00 PM · Sun closed</div>
@@ -897,7 +1174,7 @@ Leave us a Google review
       </div>
       <div>
         <h4>Visit</h4>
-        <p>1160 Cypress Bend Rd<br>River City, FL 33500</p>
+        <p>1160 Cypress Bend Rd, River City, FL 33500</p>
         <p>Mon–Sat: 8:00 AM – 6:00 PM</p>
         <p>Phone: <a href="tel:5550188220" style="color:#15D42E">(555) 018-8220</a></p>
       </div>
@@ -936,29 +1213,21 @@ Leave us a Google review
   }
 
   // stay out of the way over the hero, slide up once they start reading
-  function update(){
-    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
-    var trigger = Math.max(320, window.innerHeight * 0.7);
-    if (y >= trigger) bar.classList.add('sb-show');
-    else bar.classList.remove('sb-show');
-  }
-  update();
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
 })();
 </script>
 
 <!-- ═══ BOOKING MODAL ═══ -->
 <div id="bkOverlay" role="dialog" aria-modal="true" aria-label="Booking request" data-label="Booking Modal">
   <div class="bk-card">
+    <div class="grab" aria-hidden="true"></div>
     <button class="bk-close" id="bkClose" type="button" aria-label="Close">×</button>
     <h3>Book with <span>Evergreen Auto Spa</span></h3>
     <p class="bk-sub">Tell us about your vehicle — we'll confirm your appointment and locked quote within one business day.</p>
     <form id="bkForm">
-      <input type="text" name="name" placeholder="Your name" required>
-      <input type="tel" name="phone" placeholder="Phone number" required>
-      <input type="email" name="email" class="full" placeholder="Email address" required>
-      <select name="service" class="full" required>
+      <input type="text" name="name" autocomplete="name" aria-label="Your name" placeholder="Your name" required>
+      <input type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-label="Phone number" placeholder="Phone number" required>
+      <input type="email" name="email" autocomplete="email" aria-label="Email address" class="full" placeholder="Email address" required>
+      <select name="service" aria-label="Which package" class="full" required>
         <option value="" disabled selected hidden>Which package?</option>
         <option>The Refresh — wash &amp; interior</option>
         <option>The Full Detail — signature detail</option>
@@ -967,7 +1236,7 @@ Leave us a Google review
         <option>Headlight restoration</option>
         <option>Not sure — need advice</option>
       </select>
-      <textarea name="details" class="full" placeholder="Year, make & model — plus anything we should know (pets, smoke, kids…)"></textarea>
+      <textarea name="details" aria-label="Vehicle details" class="full" placeholder="Year, make & model — plus anything we should know (pets, smoke, kids…)"></textarea>
       <div id="bkErr">Something went wrong — please try again or call us directly.</div>
       <button type="submit" class="btn btn-green full" id="bkSubmit"><span>Send Booking Request</span></button>
     </form>
@@ -980,88 +1249,456 @@ Leave us a Google review
 </div>
 
 <script>
-// sticky nav + scrollspy
-const nav = document.getElementById('nav');
-const spyLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"]'));
-addEventListener('scroll', () => {
-  nav.classList.toggle('scrolled', scrollY > 40);
-  let cur = null;
-  spyLinks.forEach(a => {
-    const sec = document.querySelector(a.getAttribute('href'));
-    if(sec && sec.getBoundingClientRect().top < innerHeight * .4) cur = a;
-  });
+const $id = id => document.getElementById(id);
+// Inside Studio the page must hold still: what is on screen there is what gets exported.
+const inStudio = (() => { try { return !!(window.frameElement && window.frameElement.id === 'preview'); } catch(e){ return false; } })();
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches || !('IntersectionObserver' in window);
+const FX = !inStudio && !calm;
+const port = $id('scrollport');
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const small = () => innerWidth < 768;
+const make = (cls, tag) => { const e = document.createElement(tag || 'div'); e.className = cls; e.setAttribute('aria-hidden', 'true'); return e; };
+const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3) / 2;
+document.documentElement.classList.toggle('fx', FX);
+
+// ── One frame loop for everything tied to scrolling. Nothing runs while the page is still. ──
+const onFrame = [], onSize = [];
+let queued = false;
+const frame = () => { queued = false; const y = port.scrollTop; onFrame.forEach(f => f(y)); };
+const ask = () => { if(!queued){ queued = true; requestAnimationFrame(frame); } };
+port.addEventListener('scroll', ask, {passive:true});
+const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
+const resize = () => { onSize.forEach(f => f()); ask(); };
+addEventListener('resize', resize);
+addEventListener('load', resize);
+
+// ── Menu ──
+const nav = $id('nav'), burger = $id('burger'), mm = $id('mobileMenu'), stickyBar = $id('stickyBar');
+const menu = open => { mm.classList.toggle('open', open); nav.classList.toggle('menu', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.addEventListener('click', () => menu(!mm.classList.contains('open')));
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu(false)));
+port.addEventListener('pointerdown', () => menu(false), {passive:true});
+
+// ── Nav, progress line, sticky call/book bar ──
+let lead = 0;                      // extra scroll the opening hero takes up
+const spyLinks = Array.from(document.querySelectorAll('.navlinks a[href^="#"]')).filter(a => a.getAttribute('href').length > 1);
+if(!inStudio) onFrame.push(y => {
+  nav.classList.toggle('scrolled', y > 40 + lead * .5);
+  stickyBar.classList.toggle('sb-show', y > innerHeight * .7 + lead * .3);
+  nav.style.setProperty('--read', (y / Math.max(1, port.scrollHeight - innerHeight)).toFixed(4));
+  let cur = null, best = -1e9;
+  spyLinks.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if(!s) return; const t = s.getBoundingClientRect().top + (s._lead || 0); if(t < innerHeight * .4 && t > best){ best = t; cur = a; } });
   spyLinks.forEach(a => a.classList.toggle('active', a === cur));
-}, {passive:true});
-// make nav readable over white sections from the start
-nav.classList.toggle('scrolled', scrollY > 40);
-
-// burger
-const burger = document.getElementById('burger');
-const mm = document.getElementById('mobileMenu');
-burger.addEventListener('click', () => {
-  const open = mm.classList.toggle('open');
-  burger.classList.toggle('open', open);
-  burger.setAttribute('aria-expanded', open);
 });
-mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); burger.classList.remove('open'); }));
 
-// reveals
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:.12});
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-setTimeout(() => {
-  if(!document.querySelector('.rv.in')) document.querySelectorAll('.rv').forEach(el => el.classList.add('in'));
-}, 1500);
-
-// counters
-function runCounter(el){
-  const target = +el.dataset.count, dur = 1200, t0 = performance.now();
-  const step = now => {
-    const p = Math.min((now - t0) / dur, 1);
-    el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-    if(p < 1) requestAnimationFrame(step);
+// ── Before / after: drag sideways moves the squeegee, swipe up or down still scrolls ──
+const squeegee = (function(){
+  const ba = $id('baSlider'), range = $id('baRange');
+  if(!ba || !range) return null;
+  let pos = 50, raf = 0, down = null, touched = false;
+  const labB = ba.querySelector('.lab.b'), labA = ba.querySelector('.lab.a');
+  const set = p => { pos = clamp(p, 0, 100); ba.style.setProperty('--pos', pos + '%'); range.value = pos; labB.style.opacity = pos < 22 ? 0 : ''; labA.style.opacity = pos > 78 ? 0 : ''; };
+  const at = ev => { const b = ba.getBoundingClientRect(); return (ev.clientX - b.left) / b.width * 100; };
+  const glide = (to, ms, then) => {
+    cancelAnimationFrame(raf);
+    const from = pos, t0 = performance.now();
+    const step = t => { const k = clamp((t - t0) / ms, 0, 1); set(from + (to - from) * ease(k)); if(k < 1) raf = requestAnimationFrame(step); else if(then) then(); };
+    raf = requestAnimationFrame(step);
   };
-  requestAnimationFrame(step);
-}
-const cio = new IntersectionObserver(entries => {
-  entries.forEach(e => { if(e.isIntersecting){ runCounter(e.target); cio.unobserve(e.target); } });
-}, {threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
-setTimeout(() => {
-  document.querySelectorAll('[data-count]').forEach(el => {
-    if(el.textContent === '0' && el.dataset.count !== '0') el.textContent = el.dataset.count;
+  ba.addEventListener('pointerdown', ev => {
+    if(ev.button) return;
+    cancelAnimationFrame(raf); touched = true; ba.classList.remove('sweep');
+    down = {x: ev.clientX, off: at(ev) - pos, moved: false};
+    if(Math.abs(down.off) > 14) down.off = 0;
+    ba.classList.add('drag');
+    try{ ba.setPointerCapture(ev.pointerId); }catch(e){}
   });
-}, 2500);
+  ba.addEventListener('pointermove', ev => {
+    if(!down || (!down.moved && Math.abs(ev.clientX - down.x) < 4)) return;
+    down.moved = true; set(at(ev) - down.off);
+  });
+  ba.addEventListener('pointerup', ev => { if(down && !down.moved) glide(at(ev), 280); down = null; ba.classList.remove('drag'); });
+  ba.addEventListener('pointercancel', () => { down = null; ba.classList.remove('drag'); });
+  range.addEventListener('input', () => { touched = true; set(+range.value); });
+  let shown = false;
+  // Out to the far edge, then one long pull that leaves it clean.
+  const show = () => {
+    if(shown || touched) return; shown = true;
+    glide(94, 560, () => { ba.classList.add('sweep'); glide(24, 1500, () => ba.classList.remove('sweep')); });
+  };
+  if(FX) ba.append(make('suds'));
+  return {show, ba};
+})();
 
-// services rail
-const rail = document.getElementById('rail');
-document.getElementById('railPrev').addEventListener('click', () => rail.scrollBy({left:-320, behavior:'smooth'}));
-document.getElementById('railNext').addEventListener('click', () => rail.scrollBy({left:320, behavior:'smooth'}));
-
-// before/after slider
-const baRange = document.getElementById('baRange');
-const baAfter = document.getElementById('baAfter');
-const baHandle = document.getElementById('baHandle');
-function setBA(v){
-  baAfter.style.clipPath = 'inset(0 0 0 ' + v + '%)';
-  baHandle.style.left = v + '%';
+// ── Snow foam. Drawn live: thickness, bubbles, light and shadow, so it can be poured, rubbed off and rinsed. ──
+function makeFoam(canvas){
+  const gl = canvas.getContext('webgl', {alpha:true, premultipliedAlpha:true, antialias:false, powerPreference:'high-performance'});
+  if(!gl) return null;
+  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const der = gl.getExtension('OES_standard_derivatives');
+  const FS = (der ? '#extension GL_OES_standard_derivatives : enable\n#define EDGE vec2(dFdx(m),-dFdy(m))*K\n' : '#define EDGE vec2(0.)\n') + `precision highp float;
+uniform vec2 R;uniform float K,A0,A1,B0,B1;uniform sampler2D N,M;
+float drip(float x,float s){return texture2D(N,vec2(x/900.+s,.13+s)).g*.62+texture2D(N,vec2(x/310.+s*2.,.57+s)).g*.38;}
+float body(vec2 P){
+  float a=smoothstep(.2,.8,drip(P.x,.0)),b=smoothstep(.2,.8,drip(P.x,.37));
+  float w=clamp(min((A1*R.y+a*150.-P.y)/46.,(P.y-A0*R.y-b*190.)/46.),0.,1.);
+  w*=1.-texture2D(M,P/R).r;
+  float v=clamp(min((B1*R.y+b*170.-P.y)/46.,(P.y-B0*R.y-a*210.)/46.),0.,1.);
+  return max(w,v);
 }
-baRange.addEventListener('input', () => setBA(baRange.value));
-setBA(50);
+float tile(vec2 P){return texture2D(N,P/230.).r*.62+texture2D(N,P.yx/104.+.3).r*.38;}
+float lump(vec2 P){return texture2D(N,P/520.).g*2.6+texture2D(N,P/210.+.4).g*.9+tile(P)*.20;}
+void main(){
+  vec2 P=vec2(gl_FragCoord.x,R.y*K-gl_FragCoord.y)/K;
+  float m=body(P),t=tile(P);
+  vec2 g0=EDGE;
+  float a=smoothstep(.30,.44,m*1.05+(t-.5)*.5);
+  vec4 c=vec4(0.);
+  if(a>.002){
+    float h=lump(P),e=2.2,q=smoothstep(0.,1.,m);
+    vec2 l=vec2(h-lump(P+vec2(e,0.)),h-lump(P+vec2(0.,e)))*q-h*e*g0*6.*m*(1.-m);
+    vec3 n=normalize(vec3(l,.16));
+    float d=clamp(dot(n,normalize(vec3(-.45,-.62,.64))),0.,1.);
+    float s=pow(clamp(dot(n,normalize(vec3(-.25,-.4,.88))),0.,1.),26.);
+    vec3 col=mix(vec3(.74,.82,.83),vec3(1.),smoothstep(.10,.80,d));
+    col*=mix(.93,1.,t);col+=s*.06;
+    col*=mix(.86,1.,smoothstep(.0,.55,m));
+    c=vec4(min(col,1.),1.)*a;
+  }
+  float sh=a>.99?0.:smoothstep(.25,.9,body(P-vec2(3.,11.)))*.42*(1.-a);
+  float wet=texture2D(M,P/R).g*(1.-a);
+  vec4 u=vec4(0.,0.,0.,sh);
+  if(wet>.06){
+    vec2 q=P/vec2(210.);float b=texture2D(N,q).b,k=smoothstep(.10,.30,b)*smoothstep(.06,.4,wet);
+    if(k>.01){
+      vec2 g=vec2(b-texture2D(N,q+vec2(.006,0.)).b,b-texture2D(N,q+vec2(0.,.006)).b);
+      float l=clamp(.5-g.y*3.2-g.x*1.2,0.,1.),sp=smoothstep(.09,.2,g.y+g.x*.7);
+      vec3 w=mix(vec3(.02,.05,.03),vec3(.86,.95,.88),l*l*.55)+sp*.9;
+      float o=k*(.34+sp*.6);u=vec4(w*o+u.rgb*(1.-o),o+u.a*(1.-o));
+    }
+  }
+  gl_FragColor=c+u*(1.-c.a);
+}`;
+  const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if(!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+  let pr;
+  try{ pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pr); if(!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null; }catch(e){ return null; }
+  gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+  const U = {}; ['R','K','A0','A1','B0','B1','N','M'].forEach(n => U[n] = gl.getUniformLocation(pr, n));
 
-// booking modal + sticky bar
-const bkOv = document.getElementById('bkOverlay');
-const stickyBar = document.getElementById('stickyBar');
-function openBk(){
-  mm.classList.remove('open'); burger.classList.remove('open');
-  bkOv.classList.add('open'); document.body.style.overflow = 'hidden'; stickyBar.style.display = 'none';
+  // One small repeating tile: r = packed bubbles, g = soft lumps, b = water beads
+  const S = 256, px = new Uint8Array(S * S * 4), h = new Float32Array(S * S), bead = new Float32Array(S * S);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const dome = (buf, n, lo, hi, pow) => { for(let i = 0; i < n; i++){ const r = lo + (hi - lo) * Math.pow(rnd(), pow), cx = rnd() * S, cy = rnd() * S, c = Math.ceil(r);
+    for(let y = -c; y <= c; y++) for(let x = -c; x <= c; x++){ const d = (x*x + y*y) / (r*r); if(d >= 1) continue; const k = ((Math.floor(cy) + y + S) % S) * S + (Math.floor(cx) + x + S) % S, v = Math.sqrt(1 - d) * (.35 + .65 * r / hi); if(v > buf[k]) buf[k] = v; } } };
+  dome(h, 5200, 1.6, 9, 2.6); dome(bead, 210, 1.6, 8.5, 2.2);
+  const grid = n => { const g = Array.from({length: n*n}, rnd); return (x, y) => { x = x / S * n; y = y / S * n; const i = Math.floor(x), j = Math.floor(y), f = x - i, k = y - j, a = f*f*(3-2*f), b = k*k*(3-2*k), at = (u, v) => g[(v % n) * n + u % n]; return (at(i,j)*(1-a) + at(i+1,j)*a)*(1-b) + (at(i,j+1)*(1-a) + at(i+1,j+1)*a)*b; }; };
+  const n1 = grid(5), n2 = grid(11), n3 = grid(23);
+  for(let y = 0; y < S; y++) for(let x = 0; x < S; x++){ const k = y*S + x; px[k*4] = h[k]*255; px[k*4+1] = (n1(x,y)*.5 + n2(x,y)*.32 + n3(x,y)*.18)*255; px[k*4+2] = bead[k]*255; px[k*4+3] = 255; }
+  const tex = (unit, wrap) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_WRAP_S, wrap],[gl.TEXTURE_WRAP_T, wrap],[gl.TEXTURE_MIN_FILTER, gl.LINEAR],[gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(a => gl.texParameteri(gl.TEXTURE_2D, a[0], a[1])); };
+  tex(0, gl.REPEAT); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, S, S, 0, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D);
+  tex(1, gl.CLAMP_TO_EDGE);
+  gl.uniform1i(U.N, 0); gl.uniform1i(U.M, 1);
+
+  // What has been rubbed off (red) and what is still wet (green)
+  const mask = document.createElement('canvas'), m = mask.getContext('2d');
+  let W = 0, H = 0, K = 1, dirty = true, wetUntil = 0;
+  const fit = () => { canvas.width = Math.round(W * K); canvas.height = Math.round(H * K); gl.viewport(0, 0, canvas.width, canvas.height); };
+  let lastT = 0, slow = 0;
+  const f = {
+    top: -.5, bot: -.5, top2: -.5, bot2: -.5, lost: false,
+    size(w, hh){ if(w === W && hh === H) return; W = w; H = hh; K = Math.min(devicePixelRatio || 1, w < 768 ? 2 : 1.25); fit();
+      mask.width = Math.ceil(W / 3); mask.height = Math.ceil(H / 3); f.clear(); },
+    clear(){ m.globalCompositeOperation = 'source-over'; m.fillStyle = '#000'; m.fillRect(0, 0, mask.width, mask.height); dirty = true; },
+    rub(x0, y0, x1, y1, r){
+      m.globalCompositeOperation = 'lighter';
+      const n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / (r * .28)));
+      for(let i = 1; i <= n; i++){ const x = (x0 + (x1 - x0) * i / n) / 3, y = (y0 + (y1 - y0) * i / n) / 3, q = r / 3, g = m.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, 'rgb(150,120,0)'); g.addColorStop(.62, 'rgb(105,80,0)'); g.addColorStop(1, 'rgb(0,0,0)'); m.fillStyle = g; m.fillRect(x - q, y - q, q * 2, q * 2); }
+      dirty = true; wetUntil = performance.now() + 2000;
+    },
+    dry(){ m.globalCompositeOperation = 'multiply'; m.fillStyle = 'rgb(255,0,0)'; m.fillRect(0, 0, mask.width, mask.height); wetUntil = 0; },
+    end(){ const x = gl.getExtension('WEBGL_lose_context'); if(x) x.loseContext(); },
+    get wet(){ return performance.now() < wetUntil; },
+    // If a phone can't keep up, draw the foam a little softer instead of stuttering.
+    pace(now){ const dt = now - lastT; lastT = now; if(dt > 200) return; slow = dt > 24 ? slow + 1 : Math.max(0, slow - .5); if(slow > 5 && K > .5){ K = Math.max(.5, K * .62); slow = 0; fit(); } },
+    draw(){
+      if(f.lost || !W) return;
+      if(f.wet){ m.globalCompositeOperation = 'multiply'; m.fillStyle = 'rgb(255,238,0)'; m.fillRect(0, 0, mask.width, mask.height); dirty = true; }
+      if(dirty){ gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, mask); dirty = false; }
+      gl.uniform2f(U.R, W, H); gl.uniform1f(U.K, K);
+      gl.uniform1f(U.A0, f.top); gl.uniform1f(U.A1, f.bot); gl.uniform1f(U.B0, f.top2); gl.uniform1f(U.B1, f.bot2);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+    }
+  };
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); f.lost = true; canvas.style.display = 'none'; if(f.onlost) f.onlost(); });
+  return f;
 }
-function closeBk(){ bkOv.classList.remove('open'); document.body.style.overflow = ''; stickyBar.style.display = ''; }
-document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(); }));
-document.getElementById('bkClose').addEventListener('click', closeBk);
+
+if(FX){
+  // ── The wash: foam pours over the first screen, a sponge clears the words, you rub off the rest ──
+  (function(){
+    const hero = $id('hero'), next = $id('beforeafter');
+    const stage = hero && hero.querySelector('.stage'), pin = next && next.querySelector('.pin');
+    const plain = () => { if(squeegee) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); squeegee.show(); } }), {threshold:.5}).observe(squeegee.ba); };
+    if(!stage || !pin || hero.nextElementSibling !== next || !squeegee) return plain();
+    const cv = make('foam', 'canvas'), foam = makeFoam(cv);
+    if(!foam) return plain();
+    document.documentElement.classList.add('wash');
+    const bg = stage.querySelector('.bg'), vid = bg.querySelector('video'), sponge = make('sponge'), hint = make('rubhint');
+    hint.innerHTML = '<i></i>' + (matchMedia('(hover:hover)').matches ? 'Wipe the foam off' : 'Rub the foam off');
+    bg.append(make('gleam')); stage.append(cv, sponge, hint);
+    let W, H, y = port.scrollTop, on = false, phase = 'wait', t0 = 0, rubbed = new Set(), lastRub = 0, from = null, prev = null, prevK = 0;
+    const size = () => { W = stage.offsetWidth; H = stage.offsetHeight; lead = H; next._lead = H; foam.size(W, H); wake(); };
+    const wide = () => W >= 821;
+    // The sponge works its way down over the words, wherever they sit on this screen.
+    const words = () => { const g = document.createRange(); g.selectNodeContents(stage.querySelector('h1')); return g.getBoundingClientRect().right; };
+    let route = null;
+    const plan = () => {
+      const s = stage.getBoundingClientRect(), b = stage.querySelector('.inner').getBoundingClientRect(), rows = 5, top = b.top - s.top + (wide() ? 0 : 26), bot = b.bottom - s.top + 10, gap = (bot - top) / rows, right = wide() ? words() - s.left - 10 : W * 1.2, left = wide() ? -W * .06 : -W * .2, pts = [];
+      for(let i = 0; i < rows; i++){ const yy = top + gap * (i + .5); pts.push([i % 2 ? right : left, yy - gap * .12], [i % 2 ? left : right, yy + gap * .12]); }
+      route = {pts, r: gap * (wide() ? 1.25 : 1.1)};
+    };
+    const along = k => { const p = route.pts, s = clamp(k, 0, .9999) * (p.length - 1), i = Math.floor(s), f = s - i, a = p[i], b = p[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
+    // Weight each stroke by its length so the turns are quick and the long pulls take the time.
+    const pace = k => { const n = route.pts.length - 1, long = .92, rows = (n + 1) / 2, turns = rows - 1, one = (1 - 0) / (rows + turns * (1 - long)); let left = k / one, seg = 0; while(seg < n){ const len = seg % 2 ? 1 - long : 1; if(left <= len) return (seg + left / len) / n; left -= len; seg++; } return 1; };
+    const rinse = ms => { if(phase === 'rinse' || phase === 'done') return; phase = 'rinse'; t0 = performance.now(); rinse.ms = ms; hint.classList.remove('on'); sponge.style.opacity = 0; wake(); };
+    const loop = now => {
+      if(!on) return;
+      const t = now - t0; let busy = false;
+      if(phase === 'pour'){ const k = clamp(t / 950, 0, 1); foam.top = -.6; foam.bot = -.35 + 1.55 * (k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2); busy = true; if(k >= 1){ phase = 'mitt'; t0 = now; plan(); prev = along(0); prevK = 0; sponge.style.opacity = 1; } }
+      else if(phase === 'mitt'){
+        const k = clamp(t / 1500, 0, 1), was = prev;
+        for(let i = 1; i <= 6; i++){ const p = along(pace(prevK + (k - prevK) * i / 6)); foam.rub(prev[0], prev[1], p[0], p[1], route.r); prev = p; }
+        prevK = k; const p = prev, tilt = clamp((p[0] - was[0]) * .4, -14, 14); sponge.style.transform = 'translate3d(' + p[0] + 'px,' + p[1] + 'px,0) rotate(' + tilt + 'deg)'; busy = true;
+        if(k >= 1){ phase = 'play'; t0 = now; lastRub = now; sponge.style.opacity = 0; hint.classList.add('on'); }
+      }
+      else if(phase === 'play'){ busy = true; if(now - lastRub > (rubbed.size ? 2600 : 5600)) rinse(1300); }
+      else if(phase === 'rinse'){ const k = clamp(t / rinse.ms, 0, 1); foam.top = -.45 + 1.7 * k * k; busy = true; if(k >= 1){ phase = 'done'; foam.top = foam.bot = -.6; stage.classList.add('clean'); } }
+      const p = clamp(y / H, 0, 1);
+      foam.top2 = -.45 + 1.62 * clamp((p - .52) / .42, 0, 1); foam.bot2 = -.35 + 1.55 * clamp((p - .02) / .46, 0, 1);
+      const show = phase !== 'wait' && phase !== 'done' || (p > .01 && p < .995) || foam.wet;
+      cv.classList.toggle('off', !show); nav.classList.toggle('sudsy', phase === 'pour' || phase === 'mitt' || phase === 'play' || (p > .02 && p < .97));
+      if(show){ foam.pace(now); foam.draw(); }
+      if(busy || foam.wet) requestAnimationFrame(loop); else on = false;
+    };
+    const wake = () => { if(!on){ on = true; requestAnimationFrame(loop); } };
+    onSize.push(size); size();
+    setTimeout(() => {
+      const c = document.createElement('canvas'), f = makeFoam(c), h = squeegee.ba.offsetHeight; if(!f) return;
+      f.size(96, h); f.top = -2; f.bot = 2; let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      for(let q = -20; q < h + 20; q += 9) f.rub(-30, q, -30 + 1, q, 62 + rnd() * 46);
+      f.dry(); f.draw(); try{ squeegee.ba.querySelector('.suds').style.backgroundImage = 'url(' + c.toDataURL() + ')'; }catch(e){}
+      f.end();
+    }, 3200);
+    foam.onlost = () => { phase = 'done'; hint.classList.remove('on'); sponge.style.opacity = 0; };
+    onFrame.push(v => {
+      const p = clamp(v / H, 0, 1), was = y; y = v;
+      if(p > .015 && phase !== 'done' && phase !== 'wait') rinse(650);
+      stage.classList.toggle('under', p >= .5); stage.classList.toggle('gone', p >= .999);
+      if(p > .88) squeegee.show();
+      if(vid && vid.classList.contains('on')){ if(p > .5) vid.pause(); else if(was / H > .5) vid.play().catch(() => {}); }
+      if(was !== v || p < 1) wake();
+    });
+    // Never leave anyone looking at a screen of plain foam: finish the pour for them.
+    let still = 0, fingers = false;
+    const settle = () => { clearTimeout(still); still = setTimeout(() => {
+      const p = port.scrollTop / H; if(fingers || p < .3 || p > .8) return;
+      const a = port.scrollTop, b = p < .38 ? 0 : H, s = performance.now(); let stop = false;
+      ['touchstart','wheel','keydown'].forEach(n => addEventListener(n, () => { stop = true; }, {once:true, passive:true}));
+      const go = t => { if(stop) return; const k = clamp((t - s) / 800, 0, 1); port.scrollTop = a + (b - a) * ease(k); if(k < 1) requestAnimationFrame(go); };
+      requestAnimationFrame(go);
+    }, 380); };
+    port.addEventListener('scroll', settle, {passive:true});
+    addEventListener('touchstart', () => { fingers = true; }, {passive:true});
+    ['touchend','touchcancel'].forEach(n => addEventListener(n, () => { fingers = false; settle(); }, {passive:true}));
+
+    // Rubbing: a thumb on a phone, or just moving the mouse on a computer.
+    const rub = ev => {
+      if(phase !== 'play') return;
+      const b = stage.getBoundingClientRect(), x = ev.clientX - b.left, yy = ev.clientY - b.top;
+      if(from){ foam.rub(from[0], from[1], x, yy, wide() ? 74 : 46); lastRub = performance.now(); hint.classList.remove('on');
+        const x0 = wide() ? .5 : 0, y1 = wide() ? 1 : .5; const cx = (x / W - x0) / (1 - x0), cy = yy / H / y1;
+        if(cx >= 0 && cy <= 1) for(let i = -1; i < 2; i++) for(let j = -1; j < 2; j++){ const gx = Math.floor(cx * 8) + i, gy = Math.floor(cy * 7) + j; if(gx >= 0 && gx < 8 && gy >= 0 && gy < 7) rubbed.add(gx + ',' + gy); }
+        if(rubbed.size > 41) rinse(800);
+      }
+      from = [x, yy];
+    };
+    stage.addEventListener('pointerdown', ev => { from = null; rub(ev); if(from && phase === 'play') foam.rub(from[0], from[1], from[0] + 1, from[1], 46); });
+    stage.addEventListener('pointermove', rub);
+    ['pointerup','pointercancel','pointerleave'].forEach(n => stage.addEventListener(n, () => { from = null; }));
+
+    // Pour as soon as the photo is up. If they arrive further down the page, skip straight past it.
+    const pic = bg.querySelector('img'); let begun = false;
+    const begin = () => { if(begun) return; begun = true; if(port.scrollTop > 30){ phase = 'done'; return; } phase = 'pour'; t0 = performance.now(); wake(); };
+    if(pic && !pic.complete){ pic.addEventListener('load', () => setTimeout(begin, 260)); setTimeout(begin, 1500); } else setTimeout(begin, 320);
+  })();
+
+  // ── Photos drift a little as you scroll ──
+  (function(){
+    const m = document.querySelector('#focus .ph'); if(!m) return; const k = m.querySelector('img'); let t0, h;
+    onSize.push(() => { t0 = topOf(m); h = m.offsetHeight; });
+    onFrame.push(y => { const t = (t0 + h / 2 - y - innerHeight / 2) / (innerHeight / 2 + h / 2); if(t > -1.2 && t < 1.2) k.style.objectPosition = '50% ' + (50 + t * 30).toFixed(1) + '%'; });
+  })();
+
+  // ── Services on a phone: cards lean with the swipe, then stand back up ──
+  (function(){
+    const rail = $id('rail'); if(!rail) return;
+    const cards = Array.from(rail.children); let geo = [], step = 1, lx = 0, v = 0, on = false;
+    cards.forEach(c => { c.classList.remove('rv'); c.style.transitionDelay = ''; });
+    const draw = () => {
+      if(!small()){ on = false; return; }
+      const x = rail.scrollLeft, mid = x + rail.clientWidth / 2; v += ((x - lx) - v) * .22; lx = x;
+      const lean = clamp(v * -.55, -9, 9);
+      cards.forEach((c, i) => {
+        const t = clamp((geo[i] - mid) / step, -1.2, 1.2), a = Math.min(1, Math.abs(t));
+        c.style.transform = 'skewX(' + lean.toFixed(2) + 'deg) scale(' + (1 - a * .1).toFixed(4) + ')';
+        c.classList.toggle('on', a < .5);
+        c.querySelectorAll('img').forEach(im => { im.style.scale = 1.24; im.style.translate = (t * -10).toFixed(2) + '% 0'; });
+      });
+      if(Math.abs(v) > .06) requestAnimationFrame(draw); else on = false;
+    };
+    const wake = () => { if(!on){ on = true; requestAnimationFrame(draw); } };
+    const size = () => {
+      if(!small()){ cards.forEach(c => { c.style.transform = ''; c.classList.remove('on'); c.querySelectorAll('img').forEach(im => { im.style.scale = im.style.translate = ''; }); }); return; }
+      geo = cards.map(c => c.offsetLeft - rail.offsetLeft + c.offsetWidth / 2); step = geo[1] - geo[0] || 1; lx = rail.scrollLeft; wake();
+    };
+    onSize.push(size); size();
+    rail.addEventListener('scroll', wake, {passive:true});
+    // First time on screen it slides in from the right, so nobody misses that it swipes.
+    new IntersectionObserver((es, o) => es.forEach(e => {
+      if(!e.isIntersecting) return; o.disconnect();
+      cards.forEach((c, i) => c.animate([{translate:'70vw 0', opacity:0}, {translate:'0 0', opacity:1}], {duration:900, delay:i * 80, fill:'backwards', easing:'cubic-bezier(.23,1,.32,1)'}));
+    }), {threshold:.15}).observe(rail);
+  })();
+
+  // ── Packages fill with water ──
+  (function(){
+    const tiers = Array.from(document.querySelectorAll('.tier')), live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
+    const wave = (a, o) => { let d = 'M0 ' + o; for(let i = 0; i < 8; i++) d += ' q 25 ' + (i % 2 ? a : -a) + ' 50 0'; return d + ' V 1000 H 0 Z'; };
+    tiers.forEach((t, i) => {
+      const w = make('water'); w.innerHTML = '<svg viewBox="0 0 200 1000" preserveAspectRatio="none"><path d="' + wave(9, 14) + '"/><path d="' + wave(13, 14) + '"/></svg>';
+      w.querySelectorAll('path').forEach(p => p.setAttribute('d', p.getAttribute('d')));
+      t.style.setProperty('--lvl', [24, 56, 97][Math.round(i / Math.max(1, tiers.length - 1) * 2)] + '%');
+      t.prepend(w); t.querySelectorAll('li').forEach((l, n) => l.style.setProperty('--n', n)); live.observe(t);
+    });
+  })();
+
+  // ── Three steps on one green hose that runs as you scroll ──
+  (function(){
+    const box = document.querySelector('.psteps'); if(!box) return;
+    const steps = Array.from(box.querySelectorAll('.pstep')), NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'hose'); svg.setAttribute('aria-hidden', 'true');
+    const ps = ['bed','run','hi'].map(c => { const p = document.createElementNS(NS, 'path'); p.setAttribute('class', c); p.setAttribute('pathLength', '1'); svg.append(p); return p; });
+    box.prepend(svg); let y0, h, len;
+    const size = () => {
+      const w = box.offsetWidth; h = box.offsetHeight; svg.setAttribute('width', w); svg.setAttribute('height', h); let d;
+      if(small()){ d = 'M14 -30 C14 -10 14 0 14 14'; steps.forEach((s, i) => { const a = s.offsetTop, b = a + s.offsetHeight, m = (a + b) / 2; d += ' S ' + (i % 2 ? 4 : 26) + ' ' + (m - 30) + ' 14 ' + m + ' S 14 ' + (b - 10) + ' 14 ' + (b + 9); }); }
+      else { d = 'M-40 30'; steps.forEach((s, i) => { const a = s.offsetLeft, m = a + s.offsetWidth / 2, e = a + s.offsetWidth + 12; d += ' C ' + (a + 40) + ' 30 ' + (m - 90) + ' ' + (i % 2 ? 6 : 54) + ' ' + m + ' 30 S ' + (e - 60) + ' 30 ' + e + ' 30'; }); }
+      ps.forEach(p => p.setAttribute('d', d)); y0 = topOf(box);
+    };
+    onSize.push(size); size();
+    onFrame.push(y => { const k = small() ? clamp((y + innerHeight * .68 - y0) / h, 0, 1) : clamp((y + innerHeight * .95 - y0) / (innerHeight * .6), 0, 1); if(k === len) return; len = k;
+      ps[1].style.strokeDashoffset = ps[2].style.strokeDashoffset = (1 - k).toFixed(4); steps.forEach((s, i) => s.classList.toggle('wet', k > (i + .4) / steps.length)); });
+  })();
+
+  document.querySelectorAll('.gbadge .stars,.rev .stars').forEach(s => { const t = Array.from(s.textContent); s.textContent = ''; t.forEach((c, n) => { const i = document.createElement('i'); i.textContent = c; i.style.setProperty('--n', n); s.append(i); }); });
+  document.querySelectorAll('.why .wic svg *').forEach(e => e.setAttribute('pathLength', '1'));
+  const ms = document.querySelector('.mapside'); if(ms) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ ms.classList.add('in'); o.disconnect(); } }), {threshold:.5}).observe(ms);
+
+  // ── Reviews drift on their own and can be thrown ──
+  (function(){
+    const track = $id('revTrack'); if(!track) return; const box = track.parentNode;
+    if(!track.dataset.cloned){ track.innerHTML += track.innerHTML; track.dataset.cloned = '1'; }
+    let x = 0, half = 0, v = 0, on = false, last = 0, held = null;
+    const size = () => { half = track.scrollWidth / 2 + 10; }; size(); onSize.push(size);
+    const tick = t => {
+      if(!on) return; const dt = Math.min(48, t - last || 16) / 1000; last = t;
+      if(!held){ x -= 34 * dt; x += v * dt; v *= Math.pow(.04, dt); if(Math.abs(v) < 8) v = 0; }
+      if(half){ while(x <= -half) x += half; while(x > 0) x -= half; }
+      track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(es => es.forEach(e => { const was = on; on = e.isIntersecting; if(on && !was){ last = 0; requestAnimationFrame(tick); } })).observe(box);
+    box.addEventListener('pointerdown', ev => { held = {x: ev.clientX, t: performance.now()}; v = 0; });
+    box.addEventListener('pointermove', ev => {
+      if(!held) return; const n = performance.now(), dx = ev.clientX - held.x;
+      if(!box.classList.contains('held')){ if(Math.abs(dx) < 5) return; box.classList.add('held'); try{ box.setPointerCapture(ev.pointerId); }catch(e){} }
+      x += dx; v = .7 * (dx / Math.max(1, n - held.t) * 1000) + .3 * v; held = {x: ev.clientX, t: n};
+    });
+    const drop = () => { if(held && performance.now() - held.t > 90) v = 0; held = null; box.classList.remove('held'); v = clamp(v, -2600, 2600); };
+    box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', () => { v = 0; drop(); }); box.addEventListener('pointerleave', () => { if(held && !box.classList.contains('held')) drop(); });
+  })();
+}
+
+// ── Services: arrows, and drops to tap on a phone (works with motion off too) ──
+const rail = $id('rail');
+(function(){
+  if(!rail) return; const by = d => rail.scrollBy({left: d * 320, behavior: calm ? 'auto' : 'smooth'});
+  $id('railPrev').addEventListener('click', () => by(-1)); $id('railNext').addEventListener('click', () => by(1));
+  const bar = document.querySelector('.dots'); if(!bar || inStudio) return;
+  const cards = Array.from(rail.children);
+  while(bar.children.length < cards.length) bar.append(bar.lastElementChild.cloneNode(true));
+  while(bar.children.length > cards.length) bar.lastElementChild.remove();
+  const at = i => cards[i].offsetLeft + cards[i].offsetWidth / 2 - rail.offsetLeft - rail.clientWidth / 2;
+  const draw = () => { if(!small()) return; let n = 0, best = 1e9; cards.forEach((c, i) => { const d = Math.abs(at(i) - rail.scrollLeft); if(d < best){ best = d; n = i; } }); Array.from(bar.children).forEach((b, i) => b.classList.toggle('on', i === n)); if(!FX) cards.forEach((c, i) => c.classList.toggle('on', i === n)); };
+  rail.addEventListener('scroll', draw, {passive:true}); onSize.push(draw); draw();
+  Array.from(bar.children).forEach((b, i) => { const t = cards[i].querySelector('.cap b'); b.setAttribute('aria-label', 'Show ' + (t ? t.textContent : 'service ' + (i + 1))); b.addEventListener('click', () => rail.scrollTo({left: at(i), behavior: calm ? 'auto' : 'smooth'})); });
+})();
+
+// ── Everything that appears as you reach it ──
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.16});
+if(!inStudio) document.querySelectorAll('.rv').forEach(el => io.observe(el));
+if(FX){
+  // These start fully clipped, and a clipped element never counts as "on screen", so their boxes are measured instead.
+  let left = Array.from(document.querySelectorAll('h2.display,.ribbon,#focus .ph')); left.forEach(el => io.unobserve(el));
+  onFrame.push(() => { if(left.length) left = left.filter(el => { const on = el.getBoundingClientRect().top < innerHeight * .86; if(on) el.classList.add('in'); return !on; }); });
+}
+
+// ── Numbers ──
+document.querySelectorAll('[data-count]').forEach(el => {
+  const to = +el.dataset.count;
+  if(!FX){ el.textContent = to; return; }
+  new IntersectionObserver((es, o) => es.forEach(e => { if(!e.isIntersecting) return; o.disconnect();
+    setTimeout(() => { const t0 = performance.now(); const step = t => { const k = clamp((t - t0) / 1300, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, el.closest('#hero') ? 1900 : 0); }), {threshold:.5}).observe(el);
+});
+
+// ── Video: big screens only, and only once the page has loaded ──
+(function(){
+  const c = navigator.connection || {};
+  if(calm || c.saveData || !matchMedia('(min-width:821px)').matches) return;
+  const start = () => document.querySelectorAll('video[data-play]').forEach(v => { v.muted = true; v.addEventListener('playing', () => v.classList.add('on'), {once:true}); v.play().catch(() => {}); });
+  document.readyState === 'complete' ? start() : addEventListener('load', start);
+})();
+
+// ── Booking ──
+const bkOv = $id('bkOverlay'), bkCard = bkOv.querySelector('.bk-card');
+let bkFrom = null;
+function openBk(service){
+  bkFrom = document.activeElement; menu(false);
+  const sel = bkOv.querySelector('select');
+  if(service) Array.from(sel.options).forEach(o => { if(o.text.indexOf(service) === 0) sel.value = o.value; });
+  bkCard.style.transform = ''; bkOv.classList.add('open'); document.body.style.overflow = 'hidden';
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => bkOv.querySelector('input').focus(), 60);
+}
+function closeBk(){
+  if(!bkOv.classList.contains('open')) return;
+  bkOv.classList.remove('open'); bkCard.style.transform = ''; document.body.style.overflow = '';
+  if(bkFrom && bkFrom.focus) bkFrom.focus({preventScroll:true});
+}
+document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openBk(el.dataset.book); }));
+$id('bkClose').addEventListener('click', closeBk);
 bkOv.addEventListener('click', e => { if(e.target === bkOv) closeBk(); });
-document.addEventListener('keydown', e => { if(e.key === 'Escape' && bkOv.classList.contains('open')) closeBk(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeBk(); menu(false); } });
+// Pull the sheet down by its grip to put it away; a quick flick counts.
+(function(){
+  const m = bkCard, g = m.querySelector('.grab'); let d = null; if(!g) return;
+  g.addEventListener('pointerdown', ev => { d = {y: ev.clientY, t: performance.now(), n: 0}; m.classList.add('pull'); try{ g.setPointerCapture(ev.pointerId); }catch(e){} });
+  g.addEventListener('pointermove', ev => { if(!d) return; const n = ev.clientY - d.y; d.n = n > 0 ? n : n * .18; m.style.transform = 'translateY(' + d.n + 'px)'; });
+  const up = () => { if(!d) return; const fast = d.n / Math.max(1, performance.now() - d.t) > .5, far = d.n > m.offsetHeight * .3; d = null; m.classList.remove('pull'); m.offsetHeight; m.style.transform = ''; if(fast || far) closeBk(); };
+  g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up);
+})();
 
 const bkForm = document.getElementById('bkForm');
 bkForm.addEventListener('submit', e => {
@@ -1079,45 +1716,6 @@ bkForm.addEventListener('submit', e => {
   });
 });
 
-// process steps: hover-reveal booking CTA (bento pattern)
-document.querySelectorAll('.pstep').forEach(s => {
-  if(s.querySelector('.pcta')) return;
-  const a = document.createElement('a');
-  a.href = '#'; a.className = 'pcta';
-  a.innerHTML = 'Book it now <i>→</i>';
-  a.addEventListener('click', e => { e.preventDefault(); openBk(); });
-  s.appendChild(a);
-});
-
-// review ticker — deltaTime marquee, pause on hover
-(function(){
-  const wrap = document.querySelector('.revticker');
-  const track = document.getElementById('revTrack');
-  if(!wrap || !track) return;
-  if(!track.querySelector('[data-clone]')){
-    const clone = document.createElement('div');
-    clone.setAttribute('data-clone', '');
-    clone.setAttribute('aria-hidden', 'true');
-    clone.style.display = 'contents';
-    clone.innerHTML = track.innerHTML;
-    track.appendChild(clone);
-  }
-  let x = 0, last = performance.now(), paused = false;
-  wrap.addEventListener('mouseenter', () => paused = true);
-  wrap.addEventListener('mouseleave', () => paused = false);
-  function tick(now){
-    const dt = Math.min((now - last) / 1000, .1);
-    last = now;
-    if(!paused){
-      x -= 42 * dt;
-      const half = track.scrollWidth / 2;
-      if(half > 0 && -x >= half) x += half;
-      track.style.transform = 'translateX(' + x + 'px)';
-    }
-    requestAnimationFrame(tick);
-  }
-  requestAnimationFrame(tick);
-})();
 </script>
 <script>
 /* FAQ accordion — one panel open at a time (works on all browsers). */
@@ -1130,23 +1728,6 @@ document.querySelectorAll('.pstep').forEach(s => {
   });
 })();
 </script>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 <script id="scrollport-shim">
 /* The page's scripts listen for scroll on window and read pageYOffset. Neither
@@ -1162,6 +1743,7 @@ document.querySelectorAll('.pstep').forEach(s => {
     Object.defineProperty(document.documentElement,'scrollTop',{
       get:function(){return sp.scrollTop;},set:function(v){sp.scrollTop=v;},configurable:true});
   }catch(e){}
+  resize();
   window.scrollTo=function(x,y){
     if(typeof x==='object'&&x){sp.scrollTo(x);return;}
     sp.scrollTop=(y===undefined?x:y)||0;
@@ -1170,7 +1752,7 @@ document.querySelectorAll('.pstep').forEach(s => {
     var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
     var id=a.getAttribute('href').slice(1); if(!id) return;
     var el=document.getElementById(id); if(!el) return;
-    e.preventDefault(); sp.scrollTo({top:el.offsetTop,behavior:'smooth'});
+    e.preventDefault(); sp.scrollTo({top:el.offsetTop+(el._lead||0),behavior:'smooth'});
   },true);
 })();
 </script>
@@ -1184,7 +1766,7 @@ window.BRECHTLAND_ADVISOR = {
   phoneTel      : "5550188220",
   email         : "leads@evergreenautospa.com",
   city          : "River City",
-  address       : "1160 Cypress Bend Rd",
+  address       : "1160 Cypress Bend Rd, River City, FL 33500",
   hours         : "Mon–Sat · 8:00 AM – 6:00 PM",
 
   services      : ["Waterless Exterior Detail", "Interior Deep Clean", "Ceramic Coating", "Paint Correction", "Fleet & Commercial"],
@@ -1977,6 +2559,7 @@ window.BRECHTLAND_ADVISOR = {
 #bl-demo-box .primary{background:#00E5FF;color:#04212A}
 #bl-demo-box .ghost{background:transparent;color:#C9D1DD;border:1px solid rgba(255,255,255,.22)}
 #bl-demo-box .tag{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#00E5FF;margin-bottom:12px;display:block;font-weight:700}
+@media (max-width:767px){#bl-bar{display:none}}
 </style>
 <div id="bl-bar">
   <a id="bl-back" href="/">&larr; All templates</a>
@@ -2011,6 +2594,13 @@ window.BRECHTLAND_ADVISOR = {
   });
   var ov = document.getElementById('bl-demo-ov');
   if(ov) ov.addEventListener('click', function(ev){ if(ev.target === ov) ov.classList.remove('show'); });
+})();
+</script>
+<script>
+(function(){
+  var m=document.getElementById('mobileMenu'),f=document.querySelector('.fbar .legal');
+  if(m) m.insertAdjacentHTML('beforeend','<a href="/" style="font-size:16px;border:0;color:#C9CFC9">\u2190 All templates</a>');
+  if(f && innerWidth<768) f.insertAdjacentHTML('beforeend','<a href="/">\u2190 All templates</a>');
 })();
 </script>
 </body>
