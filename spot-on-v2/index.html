@@ -572,9 +572,8 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 #baSlider .knob{width:58px;height:58px}
 #baSlider.drag .knob,.svc .ba.drag .knob{scale:1.12}
 .svc .media .ba .knob{width:46px;height:46px}
+.svc .ba{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .svc .ba input[type=range]{pointer-events:none}
-.svc .ba .handle{pointer-events:auto;touch-action:pan-y;cursor:ew-resize}
-.svc .ba .handle::after{content:'';position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px}
 html .svc .media .ba.mine{transition:none}html .svc .media .ba.mine.glide{transition:--pos .4s var(--out)}
 #baSlider input[type=range]{pointer-events:none}
 .ba:has(input:focus-visible) .knob{outline:3px solid #fff;outline-offset:3px}
@@ -669,8 +668,7 @@ html .svc .media .ba.mine{transition:none}html .svc .media .ba.mine.glide{transi
   .rail .svc .copy,.rail .svc.rev-o .copy{flex:1;display:flex;flex-direction:column;padding:42px 20px 24px}
   .svc .copy p{display:none}.svc .copy h3{font-size:26px;margin-bottom:12px}.svc .copy .num{margin-bottom:6px}
   .svc .copy .pts{margin-bottom:20px}.svc .copy .btn{margin:auto 5px 0;justify-content:center}
-  .rail .ba{--pos:86%;transition:--pos 1.3s .25s var(--inout);cursor:default}.rail .on .ba{--pos:42%}
-  .rail .ba{touch-action:auto}.rail .ba .handle::after{width:92px;margin-left:-46px}
+  .rail .ba{--pos:86%;transition:--pos 1.3s .25s var(--inout)}.rail .on .ba{--pos:42%}
   .rail .svc .btn{white-space:nowrap;letter-spacing:.05em;padding:16px 12px}
   .dots{display:flex;position:relative;margin:22px -20px 0;height:112px;padding:0 20px}
   .dots .tarmac{position:absolute;left:0;right:0;bottom:12px;height:46px}
@@ -1576,29 +1574,42 @@ const squeegee = (function(){
   api.show = show; return api;
 })();
 
-// The sliders inside the service rows. Big screens: press anywhere on the photo.
-// Phones: grab the line to drag it, tap the photo to send it there, swipe anywhere else to change cards.
+// The sliders inside the service rows: put a thumb or the mouse anywhere on the photo and the line follows it.
+// Up and down still scrolls the page. On phones the cards change by swiping the words, or tapping a pin.
 document.querySelectorAll('.svc .ba').forEach(b => {
-  const r = b.querySelector('input[type=range]'), h = b.querySelector('.handle'); if(!r || !h) return;
-  let d = null;
+  const r = b.querySelector('input[type=range]'); if(!r) return;
+  let d = null, t = null;
   const at = ev => { const q = b.getBoundingClientRect(); return (ev.clientX - q.left) / q.width * 100; };
   const now = () => parseFloat(getComputedStyle(b).getPropertyValue('--pos')) || 50;
   const set = p => { p = clamp(p, 0, 100); b.classList.add('mine'); b.style.setProperty('--pos', p + '%'); r.value = p; };
+  const end = () => { d = null; b.classList.remove('drag'); };
   b.addEventListener('pointerdown', ev => {
-    if(ev.button) return;
-    const p = now(), held = h.contains(ev.target);
-    d = {x: ev.clientX, y: ev.clientY, off: held ? at(ev) - p : 0, drag: held || !small(), moved: false};
-    if(!d.drag) return;
-    b.classList.remove('glide'); set(p); b.classList.add('drag');
-    try{ (held ? h : b).setPointerCapture(ev.pointerId); }catch(e){}
+    if(ev.button || !ev.isPrimary) return;
+    d = {x: ev.clientX, y: ev.clientY, off: 0, moved: false};
+    try{ b.setPointerCapture(ev.pointerId); }catch(e){}
   });
   b.addEventListener('pointermove', ev => {
     if(!d) return;
-    if(!d.moved && Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 4) return;
-    d.moved = true; if(d.drag) set(at(ev) - d.off);
+    if(!d.moved){
+      const x = Math.abs(ev.clientX - d.x), y = Math.abs(ev.clientY - d.y);
+      if(x < 3 || (ev.pointerType === 'touch' && y > x)) return;
+      const p = now(); d.moved = true; b.classList.remove('glide'); set(p); b.classList.add('drag'); d.off = at(ev) - p;
+    }
+    // the line catches up with the thumb in the first few moves, so it never jumps
+    d.off *= .72; set(at(ev) - d.off);
   });
-  b.addEventListener('pointerup', ev => { if(d && !d.moved){ set(now()); b.offsetWidth; b.classList.add('glide'); set(at(ev)); } d = null; b.classList.remove('drag'); });
-  b.addEventListener('pointercancel', () => { d = null; b.classList.remove('drag'); });
+  b.addEventListener('pointerup', ev => {
+    if(d && !d.moved && Math.hypot(ev.clientX - d.x, ev.clientY - d.y) < 8){ set(now()); b.offsetWidth; b.classList.add('glide'); set(at(ev)); }
+    end();
+  });
+  b.addEventListener('pointercancel', end);
+  // iPhones: once the thumb moves sideways, keep the card row from taking the gesture
+  b.addEventListener('touchstart', ev => { t = ev.touches.length === 1 ? {x: ev.touches[0].clientX, y: ev.touches[0].clientY, side: null} : null; }, {passive:true});
+  b.addEventListener('touchmove', ev => {
+    if(!t) return;
+    if(t.side === null){ const x = Math.abs(ev.touches[0].clientX - t.x), y = Math.abs(ev.touches[0].clientY - t.y); if(x + y < 2) return; t.side = x >= y; }
+    if(t.side && ev.cancelable) ev.preventDefault();
+  }, {passive:false});
   r.addEventListener('input', () => { b.classList.remove('glide'); set(+r.value); });
 });
 
