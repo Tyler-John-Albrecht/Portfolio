@@ -156,7 +156,7 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
 <section class="cta-band">
   <div class="wrap">
     <h2>Pick the one you liked. We'll make it yours.</h2>
-    <p>Your photos, your services, your pricing, your city, rebuilt on whichever of these fits your shop. Unlimited revisions until you say publish.</p>
+    <p>Your photos, your services, your pricing, your city, rebuilt on whichever of these fits your shop. You get 14 days of free changes before it goes live.</p>
     <div class="row">
       <a href="#book" data-book class="btn">Book a call</a>
       <a href="mailto:tyler@brechtland.com" class="btn btn-gh">tyler@brechtland.com</a>
@@ -220,7 +220,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => Array.from(e.querySelectorAll(q)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mid = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k);
 const FX = document.documentElement.classList.contains('fx'), touch = matchMedia('(pointer:coarse)').matches, thrifty = !!(navigator.connection && navigator.connection.saveData);
 // A reel only downloads when its screen comes to the front.
-const reel = (box, src) => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('on')); box.append(v); return v; };
+const reel = (box, src) => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src; if(src.includes('stateline')) v.defaultPlaybackRate = v.playbackRate = .75; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('on')); box.append(v); return v; };
 
 // Past the run the header turns solid, so it reads over the light section
 (function(){ const l = $('.lineup'), f = () => document.documentElement.classList.toggle('past', l.getBoundingClientRect().top < 80); addEventListener('scroll', f, {passive: true}); f(); })();
