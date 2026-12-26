@@ -220,7 +220,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => Array.from(e.querySelectorAll(q)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mid = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k);
 const FX = document.documentElement.classList.contains('fx'), touch = matchMedia('(pointer:coarse)').matches, thrifty = !!(navigator.connection && navigator.connection.saveData);
 // A reel only downloads when its screen comes to the front.
-const reel = (box, src) => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src; if(src.includes('stateline')) v.defaultPlaybackRate = v.playbackRate = .75; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('on')); box.append(v); return v; };
+const reel = (box, src) => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('on')); box.append(v); return v; };
 
 // Past the run the header turns solid, so it reads over the light section
 (function(){ const l = $('.lineup'), f = () => document.documentElement.classList.toggle('past', l.getBoundingClientRect().top < 80); addEventListener('scroll', f, {passive: true}); f(); })();
