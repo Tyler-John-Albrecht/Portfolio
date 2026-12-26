@@ -5,105 +5,109 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brechtland — New Website Questionnaire</title>
 <meta name="description" content="A few details and we'll build your site around them. Mostly tap-to-answer — about 6 minutes.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23070A0F'/%3E%3Cpath d='M32 22h20c11 0 18 6 18 15 0 6-3 11-9 13 8 2 12 8 12 15 0 10-8 17-20 17H32z' fill='%2300E5FF'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="../favicon.png">
+<meta name="theme-color" content="#05080F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#070A0F;--panel:#0D1118;--panel2:#11161F;--line:#1C2230;--line2:#2A3346;--text:#EEF2F8;--dim:#9AA4B4;--dim2:#5D6878;--cy:#00E5FF;--red:#ff6b6b}
+/* Same look as brechtland.com: change it there first, then here */
+:root{--ink:#05080F;--night:#070D1A;--day:#E6EDF5;--paper:#F3F7FB;--dink:#0A1220;--ddim:#45536A;--dline:rgba(10,18,32,.16);--text:#F1F5FB;--dim:#B3C0D2;--line:rgba(160,186,220,.18);--lamp:#FFD98C;--out:cubic-bezier(.23,1,.32,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
-.disp{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.wrap{max-width:720px;margin:0 auto;padding:0 22px}
-.cy{color:var(--cy)}
+html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
+html{-webkit-text-size-adjust:100%;background:var(--night)}
+body{font-family:'Archivo',system-ui,sans-serif;color:var(--text);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul,ol{list-style:none}button,input,select,textarea{font:inherit;color:inherit}
+::selection{background:var(--lamp);color:#1B1200}:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-weight:800;line-height:.95;letter-spacing:-.022em;word-spacing:.09em;text-transform:uppercase;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:9px;border:0;background:#fff;color:var(--dink);font-weight:700;font-stretch:108%;font-size:17px;cursor:pointer;touch-action:manipulation;white-space:nowrap;transition:transform .16s var(--out),background-color .16s}
+.btn:active{transform:scale(.97)}.btn:disabled{opacity:.6;cursor:default;transform:none}.btn-ink{background:var(--dink);color:#fff}.btn-gh{background:none;border:1px solid rgba(255,255,255,.5);color:#fff}
+@media (hover:hover) and (pointer:fine){.btn:hover{background:#FFE9BE}.btn-ink:hover{background:#1C2A42}.btn-gh:hover{background:rgba(255,255,255,.12)}}
+.brand{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-stretch:115%;font-size:19px;letter-spacing:-.02em}.brand img{width:27px;height:27px}
+.tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px}
+/* the color slabs behind the page: each section brings its own in from the side */
+.slabs{position:fixed;z-index:-1;left:0;right:0;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;background:var(--night);pointer-events:none}
+.slabs i{position:absolute;top:0;bottom:0;left:-8vh;right:-8vh;left:-8lvh;right:-8lvh;background:linear-gradient(200deg,var(--a),var(--b));visibility:hidden}
 
-header{border-bottom:1px solid var(--line);background:rgba(7,10,15,.9);position:sticky;top:0;z-index:10;backdrop-filter:blur(12px)}
-header .row{display:flex;align-items:center;justify-content:space-between;padding:15px 0}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px}
-.logo b{color:var(--cy)}
-.logo small{display:block;font-size:8.5px;letter-spacing:.32em;color:var(--dim2);margin-top:2px;font-weight:400}
-.stepper{font-size:12px;color:var(--dim2);font-family:'Space Grotesk',sans-serif}
-/* thin progress rail so a long form still feels finishable */
-#bar{position:absolute;left:0;bottom:-1px;height:2px;background:var(--cy);width:0;transition:width .3s ease}
-header{position:sticky}
-header .row{position:relative}
+header{position:sticky;top:0;z-index:20;background:var(--ink)}
+header .row{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:66px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 5vw}
+.stepper{font-size:16px;font-weight:600;color:var(--dim);text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}.stepper .saved{display:block;font-size:14px;font-weight:500}
+#bar{display:none}
+/* one slanted piece per section: it fills with that section's color as they answer */
+.segs{display:flex;gap:5px;padding:0 5vw 10px;max-width:1240px;margin:0 auto}.segs a{flex:1;height:8px;position:relative;transform:skewX(7deg);background:rgba(160,186,220,.22);overflow:hidden}.segs a::before{content:'';position:absolute;inset:0;background:var(--c);transform:scaleX(var(--p,0));transform-origin:0 50%;transition:transform .4s var(--out)}
 
-.top{padding:44px 0 8px}
-.kick{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim2);margin-bottom:14px}
-.top h1{font-size:clamp(26px,5vw,40px);max-width:17ch}
-.top p{margin-top:14px;color:var(--dim);font-weight:300;max-width:58ch}
-
-form{padding:34px 0 90px}
-.sec{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 24px 26px;margin-bottom:18px}
-.sec-h{display:flex;align-items:center;gap:11px;margin-bottom:6px}
-.sec-n{width:26px;height:26px;flex:0 0 26px;border-radius:7px;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.32);color:var(--cy);font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
-.sec-h h2{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:700}
-.sec-sub{font-size:12.5px;color:var(--dim2);margin:0 0 18px 37px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
-@media(max-width:560px){.grid2,.grid3{grid-template-columns:1fr}}
-.fld{margin-bottom:16px}
-.fld.last{margin-bottom:0}
-label{display:block;font-size:12.5px;font-weight:600;margin-bottom:7px}
-label .req{color:var(--cy)}
-label .opt{color:var(--dim2);font-weight:400}
-.hint{font-size:11.5px;color:var(--dim2);margin-top:5px;line-height:1.5}
-input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:12px 13px;font-family:inherit;font-size:14px;color:var(--text);outline:none;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,229,255,.12)}
-input::placeholder,textarea::placeholder{color:var(--dim2)}
-textarea{min-height:88px;resize:vertical;line-height:1.5}
-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%239AA4B4' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
-
-/* Tap-to-answer pills — the whole point: almost nothing here needs typing */
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pills label{margin:0;position:relative;cursor:pointer;font-weight:400}
-.pills input{position:absolute;opacity:0;width:0;height:0}
-.pills span{display:inline-block;padding:10px 15px;border:1px solid var(--line2);border-radius:8px;background:var(--panel2);font-size:13.5px;color:var(--text);transition:border-color .15s,background .15s,color .15s;-webkit-tap-highlight-color:transparent}
-.pills label:hover span{border-color:var(--dim2)}
-.pills input:checked+span{border-color:var(--cy);background:rgba(0,229,255,.12);color:var(--cy);font-weight:600}
-.pills input:focus-visible+span{box-shadow:0 0 0 3px rgba(0,229,255,.2)}
-
-/* $ prefix on money fields */
-.money{position:relative}
-.money .pfx{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--dim2);font-size:14px;pointer-events:none}
-.money input{padding-left:25px}
-
-.actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px;padding:15px 32px;border-radius:9px;border:0;cursor:pointer;transition:transform .15s,box-shadow .15s,opacity .15s}
-.btn-cy{background:var(--cy);color:#04212A;box-shadow:0 10px 30px rgba(0,229,255,.22)}
-.btn-cy:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(0,229,255,.34)}
-.btn-cy:disabled{opacity:.55;cursor:not-allowed;transform:none}
-.actions .note{font-size:12px;color:var(--dim2)}
-.err-msg{display:none;color:var(--red);font-size:13px;margin-top:14px;font-weight:500}
-
-#done{display:none;padding:70px 0 90px;text-align:center}
-#done .check{width:74px;height:74px;margin:0 auto 24px;border-radius:50%;background:rgba(0,229,255,.1);border:1px solid rgba(0,229,255,.4);display:flex;align-items:center;justify-content:center;font-size:36px}
-#done h2{font-size:clamp(26px,4.5vw,36px);margin-bottom:14px}
-#done p{color:var(--dim);font-weight:300;max-width:48ch;margin:0 auto}
-footer{border-top:1px solid var(--line);padding:22px 0;text-align:center}
-footer span{font-size:11.5px;color:var(--dim2)}
-/* iOS Safari zooms the whole page when you focus an input under 16px. Last in
-   the sheet so it beats the base input rule above. */
-@media(max-width:560px){input,select,textarea{font-size:16px}}
+.top{min-height:min(74vh,700px);display:flex;flex-direction:column;justify-content:center;padding:64px 0 56px}
+.top h1{font-size:clamp(46px,8.4vw,128px);max-width:9.5em}
+.top p{margin-top:24px;font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:34em}
+.top ul{margin-top:22px;display:grid;gap:8px;max-width:38em}.top li{position:relative;padding-left:26px;font-size:17px}.top li::before{content:'';position:absolute;left:2px;top:.42em;width:9px;height:12px;background:var(--lamp);transform:skewX(7deg)}
+form{padding-bottom:16vh}
+.sec{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);grid-template-rows:auto 1fr;column-gap:5vw;padding:9vh 0;scroll-margin-top:60px}
+.sec-h{grid-column:1;padding-top:26px}.sec-h h2{font-size:clamp(38px,4.7vw,74px);overflow-wrap:break-word}
+.sec-n{font-weight:700;font-stretch:112%;font-size:17px;color:#fff;margin-bottom:12px}
+.sec-sub{grid-column:1;margin-top:18px;font-size:18px;max-width:24em}
+.card{grid-column:2;grid-row:1/3;background:var(--paper);color:var(--dink);border-radius:22px;padding:clamp(24px,3vw,44px)}.card :focus-visible{outline-color:var(--dink)}
+.side{display:contents}
+@media (min-width:900px){.side{display:block;grid-column:1;grid-row:1/3;position:sticky;top:96px;align-self:start}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 16px;align-items:end}
+.fld{margin-bottom:28px;min-width:0}.card>.fld:last-child,.card>.grid2:last-child .fld:last-child{margin-bottom:0}
+.fld>label,.lbl,.faq-q{display:block;font-size:17px;line-height:1.35;font-weight:700;margin-bottom:9px}.req{color:#C4122E}.opt{font-weight:500;color:var(--ddim);font-size:16px}
+.hint{font-size:16px;line-height:1.45;color:var(--ddim);margin-top:8px}
+.card input:not([type=radio]):not([type=checkbox]),.card select,.card textarea{width:100%;min-height:54px;background:#fff;border:1px solid rgba(10,18,32,.28);border-radius:9px;padding:13px 15px;font-size:17px;line-height:1.4;color:var(--dink);outline:0;transition:border-color .15s,box-shadow .15s}
+.card input:not([type=radio]):not([type=checkbox]):focus,.card select:focus,.card textarea:focus{border-color:var(--dink);box-shadow:0 0 0 1px var(--dink)}
+.card ::placeholder{color:#6A778B;opacity:1}
+.card textarea{min-height:116px;resize:vertical}.card textarea.big{min-height:180px}
+.card select{appearance:none;-webkit-appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' stroke='%230A1220' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 15px center;padding-right:40px}
+.pills{display:flex;flex-wrap:wrap;gap:9px}.pills label{position:relative;cursor:pointer}.pills input{position:absolute;opacity:0;width:1px;height:1px}
+.pills span{display:flex;align-items:center;min-height:48px;padding:8px 17px;border:1px solid rgba(10,18,32,.28);border-radius:9px;background:#fff;font-size:17px;font-weight:600;line-height:1.25;transition:background-color .15s,color .15s,transform .16s var(--out);-webkit-tap-highlight-color:transparent}
+.pills label:active span{transform:scale(.97)}.pills input:checked+span{background:var(--dink);border-color:var(--dink);color:#fff}.pills input:focus-visible+span{outline:2px solid var(--dink);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.pills label:hover span{border-color:var(--dink)}}
+.money{position:relative}.money .pfx{position:absolute;z-index:1;left:15px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--ddim);pointer-events:none}.card .money input:not([type=radio]):not([type=checkbox]){padding-left:31px}
+.card .note{background:#FFE9BE;border-radius:12px;padding:15px 17px;font-size:17px;line-height:1.45;margin-bottom:26px}
+.check{display:flex;gap:13px;align-items:flex-start;font-size:17px;line-height:1.4;font-weight:600;cursor:pointer;padding:9px 0;border-radius:8px}.check input{width:26px;height:26px;flex:none;accent-color:var(--dink)}
+.actions{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;padding-top:2vh}.actions .btn{min-height:64px;padding:0 40px;font-size:19px}.actions .note,.actions .small{font-size:17px}
+.err-msg{display:none;margin-top:18px;background:#fff;color:#A80F26;border-radius:12px;padding:14px 18px;font-weight:700;max-width:40em}
+.bad{border-color:#C4122E!important;box-shadow:0 0 0 1px #C4122E!important}.check.bad{padding-left:10px;padding-right:10px}
+#done{display:none;padding:14vh 0 20vh;min-height:80vh}#done h2{font-size:clamp(46px,8.4vw,128px)}#done p{margin-top:22px;font-size:clamp(18px,1.6vw,22px);max-width:32em}#done a{text-decoration:underline;text-underline-offset:4px;font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px}footer .wrap{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}footer a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:899px){.sec{display:block;padding:7vh 0 5vh}.sec-h{padding:0}.sec-h h2{font-size:clamp(38px,10.6vw,64px)}.sec-sub{margin-top:14px}.card{margin-top:26px}}
+@media (max-width:560px){.wrap{padding:0 16px}.segs{padding:0 16px 9px;gap:4px}.brand{font-size:17px;gap:8px}.brand img{width:24px;height:24px}header .row{min-height:58px}.stepper{font-size:15px}.grid2,.grid3{grid-template-columns:1fr}.card{padding:24px 18px 26px}.top{min-height:0;padding:44px 0 34px}.actions .btn{width:100%}}
+@media (max-width:560px){.grid3{grid-template-columns:1fr 1fr;gap:0 12px}.grid3 .fld{margin-bottom:22px}.grid3 .fld>label{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.brand .nm-t{white-space:pre}.brand .nm-t::after{content:'_';display:inline-block;margin-left:1px;opacity:0}.brand.typing .nm-t::after{opacity:1}.brand.rest .nm-t::after{animation:cur .8s steps(1) infinite}@keyframes cur{0%{opacity:1}50%{opacity:0}}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.brand{padding-right:16px}.brand img{transform-origin:0 50%;transition:transform .26s cubic-bezier(.23,1,.32,1)}.brand.shut img{transform:scale(1.42)}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap row">
-    <div class="logo">BRECHT<b>LAND</b><small>WEBSITE INTAKE</small></div>
+    <a class="brand" href="https://brechtland.com/"><img src="../logo-mark.png" width="27" height="27" alt="">Brechtland</a>
     <div class="stepper" id="stepper">~6 minutes</div>
     <div id="bar"></div>
   </div>
 </header>
+<script>
+/* The logo types its own name. Hover: the mark shrinks and the name types out; leave: it backspaces. Phones: types once, then stays. */
+(function(){
+  var b=document.querySelector('header .brand,.sa-topbar .brand');if(!b||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var N='Brechtland',s=document.createElement('span'),n=0,to=0,t=0,hold=0,mouse=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  b.setAttribute('aria-label',N);s.className='nm-t';s.setAttribute('aria-hidden','true');[].slice.call(b.childNodes).forEach(function(c){if(c.nodeType===3)c.remove();});b.append(s);
+  function cls(c,on){b.classList.toggle(c,on);}
+  function step(){t=0;if(n!==to){n+=n<to?1:-1;s.textContent=N.slice(0,n);}if(n!==to)t=setTimeout(step,to>n?38:20);else{cls('typing',false);cls('rest',n>0);if(!n)cls('shut',mouse);else if(!mouse)setTimeout(function(){cls('rest',false);},1600);}}
+  function go(v){to=v;if(v)cls('shut',false);cls('rest',false);cls('typing',n!==to);if(!t)t=setTimeout(step,v&&!n?90:0);}
+  cls('shut',mouse);hold=setTimeout(function(){go(N.length);if(mouse)hold=setTimeout(function(){go(0);},2300);},600);
+  if(!mouse)return;function open(){clearTimeout(hold);go(N.length);}function shut(){clearTimeout(hold);hold=setTimeout(function(){go(0);},140);}
+  b.addEventListener('mouseenter',open);b.addEventListener('mouseleave',shut);b.addEventListener('focus',open);b.addEventListener('blur',shut);
+})();
+</script>
 
 <main class="wrap">
 
 <div id="formZone">
-  <div class="top">
-    <div class="kick">Website questionnaire</div>
-    <h1 class="disp">Let's build it <span class="cy">around your shop.</span></h1>
+  <div class="top" data-c="#1546B8,#0B5566">
+    <h1>Let's build it around your shop.</h1>
     <p>Everything here goes straight into your site — your prices, your services, the way you actually work. Most of it is tap-to-answer. <strong>If you don't know something, skip it</strong> — we'll fill the gaps together.</p>
   </div>
 
@@ -514,22 +518,21 @@ footer span{font-size:11.5px;color:var(--dim2)}
     <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
 
     <div class="actions">
-      <button type="submit" class="btn btn-cy" id="submitBtn">Send it over →</button>
+      <button type="submit" class="btn btn-cy" id="submitBtn">Send it over</button>
       <span class="note">Skip anything you're unsure about.</span>
     </div>
     <div class="err-msg" id="errMsg">Something went wrong sending that. Please try again, or email us at tyler@brechtland.com.</div>
   </form>
 </div>
 
-<div id="done">
-  <div class="check">✓</div>
-  <h2 class="disp">Got it — thank you!</h2>
+<div id="done" data-c="#0C7F1C,#0A4A22">
+  <h2>Got it — thank you!</h2>
   <p>Your details are in. We'll start building your site around them and reach out shortly. Talk soon.</p>
 </div>
 
 </main>
 
-<footer><span>© <span id="yr"></span> Brechtland LLC · Website design &amp; management</span></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Brechtland LLC</span><a href="https://brechtland.com/">brechtland.com</a></div></footer>
 
 <script>
 // Same Apps Script web app the intake form posts to — writes to the Google Sheet
@@ -592,9 +595,32 @@ form.addEventListener('submit', async (e) => {
   }catch(ex){
     err.style.display = 'block';
     btn.disabled = false;
-    btn.textContent = 'Send it over →';
+    btn.textContent = 'Send it over';
   }
 });
+
+/* Heading on the left, answers on a card, and one slanted piece per section in the bar */
+(function(){
+  var C=['#5A1FD1,#C2126F', '#0B5E70,#0A2036', '#C4122E,#123E9C', '#1D7A1A,#4B1C94', '#C2410C,#6B1D5C', '#2456D6,#0B2A6B', '#0C7F1C,#0A4A22', '#C93A5A,#8E1024', '#0A6E98,#0A3A56', '#5A1FD1,#123E9C', '#0B5E70,#1546B8', '#B5126B,#4B1C94', '#1546B8,#0B5566', '#C4122E,#5A1FD1'],form=document.getElementById('qform'),secs=[].slice.call(form.querySelectorAll('.sec')),bar=document.createElement('div');bar.className='segs';bar.setAttribute('aria-hidden','true');
+  secs.forEach(function(s,n){s.dataset.c=C[n%C.length];s.id=s.id||'sec'+(n+1);var side=document.createElement('div'),card=document.createElement('div');side.className='side';card.className='card';
+    [].slice.call(s.children).forEach(function(k){(k.matches('.sec-h,.sec-sub')?side:card).append(k);});s.append(side,card);s.querySelector('.sec-n').textContent=(n+1)+' of '+secs.length;
+    var a=document.createElement('a');a.style.setProperty('--c',({'#0B5E70':'#19A3C0','#1546B8':'#3E78F5','#2456D6':'#4B86FF','#1D7A1A':'#35B531','#0C7F1C':'#22B338','#5A1FD1':'#8A54FF','#0A6E98':'#1BA3DC'})[C[n%C.length].split(',')[0]]||C[n%C.length].split(',')[0]);bar.append(a);});
+  document.querySelector('header').append(bar);
+  function fill(){secs.forEach(function(s,n){var b=[].slice.call(s.querySelectorAll('.fld,.check')),d=b.filter(function(f){var t=f.querySelectorAll('input[type=radio],input[type=checkbox]');return t.length?[].some.call(t,function(e){return e.checked;}):[].some.call(f.querySelectorAll('input,textarea,select'),function(e){return e.value.trim();});}).length;bar.children[n].style.setProperty('--p',b.length?d/b.length:0);});}
+  form.addEventListener('input',fill);form.addEventListener('change',fill);fill();
+})();
+
+/* ── The slabs: scrolling down slides each section's color in sideways, like the sites on brechtland.com ── */
+(function(){
+  var box=document.createElement('div'),secs=[].slice.call(document.querySelectorAll('[data-c]')),H=1,W=1,raf=0,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  box.className='slabs';box.setAttribute('aria-hidden','true');document.body.prepend(box);
+  var L=secs.map(function(el){var i=document.createElement('i'),c=el.dataset.c.split(',');i.style.setProperty('--a',c[0]);i.style.setProperty('--b',c[1]);box.append(i);return{el:el,i:i,top:0,on:null};});
+  function draw(){raf=0;var y=scrollY,first=true,top=-1,P=L.map(function(s,n){if(s.gone)return 0;var p=first?1:Math.max(0,Math.min(1,(H*.82-(s.top-y))/(H*.55)));first=false;if(calm)p=p>.5?1:0;p=p*p*(3-2*p);if(p===1)top=n;return p;});
+    L.forEach(function(s,n){var on=P[n]>0&&n>=top;if(on!==s.on){s.on=on;s.i.style.visibility=on?'visible':'hidden';s.i.style.willChange=on?'transform':'';}if(on)s.i.style.transform='translate3d('+((1-P[n])*(W+H*.34)).toFixed(1)+'px,0,0) skewX(7deg)';});}
+  function kick(){if(!raf)raf=requestAnimationFrame(draw);}
+  function size(){H=box.clientHeight;W=box.clientWidth;L.forEach(function(s){s.gone=!s.el.getClientRects().length;s.top=s.el.getBoundingClientRect().top+scrollY;});kick();}
+  addEventListener('scroll',kick,{passive:true});addEventListener('resize',size);new ResizeObserver(size).observe(document.body);size();
+})();
 </script>
 </body>
 </html>
