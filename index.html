@@ -82,7 +82,9 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
 #bkHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:28px 30px 18px}#bkHead h3{font-size:clamp(28px,3.6vw,46px)}#bkHead p{font-size:17px;color:var(--dim);margin-top:10px}
 #bkClose{flex:none;width:46px;height:46px;border-radius:9px;background:none;border:1px solid rgba(255,255,255,.45);font-size:17px;line-height:1;cursor:pointer}
 #bkSlots{display:none;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:8px 28px 28px}
-#bkSlots .bkp{--line:rgba(160,186,220,.34);--mute:#B3C0D2;--soft:rgba(160,186,220,.09);font-size:17px}#bkSlots :is(.bkp-day,.bkp-time,.bkp-kind){font-size:16px;min-height:50px}#bkSlots :is(.bkp-sub,.bkp-part,.bkp-check,.bkp-note,.bkp-legal){font-size:16px}#bkSlots .bkp-go{border-radius:9px;min-height:58px;font-size:18px}#bkSlots .bkp-err{color:#FF9A92;font-size:16px}
+/* the box is one full color panel; the shared booking box turns it the color of the day they pick */
+#bkBox{border:0;background:linear-gradient(200deg,var(--pa,#C4122E),var(--pb,#4A1FC0))}#bkHead h3{font-size:clamp(33px,5vw,58px);line-height:.95}@media (max-width:640px){#bkHead h3{font-size:clamp(25px,7.8vw,38px)}}#bkHead p{color:#fff;font-size:18px;line-height:1.45}#bkClose{border-color:rgba(255,255,255,.6)}#bkClose:active{transform:scale(.95)}
+@media (prefers-reduced-motion:no-preference){#bk.open{animation:bkfade .2s ease-out}#bk.open #bkBox{animation:bkrise .36s cubic-bezier(.23,1,.32,1)}@keyframes bkfade{from{opacity:0}}@keyframes bkrise{from{opacity:0;transform:translateY(26px)}}}
 @media (max-width:640px){#bk{padding:0}#bkBox{max-width:100%;max-height:100vh;max-height:100dvh;height:100vh;height:100dvh;border-radius:0;border:0}#bkHead{padding:20px 20px 14px}#bkSlots{padding:6px 16px 24px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .brand .nm-t{white-space:pre}.brand .nm-t::after{content:'_';position:absolute;margin-left:1px;opacity:0}.brand.typing .nm-t::after{opacity:1}.brand.rest .nm-t::after{animation:cur .8s steps(1) infinite}@keyframes cur{0%{opacity:1}50%{opacity:0}}
@@ -183,7 +185,7 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
 </div>
 
 
-<script src="https://watch.brechtland.com/picker.js" defer></script>
+<script src="https://watch.brechtland.com/picker.js?v=2" defer></script>
 <script>
 // ── Booking modal ──
 // One calendar for everything: the Brechtland booking box, which shows the times open
@@ -198,7 +200,7 @@ function showCalendar(){
     box.querySelector('button').onclick = () => { box.innerHTML = '<p style="padding:40px 0;text-align:center">Loading the calendar…</p>'; showCalendar(); };
   };
   if(!window.BrechtlandBooking){ trouble(); return; }
-  BrechtlandBooking.mount(box, {theme:'dark', flat:true, compact:true, accent:'#FFFFFF', accentText:'#0A1220', font:'Archivo,sans-serif'}).then(on => {
+  BrechtlandBooking.mount(box, {theme:'dark', flat:true, compact:true, accent:'#FFFFFF', accentText:'#0A1220', font:'Archivo,sans-serif', look:'color', shell:document.getElementById('bkBox')}).then(on => {
     if(!on){ trouble(); return; }
     box.style.display = 'block';
   });
