@@ -901,7 +901,7 @@ window.BRECHTLAND_ADVISOR = {
     '  .wrap.open.hidden{transform:none;opacity:1;pointer-events:auto;}',
     '}',
     '@media (max-width:520px){',
-    '  .wrap{right:14px;left:14px;align-items:flex-end;}',
+    '  .wrap{right:14px;left:14px;align-items:flex-end;pointer-events:none;}.wrap>*{pointer-events:auto;}.wrap.hidden:not(.open)>*{pointer-events:none;}',
     '  .panel{width:100%;height:min(74vh,540px);}',
     '  .tease{max-width:100%;}',
     '}',

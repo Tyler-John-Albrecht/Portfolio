@@ -101,14 +101,10 @@ footer a{padding:10px 0}
 #bkHead p{font-size:16px;color:var(--dim);font-weight:300;margin-top:5px}
 #bkClose{flex-shrink:0;width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--dim);font-size:16px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
 #bkClose:hover{color:#fff;border-color:var(--cy)}
-#bkFrame{flex:1;min-height:560px;background:#fff;border:0;width:100%}
-#bkFoot{padding:12px 26px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--dim2)}
-#bkFoot a{color:var(--cy);font-weight:600}
 #bkSlots{display:none;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 20px 20px}
 @media (max-width:640px){
   #bk{padding:0}
   #bkBox{max-width:100%;max-height:100vh;max-height:100dvh;height:100vh;height:100dvh;border-radius:0;border:0}
-  #bkFrame{min-height:420px}
 }
 </style>
 </head>
@@ -259,8 +255,6 @@ footer a{padding:10px 0}
       <button id="bkClose" type="button" aria-label="Close">✕</button>
     </div>
     <div id="bkSlots"></div>
-    <iframe id="bkFrame" title="Booking calendar" loading="lazy"></iframe>
-    <div id="bkFoot">Trouble loading? <a href="https://calendar.app.google/nvRoWGZRCp37TzjR7" target="_blank" rel="noopener">Open the booking page in a new tab</a></div>
   </div>
 </div>
 
@@ -268,22 +262,21 @@ footer a{padding:10px 0}
 <script src="https://watch.brechtland.com/picker.js" defer></script>
 <script>
 // ── Booking modal ──
-// One calendar for everything: the Brechtland booking box (same open times as
-// brechtland.com) when it is turned on in the CRM or the link has ?test=1.
-// Otherwise the Google page loads as before.
-// The calendar iframe src is set on first open, not on page load: embedding
-// Google Calendar up front would cost every visitor a third-party load before
-// they've even looked at the work.
-const BK_SRC = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ADtDFmqNRc5APhnF2voUE2VZn0LjaI6xKdBIgLTCP_g81AJGGsp-RUyALNBwrE_lyFisacm4n?gv=true';
-const bk = document.getElementById('bk'), bkFrame = document.getElementById('bkFrame');
+// One calendar for everything: the Brechtland booking box, which shows the times open
+// on the CRM calendar. If it can't load, or it's off in the CRM, they text Tyler.
+const bk = document.getElementById('bk');
 let bkAsked = false;
 function showCalendar(){
-  const google = () => { bkFrame.style.display = ''; bkFrame.src = BK_SRC; }, box = document.getElementById('bkSlots');
-  if(!window.BrechtlandBooking){ google(); return; }
-  bkFrame.style.display = 'none';
+  const box = document.getElementById('bkSlots');
+  const trouble = () => {
+    box.innerHTML = '<div style="padding:36px 6px 28px;text-align:center;font-size:16px;line-height:1.5"><b style="display:block;font-size:20px;margin-bottom:6px">The calendar didn\'t load.</b>Text Tyler at (989) 501-1397 and he\'ll send you a time.<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px"><a href="sms:+19895011397" style="padding:13px 22px;border-radius:10px;background:#00E5FF;color:#04212A;font-weight:700">Text Tyler</a><button type="button" style="padding:13px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer">Try again</button></div></div>';
+    box.style.display = 'block';
+    box.querySelector('button').onclick = () => { box.innerHTML = '<p style="padding:40px 0;text-align:center">Loading the calendar…</p>'; showCalendar(); };
+  };
+  if(!window.BrechtlandBooking){ trouble(); return; }
   BrechtlandBooking.mount(box, {theme:'dark', flat:true, compact:true, accent:'#00E5FF', accentText:'#04212A', font:'Inter,sans-serif'}).then(on => {
-    if(!on){ google(); return; }
-    box.style.display = 'block'; document.getElementById('bkFoot').style.display = 'none';
+    if(!on){ trouble(); return; }
+    box.style.display = 'block';
   });
 }
 function openBooking(){

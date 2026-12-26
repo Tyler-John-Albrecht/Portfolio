@@ -11,6 +11,17 @@
 <meta property="og:title" content="Hanami Detail House | Hand Detailing & Ceramic Coating" />
 <meta property="og:description" content="Hand detailing, paint correction and ceramic coating in River City. Book online and get an exact price within one business day." />
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutomotiveBusiness",
+  "name": "Hanami Detail House",
+  "description": "Hand detailing, paint correction and ceramic coating in River City.",
+  "telephone": "+15550147788",
+  "address": { "@type": "PostalAddress", "streetAddress": "18 Blossom Lane", "addressLocality": "River City", "addressRegion": "FL", "postalCode": "33500" }
+}
+</script>
+
 <!-- Per-client: add the client's own analytics tags here before launch -->
 <script>window.dataLayer=window.dataLayer||[];</script>
 
@@ -508,6 +519,7 @@ if(FX && $id('trip')) (function(){
 
   // Thumb sideways works too, and keeps its speed when let go.
   let d = null, fly = 0, moved = false;
+  addEventListener('pointerdown', () => cancelAnimationFrame(fly), true);
   frame.addEventListener('pointerdown', e => { cancelAnimationFrame(fly); moved = false; if(e.pointerType !== 'mouse') d = {id: e.pointerId, x: e.clientX, y: e.clientY, s: port.scrollTop, v: 0, lx: e.clientX, t: e.timeStamp, on: false}; });
   frame.addEventListener('pointermove', e => { if(!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if(!d.on){ if(Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.on = moved = true; d.x = e.clientX; d.s = port.scrollTop; try{ frame.setPointerCapture(d.id); }catch(_){} return; } const dt = Math.max(1, e.timeStamp - d.t); d.v = d.v * .6 + (d.lx - e.clientX) / dt * .4; d.lx = e.clientX; d.t = e.timeStamp; port.scrollTop = d.s - dx + (d.x - d.x); });
   const drop = e => { if(!d || e.pointerId !== d.id) return; let v = d.on && e.type === 'pointerup' && e.timeStamp - d.t < 80 ? d.v : 0, then = performance.now(), at = port.scrollTop; d = null; if(Math.abs(v) < .05) return; const go = n => { const dt = Math.min(40, n - then); then = n; at += v * dt; v *= Math.pow(.9975, dt); port.scrollTop = at; if(Math.abs(v) > .03) fly = requestAnimationFrame(go); }; fly = requestAnimationFrame(go); };
