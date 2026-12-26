@@ -5,101 +5,91 @@
 <meta name="theme-color" content="#070A0F">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brechtland — Website Portfolio for Detailers</title>
-<meta name="description" content="Live website demos built for auto detailing, ceramic coating, tint and wrap shops. Click any one and use it like a real customer would.">
+<meta name="description" content="Live website demos built for auto detailing, ceramic coating, tint and wrap shops. Open any one and use it like a real customer would.">
 <meta property="og:title" content="Brechtland — Website Portfolio for Detailers">
-<meta property="og:description" content="Live website demos built for detailing shops. Click any one and use it like a real customer would.">
-<meta property="og:image" content="signature/photos/sig-hero.jpg">
+<meta property="og:description" content="Live website demos built for detailing shops. Open any one and use it like a real customer would.">
+<meta property="og:image" content="https://portfolio.brechtland.com/signature/photos/sig-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23070A0F'/%3E%3Cpath d='M32 22h20c11 0 18 6 18 15 0 6-3 11-9 13 8 2 12 8 12 15 0 10-8 17-20 17H32z' fill='%2300E5FF'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Barlow+Condensed:wght@900&amp;family=Big+Shoulders+Display:wght@800&amp;family=Jura:wght@700&amp;family=Montserrat:ital,wght@1,900&amp;family=Oswald:wght@700&amp;family=Shippori+Mincho:wght@700&amp;text=%20ACDEFGHIKLMNOPRSTUVWXYabcdeghiklmnoprstuvxy&amp;display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="reel/signature-m.webp" media="(max-width:767px)"><link rel="preload" as="image" href="reel/signature-d.webp" media="(min-width:768px)">
 <style>
-:root{--ink:#070A0F;--panel:#0D1118;--line:#1C2230;--line2:#2A3346;--text:#EEF2F8;--dim:#9AA4B4;--dim2:#5D6878;--cy:#00E5FF}
+:root{--ink:#06080C;--panel:#0D1118;--line:#1C2230;--line2:#2F394D;--text:#EEF2F8;--dim:#A9B3C2;--dim2:#8490A2;--cy:#00E5FF;--out:cubic-bezier(.23,1,.32,1);--inout:cubic-bezier(.77,0,.175,1)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-/* --- no horizontal scroll --- */
-/* `clip` where supported: stops the pan WITHOUT creating a scroll container,
-   unlike `hidden` which silently breaks position:sticky on descendants.
-   overflow-x on <body> alone is not enough - iOS Safari still allows the
-   pan unless <html> carries it too. */
-html,body{max-width:100%;overflow-x:hidden}
-@supports (overflow:clip){html,body{overflow-x:clip}}
-body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img,video{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--cy);color:#04212A}
-::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--ink)}
-::-webkit-scrollbar-thumb{background:var(--line2);border-radius:99px}
-:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:5px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
-.disp{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.05}
-.mono{font-family:'IBM Plex Mono',monospace}
-.cy{color:var(--cy)}
+html,body{max-width:100%;overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
+body{font-family:'Inter',sans-serif;background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;font-size:17px}
+img,video{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul,ol{list-style:none}button{font:inherit;color:inherit}
+::selection{background:var(--cy);color:#04212A}:focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:6px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 5vw}
+h1,h2,h3,.logo,.btn{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1 span,h2 span,.logo b{color:var(--cy)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:8px;font-weight:600;font-size:17px;letter-spacing:-.01em;touch-action:manipulation;white-space:nowrap;transition:transform .16s var(--out),background-color .16s}
+.btn:active{transform:scale(.97)}.btn-cy{background:var(--cy);color:#04212A}.btn-ghost{border:1px solid var(--line2)}
+@media (hover:hover) and (pointer:fine){.btn-cy:hover{background:#7AF1FF}.btn-ghost:hover{border-color:var(--cy)}}
+header{position:fixed;left:0;right:0;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;background:linear-gradient(rgba(6,8,12,.86),rgba(6,8,12,0))}
+header nav{display:flex;align-items:center;gap:26px}.logo{font-size:21px;padding:10px 0}.all{font-weight:500;font-size:16px;padding:10px 0;color:var(--dim)}header .btn{min-height:46px;padding:0 20px;font-size:16px}
+@media (hover:hover) and (pointer:fine){.all:hover{color:var(--text)}}
 
-/* ── Nav ── */
-header{position:sticky;top:0;z-index:50;background:rgba(7,10,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header .row{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
-.logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em}
-.logo b{color:var(--cy);font-weight:700}
-.logo small{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.34em;color:var(--dim2);margin-top:3px;font-weight:400}
-.btn{touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:14px;padding:13px 26px;border-radius:7px;transition:transform .18s,box-shadow .18s,border-color .18s}
-.btn:hover{transform:translateY(-2px)}
-.btn-cy{background:var(--cy);color:#04212A;box-shadow:0 10px 30px rgba(0,229,255,.24)}
-.btn-cy:hover{box-shadow:0 16px 40px rgba(0,229,255,.36)}
-.btn-ghost{border:1px solid var(--line2);color:var(--text)}
-.btn-ghost:hover{border-color:var(--cy);color:var(--cy)}
-header .btn{padding:10px 20px;font-size:13px}
+/* ── Plain version: motion off ── */
+.show{padding:130px 5vw 60px}.intro{max-width:760px;margin-bottom:64px}.intro h1{font-size:clamp(42px,6.4vw,92px)}.intro p{margin-top:20px;color:var(--dim);font-size:clamp(17px,1.4vw,20px);max-width:36em}
+.ring{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:56px 34px}
+.site .card{display:block;position:relative}.scr{display:block;position:relative;overflow:hidden;background:#000;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.14)}.scr img,.scr video{width:100%;height:100%;object-fit:cover;object-position:50% 0}.big{aspect-ratio:16/10}.hand,.turn{display:none}
+.cap{padding-top:20px}.cap h3{font-size:26px}.cap .for{color:var(--dim2);font-size:16px;margin-top:6px}.cap .line{color:var(--dim);margin:8px 0 18px}
+.blank{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-family:'Space Grotesk',sans-serif;line-height:1.05;letter-spacing:-.03em;background:radial-gradient(80% 90% at 50% 110%,rgba(0,229,255,.2),rgba(0,229,255,0)),#070B11}.blank b{font-size:34px}.blank i{font-style:normal;font-size:34px;font-weight:700;color:var(--cy)}
+.yours .scr{box-shadow:0 0 0 2px var(--cy)}
+@media (max-width:767px){.big{aspect-ratio:390/600}}
 
-/* ── Hero ── */
-.hero{padding:96px 0 64px;position:relative;overflow:hidden}
-.hero::after{content:'';position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:900px;height:420px;background:radial-gradient(ellipse,rgba(0,229,255,.10),transparent 68%);pointer-events:none;z-index:-1}
-.kick{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim2);margin-bottom:18px}
-.hero h1{font-size:clamp(36px,6vw,68px);max-width:16ch}
-.hero p.lead{margin-top:22px;font-size:17px;color:var(--dim);font-weight:300;max-width:62ch}
-.hero .cta{margin-top:34px;display:flex;gap:13px;flex-wrap:wrap}
-.hero .note{margin-top:26px;font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--dim2)}
-.hero .note b{color:var(--cy);font-weight:500}
-
-/* ── Grid ── */
-.sec{padding:26px 0 90px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
-/* No overflow:hidden on the card: as a grid item it forces the automatic minimum
-   size to 0, which collapses the row and clips the body. The thumb clips itself. */
-.card{touch-action:manipulation;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s,box-shadow .2s}
-.card:hover{border-color:var(--cy);transform:translateY(-4px);box-shadow:0 26px 60px rgba(0,0,0,.5)}
-.thumb{height:212px;flex:0 0 212px;position:relative;overflow:hidden;border-radius:14px 14px 0 0;background:#000}
-.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
-.thumb video{position:absolute;inset:0;opacity:0;transition:opacity .45s}
-.thumb video.on{opacity:1}
-.thumb .play{position:absolute;right:12px;bottom:12px;z-index:3;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:rgba(7,10,15,.72);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18);padding:5px 10px;border-radius:99px;transition:opacity .3s}
-.card:hover .thumb .play{opacity:0}
-.cbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:11px;flex:1}
-.cbody h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.06em;padding:3px 9px;border-radius:99px;border:1px solid var(--line2);color:var(--dim)}
-.tag.hi{color:var(--cy);border-color:rgba(0,229,255,.4);background:rgba(0,229,255,.07)}
-.cbody p{font-size:13.5px;color:var(--dim);font-weight:300;flex:1}
-.view{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:13.5px;color:var(--cy);display:inline-flex;align-items:center;gap:7px}
-.card:hover .view span{transform:translateX(4px)}
-.view span{transition:transform .2s;display:inline-block}
-
-/* ── CTA ── */
-.cta-band{border-top:1px solid var(--line);background:var(--panel);padding:88px 0;text-align:center;position:relative;overflow:hidden}
-.cta-band::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:700px;height:280px;background:radial-gradient(ellipse,rgba(0,229,255,.12),transparent 70%);pointer-events:none}
-.cta-band .inner{position:relative;z-index:2}
-.cta-band h2{font-size:clamp(28px,4.4vw,46px);max-width:20ch;margin:14px auto 16px}
-.cta-band p{color:var(--dim);font-weight:300;max-width:54ch;margin:0 auto 30px}
-.cta-band .row{display:flex;gap:13px;justify-content:center;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:26px 0}
-footer .row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer span{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--dim2)}
-footer a{font-size:12.5px;color:var(--dim);transition:color .15s}
-footer a:hover{color:var(--cy)}
-@media (max-width:640px){
-  .hero{padding:64px 0 44px}
-  .sec{padding:14px 0 64px}
-  .grid{grid-template-columns:1fr}
+/* ── The showroom ── */
+html.fx .show{position:relative;padding:0}
+html.fx .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip;touch-action:pan-y;-webkit-user-select:none;user-select:none;--safe:0px}
+@supports (height:100lvh){html.fx .stage{--safe:calc(100lvh - 100svh)}}
+html.fx .lites,html.fx .lites i,html.fx .words{position:absolute;inset:0;pointer-events:none}
+html.fx .hand{will-change:opacity}html.fx .lites i{will-change:opacity;background:radial-gradient(52% 60% at 16% 40%,color-mix(in srgb,var(--a) 46%,transparent),transparent 72%),radial-gradient(52% 60% at 84% 40%,color-mix(in srgb,var(--b) 46%,transparent),transparent 72%),radial-gradient(60% 16% at 50% 88%,color-mix(in srgb,var(--b) 40%,transparent),transparent 74%)}
+html.fx .words b{position:absolute;left:0;top:0;white-space:nowrap;font:var(--f);line-height:.95;letter-spacing:-.01em;color:#fff;will-change:transform,opacity;transform-origin:0 0}
+html.fx .intro{position:absolute;z-index:30;left:5vw;right:5vw;top:112px;margin:0 auto;max-width:1100px;text-align:center;will-change:transform,opacity}html.fx .intro h1{font-size:clamp(44px,min(5.6vw,11vh),104px)}html.fx .intro p{margin:18px auto 0;font-size:clamp(17px,1.35vw,20px);max-width:39em}
+html.fx .ring,html.fx .site{display:contents}
+html.fx .site .card{position:absolute;left:50%;top:var(--ct);width:var(--cw);height:var(--ch);margin-left:calc(var(--cw)/-2);will-change:transform;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-drag:none;-webkit-touch-callout:none}
+html.fx .site img{pointer-events:none}
+html.fx .scr{position:absolute;inset:0;border-radius:14px}html.fx .scr video{position:absolute;inset:0;opacity:0;transition:opacity .35s}html.fx .scr video.on{opacity:1}
+html.fx .hand{display:block;inset:auto -5% -7% auto;height:66%;width:auto;aspect-ratio:390/844;border-radius:20px;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 0 0 6px #0A0D13,0 0 0 7px rgba(255,255,255,.16),0 30px 60px rgba(0,0,0,.55)}
+html.fx .hand .blank b{font-size:22px}
+html.fx .yours .hand{box-shadow:0 0 0 2px var(--cy),0 30px 60px rgba(0,0,0,.55)}
+html.fx .dim{will-change:opacity;position:absolute;inset:0;z-index:2;background:var(--ink);opacity:0;pointer-events:none}
+html.fx .mir{position:absolute;left:0;right:0;top:calc(100% + 5px);height:34%;overflow:hidden;opacity:.17;border-radius:14px 14px 0 0;pointer-events:none}html.fx .mir img{position:absolute;left:0;top:0;width:100%;height:calc(var(--ch));object-fit:cover;transform:scaleY(-1)}html.fx .mir::after{content:'';position:absolute;inset:0;background:linear-gradient(rgba(6,8,12,.25),var(--ink) 92%)}
+html.fx .cap{position:absolute;z-index:32;left:max(5vw,calc((100vw - 1320px)/2 + 5vw));right:max(5vw,calc((100vw - 1320px)/2 + 5vw));bottom:calc(var(--safe) + 34px);padding:0 150px 0 0;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;column-gap:40px;align-items:center;visibility:hidden;will-change:transform,opacity}
+html.fx .cap h3{font-size:clamp(26px,2.3vw,36px)}html.fx .cap .for{grid-column:1;margin-top:4px}html.fx .cap .line{grid-column:2;grid-row:1/3;margin:0;font-size:18px;line-height:1.45;color:#D3DAE5}html.fx .cap .go{grid-column:3;grid-row:1/3}
+html.fx .turn{display:flex;gap:10px;position:absolute;z-index:33;right:max(5vw,calc((100vw - 1320px)/2 + 5vw));bottom:calc(var(--safe) + 40px);will-change:opacity}
+.turn button{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(13,17,24,.72);border:1px solid var(--line2);cursor:pointer;touch-action:manipulation;transition:transform .16s var(--out),border-color .16s,opacity .2s}.turn button:active{transform:scale(.94)}.turn button[aria-disabled=true]{opacity:.35}
+@media (hover:hover) and (pointer:fine){.turn button:hover{border-color:var(--cy)}}
+html.fx .zoom .scr{border-radius:0;transition:border-radius .5s}html.fx .leave .cap,html.fx .leave .turn,html.fx .leave .words,html.fx.leaving header{opacity:0!important;transition:opacity .2s}
+@media (max-width:767px){
+  header .all{display:none}header{padding:10px 20px}.wrap{padding:0 20px}.show{padding:110px 20px 40px}
+  html.fx .hand,html.fx .mir{display:none}html.fx .scr{border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 0 6px #0A0D13,0 0 0 7px rgba(255,255,255,.18)}html.fx .big{aspect-ratio:auto}html.fx .yours .scr{box-shadow:0 0 0 2px var(--cy)}
+  html.fx .veil{will-change:opacity;position:absolute;z-index:31;left:0;right:0;bottom:0;height:calc(var(--safe) + 330px);background:linear-gradient(rgba(6,8,12,0),rgba(6,8,12,.95) 26%,var(--ink) 40%);pointer-events:none}
+  html.fx .intro{left:20px;right:20px;top:78px;text-align:left}html.fx .intro h1{font-size:clamp(38px,11.4vw,64px)}html.fx .intro p{font-size:17px;line-height:1.5;margin-top:14px}
+  html.fx .cap{left:20px;right:20px;bottom:calc(var(--safe) + 18px);display:block;padding:0}html.fx .cap h3{font-size:27px;padding-right:120px}html.fx .cap .for{margin-top:3px;padding-right:120px}html.fx .cap .line{font-size:17px;line-height:1.4;margin:8px 0 14px;min-height:2.8em}html.fx .cap .go{display:flex}
+  html.fx .turn{right:20px;bottom:calc(var(--safe) + 18px + 52px + 14px + 48px + 14px)}.turn button{width:48px;height:48px}
 }
+@media (min-width:768px) and (max-width:1099px){html.fx .cap{grid-template-columns:minmax(0,1fr) auto}html.fx .cap .line{grid-column:1;grid-row:3;margin-top:6px}html.fx .cap .go{grid-column:2;grid-row:1/4}}
+@media (max-height:520px) and (min-width:560px){html.fx .intro{top:64px;text-align:center}html.fx .intro h1{font-size:38px}html.fx .intro p{font-size:16px;margin-top:8px}html.fx .cap{left:5vw;right:5vw;bottom:calc(var(--safe) + 12px);display:grid;grid-template-columns:minmax(0,1fr) auto;padding:0 126px 0 0}html.fx .cap .line,html.fx .cap .for{display:none}html.fx .cap h3{font-size:22px;padding:0}html.fx .cap .go{min-height:46px;grid-column:2;grid-row:1}html.fx .turn{right:5vw;bottom:calc(var(--safe) + 11px)}.turn button{width:48px;height:48px}html.fx .hand,html.fx .mir{display:none}}
+
+/* ── The lineup ── */
+.lineup{padding:clamp(90px,13vh,170px) 0 clamp(70px,10vh,120px)}.lineup h2,.cta-band h2{font-size:clamp(36px,4.6vw,72px)}
+.cols{margin-top:clamp(28px,5vh,56px);display:grid;grid-template-columns:minmax(0,1fr) min(40vw,600px);gap:4vw;align-items:start}
+.lineup li{border-top:1px solid var(--line)}.lineup li:last-child{border-bottom:1px solid var(--line)}
+.lineup li a{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:18px;min-height:74px;transition:padding .3s var(--out),opacity .2s}.lineup li img{display:none}
+.lineup li b{white-space:nowrap;font-size:clamp(24px,2vw,32px)!important;line-height:1.1!important}.lineup li span{color:var(--dim2);font-size:16px}.lineup li i{font-style:normal;color:var(--cy);font-size:22px}
+.peek{position:sticky;top:110px;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.14)}.peek img,.peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media (hover:hover) and (pointer:fine){.lineup ol:hover a{opacity:.5}.lineup ol li a:hover{opacity:1;padding-left:14px}}
+.lineup li a:active{opacity:.7}
+@media (max-width:899px){.cols{display:block}.peek{display:none}.lineup li a{grid-template-columns:46px minmax(0,1fr) 24px;gap:2px 16px;padding:12px 0}.lineup li img{display:block;grid-row:1/3;width:46px;height:62px;object-fit:cover;object-position:50% 0;border-radius:8px}.lineup li b{align-self:end}.lineup li span{grid-column:2;align-self:start}.lineup li i{grid-column:3;grid-row:1/3}}
+
+.cta-band{position:relative;padding:clamp(80px,14vh,170px) 0;text-align:center;background:radial-gradient(60% 90% at 50% 110%,rgba(0,229,255,.2),rgba(0,229,255,0))}.cta-band h2{max-width:16em;margin:0 auto}.cta-band p{color:var(--dim);max-width:34em;margin:20px auto 30px;font-size:18px}.cta-band .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.cta-band .note{font-size:16px;margin:30px auto 0;color:var(--dim2)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--dim2);font-size:16px}footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a{padding:6px 0}
+footer a{padding:10px 0}
+@media (max-width:389px){html.fx .cap .line{min-height:4.2em}html.fx .turn{bottom:calc(var(--safe) + 18px + 52px + 14px + 72px + 14px)}}
 
 /* ── Booking modal (Google Calendar appointment schedule) ── */
 #bk{position:fixed;inset:0;z-index:200;background:rgba(4,6,10,.86);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:22px}
@@ -121,191 +111,140 @@ footer a:hover{color:var(--cy)}
 </style>
 </head>
 <body>
-
+<script>document.documentElement.classList.toggle('fx', !matchMedia('(prefers-reduced-motion:reduce)').matches && CSS.supports('position','sticky'))</script>
 <header>
-  <div class="wrap row">
-    <a href="#top" class="logo">BRECHT<b>LAND</b><small>WEBSITE PORTFOLIO</small></a>
-    <a href="#book" data-book class="btn btn-cy">Book a call</a>
-  </div>
+  <a href="#top" class="logo">BRECHT<b>LAND</b></a>
+  <nav><a href="#lineup" class="all">All ten sites</a><a href="#book" data-book class="btn btn-cy">Book a call</a></nav>
 </header>
 
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="kick">Live demos · Detailing, ceramic, tint &amp; wrap</div>
-    <h1 class="disp">Your work is flawless. <span class="cy">Your website isn't.</span></h1>
-    <p class="lead">You spend twelve hours correcting paint nobody else would touch — then send that customer to a site that looks like it was built in 2013. Here's what we'd send them to instead. Every site below is real and clickable: open one and use it exactly like your customer would.</p>
-    <div class="cta">
-      <a href="#work" class="btn btn-cy">See the sites</a>
-      <a href="#book" data-book class="btn btn-ghost">Book a call</a>
+<main id="top">
+<section class="show" id="work" aria-label="Website showroom">
+  <div class="stage">
+    <div class="lites" aria-hidden="true"></div>
+    <div class="words" aria-hidden="true"></div>
+    <div class="intro">
+      <h1>Your work is flawless. <span>Your website isn't.</span></h1>
+      <p>You put twelve hours into paint nobody else would touch, then send that customer to a site from 2013. Here are ten we'd send them to instead.</p>
     </div>
-    <p class="note">Demo content only — <b>your site gets your photos, your services, your pricing.</b> Best viewed on desktop.</p>
+    <div class="veil" aria-hidden="true"></div>
+    <ul class="ring">
+      <li class="site" id="s-signature" style="--a:#FF2A45;--b:#2E7CFF;--f:700 1em &#x27;Space Grotesk&#x27;" data-word="SIGNATURE">
+        <a class="card" href="signature/" aria-label="Open Signature Detailing">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/signature-m.webp"><img src="reel/signature-d.webp" width="1200" height="750" alt="Signature Detailing website: a red and a blue SUV facing each other under neon"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/signature-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Signature Detailing</h3><p class="for">Detailing</p><p class="line">Neon doors open the page, and a light tunnel turns one truck into the next.</p><a class="btn btn-cy go" href="signature/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-stateline" style="--a:#0E8FA3;--b:#19C8DA;--f:800 1em &#x27;Big Shoulders Display&#x27;" data-word="STATELINE">
+        <a class="card" href="stateline/" aria-label="Open Stateline Restorations">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/stateline-m.webp"><img src="reel/stateline-d.webp" width="1200" height="750" alt="Stateline Restorations website: a classic car under a tarp in a dark garage"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/stateline-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Stateline Restorations</h3><p class="for">Restoration</p><p class="line">Scrolling rebuilds the car, from a tarp in a dark garage to best in show.</p><a class="btn btn-cy go" href="stateline/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-velocity" style="--a:#7B2DFF;--b:#E4157F;--f:400 1em &#x27;Archivo Black&#x27;" data-word="VELOCITY">
+        <a class="card" href="velocity/" aria-label="Open Velocity Wraps">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/velocity-m.webp"><img src="reel/velocity-d.webp" width="1200" height="750" alt="Velocity Wraps website: a blue sports car and the words Your dream color" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/velocity-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Velocity Wraps</h3><p class="for">Wraps and PPF</p><p class="line">Tap a color and the new wrap sweeps across the car.</p><a class="btn btn-cy go" href="velocity/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-hanami" style="--a:#E98BA0;--b:#BE1E2D;--f:700 1em &#x27;Shippori Mincho&#x27;" data-word="Hanami">
+        <a class="card" href="hanami/" aria-label="Open Hanami Detail House">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/hanami-m.webp"><img src="reel/hanami-d.webp" width="1200" height="750" alt="Hanami Detail House website: a red exotic car under pink cherry blossoms" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/hanami-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Hanami Detail House</h3><p class="for">Detailing</p><p class="line">Cherry blossoms, paper and ink. The page folds open like a Japanese screen.</p><a class="btn btn-cy go" href="hanami/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-apex" style="--a:#46C422;--b:#7A35D8;--f:italic 900 1em &#x27;Montserrat&#x27;" data-word="APEX">
+        <a class="card" href="apex/" aria-label="Open Apex Tint Studio">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/apex-m.webp"><img src="reel/apex-d.webp" width="1200" height="750" alt="Apex Tint Studio website: a black sports car in a green lit garage" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/apex-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Apex Tint Studio</h3><p class="for">Window tint</p><p class="line">Customers slide the tint darker and see it on the car before they call.</p><a class="btn btn-cy go" href="apex/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-meridian" style="--a:#8E9C2A;--b:#5C6B78;--f:500 1em &#x27;Space Grotesk&#x27;" data-word="Meridian">
+        <a class="card" href="meridian/" aria-label="Open Meridian Auto Atelier">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/meridian-m.webp"><img src="reel/meridian-d.webp" width="1200" height="750" alt="Meridian Auto Atelier website: a black car behind the words Where obsession meets the paint" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/meridian-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Meridian Auto Atelier</h3><p class="for">Luxury and collector cars</p><p class="line">No scrolling. One dashboard, and every tile opens a full screen.</p><a class="btn btn-cy go" href="meridian/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-fast-exotic" style="--a:#FF7A1A;--b:#C2410C;--f:900 1em &#x27;Barlow Condensed&#x27;" data-word="FAST EXOTIC">
+        <a class="card" href="fast-exotic/" aria-label="Open Fast Exotic Detailing">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/fast-exotic-m.webp"><img src="reel/fast-exotic-d.webp" width="1200" height="750" alt="Fast Exotic Detailing website: an orange hypercar in a dark studio" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/fast-exotic-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Fast Exotic Detailing</h3><p class="for">Exotic cars</p><p class="line">The car turns, the lights streak, and the before and after lands.</p><a class="btn btn-cy go" href="fast-exotic/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-evergreen" style="--a:#0E9C20;--b:#7CCB86;--f:700 1em &#x27;Oswald&#x27;" data-word="EVERGREEN">
+        <a class="card" href="evergreen/" aria-label="Open Evergreen Auto Detailing">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/evergreen-m.webp"><img src="reel/evergreen-d.webp" width="1200" height="750" alt="Evergreen Auto Detailing website: a green sports sedan on a forest road" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/evergreen-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Evergreen Auto Detailing</h3><p class="for">Detailing and steam</p><p class="line">Wipe the foam off your screen to find the car.</p><a class="btn btn-cy go" href="evergreen/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-lakeshore" style="--a:#2456D6;--b:#5E9BFF;--f:700 1em &#x27;Jura&#x27;" data-word="LAKESHORE">
+        <a class="card" href="lakeshore/" aria-label="Open Lakeshore Auto Pros">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/lakeshore-m.webp"><img src="reel/lakeshore-d.webp" width="1200" height="750" alt="Lakeshore Auto Pros website: a blue sports car in a blue lit studio" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/lakeshore-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Lakeshore Auto Pros</h3><p class="for">PPF, ceramic and tint</p><p class="line">Clear film pulls across the page to show what protection looks like.</p><a class="btn btn-cy go" href="lakeshore/">Open the live site</a></div>
+      </li>
+      <li class="site" id="s-spot-on" style="--a:#12A5DE;--b:#0B5E86;--f:700 1em &#x27;Oswald&#x27;" data-word="SPOT ON">
+        <a class="card" href="spot-on/" aria-label="Open Spot On Mobile Detailing">
+          <span class="scr big"><picture><source media="(max-width:767px)" srcset="reel/spot-on-m.webp"><img src="reel/spot-on-d.webp" width="1200" height="750" alt="Spot On Mobile Detailing website: a black classic roadster on a driveway" loading="lazy"></picture></span>
+          <span class="scr hand" aria-hidden="true"><img src="reel/spot-on-m.webp" width="540" height="1168" alt="" loading="lazy"></span>
+        </a>
+        <div class="cap"><h3>Spot On Mobile Detailing</h3><p class="for">Mobile detailing</p><p class="line">A van drives down the page and parks in your customer's driveway.</p><a class="btn btn-cy go" href="spot-on/">Open the live site</a></div>
+      </li>
+      <li class="site yours" id="s-yours" style="--a:#00A9BD;--b:#00E5FF;--f:700 1em 'Space Grotesk'" data-word="YOURS">
+        <a class="card" href="#book" data-book aria-label="Book a call about your site">
+          <span class="scr big"><span class="blank"><b>Your shop</b><i>goes here</i></span></span>
+          <span class="scr hand" aria-hidden="true"><span class="blank"><b>Your shop</b></span></span>
+        </a>
+        <div class="cap"><h3>This one is yours</h3><p class="for">Your photos, your services, your prices</p><p class="line">Pick the site you liked and we rebuild it around your shop.</p><a class="btn btn-cy go" href="#book" data-book>Book a call</a></div>
+      </li>
+    </ul>
+    <div class="turn"><button type="button" class="prev" aria-label="Previous site"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="next" aria-label="Next site"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   </div>
 </section>
 
-<section class="sec" id="work">
+<section class="lineup" id="lineup">
   <div class="wrap">
-    <div class="grid">
-
-      <a class="card" href="signature/">
-        <div class="thumb">
-          <img src="signature/photos/sig-hero.jpg" alt="Red and blue Lamborghini Urus facing each other in a neon studio">
-          <video muted loop playsinline preload="none" data-src="signature/photos/sig-hero.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Signature Detailing</h3>
-          <div class="tags"><span class="tag hi">Flagship</span><span class="tag">Video-rich</span><span class="tag">Red / Blue</span></div>
-          <p>The full arsenal: video hero, drag-to-compare before &amp; after, scrolling reviews, live map, and a sticky mobile call bar.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="hanami/">
-        <div class="thumb">
-          <img src="hanami/photos/hana-share.jpg" loading="lazy" alt="Cherry red exotic car under pink cherry blossoms">
-        </div>
-        <div class="cbody">
-          <h3>Hanami Detail House</h3>
-          <div class="tags"><span class="tag hi">New</span><span class="tag">Detailing</span><span class="tag">Japanese print</span></div>
-          <p>Cherry blossoms, paper and ink. The page folds open like a Japanese screen, with a short film of the finish, swipeable services and a hood that changes finish with each package.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="velocity/">
-        <div class="thumb">
-          <img src="velocity/photos/velo-share.jpg" loading="lazy" alt="Blue sports car on a rainy neon street">
-          <video muted loop playsinline preload="none" data-src="velocity/photos/velo-drive.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Velocity Wraps</h3>
-          <div class="tags"><span class="tag hi">Wraps / PPF</span><span class="tag">Gradient</span><span class="tag">High-energy</span></div>
-          <p>Tap a color and the wrap sweeps across the car. Drag the before and after, swipe the services, and flip through a swatch book of recent wraps.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="apex/">
-        <div class="thumb">
-          <img src="apex/photos/apex-hero.jpg" loading="lazy" alt="Black Porsche 911 with tinted windows in a neon garage">
-          <video muted loop playsinline preload="none" data-src="apex/photos/apex-hero-video.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Apex Tint Studio</h3>
-          <div class="tags"><span class="tag hi">Window tint</span><span class="tag">Neon</span><span class="tag">Dark</span></div>
-          <p>Built for tint shops: an interactive shade picker so customers see 5% vs 35% before they book, plus a free-estimate flow.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="fast-exotic/">
-        <div class="thumb">
-          <img src="fast-exotic/new-hero.jpg" loading="lazy" alt="Orange Koenigsegg in a dark studio">
-          <video muted loop playsinline preload="none" data-src="fast-exotic/New-Hero-Orange-Video.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Fast Exotic Detailing</h3>
-          <div class="tags"><span class="tag hi">Exotic</span><span class="tag">Editorial</span><span class="tag">Orange heat</span></div>
-          <p>Dark editorial styling for high-end work — drag before &amp; after, package tiers, and a guarantee section that closes.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="lakeshore/">
-        <div class="thumb">
-          <img src="lakeshore/photos/lakeshore-hero.jpg" loading="lazy" alt="Porsche 911 GT3 in a blue-lit detailing studio">
-          <video muted loop playsinline preload="none" data-src="lakeshore/photos/lakeshore-hero-video.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Lakeshore Auto Pros</h3>
-          <div class="tags"><span class="tag hi">PPF / Tint</span><span class="tag">Technical</span><span class="tag">Multi-location</span></div>
-          <p>For multi-service, multi-location shops — zig-zag service rows, a work gallery and a two-location footer.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="meridian/">
-        <div class="thumb">
-          <img src="meridian/photos/meridian-hero.jpg" loading="lazy" alt="Dark green Porsche 911 on a rain-soaked Paris street">
-          <video muted loop playsinline preload="none" data-src="meridian/photos/meridian-hero-loop.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Meridian Detail Atelier</h3>
-          <div class="tags"><span class="tag hi">Luxury</span><span class="tag">Minimal</span><span class="tag">Editorial</span></div>
-          <p>Quiet-luxury positioning for concours and collector work — huge editorial type, restrained color, membership offer.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="evergreen/">
-        <div class="thumb">
-          <img src="evergreen/photos/evergreen-hero.jpg" loading="lazy" alt="Green BMW M3 on a sun-dappled forest road">
-          <video muted loop playsinline preload="none" data-src="evergreen/photos/evergreen-hero-video.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Evergreen Eco Detailing</h3>
-          <div class="tags"><span class="tag hi">Eco / Steam</span><span class="tag">Green</span><span class="tag">Waterless</span></div>
-          <p>For steam and waterless operations — leads with the environmental angle, drag before &amp; after, map and appointment split.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="spot-on/">
-        <div class="thumb">
-          <img src="spot-on/photos/spoton-hero.jpg" loading="lazy" alt="Freshly detailed black classic roadster on a paver driveway">
-          <video muted loop playsinline preload="none" data-src="spot-on/photos/spoton-hero-video.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Spot On Mobile Detailing</h3>
-          <div class="tags"><span class="tag hi">Mobile</span><span class="tag">Blue / Clean</span><span class="tag">Service-area</span></div>
-          <p>Built for detailers who come to the customer — a "we bring water and power" angle, a service-area map instead of a shop address, three priced packages, and boats, RVs and motorcycles alongside cars.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
-      <a class="card" href="stateline/">
-        <div class="thumb">
-          <img src="stateline/photos/state-share.jpg" loading="lazy" alt="Restored black muscle car at sunrise">
-          <video muted loop playsinline preload="none" data-src="stateline/photos/state-build.mp4" aria-hidden="true"></video>
-          <span class="play">▶ Hover to play</span>
-        </div>
-        <div class="cbody">
-          <h3>Stateline Restorations</h3>
-          <div class="tags"><span class="tag hi">Restoration</span><span class="tag">Scroll film</span><span class="tag">Rust to sunrise</span></div>
-          <p>Scrolling plays a full restoration, from a tarp in a dark garage to a sunrise drive. Hit play to watch the whole build, then drag from rust to finished paint.</p>
-          <span class="view">View live demo <span>→</span></span>
-        </div>
-      </a>
-
+    <h2>All ten. Which one is you?</h2>
+    <div class="cols">
+      <ol>
+        <li><a href="signature/" data-s="signature" style="--a:#FF2A45;--b:#2E7CFF"><img src="reel/signature-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:700 1em &#x27;Space Grotesk&#x27;">Signature Detailing</b><span>Detailing</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="stateline/" data-s="stateline" style="--a:#0E8FA3;--b:#19C8DA"><img src="reel/stateline-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:800 1em &#x27;Big Shoulders Display&#x27;">Stateline Restorations</b><span>Restoration</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="velocity/" data-s="velocity" style="--a:#7B2DFF;--b:#E4157F"><img src="reel/velocity-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:400 1em &#x27;Archivo Black&#x27;">Velocity Wraps</b><span>Wraps and PPF</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="hanami/" data-s="hanami" style="--a:#E98BA0;--b:#BE1E2D"><img src="reel/hanami-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:700 1em &#x27;Shippori Mincho&#x27;">Hanami Detail House</b><span>Detailing</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="apex/" data-s="apex" style="--a:#46C422;--b:#7A35D8"><img src="reel/apex-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:italic 900 1em &#x27;Montserrat&#x27;">Apex Tint Studio</b><span>Window tint</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="meridian/" data-s="meridian" style="--a:#8E9C2A;--b:#5C6B78"><img src="reel/meridian-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:500 1em &#x27;Space Grotesk&#x27;">Meridian Auto Atelier</b><span>Luxury and collector cars</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="fast-exotic/" data-s="fast-exotic" style="--a:#FF7A1A;--b:#C2410C"><img src="reel/fast-exotic-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:900 1em &#x27;Barlow Condensed&#x27;">Fast Exotic Detailing</b><span>Exotic cars</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="evergreen/" data-s="evergreen" style="--a:#0E9C20;--b:#7CCB86"><img src="reel/evergreen-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:700 1em &#x27;Oswald&#x27;">Evergreen Auto Detailing</b><span>Detailing and steam</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="lakeshore/" data-s="lakeshore" style="--a:#2456D6;--b:#5E9BFF"><img src="reel/lakeshore-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:700 1em &#x27;Jura&#x27;">Lakeshore Auto Pros</b><span>PPF, ceramic and tint</span><i aria-hidden="true">→</i></a></li>
+        <li><a href="spot-on/" data-s="spot-on" style="--a:#12A5DE;--b:#0B5E86"><img src="reel/spot-on-m.webp" width="540" height="1168" alt="" loading="lazy"><b style="font:700 1em &#x27;Oswald&#x27;">Spot On Mobile Detailing</b><span>Mobile detailing</span><i aria-hidden="true">→</i></a></li>
+      </ol>
+      <div class="peek" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
 <section class="cta-band">
-  <div class="wrap inner">
-    <div class="kick">Ready when you are</div>
-    <h2 class="disp">Pick the one you liked. <span class="cy">We'll make it yours.</span></h2>
-    <p>Your photos, your services, your pricing, your city — rebuilt on whichever of these fits your shop. Unlimited revisions until you say publish.</p>
+  <div class="wrap">
+    <h2>Pick the one you liked. <span>We'll make it yours.</span></h2>
+    <p>Your photos, your services, your pricing, your city, rebuilt on whichever of these fits your shop. Unlimited revisions until you say publish.</p>
     <div class="row">
       <a href="#book" data-book class="btn btn-cy">Book a call</a>
       <a href="mailto:tyler@brechtland.com" class="btn btn-ghost">tyler@brechtland.com</a>
     </div>
+    <p class="note">These ten are demos with sample content.</p>
   </div>
 </section>
+</main>
 
-<footer>
-  <div class="wrap row">
-    <span>© <span id="yr">2026</span> Brechtland LLC · Website design &amp; management</span>
-    <a href="https://brechtland.com" target="_blank" rel="noopener">brechtland.com ↗</a>
-  </div>
-</footer>
+<footer><div class="wrap row"><span>© <span id="yr">2026</span> Brechtland LLC</span><a href="https://brechtland.com" target="_blank" rel="noopener">brechtland.com ↗</a></div></footer>
 
 <!-- ═══ BOOKING MODAL ═══ -->
 <div id="bk" role="dialog" aria-modal="true" aria-label="Book your free consultation">
@@ -321,6 +260,7 @@ footer a:hover{color:var(--cy)}
     <div id="bkFoot">Trouble loading? <a href="https://calendar.app.google/nvRoWGZRCp37TzjR7" target="_blank" rel="noopener">Open the booking page in a new tab ↗</a></div>
   </div>
 </div>
+
 
 <script>
 // ── Booking modal ──
@@ -340,22 +280,86 @@ document.getElementById('bkClose').addEventListener('click', closeBooking);
 bk.addEventListener('click', ev => { if(ev.target === bk) closeBooking(); });
 addEventListener('keydown', ev => { if(ev.key === 'Escape') closeBooking(); });
 
-// Hover-to-play: the page ships poster stills so it loads fast for a prospect,
-// and only fetches a clip when they actually hover a card. Touch devices never
-// trigger it, so mobile stays on the (much lighter) stills.
-document.querySelectorAll('.card').forEach(card => {
-  const v = card.querySelector('video');
-  if(!v) return;
-  card.addEventListener('mouseenter', () => {
-    if(!v.src) v.src = v.dataset.src;
-    v.play().then(() => v.classList.add('on')).catch(() => {});
-  });
-  card.addEventListener('mouseleave', () => {
-    v.classList.remove('on');
-    setTimeout(() => { try{ v.pause(); }catch(e){} }, 450);
-  });
-});
 document.getElementById('yr').textContent = new Date().getFullYear();
+const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => Array.from(e.querySelectorAll(q)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mid = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k);
+const FX = document.documentElement.classList.contains('fx'), touch = matchMedia('(pointer:coarse)').matches, thrifty = !!(navigator.connection && navigator.connection.saveData);
+// A reel only downloads when its screen comes to the front.
+const reel = (box, src) => { const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'none'; v.src = src; v.setAttribute('aria-hidden', 'true'); v.addEventListener('playing', () => v.classList.add('on')); box.insertBefore(v, box.querySelector('.dim')); return v; };
+
+// ── The showroom: screens stand in a ring. Scrolling walks you in, then turns the ring. ──
+if(FX) (function(){
+  const show = $('.show'), stage = $('.stage'), lites = $('.lites'), words = $('.words'), intro = $('.intro'), turn = $('.turn'), veil = $('.veil'), [prev, next] = $$('button', turn);
+  const sites = $$('.site').map((el, i) => { const id = el.id.slice(2), card = $('.card', el), cap = $('.cap', el), big = $('.big', el), hand = $('.hand', el), lite = document.createElement('i'), word = document.createElement('b'), own = el.classList.contains('yours');
+    [lite, word].forEach(e => { e.style.cssText = el.style.cssText; }); word.textContent = el.dataset.word; lites.append(lite); words.append(word);
+    if(!own){ const m = document.createElement('span'); m.className = 'mir'; m.innerHTML = '<img src="reel/' + id + '-d.webp" alt="" loading="lazy">'; card.prepend(m); } const dim = [big].map(e => { const q = document.createElement('span'); q.className = 'dim'; e.append(q); return q; }); $$('img', el).forEach(m => { m.draggable = false; }); card.tabIndex = -1;
+    return {id, i, el, card, cap, big, hand, lite, word, dim, own, vids: null, on: null, vis: null}; });
+  const N = sites.length, STEP = 360 / N; let W = 1, H = 1, S = 1, IN = 1, GAP = 1, cw = 1, ch = 1, R = 1, P = 1, small = false, far = .6, drop = 0, cur = null, goal = 0, raf = 0, last = 0, fly = 0, front = -1, seen = true, mx = 0, tx = 0, gone = false;
+  const size = () => {
+    W = stage.clientWidth; H = stage.clientHeight; S = innerHeight < H ? innerHeight : H; small = W < 768; const flat = H < 520 && W >= 560;
+    if(small && !flat){ ch = Math.min(S * .78, W * .74 * 844 / 390); cw = ch * 390 / 844; R = cw * 1.62; far = .9; } else { ch = Math.min(flat ? S - 190 : S - 330, W * .56 / 1.6); cw = ch * 1.6; R = cw * 1.32; far = .7; } P = small ? 1100 : 1700;
+    const ct = small && !flat ? 62 + S * .085 : flat ? 84 : 84 + (S - 84 - 128 - ch) * .56; stage.style.setProperty('--cw', cw + 'px'); stage.style.setProperty('--ch', ch + 'px'); stage.style.setProperty('--ct', ct + 'px');
+    // From the door the ring sits lower and further away, under the headline.
+    veil.style.display = small && !flat ? '' : 'none'; const under = intro.offsetTop + intro.offsetHeight + (small ? 30 : 26); far = Math.min(far, small && !flat ? 1 : Math.max(.42, (S - under - 40) / ch)); drop = under - ct - ch * (1 - far) / 2;
+    sites.forEach(s => { s.word.style.fontSize = '100px'; const w = s.word.offsetWidth, h = s.word.offsetHeight, f = Math.min((W - (small ? 40 : W * .12)) / w, (small ? S * .15 : S * .27) / h) * 100; s.word.style.fontSize = f + 'px'; s.wx = (W - w * f / 100) / 2; s.wy = small && !flat ? 62 : Math.max(70, ct - h * f / 100 * .62); });
+    IN = S * .75; GAP = S * (small ? .58 : .62); show.style.height = Math.round(IN + GAP * (N - 1) + H + S * .25) + 'px'; cur = null; kick();
+  };
+  const top = () => show.getBoundingClientRect().top + scrollY;
+  // Each screen gets a small, soft pause at the front. The ring never stops dead.
+  const toPos = y => { const u = clamp((y - IN) / GAP, 0, N - 1), i = Math.floor(u), f = u - i; return i + mid(f, ease(f), .8); }, toY = i => top() + IN + GAP * i;
+  const play = i => { if(i === front) return; const was = sites[front]; if(was && was.vids) was.vids.forEach(v => { v.pause(); v.classList.remove('on'); }); front = i; const s = sites[i]; if(!s) return; if(!s.own && !thrifty){ if(!s.vids) s.vids = small ? [reel(s.big, 'reel/' + s.id + '-m.mp4')] : [reel(s.big, 'reel/' + s.id + '-d.mp4'), reel(s.hand, 'reel/' + s.id + '-m.mp4')]; s.vids.forEach(v => { try{ v.currentTime = 0; }catch(_){} v.play().catch(() => {}); }); } prev.setAttribute('aria-disabled', i === 0); next.setAttribute('aria-disabled', i === N - 1); };
+  const draw = y => {
+    const k = ease(clamp(y / IN, 0, 1)), pos = toPos(y), scale = mid(far, 1, k), lift = mid(drop, 0, k), say = clamp((k - .55) / .45, 0, 1);
+    intro.style.opacity = clamp(1 - k * 2.6, 0, 1).toFixed(3); intro.style.transform = 'translate3d(0,' + (-k * H * .16).toFixed(1) + 'px,0)'; intro.style.visibility = k > .45 ? 'hidden' : ''; turn.style.opacity = say.toFixed(3); veil.style.opacity = mid(.0, 1, clamp(k * 1.6, 0, 1)).toFixed(3); turn.style.visibility = say ? '' : 'hidden';
+    sites.forEach(s => {
+      const d = ((s.i - pos + N * 1.5) % N) - N / 2, m = Math.abs(d), a = d * STEP + mx * 2.4, r = a * Math.PI / 180, vis = Math.abs(a) < 88 && m < (small ? 2.4 : 2.8);
+      if(vis !== s.vis){ s.vis = vis; s.card.style.visibility = vis ? '' : 'hidden'; }
+      if(vis){ s.card.style.transform = 'translate3d(0,' + lift.toFixed(1) + 'px,0) scale(' + scale.toFixed(4) + ') perspective(' + P + 'px) translate3d(' + (Math.sin(r) * R).toFixed(1) + 'px,0,' + ((Math.cos(r) - 1) * R).toFixed(1) + 'px) rotateY(' + a.toFixed(2) + 'deg)'; s.card.style.zIndex = 20 - Math.round(m * 4); const o = Math.min(.82, m * mid(.34, .62, k)).toFixed(3); s.dim[0].style.opacity = o; if(!small) s.hand.style.opacity = clamp((.75 - m) / .4, 0, 1).toFixed(3); }
+      const near = Math.max(0, 1 - m); s.lite.style.opacity = near.toFixed(3); s.lite.style.visibility = near ? '' : 'hidden';
+      const w = say * clamp((.7 - m) / .4, 0, 1); s.word.style.visibility = w ? '' : 'hidden'; if(w){ s.word.style.opacity = w.toFixed(3); s.word.style.transform = 'translate3d(' + (s.wx + d * W * .9).toFixed(1) + 'px,' + s.wy.toFixed(1) + 'px,0)'; }
+      const c = say * clamp((.49 - m) / .15, 0, 1), on = c > 0; if(on !== s.on){ s.on = on; s.cap.style.visibility = on ? 'visible' : 'hidden'; } if(on){ s.cap.style.opacity = c.toFixed(3); s.cap.style.transform = 'translate3d(' + (d * 60).toFixed(1) + 'px,0,0)'; }
+    });
+    if(seen) play(Math.round(pos));
+  };
+  const step = n => { raf = 0; if(gone) return; const dt = Math.min(.05, (n - last) / 1000 || .016); last = n; const e = 1 - Math.exp(-dt * 11); mx += (tx - mx) * (1 - Math.exp(-dt * 5)); if(Math.abs(tx - mx) < .002) mx = tx; if(cur === null || touch || Math.abs(goal - cur) > H * 4) cur = goal; else cur = Math.abs(goal - cur) < .4 ? goal : cur + (goal - cur) * e; draw(cur); if(cur !== goal || mx !== tx) raf = requestAnimationFrame(step); };
+  const kick = () => { goal = clamp(scrollY - top(), 0, IN + GAP * (N - 1) + H); if(!raf){ last = performance.now(); if(touch || cur === null){ step(last); } else raf = requestAnimationFrame(step); } };
+  addEventListener('scroll', kick, {passive: true});
+  // Going to one screen: a quick, soft glide that any touch or wheel cancels.
+  const glide = y => { cancelAnimationFrame(fly); const from = scrollY, t0 = performance.now(), ms = clamp(Math.abs(y - from) * .7, 380, 900); const f = n => { const k = clamp((n - t0) / ms, 0, 1); scrollTo(0, mid(from, y, 1 - Math.pow(1 - k, 3))); if(k < 1) fly = requestAnimationFrame(f); }; fly = requestAnimationFrame(f); };
+  ['touchstart', 'wheel', 'keydown'].forEach(n => addEventListener(n, () => cancelAnimationFrame(fly), {passive: true, capture: true}));
+  const at = () => toPos(scrollY - top()), go = i => glide(toY(clamp(i, 0, N - 1)));
+  prev.addEventListener('click', () => go(Math.round(at()) - 1)); next.addEventListener('click', () => go(Math.round(at()) + 1));
+  // Swiping sideways turns the ring too, and it lands on a screen.
+  let d = null, moved = false;
+  stage.addEventListener('pointerdown', e => { moved = false; if(e.isPrimary && e.button === 0 && !e.target.closest('.btn,.turn')) d = {id: e.pointerId, x: e.clientX, y: e.clientY, s: 0, on: false, v: 0, lx: e.clientX, t: e.timeStamp}; });
+  stage.addEventListener('pointermove', e => { if(!d || e.pointerId !== d.id) return; const dx = e.clientX - d.x; if(!d.on){ if(Math.abs(dx) < 8 || Math.abs(dx) < Math.abs(e.clientY - d.y)) return; d.on = moved = true; d.x = e.clientX; d.s = Math.max(scrollY, toY(0)); d.p = Math.round(at()); try{ stage.setPointerCapture(d.id); }catch(_){} return; } const dt = Math.max(1, e.timeStamp - d.t); d.v = d.v * .5 + (e.clientX - d.lx) / dt * .5; d.lx = e.clientX; d.t = e.timeStamp; scrollTo(0, clamp(d.s - dx / (R * .62) * GAP, toY(0), toY(N - 1))); });
+  const drop2 = e => { if(!d || e.pointerId !== d.id) return; const was = d; d = null; if(!was.on) return; const live = e.timeStamp - was.t < 90 ? was.v : 0; go(Math.abs(live) > .25 ? was.p + (live < 0 ? 1 : -1) * Math.max(1, Math.round(Math.abs(at() - was.p))) : Math.round(at())); };
+  stage.addEventListener('pointerup', drop2); stage.addEventListener('pointercancel', drop2); stage.addEventListener('dragstart', e => e.preventDefault());
+  stage.addEventListener('wheel', e => { if(Math.abs(e.deltaX) > Math.abs(e.deltaY)){ e.preventDefault(); scrollBy(0, e.deltaX); } }, {passive: false});
+  // Tapping the front screen: it swallows the page and becomes the site. Tapping any other brings it to the front.
+  const plain = e => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button);
+  stage.addEventListener('click', e => {
+    if(moved){ e.preventDefault(); e.stopPropagation(); moved = false; return; } const a = e.target.closest('.card,.go'); if(!a || !plain(e)) return; const s = sites.find(q => q.el.contains(a)), ready = scrollY - top() > IN * .6;
+    if(a === s.card && (s.i !== Math.round(at()) || !ready)){ e.preventDefault(); e.stopPropagation(); go(s.i); return; } if(s.own) return;
+    e.preventDefault(); gone = true; stage.classList.add('leave'); document.documentElement.classList.add('leaving'); s.card.classList.add('zoom'); if(s.vids) s.vids.forEach(v => v.classList.remove('on')); s.card.style.zIndex = 60; s.hand.style.opacity = 0; s.dim.forEach(q => { q.style.opacity = 0; });
+    const q = s.big.getBoundingClientRect(), k = Math.max(innerWidth / q.width, innerHeight / q.height) * 1.01, dy = small ? -q.top + (q.height * k - q.height) / 2 : innerHeight / 2 - q.top - q.height / 2;
+    s.card.animate([{transform: s.card.style.transform}, {transform: 'translate3d(0,' + dy.toFixed(1) + 'px,0) scale(' + k.toFixed(3) + ') perspective(' + P + 'px) translate3d(0,0,0) rotateY(0deg)'}], {duration: 520, easing: 'cubic-bezier(.77,0,.175,1)', fill: 'forwards'}).finished.then(() => { location.href = s.card.href; });
+  }, true);
+  // Coming back with the back button puts the room back together.
+  addEventListener('pageshow', e => { if(!e.persisted) return; gone = false; stage.classList.remove('leave'); document.documentElement.classList.remove('leaving'); sites.forEach(s => { s.card.getAnimations().forEach(a => a.cancel()); s.card.classList.remove('zoom'); }); front = -1; cur = null; kick(); });
+  if(!touch) stage.addEventListener('pointermove', e => { tx = e.clientX / W * 2 - 1; if(!raf){ last = performance.now(); raf = requestAnimationFrame(step); } }, {passive: true});
+  new IntersectionObserver(l => { seen = l[0].isIntersecting; if(!seen) play(-1); else { cur = null; kick(); } }).observe(stage);
+  let ow = innerWidth, oh = innerHeight; addEventListener('resize', () => { if(touch && innerWidth === ow && Math.abs(innerHeight - oh) < 160) return; ow = innerWidth; oh = innerHeight; const keep = scrollY - top() > IN * .9 ? Math.round(at()) : -1; size(); if(keep >= 0 && scrollY < top() + show.offsetHeight - H) scrollTo(0, toY(keep)); });
+  size(); if(document.fonts) document.fonts.ready.then(size); addEventListener('load', size);
+})();
+
+// ── The lineup: pointing at a name plays that site beside the list. ──
+(function(){
+  const box = $('.peek'), rows = $$('.lineup li a'); if(!box || !matchMedia('(min-width:900px)').matches) return; let now = null;
+  const pick = a => { const s = a.dataset.s; if(s === now) return; now = s; const old = $$(':scope > *', box), im = new Image(); im.src = 'reel/' + s + '-d.webp'; im.alt = ''; box.append(im); im.animate([{opacity: 0}, {opacity: 1}], {duration: 220, easing: 'ease-out'}).finished.then(() => old.forEach(o => { if(o.pause) o.pause(); o.remove(); })); if(FX && !thrifty){ const v = reel(box, 'reel/' + s + '-d.mp4'); v.style.opacity = 0; v.addEventListener('playing', () => { v.style.opacity = 1; }); if(live) v.play().catch(() => {}); } };
+  let live = false; rows.forEach(a => { a.addEventListener('pointerenter', () => pick(a)); a.addEventListener('focus', () => pick(a)); });
+  new IntersectionObserver(l => { live = l[0].isIntersecting; if(live && !now) pick(rows[0]); $$('video', box).forEach(v => live ? v.play().catch(() => {}) : v.pause()); }).observe(box);
+})();
+
 </script>
 </body>
 </html>
