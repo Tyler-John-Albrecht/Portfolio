@@ -97,15 +97,16 @@ footer a{padding:10px 0}
 #bkBox{background:var(--panel);border:1px solid var(--line2);border-radius:14px;width:100%;max-width:940px;max-height:92vh;display:flex;flex-direction:column;box-shadow:0 40px 100px rgba(0,0,0,.65);overflow:hidden}
 #bkHead{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 26px 18px;border-bottom:1px solid var(--line)}
 #bkHead h3{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.01em}
-#bkHead p{font-size:13.5px;color:var(--dim);font-weight:300;margin-top:5px}
-#bkClose{flex-shrink:0;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--dim);font-size:16px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
+#bkHead p{font-size:16px;color:var(--dim);font-weight:300;margin-top:5px}
+#bkClose{flex-shrink:0;width:44px;height:44px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:var(--dim);font-size:16px;line-height:1;cursor:pointer;transition:color .15s,border-color .15s}
 #bkClose:hover{color:#fff;border-color:var(--cy)}
 #bkFrame{flex:1;min-height:560px;background:#fff;border:0;width:100%}
 #bkFoot{padding:12px 26px;border-top:1px solid var(--line);text-align:center;font-size:12.5px;color:var(--dim2)}
 #bkFoot a{color:var(--cy);font-weight:600}
+#bkSlots{display:none;flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 20px 20px}
 @media (max-width:640px){
   #bk{padding:0}
-  #bkBox{max-width:100%;max-height:100vh;height:100vh;border-radius:0;border:0}
+  #bkBox{max-width:100%;max-height:100vh;max-height:100dvh;height:100vh;height:100dvh;border-radius:0;border:0}
   #bkFrame{min-height:420px}
 }
 </style>
@@ -252,25 +253,40 @@ footer a{padding:10px 0}
     <div id="bkHead">
       <div>
         <h3>Book your free consultation</h3>
-        <p>Pick a time that works — it lands straight on our calendar. Plan for up to an hour.</p>
+        <p>Pick a time that works. It lands straight on our calendar. Plan for about 15 minutes.</p>
       </div>
       <button id="bkClose" type="button" aria-label="Close">✕</button>
     </div>
+    <div id="bkSlots"></div>
     <iframe id="bkFrame" title="Booking calendar" loading="lazy"></iframe>
-    <div id="bkFoot">Trouble loading? <a href="https://calendar.app.google/nvRoWGZRCp37TzjR7" target="_blank" rel="noopener">Open the booking page in a new tab ↗</a></div>
+    <div id="bkFoot">Trouble loading? <a href="https://calendar.app.google/nvRoWGZRCp37TzjR7" target="_blank" rel="noopener">Open the booking page in a new tab</a></div>
   </div>
 </div>
 
 
+<script src="https://watch.brechtland.com/picker.js" defer></script>
 <script>
 // ── Booking modal ──
+// One calendar for everything: the Brechtland booking box (same open times as
+// brechtland.com) when it is turned on in the CRM or the link has ?test=1.
+// Otherwise the Google page loads as before.
 // The calendar iframe src is set on first open, not on page load: embedding
 // Google Calendar up front would cost every visitor a third-party load before
 // they've even looked at the work.
 const BK_SRC = 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ADtDFmqNRc5APhnF2voUE2VZn0LjaI6xKdBIgLTCP_g81AJGGsp-RUyALNBwrE_lyFisacm4n?gv=true';
 const bk = document.getElementById('bk'), bkFrame = document.getElementById('bkFrame');
+let bkAsked = false;
+function showCalendar(){
+  const google = () => { bkFrame.style.display = ''; bkFrame.src = BK_SRC; }, box = document.getElementById('bkSlots');
+  if(!window.BrechtlandBooking){ google(); return; }
+  bkFrame.style.display = 'none';
+  BrechtlandBooking.mount(box, {theme:'dark', flat:true, compact:true, accent:'#00E5FF', accentText:'#04212A', font:'Inter,sans-serif'}).then(on => {
+    if(!on){ google(); return; }
+    box.style.display = 'block'; document.getElementById('bkFoot').style.display = 'none';
+  });
+}
 function openBooking(){
-  if(!bkFrame.src) bkFrame.src = BK_SRC;
+  if(!bkAsked){ bkAsked = true; showCalendar(); }
   bk.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -279,6 +295,8 @@ document.querySelectorAll('[data-book]').forEach(el => el.addEventListener('clic
 document.getElementById('bkClose').addEventListener('click', closeBooking);
 bk.addEventListener('click', ev => { if(ev.target === bk) closeBooking(); });
 addEventListener('keydown', ev => { if(ev.key === 'Escape') closeBooking(); });
+// The demo sites link here as /#book: open the booking box right away
+if(location.hash === '#book') addEventListener('load', openBooking);
 
 document.getElementById('yr').textContent = new Date().getFullYear();
 const $ = (q, e = document) => e.querySelector(q), $$ = (q, e = document) => Array.from(e.querySelectorAll(q)), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mid = (a, b, k) => a + (b - a) * k, ease = k => k * k * (3 - 2 * k);
