@@ -37,7 +37,7 @@ header::before{content:'';position:absolute;inset:0 0 -24px;background:linear-gr
 header::after{content:'';position:absolute;inset:0;background:var(--ink);z-index:-1;opacity:0;transition:opacity .2s}.past header::after{opacity:1}
 header nav{display:flex;align-items:center;gap:24px}header .btn{min-height:46px;padding:0 19px;font-size:16px}.all{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:16px}
 
-/* ── The run: ten sites on ten color panels, scrolling down rolls them past sideways ── */
+/* ── The run: eleven sites on eleven color panels, scrolling down rolls them past sideways ── */
 .show{background:var(--ink)}.track{display:flex}.stop{position:relative;flex:none;display:block}
 .stop::before{content:'';position:absolute;inset:0 calc(-.0625*var(--sh,100vh));background:linear-gradient(200deg,var(--a),var(--b));transform:skewX(7deg)}
 .stop .wd{position:absolute;left:50%;top:max(74px,9.5vh);white-space:nowrap;font:800 1em/.9 'Archivo',sans-serif;letter-spacing:-.022em;text-transform:uppercase;color:#fff}.stop .in{position:absolute;inset:0}.stop img{pointer-events:none}
@@ -95,7 +95,7 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
 <script>document.documentElement.classList.toggle('fx', !matchMedia('(prefers-reduced-motion:reduce)').matches && CSS.supports('position','sticky'))</script>
 <header>
   <a href="https://brechtland.com/" class="brand"><img src="logo-mark.png" width="27" height="27" alt="">Brechtland</a>
-  <nav><a href="#lineup" class="all">All ten sites</a><a href="#book" data-book class="btn">Book a call</a></nav>
+  <nav><a href="#lineup" class="all">All eleven sites</a><a href="#book" data-book class="btn">Book a call</a></nav>
 </header>
 <script>
 /* The logo types its own name. Hover: the mark shrinks and the name types out; leave: it backspaces. Phones: types once, then stays. */
@@ -117,8 +117,9 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
 <section class="show" id="work" aria-label="Website showroom">
   <div class="stage">
     <div class="track">
-      <div class="stop door"><div class="in"><h1><span>Your work is flawless.</span> <span><i>Your website</i> isn't.</span></h1><p>You put twelve hours into paint nobody else would touch, then send that customer to a site from 2013. Here are ten we'd send them to instead.</p></div></div>
-      <a class="stop" href="signature/" style="--a:#C4122E;--b:#123E9C" aria-label="Open Signature Detailing"><b class="wd" aria-hidden="true">Signature</b><span class="in"><span class="shot lap" data-v="reel/signature-d.mp4"><img src="reel/signature-d.webp" width="1200" height="750" alt="Signature Detailing website: a red and a blue SUV facing each other under neon"></span><span class="shot ph" data-v="reel/signature-m.mp4"><img src="reel/signature-m.webp" width="540" height="1168" alt=""></span><span class="tag"><span><b>Detailing</b><span>Neon doors open the page, and a light tunnel turns one truck into the next.</span></span><span class="btn">Open the live site</span></span></span></a>
+      <div class="stop door"><div class="in"><h1><span>Your work is flawless.</span> <span><i>Your website</i> isn't.</span></h1><p>You put twelve hours into paint nobody else would touch, then send that customer to a site from 2013. Here are eleven we'd send them to instead.</p></div></div>
+      <a class="stop" href="forty/" style="--a:#D2001C;--b:#4A0008" aria-label="Open Forty Hour Detail"><b class="wd" aria-hidden="true">Forty Hour</b><span class="in"><span class="shot lap" data-v="reel/forty-d.mp4"><img src="reel/forty-d.webp" width="1200" height="750" alt="Forty Hour Detail website: a dusty red exotic under garage lights and the words 40 hours, one car"></span><span class="shot ph" data-v="reel/forty-m.mp4"><img src="reel/forty-m.webp" width="540" height="1168" alt=""></span><span class="tag"><span><b>Paint correction and ceramic</b><span>Scroll and forty hours of work happen to one dusty red exotic.</span></span><span class="btn">Open the live site</span></span></span></a>
+      <a class="stop" href="signature/" style="--a:#C4122E;--b:#123E9C" aria-label="Open Signature Detailing"><b class="wd" aria-hidden="true">Signature</b><span class="in"><span class="shot lap" data-v="reel/signature-d.mp4"><img src="reel/signature-d.webp" width="1200" height="750" alt="Signature Detailing website: a red and a blue SUV facing each other under neon" loading="lazy"></span><span class="shot ph" data-v="reel/signature-m.mp4"><img src="reel/signature-m.webp" width="540" height="1168" alt="" loading="lazy"></span><span class="tag"><span><b>Detailing</b><span>Neon doors open the page, and a light tunnel turns one truck into the next.</span></span><span class="btn">Open the live site</span></span></span></a>
       <a class="stop" href="stateline/" style="--a:#0B5E70;--b:#0A2036" aria-label="Open Stateline Restorations"><b class="wd" aria-hidden="true">Stateline</b><span class="in"><span class="shot lap" data-v="reel/stateline-d.mp4"><img src="reel/stateline-d.webp" width="1200" height="750" alt="Stateline Restorations website: a classic car under a tarp in a dark garage" loading="lazy"></span><span class="shot ph" data-v="reel/stateline-m.mp4"><img src="reel/stateline-m.webp" width="540" height="1168" alt="" loading="lazy"></span><span class="tag"><span><b>Restoration</b><span>Scrolling rebuilds the car, from a tarp in a dark garage to best in show.</span></span><span class="btn">Open the live site</span></span></span></a>
       <a class="stop" href="velocity/" style="--a:#5A1FD1;--b:#C2126F" aria-label="Open Velocity Wraps"><b class="wd" aria-hidden="true">Velocity</b><span class="in"><span class="shot lap" data-v="reel/velocity-d.mp4"><img src="reel/velocity-d.webp" width="1200" height="750" alt="Velocity Wraps website: a blue sports car and the words Your dream color" loading="lazy"></span><span class="shot ph" data-v="reel/velocity-m.mp4"><img src="reel/velocity-m.webp" width="540" height="1168" alt="" loading="lazy"></span><span class="tag"><span><b>Wraps and PPF</b><span>Tap a color and the new wrap sweeps across the car.</span></span><span class="btn">Open the live site</span></span></span></a>
       <a class="stop" href="hanami/" style="--a:#D9607A;--b:#A81526" aria-label="Open Hanami Detail House"><b class="wd" aria-hidden="true">Hanami</b><span class="in"><span class="shot lap" data-v="reel/hanami-d.mp4"><img src="reel/hanami-d.webp" width="1200" height="750" alt="Hanami Detail House website: a red exotic car under pink cherry blossoms" loading="lazy"></span><span class="shot ph" data-v="reel/hanami-m.mp4"><img src="reel/hanami-m.webp" width="540" height="1168" alt="" loading="lazy"></span><span class="tag"><span><b>Detailing</b><span>Cherry blossoms, paper and ink. The page folds open like a Japanese screen.</span></span><span class="btn">Open the live site</span></span></span></a>
@@ -136,9 +137,10 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
 
 <section class="lineup" id="lineup">
   <div class="wrap">
-    <h2>All ten. Which one is you?</h2>
+    <h2>All eleven. Which one is you?</h2>
     <div class="cols">
       <ol>
+        <li><a href="forty/" data-s="forty" style="--a:#D2001C;--b:#4A0008"><img src="reel/forty-m.webp" width="540" height="1168" alt="" loading="lazy"><b>Forty Hour Detail</b><span>Paint correction and ceramic</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="signature/" data-s="signature" style="--a:#C4122E;--b:#123E9C"><img src="reel/signature-m.webp" width="540" height="1168" alt="" loading="lazy"><b>Signature Detailing</b><span>Detailing</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="stateline/" data-s="stateline" style="--a:#0B5E70;--b:#0A2036"><img src="reel/stateline-m.webp" width="540" height="1168" alt="" loading="lazy"><b>Stateline Restorations</b><span>Restoration</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
         <li><a href="velocity/" data-s="velocity" style="--a:#5A1FD1;--b:#C2126F"><img src="reel/velocity-m.webp" width="540" height="1168" alt="" loading="lazy"><b>Velocity Wraps</b><span>Wraps and PPF</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
@@ -163,7 +165,7 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
       <a href="#book" data-book class="btn">Book a call</a>
       <a href="mailto:tyler@brechtland.com" class="btn btn-gh">tyler@brechtland.com</a>
     </div>
-    <p class="note">These ten are demos with sample content.</p>
+    <p class="note">These eleven are demos with sample content.</p>
   </div>
 </section>
 </main>

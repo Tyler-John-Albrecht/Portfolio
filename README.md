@@ -20,6 +20,7 @@ Built and maintained by [Brechtland LLC](https://brechtland.com) · tyler@brecht
 | `meridian/` | Meridian Detail Atelier | Quiet-luxury / collector |
 | `evergreen/` | Evergreen Eco Detailing | Steam & eco-friendly |
 | `stateline/` | Stateline Restorations | Scroll-cinematic restoration |
+| `forty/` | Forty Hour Detail | Paint correction & ceramic, 40 hour scroll film |
 
 All demo content is placeholder — real builds use the client's own photos, services and pricing.
 
