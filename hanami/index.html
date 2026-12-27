@@ -893,7 +893,17 @@ window.BRECHTLAND_ADVISOR = {
     '  .panel{width:100%;height:min(74vh,540px);}',
     '  .tease{max-width:100%;}',
     '}',
-    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}'
+    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}',
+
+    /* This site is paper, not night: dark ink on cream for everything below the header */
+    '.panel{background:#FBF7F0;border-color:#241A1C33;box-shadow:0 30px 70px rgba(36,26,28,.34);}',
+    '.hsub{color:rgba(255,255,255,.72);}.hcall{color:#fff;border-color:rgba(255,255,255,.42);}',
+    '.body::-webkit-scrollbar-thumb{background:#241A1C33;}',
+    '.msg{background:#F6DEDD;color:#241A1C;}.msg b{color:#241A1C;}.msg .hi{color:#9C1522;}.you,.you.msg{background:#BE1E2D;color:#fff;}.you b{color:#fff;}',
+    '.chip{background:#fff;color:#9C1522;border-color:#BE1E2D;}.chip.go:hover{background:#9C1522;border-color:#9C1522;}.sub:hover{background:#9C1522;}',
+    '.hint,.lab,.foot,.done p{color:#5B484B;}.foot{border-top-color:#241A1C1F;}.done h3{color:#241A1C;}.err{color:#9C1522;}',
+    '.in,.in:focus{background:#fff;color:#241A1C;}.in{border-color:#241A1C59;}.in::placeholder{color:#75636A;}',
+    '.tease{background:#FBF7F0;color:#241A1C;border-color:#241A1C26;box-shadow:0 18px 46px rgba(36,26,28,.28);}.tease .close,.tease .close:hover{color:#5B484B;}'
   ].join('\n');
 
   root.innerHTML =
