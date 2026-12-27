@@ -2269,7 +2269,12 @@ window.BRECHTLAND_ADVISOR = {
     '  .panel{width:100%;height:min(74vh,540px);}',
     '  .tease{max-width:100%;}',
     '}',
-    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}'
+    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}',
+
+    /* White writing on every button: green outline, or solid brand green deep enough for white */
+    '.hcall{color:#fff;border-color:#15D42E99;}.chip{color:#fff;border-color:#15D42E;}',
+    '.chip.go,.chip.sel,.you,.you.msg,.sub,.savebtn,.launch{background:#0B851A;color:#fff;}.chip.go,.chip.sel{border-color:#0B851A;}.you b{color:#fff;}',
+    '@media (hover:hover){.hcall:hover,.chip:hover,.chip.go:hover,.sub:hover,.launch:hover{background:#0A7517;border-color:#15D42E;color:#fff;}}'
   ].join('\n');
 
   root.innerHTML =
