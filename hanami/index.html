@@ -123,7 +123,7 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 .dots{display:none}
 /* ── The picture scroll. An emaki is read sideways: a moon window opens onto the film, then a lacquer
    roller lays the services out from right to left while the visitor scrolls down. Motion only (html.fx). ── */
-.rod,.mist,#wind,.reel{display:none}
+.rod,.mist,#wind,.reel,.old,.edge{display:none}
 .fx .trip{height:calc(var(--vh)*8)}
 .fx .frame{position:sticky;top:calc(var(--nav) + env(safe-area-inset-top));height:calc(var(--vh) - var(--nav) - env(safe-area-inset-top));overflow:hidden;overflow:clip;background:#FBF7F0;touch-action:pan-y}
 .fx .frame img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
@@ -147,6 +147,9 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
 .fx .kake:nth-child(even){grid-template-rows:auto auto 1fr;align-content:start;padding:calc(var(--fh)*.1) 0 0}
 .fx .kake .ph{grid-area:1/1/4/2;width:100%;height:calc(var(--fh)*.74);aspect-ratio:auto;margin:0;align-self:end;transform-origin:50% 100%;will-change:transform,clip-path}.fx .kake:nth-child(even) .ph{align-self:start;transform-origin:50% 0}
 .fx .kake .ph img{width:124%;max-width:none;margin-left:-12%;transition:none;will-change:transform}
+/* Paint correction: the scratched photo lies over the clean one and is wiped away as the card passes the middle of the screen */
+.fx .wipe .ph{position:relative}.fx .wipe .old{display:block;position:absolute;inset:0;overflow:hidden;will-change:transform}.fx .wipe .edge{display:block;position:absolute;left:0;top:0;bottom:0;width:100%;pointer-events:none;will-change:transform}
+.wipe .edge::before{content:'';position:absolute;top:0;bottom:0;left:-90px;width:90px;background:linear-gradient(90deg,#FFFFFF00,#FFFFFF66)}.wipe .edge::after{content:'';position:absolute;top:0;bottom:0;left:-2px;width:3px;background:#fff}
 .fx .kake b{left:calc(var(--fh)*.6);right:auto;top:auto;bottom:calc(var(--fh)*.1 + var(--fh)*.42);transform:translateX(-50%) scale(1.5);opacity:0;font-size:clamp(34px,3.6vw,58px);z-index:3;transition:none}.fx .kake:nth-child(even) b{bottom:auto;top:calc(var(--fh)*.42)}
 .fx .kake.in b{opacity:1;transform:translateX(-50%);transition:transform .5s var(--out),opacity .18s}
 .fx .kake h3{grid-column:2;font-size:clamp(30px,2.7vw,46px);align-self:end}.fx .kake p{grid-column:2;margin:14px 0 10px;font-size:18px}.fx .kake .more{grid-column:2;margin:0;align-self:start}
@@ -304,10 +307,10 @@ h2{font-size:clamp(36px,4.2vw,60px)}h3{font-size:27px}h4{font-size:16px;font-wei
   <div class="rod" aria-hidden="true"><i></i></div>
   <div class="wrap top"><h2>Four crafts, done by hand.</h2></div>
   <div class="scrolls" id="scrolls">
-    <article class="kake"><div class="ph"><img src="photos/hana-wash.webp" width="960" height="1200" loading="lazy" alt="Detailer hand washing a red car covered in thick foam"></div><b aria-hidden="true">洗車</b><h3>Hand wash</h3><p>Two buckets, soft mitts, and no spinning brushes near your paint.</p><button type="button" class="more" data-book="Hand wash">Book a wash</button></article>
-    <article class="kake"><div class="ph"><img src="photos/hana-polish.webp" width="960" height="1200" loading="lazy" alt="Detailer machine polishing the hood, one half already glossy"></div><b aria-hidden="true">磨き</b><h3>Paint correction</h3><p>Swirls and haze polished out, not filled in and hidden until the next wash.</p><button type="button" class="more" data-book="Paint correction">Fix my paint</button></article>
-    <article class="kake"><div class="ph"><img src="photos/hana-coat.webp" width="960" height="1200" loading="lazy" alt="Detailer wiping ceramic coating onto the rear fender"></div><b aria-hidden="true">保護</b><h3>Ceramic coating</h3><p>A hard, slick layer that keeps the gloss in and the grime off.</p><button type="button" class="more" data-book="Ceramic coating">Protect my car</button></article>
-    <article class="kake"><div class="ph"><img src="photos/hana-inside.webp" width="960" height="1200" loading="lazy" alt="Detailer brushing tan leather seats through the open door"></div><b aria-hidden="true">内装</b><h3>Glass and interior</h3><p>Seats, vents, mats and glass, cleaned down to the stitching.</p><button type="button" class="more" data-book="Glass and interior">Clean my interior</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-foam.webp" width="1120" height="1400" loading="lazy" alt="Thick foam running down a wet red hood, with a soft grey wash cloth resting on the paint"></div><b aria-hidden="true">洗車</b><h3>Hand wash</h3><p>Two buckets, soft mitts, and no spinning brushes near your paint.</p><button type="button" class="more" data-book="Hand wash">Book a wash</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-gloss.webp" width="1120" height="1400" loading="lazy" alt="Polished red hood with cherry blossom branches reflected sharply in the paint"><div class="old" aria-hidden="true"><img src="photos/hana-swirls.webp" width="1120" height="1400" loading="lazy" alt=""></div><i class="edge" aria-hidden="true"></i></div><b aria-hidden="true">磨き</b><h3>Paint correction</h3><p>Swirls and haze polished out, not filled in and hidden until the next wash.</p><button type="button" class="more" data-book="Paint correction">Fix my paint</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-beads.webp" width="1120" height="1400" loading="lazy" alt="Water beading on the coated red fender, with two cherry blossom petals on the paint"></div><b aria-hidden="true">保護</b><h3>Ceramic coating</h3><p>A hard, slick layer that keeps the gloss in and the grime off.</p><button type="button" class="more" data-book="Ceramic coating">Protect my car</button></article>
+    <article class="kake"><div class="ph"><img src="photos/hana-leather.webp" width="1120" height="1400" loading="lazy" alt="Spotless tan leather seats seen through the open door, with a soft brush on the seat"></div><b aria-hidden="true">内装</b><h3>Glass and interior</h3><p>Seats, vents, mats and glass, cleaned down to the stitching.</p><button type="button" class="more" data-book="Glass and interior">Clean my interior</button></article>
   </div>
   <div class="dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
   <div class="wrap vow"><div class="rod" aria-hidden="true"><i></i></div><p class="say">If you can find a spot we missed at pickup, we fix it while you wait.</p></div>
@@ -492,6 +495,8 @@ const fillWords = el => { const t = el.textContent.trim().split(/\s+/); el.textC
 let tripY = null;   // where an anchor inside the picture scroll lives on the page
 if(FX && $id('trip')) (function(){
   const trip = $id('trip'), frame = $id('frame'), fin = $id('finish'), sv = $id('services'), shot = fin.querySelector('.shot'), vid = $id('finishFilm'), cap = fin.querySelector('.top p'), h = Array.from(fin.querySelectorAll('h2>span')), rods = Array.from(sv.querySelectorAll('.rod')), reel = $id('reel'), line = reel.firstElementChild, vow = sv.querySelector('.vow'), cards = Array.from(sv.querySelectorAll('.kake'));
+  // Only wipes while both photos are the matching pair: a shop that swaps in its own photo just gets its own photo.
+  cards.forEach(c => { const o = c.querySelector('.old'); if(o && /hana-gloss\.webp/.test(c.querySelector('img').src) && /hana-swirls\.webp/.test(o.firstElementChild.src)) c.classList.add('wipe'); });
   const touch = matchMedia('(pointer:coarse)').matches, capWords = fillWords(cap), vowWords = fillWords(vow.querySelector('.say'));
   let W = 1, H = 1, T = 1, A = 1, B = 1, start = 0, R = 1, r0 = 1, VW = 1, VH = 1, fA = .5, fB = .5, cy = .66, rolling = false, cur = null, goal = 0, raf = 0, last = 0, spots = [], vowAt = 0;
   // One giant brushed word, "made by hand", drifts behind the paper at half its speed.
@@ -500,7 +505,7 @@ if(FX && $id('trip')) (function(){
     // Film size when it covers the screen, and the spot it is aimed at: headlight and mirror while the window is small, then the middle. The phone film is the 700 to 1516 strip of the same shot.
     const ar = S ? 816 / 900 : 1600 / 900; VH = Math.max(H, W / ar); VW = VH * ar; fA = S ? .5 : .706; fB = S ? .37 : clamp(.5 + (VW - W) / VW * .1, 0, 1); vid.style.width = VW + 'px'; vid.style.height = VH + 'px'; vid.style.transformOrigin = W / 2 + 'px ' + H / 2 + 'px';
     trip.style.height = A + B + T + H * 1.12 + 'px'; start = topOf(trip) - (frame.getBoundingClientRect().top - trip.getBoundingClientRect().top <= 1 ? parseFloat(getComputedStyle(frame).top) : parseFloat(getComputedStyle(frame).top));
-    spots = cards.map(c => ({c, ph: c.querySelector('.ph'), im: c.querySelector('img'), x: c.offsetLeft + c.parentNode.offsetLeft + c.querySelector('.ph').offsetWidth / 2, w: c.querySelector('.ph').offsetWidth})); vowAt = vow.offsetLeft; far.style.left = W * .5 + 'px'; cur = null; };
+    spots = cards.map(c => ({c, ph: c.querySelector('.ph'), im: c.querySelector('img'), x: c.offsetLeft + c.parentNode.offsetLeft + c.querySelector('.ph').offsetWidth / 2, w: c.querySelector('.ph').offsetWidth, old: c.classList.contains('wipe') ? c.querySelector('.old') : null, edge: c.querySelector('.edge')})); vowAt = vow.offsetLeft; far.style.left = W * .5 + 'px'; cur = null; };
   onSize.push(size);
   vid.addEventListener('ended', () => vid.classList.add('held'));   // the last frame keeps drifting closer, so it never looks frozen
   const near = () => port.scrollTop > start - H && port.scrollTop < start + A + B + T + H * 1.2;
@@ -519,7 +524,9 @@ if(FX && $id('trip')) (function(){
     rods.forEach(d => { d.firstElementChild.style.transform = 'translate3d(' + (-(x * .8) % 72).toFixed(1) + 'px,0,0)'; });
     far.style.transform = 'translate3d(' + (x * .52).toFixed(1) + 'px,0,0)';
     spots.forEach(s => { const u = (W + s.x - x - W / 2) / W, hw = s.w / 2 / W; if(u > .5 + hw + .1 || u < -.5 - hw - .1) { if(u > 0) s.c.classList.remove('in'); return; }
-      const e = span(u, .5 + hw * .5, .5 - hw * 1.15 - (small() ? 0 : .08)), o = 1 - Math.pow(1 - e, 2); s.ph.style.clipPath = o >= 1 ? 'none' : 'inset(0 ' + ((1 - o) * 100).toFixed(1) + '% 0 0)'; s.ph.style.transform = 'scale(' + (1 - clamp(Math.abs(u) - .12, 0, .6) * (small() ? .16 : .3)).toFixed(4) + ')'; s.im.style.transform = 'translate3d(' + clamp(-u * 11, -9, 9).toFixed(2) + '%,0,0)'; s.c.classList.toggle('in', e > .8); });
+      const e = span(u, .5 + hw * .5, .5 - hw * 1.15 - (small() ? 0 : .08)), o = 1 - Math.pow(1 - e, 2); s.ph.style.clipPath = o >= 1 ? 'none' : 'inset(0 ' + ((1 - o) * 100).toFixed(1) + '% 0 0)'; s.ph.style.transform = 'scale(' + (1 - clamp(Math.abs(u) - .12, 0, .6) * (small() ? .16 : .3)).toFixed(4) + ')'; s.im.style.transform = 'translate3d(' + clamp(-u * 11, -9, 9).toFixed(2) + '%,0,0)'; s.c.classList.toggle('in', e > .8);
+      // The line of clean paint stands still at mid screen while the photo slides under it.
+      if(s.old){ const c = span(u, hw * .92, -hw * .92), w = s.w * c, m = clamp(-u * 11, -9, 9) / 100 * s.w * 1.24; s.old.style.transform = 'translate3d(' + w.toFixed(1) + 'px,0,0)'; s.old.firstElementChild.style.transform = 'translate3d(' + (m - w).toFixed(1) + 'px,0,0)'; s.edge.style.transform = 'translate3d(' + w.toFixed(1) + 'px,0,0)'; s.edge.style.opacity = c > 0 && c < 1 ? 1 : 0; } });
     vowWords(span(x, vowAt + W * .25, T - W * .06)); reel.classList.toggle('on', x > W * .6 && x < T - W * .3); line.style.transform = 'scaleX(' + span(x, W * .6, T - W * .3).toFixed(4) + ')'; air.wake();
   };
   // A mouse wheel moves in clicks, so the scroll glides after it. A thumb is followed exactly.
