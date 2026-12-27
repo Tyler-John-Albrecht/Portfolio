@@ -1205,7 +1205,13 @@ window.BRECHTLAND_ADVISOR = {
     '  .panel{width:100%;height:min(74vh,540px);}',
     '  .tease{max-width:100%;}',
     '}',
-    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}'
+    '@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}',
+
+    /* The brand blue is dark on navy: light blue for outlines and links, white writing on solid blue */
+    '.hcall,.msg .hi,.tease b,.done .num,.done .tick{color:#9CC4FF;}.hcall{border-color:#9CC4FF80;}',
+    '.chip{color:#B9D5FF;border-color:#6FA8FF;background:#6FA8FF1F;}.in:focus{border-color:#6FA8FF;}',
+    '.chip.go,.chip.sel,.you,.you.msg,.sub,.savebtn,.launch{background:#2F66C2;color:#fff;}.chip.go,.chip.sel{border-color:#2F66C2;}.you b{color:#fff;}',
+    '@media (hover:hover){.chip:hover,.chip.go:hover,.sub:hover,.launch:hover{background:#3A74D6;border-color:#3A74D6;color:#fff;}}'
   ].join('\n');
 
   root.innerHTML =
