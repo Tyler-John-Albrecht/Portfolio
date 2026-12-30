@@ -103,7 +103,7 @@ footer{background:var(--ink);color:var(--dim);font-size:16px;padding:22px 0 34px
 <body>
 <script>document.documentElement.classList.toggle('fx', !matchMedia('(prefers-reduced-motion:reduce)').matches && CSS.supports('position','sticky'))</script>
 <header>
-  <a href="https://brechtland.com/" class="brand"><img src="/logo-mark.png" width="27" height="27" alt="">Brechtland</a>
+  <a href="#top" class="brand"><img src="/logo-mark.png" width="27" height="27" alt="">Brechtland</a>
   <nav><a href="#lineup" class="all">Find your trade</a><a href="#book" data-book class="btn">Book a call</a></nav>
 </header>
 <script>
@@ -206,7 +206,7 @@ let bkAsked = false;
 function showCalendar(){
   const box = document.getElementById('bkSlots');
   const trouble = () => {
-    box.innerHTML = '<div style="padding:36px 6px 28px;text-align:center;font-size:16px;line-height:1.5"><b style="display:block;font-size:20px;margin-bottom:6px">The calendar didn\'t load.</b>Text Tyler at (989) 501-1397 and he\'ll send you a time.<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px"><a href="sms:+19895011397" style="padding:13px 22px;border-radius:10px;background:#fff;color:#0A1220;font-weight:700">Text Tyler</a><button type="button" style="padding:13px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer">Try again</button></div></div>';
+    box.innerHTML = '<div style="padding:36px 6px 28px;text-align:center;font-size:16px;line-height:1.5"><b style="display:block;font-size:20px;margin-bottom:6px">The calendar didn\'t load.</b>Call us at (972) 833-6364 and we\'ll find you a time.<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px"><a href="tel:+19728336364" style="padding:13px 22px;border-radius:10px;background:#fff;color:#0A1220;font-weight:700">Call us</a><button type="button" style="padding:13px 22px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer">Try again</button></div></div>';
     box.style.display = 'block';
     box.querySelector('button').onclick = () => { box.innerHTML = '<p style="padding:40px 0;text-align:center">Loading the calendar…</p>'; showCalendar(); };
   };
