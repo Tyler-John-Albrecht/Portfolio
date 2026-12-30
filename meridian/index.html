@@ -237,7 +237,7 @@ html.app .xgrid>[hidden]{display:none}
           <div><label for="b-name">Your name *</label><input type="text" id="b-name" required autocomplete="name"></div>
           <div><label for="b-phone">Phone *</label><input type="tel" id="b-phone" required autocomplete="tel"></div>
         </div>
-        <label for="b-email">Email *</label><input type="email" id="b-email" required autocomplete="email">
+        <label for="b-email">Email (optional)</label><input type="email" id="b-email" autocomplete="email">
         <label for="b-service">What does the car need?</label>
         <select id="b-service">
           <option value="Not sure, needs an assessment">Not sure, needs an assessment</option>
@@ -405,6 +405,7 @@ html.app .xgrid>[hidden]{display:none}
   <img class="back" src="photos/meridian-dock.webp" loading="lazy" alt="" width="1600" height="900"><div class="shade"></div>
   <div class="in end">
     <blockquote class="big">“I've had this car detailed in three cities. Meridian is the first shop where I couldn't find a single thing to point at.”<cite>GT owner, River City</cite></blockquote>
+    <p data-sample hidden style="font-size:14px;opacity:.8;margin:0">Sample reviews. Yours go here.</p>
     <div class="quotes swipe">
       <figure class="q"><blockquote>“They sent photos at every stage. I knew exactly what was happening to my car without having to chase anyone for an update.”</blockquote><figcaption>911 Turbo owner</figcaption></figure>
       <figure class="q"><blockquote>“One car in the bay at a time. Mine wasn't sitting outside waiting its turn. It was behind a closed door the whole time.”</blockquote><figcaption>Aston Martin owner</figcaption></figure>
@@ -1273,6 +1274,8 @@ window.BRECHTLAND_ADVISOR = {
     },
     isDemo: function () { return cfg.demo; }
   };
+  // Demo only: a client's own site never shows the sample line.
+  if (cfg.demo) document.querySelectorAll('[data-sample]').forEach(function (e) { e.hidden = false; });
 
   /* ------------------------------------------------------------------ wiring */
   function open() {

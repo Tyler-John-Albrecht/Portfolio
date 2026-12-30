@@ -232,6 +232,7 @@ h2{font-size:clamp(64px,9vw,148px)}h3{font-size:clamp(44px,4.6vw,72px)}
   .turn{padding:76px 0 84px}.turn .top,.packs .top{display:block;margin-bottom:30px}.turn .top p,.packs .top p{margin-top:16px;font-size:18px}
   #ba{margin:0;width:100%;border-radius:0;aspect-ratio:1/1.12;max-height:none}#ba .tag{bottom:16px;font-size:40px}#ba .tag.l{left:18px}#ba .tag.r{right:18px}
   .fx{--u:13.6vw;--th:150px}.tape .now{top:20px}.tape .dial{font-size:96px}
+  .fx .pan .say:not(.mid){padding-bottom:calc(84px + env(safe-area-inset-bottom))}
   .pan{height:560px}.pan .say{padding:26px 20px 30px;width:330px}.pan .big{font-size:78px}.pan .len{margin-bottom:10px}.pan .say p{margin-top:12px;line-height:1.42}
   .fx .p0{width:88vw}.fx .p5{width:92vw}.p5 .say{padding-left:26px}
   .p1,.p3,.p4{flex-direction:column}.p1 .say,.p3 .say,.p4 .say{width:100%;justify-content:flex-start}.p1 .pic,.p3 .pic,.p4 .pic{flex:1 1 0;min-height:0}
@@ -332,6 +333,7 @@ h2{font-size:clamp(64px,9vw,148px)}h3{font-size:clamp(44px,4.6vw,72px)}
 <!-- ═══ REVIEWS ═══ -->
 <section id="reviews" class="words" data-label="Reviews">
   <h2 class="wrap"><span class="rise" style="display:block"><span>What the</span><span>owners said.</span></span></h2>
+  <p class="wrap" data-sample hidden style="margin-top:-26px;margin-bottom:44px;font-size:16px;opacity:.8">Sample reviews. Yours go here.</p>
   <div class="wrap quotes">
     <blockquote><div class="big">I walked right past my own car.</div><p>Ten years of tunnel washes and I figured the paint was done. It isn't. I keep finding reasons to go to the garage.</p><footer>Renee A.<span>2014 Corvette, 40 hours</span></footer></blockquote>
     <blockquote><div class="big">They talked me down to the 24.</div><p>I came in ready to buy the big one. They put a light on the hood and told me I didn't need it. That's why they get my next car too.</p><footer>Marcus T.<span>BMW M3, 24 hours</span></footer></blockquote>
@@ -359,7 +361,7 @@ h2{font-size:clamp(64px,9vw,148px)}h3{font-size:clamp(44px,4.6vw,72px)}
     <div class="card"><form class="form" id="contact-form">
       <div class="two"><div><label for="c-name">Your name</label><input id="c-name" type="text" name="name" required autocomplete="name"></div>
       <div><label for="c-phone">Phone</label><input id="c-phone" type="tel" name="phone" required autocomplete="tel"></div></div>
-      <label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email">
+      <label for="c-email">Email (optional)</label><input id="c-email" type="email" name="email" autocomplete="email">
       <label for="c-car">Year, make and model</label><input id="c-car" type="text" name="business">
       <label for="c-service">Hours</label><select id="c-service" name="service"><option>Not sure, you tell me</option><option>8 hours</option><option>24 hours</option><option>40 hours</option></select>
       <button type="submit" class="btn wide" id="submit-btn">Tell me what it needs</button>
@@ -395,7 +397,7 @@ h2{font-size:clamp(64px,9vw,148px)}h3{font-size:clamp(44px,4.6vw,72px)}
         <label for="b-details">Year, make and model</label><input id="b-details" name="details" type="text" required>
         <label for="b-name">Your name</label><input id="b-name" name="name" type="text" required autocomplete="name">
         <label for="b-phone">Phone</label><input id="b-phone" name="phone" type="tel" required autocomplete="tel">
-        <label for="b-email">Email</label><input id="b-email" name="email" type="email" required autocomplete="email">
+        <label for="b-email">Email (optional)</label><input id="b-email" name="email" type="email" autocomplete="email">
         <button type="submit" class="btn wide">Save my week</button>
       </form>
     </div>
@@ -445,7 +447,7 @@ let end = 0, lastY = 0, chat = null, chatOff = null, inRuler = null, rulerAt = n
 onSize.push(() => { end = FX ? film.offsetHeight - innerHeight * 1.5 : innerHeight * .5; });
 if(!inStudio) onFrame.push(y => {
   const film_ = y < end, rule = inRuler && inRuler(y), open = mm.classList.contains('open');
-  sticky.classList.toggle('show', !film_ && !rule);
+  sticky.classList.toggle('show', !film_);
   root.classList.toggle('show', FX && (film_ || !!rule)); nav.classList.toggle('clear', FX && film_ && !open);
   if(Math.abs(y - lastY) > 6 || rule){ nav.classList.toggle('up', !open && !film_ && (rule || y > lastY)); lastY = y; }
   if(film_) nav.classList.remove('up');
@@ -1279,6 +1281,8 @@ window.BRECHTLAND_ADVISOR = {
     },
     isDemo: function () { return cfg.demo; }
   };
+  // Demo only: a client's own site never shows the sample line.
+  if (cfg.demo) document.querySelectorAll('[data-sample]').forEach(function (e) { e.hidden = false; });
 
   /* ------------------------------------------------------------------ wiring */
   function open() {

@@ -347,7 +347,7 @@ html.fx .ride h3{font-size:clamp(38px,3.7vw,68px);line-height:1.04;margin:0 0 18
           <div><label for="b-name">Your name *</label><input type="text" id="b-name" required autocomplete="name"></div>
           <div><label for="b-phone">Phone *</label><input type="tel" id="b-phone" required autocomplete="tel"></div>
         </div>
-        <label for="b-email">Email *</label><input type="email" id="b-email" required autocomplete="email">
+        <label for="b-email">Email (optional)</label><input type="email" id="b-email" autocomplete="email">
         <label for="b-service">What does your vehicle need?</label>
         <select id="b-service">
           <option value="Not sure, need advice">Not sure, need advice</option>
@@ -536,7 +536,7 @@ html.fx .ride h3{font-size:clamp(38px,3.7vw,68px);line-height:1.04;margin:0 0 18
 
 <!-- ═══ REVIEWS ═══ -->
 <section id="reviews" data-label="Reviews">
-  <div class="wrap"><div class="head"><h2>Rated 4.9 stars across <b>both locations</b></h2></div></div>
+  <div class="wrap"><div class="head"><h2>Rated 4.9 stars across <b>both locations</b></h2><p data-sample hidden style="margin-top:14px;font-size:15px;color:#4A5872">Sample reviews. Yours go here.</p></div></div>
   <div class="revs">
     <div class="run">
       <div class="rev1"><i>★★★★★</i><p>Full front PPF on my GT3 at the Lakeland shop. Edges are wrapped so clean you cannot find where the film starts. Worth every mile of the drive.</p><b>Marcus Trent</b><span>3 weeks ago</span></div>
@@ -1579,6 +1579,8 @@ window.BRECHTLAND_ADVISOR = {
     },
     isDemo: function () { return cfg.demo; }
   };
+  // Demo only: a client's own site never shows the sample line.
+  if (cfg.demo) document.querySelectorAll('[data-sample]').forEach(function (e) { e.hidden = false; });
 
   /* ------------------------------------------------------------------ wiring */
   function open() {

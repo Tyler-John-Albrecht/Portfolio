@@ -575,6 +575,7 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 #mobileMenu.open a{opacity:1;transform:none;transition:opacity .3s,transform .45s var(--out)}
 #mobileMenu.open a:nth-child(2){transition-delay:.05s}#mobileMenu.open a:nth-child(3){transition-delay:.09s}#mobileMenu.open a:nth-child(4){transition-delay:.125s}#mobileMenu.open a:nth-child(n+5){transition-delay:.155s}
 @media (min-width:961px){#mobileMenu{display:none}}
+#nav::before{content:'';position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,16,13,.82),rgba(12,16,13,.5) 55%,rgba(12,16,13,0));transition:opacity .3s}#nav.scrolled::before,#nav.sudsy::before,#nav.menu::before{opacity:0}
 #nav.menu{background:#1A1D1B}#nav.sudsy{background:rgba(26,29,27,.97)}
 
 /* Booking */
@@ -642,7 +643,7 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
   #process{padding:0 0 80px}
   .psteps{padding-left:40px;gap:18px}
   .pstep .ghost{font-size:96px;top:-12px}
-  .gbadge{padding:13px 18px;gap:10px;white-space:nowrap}.gbadge span{font-size:14px}
+  .gbadge{padding:13px 12px;gap:8px;white-space:nowrap}.gbadge span{font-size:14px}
   .pstep{padding:26px 22px 60px}.pstep h3{font-size:21px}.pcta{left:22px;bottom:18px}
   #guarantee{padding-bottom:80px}#faq{padding-bottom:80px}#faq .head{margin-bottom:30px}
   .qa summary{font-size:16.5px;padding:18px 20px}.qa .a{padding:0 20px 20px}
@@ -878,7 +879,7 @@ html.fx .ride2 .end .btn{position:absolute;left:50%;translate:-50% 0;bottom:calc
         <a href="#beforeafter">Before &amp; After</a>
         <a href="#reviews">Reviews</a>
         <a href="#visit">Visit Us</a>
-        <a href="tel:5550188220" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#15D42E;letter-spacing:0;text-transform:none">(555) 018-8220</a>
+        <a href="tel:5550188220" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#fff;letter-spacing:0;text-transform:none">(555) 018-8220</a>
         <a href="#" class="btn btn-green" style="padding:11px 20px" data-book><span>Book Now</span></a>
       </div>
       <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
@@ -919,9 +920,9 @@ html.fx .ride2 .end .btn{position:absolute;left:50%;translate:-50% 0;bottom:calc
       <a href="#services" class="btn btn-line"><span>View Services</span></a>
     </div>
     <div class="ecochips">
-      <div class="grn"><b><span data-count="100">0</span>%</b>finished by hand</div>
-      <div><b><span data-count="480">0</span>+</b>5-star reviews</div>
-      <div><b>Licensed</b>&amp; insured · River City</div>
+      <div class="grn"><b><span data-count="100">100</span>%</b>finished by hand</div>
+      <div><b><span data-count="480">480</span>+</b>5-star reviews</div>
+      <div><b>Licensed &amp; insured</b>River City</div>
     </div>
   </div>
   </div>
@@ -1062,8 +1063,9 @@ html.fx .ride2 .end .btn{position:absolute;left:50%;translate:-50% 0;bottom:calc
       <h2 class="display rv">Rated ★★★★★ by the people who drive it home</h2>
       <div class="gbadge rv" style="transition-delay:.1s">
         <span class="stars" aria-label="Five stars">★★★★★</span>
-        <span><b>4.9</b> rating · <b><span data-count="481">0</span></b> Google reviews</span>
+        <span><b>4.9</b> rating · <b><span data-count="480">480</span>+</b> Google reviews</span>
       </div>
+      <p data-sample hidden style="margin-top:14px;font-size:15px;opacity:.8">Sample reviews. Yours go here.</p>
       <div class="rv" style="margin-top:16px;transition-delay:.16s;display:flex;flex-wrap:wrap;justify-content:center;gap:12px">
         <a href="https://g.page/" target="_blank" rel="noopener" class="gbtn">
           <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15A11 11 0 0 0 12 1 11 11 0 0 0 2.18 7.06l3.66 2.84C6.71 7.3 9.14 5.38 12 5.38z"/></svg>
@@ -1340,7 +1342,7 @@ Leave us a Google review
     <form id="bkForm">
       <input type="text" name="name" autocomplete="name" aria-label="Your name" placeholder="Your name" required>
       <input type="tel" name="phone" autocomplete="tel" inputmode="tel" aria-label="Phone number" placeholder="Phone number" required>
-      <input type="email" name="email" autocomplete="email" aria-label="Email address" class="full" placeholder="Email address" required>
+      <input type="email" name="email" autocomplete="email" aria-label="Email address" class="full" placeholder="Email (optional)">
       <select name="service" aria-label="Which package" class="full" required>
         <option value="" disabled selected hidden>Which package?</option>
         <option>The Refresh — wash &amp; interior</option>
@@ -1891,9 +1893,7 @@ if(FX){
 // ── Numbers ──
 document.querySelectorAll('[data-count]').forEach(el => {
   const to = +el.dataset.count;
-  if(!FX){ el.textContent = to; return; }
-  new IntersectionObserver((es, o) => es.forEach(e => { if(!e.isIntersecting) return; o.disconnect();
-    setTimeout(() => { const t0 = performance.now(); const step = t => { const k = clamp((t - t0) / 1300, 0, 1); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 4))); if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, el.closest('#hero') ? 1900 : 0); }), {threshold:.5}).observe(el);
+  el.textContent = to;
 });
 
 // ── Video: big screens only, and only once the page has loaded ──
@@ -2642,6 +2642,8 @@ window.BRECHTLAND_ADVISOR = {
     },
     isDemo: function () { return cfg.demo; }
   };
+  // Demo only: a client's own site never shows the sample line.
+  if (cfg.demo) document.querySelectorAll('[data-sample]').forEach(function (e) { e.hidden = false; });
 
   /* ------------------------------------------------------------------ wiring */
   function open() {

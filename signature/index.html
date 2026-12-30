@@ -1158,6 +1158,7 @@ html.fx .ride2 .fin .btn{position:absolute;z-index:3;left:50%;translate:-50% 0;b
       <span class="stars" aria-label="Five stars">★★★★★</span>
       <span><b>5.0</b> · from local owners like you</span>
     </div>
+    <p data-sample hidden style="margin-top:14px;font-size:15px;opacity:.8">Sample reviews. Yours go here.</p>
   </div>
   <div class="revticker rv">
     <div class="revtrack" id="revTrack">
@@ -1686,12 +1687,6 @@ if(FX){
     strip($id('revTrack'), 34, true);
   })();
 
-  // ── Numbers count up once the lights are on ──
-  document.querySelectorAll('#hero .stat b').forEach((b, i) => {
-    const full = b.textContent, m = full.match(/^([\d.]+)(.*)$/); if(!m) return;
-    const to = parseFloat(m[1]), dec = (m[1].split('.')[1] || '').length; b.textContent = (0).toFixed(dec) + m[2];
-    setTimeout(() => { const t0 = performance.now(); const step = t => { const k = clamp((t - t0) / 1200, 0, 1); b.textContent = k < 1 ? (to * (1 - Math.pow(1 - k, 4))).toFixed(dec) + m[2] : full; if(k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }, 1100 + i * 90);
-  });
 }else if(calm && !inStudio){
   // Less motion asked for: everything is simply there.
 }
@@ -2470,6 +2465,8 @@ window.BRECHTLAND_ADVISOR = {
     },
     isDemo: function () { return cfg.demo; }
   };
+  // Demo only: a client's own site never shows the sample line.
+  if (cfg.demo) document.querySelectorAll('[data-sample]').forEach(function (e) { e.hidden = false; });
 
   /* ------------------------------------------------------------------ wiring */
   function open() {

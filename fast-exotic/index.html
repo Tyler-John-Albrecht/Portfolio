@@ -645,6 +645,7 @@ html.fx .ride2 .odo i{font-style:normal;display:block}html.fx .ride2 .odo span{d
     <div class="label">What Clients Say</div>
     <h2>REAL PEOPLE.<br><span class="hot">REAL RESULTS.</span></h2>
     <div class="score"><b>5.0</b><i>★★★★★</i><span>on Google &middot; 13 Reviews</span></div>
+    <p data-sample hidden style="margin-top:14px;font-size:15px;opacity:.8">Sample reviews. Yours go here.</p>
   </div>
   <div class="revs">
     <div class="run">
@@ -1699,6 +1700,8 @@ window.BRECHTLAND_ADVISOR = {
     },
     isDemo: function () { return cfg.demo; }
   };
+  // Demo only: a client's own site never shows the sample line.
+  if (cfg.demo) document.querySelectorAll('[data-sample]').forEach(function (e) { e.hidden = false; });
 
   /* ------------------------------------------------------------------ wiring */
   function open() {
