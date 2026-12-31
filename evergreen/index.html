@@ -116,7 +116,6 @@ ul{list-style:none}
    hidden, or still loading, the hero looks exactly as it always did. */
 #hero .bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 55%;border:0;pointer-events:none}
 /* Phones fall back to the still — no video over cell data. */
-@media (max-width:820px){#hero .bgvid{display:none}}
 #hero .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,rgba(20,24,20,.88) 8%,rgba(20,24,20,.55) 50%,rgba(20,24,20,.25) 100%)}
 #hero .inner{position:relative;z-index:2;max-width:620px}
 #hero h1{font-size:clamp(38px,5.8vw,68px);margin:14px 0 6px}
@@ -595,7 +594,7 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
   #hero{background:#141814}
   #hero .stage{display:flex;align-items:flex-end;min-height:100svh;padding:84px 0 26px;background:#141814}
   #hero .bg{inset:0;background-color:#141814}
-  #hero .bg img{height:54svh;object-position:76% 50%}
+  #hero .bg img,#hero .bgvid{height:54svh;object-position:76% 50%}
   #hero .bg::after{background:linear-gradient(180deg,rgba(20,24,20,.62) 0,rgba(20,24,20,0) 15svh,rgba(20,24,20,0) 35svh,rgba(20,24,20,.82) 48svh,#141814 54svh)}
   #hero .inner{max-width:none}
   #hero .kick{display:none}
@@ -607,6 +606,7 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
   .ecochips{gap:0;flex-wrap:nowrap;justify-content:space-between;font-family:'Inter',sans-serif;font-size:12.5px}
   .ecochips b{font-size:18px;font-family:'Oswald',sans-serif}
 }
+@media (max-width:600px){#hero .bgvid{object-position:min(0px,calc(76vw - 48.96svh)) 50%}}
 @media (max-width:820px) and (max-height:600px){#hero p.lead{display:none}}
 @media (max-width:767px){
   body{padding-bottom:0}
@@ -666,16 +666,14 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 }
 
 /* ═══════════════════════════ MOTION ═══════════════════════════ */
-/* 1. The hero is pinned: the camera leans in on the car, then one slanted green panel crosses and leaves the before/after behind it. */
-html.wash{--run:130svh}
+/* 1. The hero is pinned: the leaves keep falling, then one slanted green panel crosses and leaves the before/after behind it. */
+html.wash{--run:110svh}
 html.wash #hero{height:calc(100svh + var(--run));min-height:0;display:block;padding:0;pointer-events:none;z-index:3;background:none}
 html.wash #hero .stage{position:sticky;top:0;display:block;height:100svh;min-height:0;overflow:hidden;padding:0;pointer-events:auto;touch-action:pan-y;background:none}
 html.wash #hero .stage.under{pointer-events:none}
 html.wash #hero .stage.gone{visibility:hidden}
 html.wash #hero .cut{position:absolute;top:0;bottom:0;left:-14svh;right:-14svh;overflow:hidden;will-change:transform}
 html.wash #hero .view{position:absolute;top:0;bottom:0;left:14svh;right:14svh;display:flex;align-items:center;padding:80px 0 0;will-change:transform}
-html.wash #hero .bg{overflow:hidden}
-html.wash #hero .lens{position:absolute;inset:0;transform-origin:72% 62%;will-change:transform}
 html.wash #hero .slab{position:absolute;z-index:4;top:-2px;bottom:-2px;left:0;width:62%;display:grid;place-items:center;background:#0E9C20;border-left:clamp(12px,1.5vw,28px) solid #15D42E;color:#fff;will-change:transform;transform:translateX(-300vw)}
 html.wash #hero .slab b{font-family:'Oswald',sans-serif;font-weight:700;font-size:11.4vw;line-height:1;letter-spacing:-.01em;text-transform:uppercase;transform:skewX(10deg);white-space:nowrap}
 @media (max-height:500px) and (min-width:821px){#hero p.lead,#hero .ecochips{display:none}}
@@ -685,7 +683,7 @@ html.wash #beforeafter .pin{position:sticky;top:0;min-height:100svh;display:flex
 html.wash #beforeafter .pin>.wrap{width:min(1180px,92%)}
 html.wash #advantage{z-index:4;margin-top:-16px}
 @media (min-width:768px){html.wash #beforeafter .ba{height:min(56svh,560px)}html.wash #beforeafter .head{margin:0 0 28px}}
-@media (max-width:820px){html.wash #hero .view{align-items:flex-end;padding:84px 0 26px}html.wash #hero .lens{transform-origin:62% 30%}html.wash #hero .slab{width:88%}html.wash #hero .slab b{font-size:15.6vw}}
+@media (max-width:820px){html.wash #hero .view{align-items:flex-end;padding:84px 0 26px}html.wash #hero .slab{width:88%}html.wash #hero .slab b{font-size:15.6vw}}
 @media (max-width:767px){html.wash #beforeafter .pin{justify-content:flex-start}html.wash #beforeafter .pin>.wrap{width:auto}html.wash #beforeafter .head .sub{display:none}html.wash .ba{height:min(calc(100svh - 270px),520px);min-height:290px}}
 
 /* 2. Headings are squeegeed on. */
@@ -901,7 +899,8 @@ html.fx .ride2 .end .btn{position:absolute;left:50%;translate:-50% 0;bottom:calc
   <div class="bg" role="img" aria-label="Green BMW M3 parked on a sun-dappled forest road">
     <img src="photos/evergreen-hero.webp" alt="" fetchpriority="high">
     <video class="bgvid" data-play="wide" muted loop playsinline preload="none" aria-hidden="true">
-      <source src="photos/evergreen-hero-video.mp4" type="video/mp4">
+      <source src="photos/evergreen-hero-loop-phone.mp4" type="video/mp4" media="(max-width:600px)">
+      <source src="photos/evergreen-hero-loop.mp4" type="video/mp4">
     </video>
   </div>
   <div class="wrap inner">
@@ -1656,7 +1655,7 @@ void main(){
 }
 
 if(FX){
-  // ── The slant: the camera leans in on the car, then one green panel crosses and leaves the before/after behind it ──
+  // ── The slant: the leaves keep falling, then one green panel crosses and leaves the before/after behind it ──
   (function(){
     const hero = $id('hero'), next = $id('beforeafter');
     const stage = hero && hero.querySelector('.stage'), pin = next && next.querySelector('.pin');
@@ -1664,13 +1663,12 @@ if(FX){
     if(!stage || !pin || hero.nextElementSibling !== next || !squeegee) return plain();
     document.documentElement.classList.add('wash');
     // The hero sits in a slanted window. The window slides away while the picture inside slides back, so the photo holds still and only its edge moves.
-    const bg = stage.querySelector('.bg'), vid = bg.querySelector('video'), cut = make('cut'), view = make('view'), lens = make('lens'), slab = make('slab');
-    lens.append(...bg.children); bg.append(lens); view.append(...stage.children); cut.append(view); slab.innerHTML = '<b>Evergreen</b>'; stage.append(cut, slab);
+    const bg = stage.querySelector('.bg'), vid = bg.querySelector('video'), cut = make('cut'), view = make('view'), slab = make('slab');
+    view.append(...stage.children); cut.append(view); slab.innerHTML = '<b>Evergreen</b>'; stage.append(cut, slab);
     const LEAN = 'skewX(-10deg)', BACK = 'skewX(10deg)', fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
     let W = 1, H = 1, RUN = 1, PW = 1, X = 1, to = 0, p = -1, on = false;
     const draw = () => {
-      const k = clamp((p - .3) / .66, 0, 1), s = k * (.55 + .45 * k), x = W + X - (W + PW + X * 2) * s, d = Math.min(0, x + PW / 2 - W - X * 2);
-      lens.style.transform = 'scale(' + (1 + .13 * ease(clamp(p / .7, 0, 1))).toFixed(4) + ')';
+      const k = clamp((p - .14) / .82, 0, 1), s = k * (.55 + .45 * k), x = W + X - (W + PW + X * 2) * s, d = Math.min(0, x + PW / 2 - W - X * 2);
       slab.style.transform = k ? 'translate3d(' + x.toFixed(1) + 'px,0,0) ' + LEAN : '';
       cut.style.transform = d ? LEAN + ' translate3d(' + d.toFixed(1) + 'px,0,0)' : '';
       view.style.transform = d ? 'translate3d(' + (-d).toFixed(1) + 'px,0,0) ' + BACK : '';
@@ -1841,10 +1839,10 @@ document.querySelectorAll('[data-count]').forEach(el => {
   el.textContent = to;
 });
 
-// ── Video: big screens only, and only once the page has loaded ──
+// ── Video: only once the page has loaded. If a phone won't play it, the photo stays. ──
 (function(){
   const c = navigator.connection || {};
-  if(calm || c.saveData || !matchMedia('(min-width:821px)').matches) return;
+  if(calm || c.saveData) return;
   const start = () => document.querySelectorAll('video[data-play]').forEach(v => { v.muted = true; v.addEventListener('playing', () => v.classList.add('on'), {once:true}); v.play().catch(() => {}); });
   document.readyState === 'complete' ? start() : addEventListener('load', start);
 })();
