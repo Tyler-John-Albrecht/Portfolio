@@ -66,22 +66,22 @@ ul{list-style:none}
 .btn>span{transform:skewX(10deg);display:inline-flex;align-items:center;gap:10px;position:relative;z-index:2}
 .btn{position:relative;overflow:hidden}
 .btn::after{content:'';position:absolute;top:-12%;bottom:-12%;left:-85%;width:55%;background:linear-gradient(105deg,transparent 12%,rgba(255,255,255,.45) 50%,transparent 88%);transform:skewX(-22deg);transition:left .65s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:1}
-.btn:hover::after{left:135%}
-.btn:hover{transform:skewX(-10deg) translateY(-2px)}
+.btn:is(:hover,.hov)::after{left:135%}
+.btn:is(:hover,.hov){transform:skewX(-10deg) translateY(-2px)}
 .btn:active{transform:skewX(-10deg) scale(.98)}
 .btn-green{background:#0E9C20;color:#fff;box-shadow:0 8px 24px rgba(14,156,32,.28)}
-.btn-green:hover{box-shadow:0 12px 32px rgba(14,156,32,.42)}
+.btn-green:is(:hover,.hov){box-shadow:0 12px 32px rgba(14,156,32,.42)}
 .btn-dark{background:#2E2E2E;color:#fff}
 .btn-dark:hover{background:#0E9C20}
 .btn-line{border:2px solid #fff;color:#fff;background:transparent}
-.btn-line:hover{background:#fff;color:#2E2E2E}
+.btn-line:is(:hover,.hov){background:#fff;color:#2E2E2E}
 .btn-line.grn{border-color:#0E9C20;color:#0E9C20}
 .btn-line.grn:hover{background:#0E9C20;color:#fff}
 .arr{position:relative;width:.95em;height:.7em;overflow:hidden;flex-shrink:0}
 .arr svg{position:absolute;inset:0;width:100%;height:100%;transition:transform .3s cubic-bezier(.22,1,.36,1)}
 .arr svg:nth-child(2){transform:translateX(-130%)}
-.btn:hover .arr svg:first-child{transform:translateX(130%)}
-.btn:hover .arr svg:nth-child(2){transform:translateX(0)}
+.btn:is(:hover,.hov) .arr svg:first-child{transform:translateX(130%)}
+.btn:is(:hover,.hov) .arr svg:nth-child(2){transform:translateX(0)}
 
 /* ── NAV ── */
 #nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:16px 0;transition:background .3s,box-shadow .3s,padding .3s}
@@ -669,17 +669,18 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 /* 1. The hero is pinned: the leaves keep falling, then one slanted green panel crosses and leaves the before/after behind it. */
 html.wash{--run:110svh}
 html.wash #hero{height:calc(100svh + var(--run));min-height:0;display:block;padding:0;pointer-events:none;z-index:2;background:none}
-/* The hero lives outside the scrolling page, like the menu bar, so scrolling can't move it at all. #hero stays behind as the empty space it scrolls through. */
-#still{position:fixed;top:0;left:0;width:100%;height:100svh;z-index:3;overflow:hidden;color:#fff;pointer-events:none}
-html.wash #hero .catch{position:sticky;top:0;height:100svh;pointer-events:auto;touch-action:pan-y}
-html.wash #hero .catch.off{pointer-events:none}
+/* The hero sits still BEHIND the scrolling page, so scrolling can't move it and every swipe lands on the page. #hero stays in the page as a clear window onto it. */
+#still{position:fixed;top:0;left:0;width:100%;height:100svh;z-index:0;overflow:hidden;color:#fff}
+html.wash #scrollport{position:relative;z-index:1}
+html.wash #scrollport.clear{background:none}
+html.wash #scrollport.clear #beforeafter{visibility:hidden}
+html.wash #hero .catch{position:sticky;top:0;height:100svh;overflow:hidden;pointer-events:auto;touch-action:pan-y}
+html.wash #hero .catch.off{visibility:hidden;pointer-events:none}
 html.wash #hero .catch i{position:absolute;cursor:pointer;-webkit-tap-highlight-color:transparent}
 html.wash #hero .catch.shut i{pointer-events:none}
-@media (hover:hover) and (pointer:fine){#still:not(.shut) .btn{pointer-events:auto}}
 #still .btn.dn{transform:skewX(-10deg) scale(.96)}
 html.wash :is(#hero,#still) .stage{position:absolute;inset:0;display:flex;align-items:center;height:100svh;min-height:0;overflow:hidden;padding:80px 0 0;background:none}
-html.wash :is(#hero,#still) .stage.under .bg,html.wash :is(#hero,#still) .stage.under .inner{visibility:hidden}
-html.wash :is(#hero,#still) .stage.gone{visibility:hidden}
+html.wash #still.off{visibility:hidden}
 html.wash :is(#hero,#still) .slab{position:absolute;z-index:4;top:-2px;bottom:-2px;left:0;width:calc(100% + 32svh);display:grid;place-items:center;background:#0E9C20;border-left:clamp(12px,1.5vw,28px) solid #15D42E;color:#fff;will-change:transform;transform:translateX(-300vw)}
 html.wash :is(#hero,#still) .slab b{font-family:'Oswald',sans-serif;font-weight:700;font-size:17vw;line-height:1;letter-spacing:-.01em;text-transform:uppercase;transform:skewX(10deg);white-space:nowrap}
 @media (max-height:500px) and (min-width:821px){:is(#hero,#still) p.lead,:is(#hero,#still) .ecochips{display:none}}
@@ -1668,23 +1669,22 @@ if(FX){
     const plain = () => { if(squeegee) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); squeegee.show(); } }), {threshold:.5}).observe(squeegee.ba); };
     if(!stage || !pin || hero.nextElementSibling !== next || !squeegee) return plain();
     document.documentElement.classList.add('wash');
-    // The panel is wider than the screen. While it covers everything, what's behind it changes. The hero itself sits outside the scrolling page, so it can't shake.
+    // The panel is wider than the screen. While it covers everything, what's behind it changes. The hero itself sits still behind the scrolling page, so it can't shake.
     const vid = stage.querySelector('.bg video'), slab = make('slab');
-    slab.innerHTML = '<b>Evergreen</b>'; stage.append(slab);
+    slab.innerHTML = '<b>Evergreen</b>';
     const still = document.createElement('div'); still.id = 'still'; still.append(stage); port.before(still);
     // What the finger touches: a clear sheet in the page, so a swipe on the hero scrolls, with a spot over each button.
     const sheet = make('catch'), btns = Array.from(stage.querySelectorAll('.heroCtas .btn'));
-    const spots = btns.map(b => { const s = make('', 'i'), dn = v => () => b.classList.toggle('dn', v); s.addEventListener('click', () => b.click()); s.addEventListener('pointerdown', dn(true)); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => s.addEventListener(t, dn(false))); sheet.append(s); return s; });
-    hero.append(sheet); let edge = 0;
-    still.addEventListener('wheel', e => { port.scrollTop += e.deltaY * (e.deltaMode === 1 ? 32 : 1); }, {passive:true});
+    const spots = btns.map(b => { const s = make('', 'i'), dn = v => () => b.classList.toggle('dn', v), hov = v => e => b.classList.toggle('hov', v && e.pointerType === 'mouse'); s.addEventListener('pointerenter', hov(true)); s.addEventListener('pointerleave', hov(false)); s.addEventListener('click', () => b.click()); s.addEventListener('pointerdown', dn(true)); ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => s.addEventListener(t, dn(false))); sheet.append(s); return s; });
+    sheet.append(slab); hero.append(sheet); let edge = 0;
     const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
     let W = 1, H = 1, RUN = 1, PW = 1, X = 1, to = 0, p = -1, on = false;
     const draw = () => {
       const k = clamp((p - .12) / .84, 0, 1), x = W + X - (W + PW + X * 2) * k;
       slab.style.transform = k ? 'translate3d(' + x.toFixed(1) + 'px,0,0) skewX(-10deg)' : '';
       const under = x + PW / 2 < W / 2, shut = x - X < edge;
-      stage.classList.toggle('under', under); stage.classList.toggle('gone', k >= 1);
-      sheet.classList.toggle('off', under); sheet.classList.toggle('shut', shut); still.classList.toggle('shut', shut);
+      still.classList.toggle('off', under); port.classList.toggle('clear', !under);
+      sheet.classList.toggle('off', k >= 1); sheet.classList.toggle('shut', shut);
       if(p > .9) squeegee.show();
     };
     // A mouse wheel moves in steps, so ease between them. A thumb is already smooth, so follow it exactly.
