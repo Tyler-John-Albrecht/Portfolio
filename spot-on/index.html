@@ -392,10 +392,6 @@ footer{background:#0B1F2A;color:#fff;padding:84px 0 0}
 .tier .btn{width:100%;margin-top:auto;justify-content:center}
 .pricenote{text-align:center;max-width:70ch;margin:34px auto 0;font-size:13.5px;color:#5A6670}
 .pricenote b{color:#23303A}
-.phototext{text-align:center;margin-top:24px}
-.phototext .btn svg{width:20px;height:20px;flex-shrink:0}
-.phototext p{margin-top:14px;text-wrap:balance;font-size:15.5px;color:#5A6670}
-.phototext p b{color:#23303A;font-weight:600;white-space:nowrap}
 .phototext .pc{display:none}
 @media (hover:hover) and (pointer:fine){.phototext .pc{display:inline}.phototext .ph{display:none}}
 
@@ -945,16 +941,49 @@ html.fx .ride2 .tv{position:absolute;z-index:3;left:0;top:0;width:60px;pointer-e
 @media (max-width:767px) and (max-height:620px){html.fx .ride2 .pstep{padding:18px 18px 4px}html.fx .ride2 .pstep p{font-size:16px;line-height:1.4}html.fx .ride2 .pstep h3{font-size:25px;margin-bottom:8px}html.fx #process .ride2 h2.display{font-size:44px!important}}
 /* small laptops and sideways tablets: the menu stays on one line */
 .navlinks a{white-space:nowrap}@media (min-width:961px) and (max-width:1099px){.navlinks{gap:clamp(13px,1.9vw,20px)}.navlinks a{letter-spacing:.06em}}
-/* computers: the photo offer gets its own dark bar so it can't be scrolled past */
+/* "Text us a photo" bar: two snapshots break out of the frame, one glow when it scrolls into view */
+.quotebar{position:relative;margin-top:44px;padding:36px 22px 32px;background:radial-gradient(90% 120% at 78% 50%,#0F3E55 0%,#0B1F2A 62%);border-top:4px solid #35C3F0;box-shadow:0 26px 54px rgba(11,31,42,.28);text-align:center}
+.quotebar .pricenote{margin:0 auto;max-width:60ch;color:#C4CED6;text-wrap:balance}
+.quotebar .pricenote b{display:block;margin-bottom:12px;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:30px;line-height:1.12;text-wrap:balance}
+.quotebar .pricenote i{font-style:normal;color:#35C3F0}
+.snaps{position:relative;display:block;width:250px;height:226px;margin:26px auto 24px}
+.snaps span{position:absolute;display:block;width:172px;padding:9px 9px 0;background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.45);transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .4s}
+.snaps img{display:block;width:100%;height:auto;aspect-ratio:8/7;object-fit:cover}
+.snaps em{display:block;padding:8px 0 9px;font-family:'Oswald',sans-serif;font-style:normal;font-weight:500;font-size:15px;line-height:1.2;color:#23303A;text-align:center}
+.snaps .s1{right:0;top:0;transform:rotate(8deg)}
+.snaps .s2{left:0;top:22px;transform:rotate(-7deg)}
+.phototext .btn{width:calc(100% - 14px);justify-content:center;font-size:clamp(17px,5.1vw,20px);font-weight:600;white-space:nowrap;padding:21px 12px;box-shadow:0 0 0 2px #7FDDFA,0 0 34px rgba(53,195,240,.55)}
+.phototext .btn svg{width:26px;height:26px;flex-shrink:0}
+.phototext p{margin-top:18px;font-size:15.5px;color:#C4CED6;text-wrap:balance}
+.phototext p b{color:#fff;font-weight:600;white-space:nowrap}
+@media (min-width:640px){.quotebar{padding:44px 40px 40px}.phototext .btn{width:auto;min-width:320px}}
 @media (min-width:1024px){
-  .quotebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:56px;align-items:center;margin-top:44px;padding:44px 52px;background:#0B1F2A;border-top:4px solid #35C3F0;box-shadow:0 26px 54px rgba(11,31,42,.22)}
-  .quotebar .pricenote{margin:0;max-width:66ch;text-wrap:pretty;text-align:left;color:#C4CED6}
-  .quotebar .pricenote b{display:block;margin-bottom:12px;color:#fff;font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:clamp(28px,2.5vw,38px);line-height:1.12}
-  .quotebar .phototext{margin:0}
-  .quotebar .phototext .btn{font-size:19px;padding:22px 38px}
-  .quotebar .phototext .btn svg{width:26px;height:26px}
-  .quotebar .phototext p{margin-top:18px;color:#C4CED6;min-width:300px}
-  .quotebar .phototext p b{color:#fff}
+  .quotebar{display:grid;grid-template-columns:minmax(0,1fr) 262px auto;gap:28px;align-items:center;margin-top:56px;padding:40px 36px;text-align:left}
+  .quotebar .pricenote{margin:0;text-align:left}
+  .quotebar .pricenote b{font-size:clamp(28px,2.6vw,40px)}
+  .snaps{width:262px;height:190px;margin:0}
+  .snaps span{width:190px}
+  .snaps .s1{top:-46px}
+  .snaps .s2{top:-6px}
+  .phototext{text-align:center}
+  .phototext .btn{min-width:0;font-size:21px;padding:24px 30px}
+}
+@media (min-width:1280px){
+  .quotebar{grid-template-columns:minmax(0,1fr) 300px auto;gap:44px;margin-top:88px;padding:46px 52px}
+  .snaps{width:300px;align-self:start}.snaps span{width:214px}.snaps .s1{top:-82px}.snaps .s2{top:-32px}
+  .phototext .btn{padding:26px 40px;font-size:23px}
+}
+@media (hover:hover) and (pointer:fine){
+  .phototext .btn:hover{transform:skewX(-10deg) scale(1.05);box-shadow:0 0 0 2px #fff,0 0 46px rgba(53,195,240,.8)}
+  .phototext .btn:active{transform:skewX(-10deg) scale(.98)}
+  .quotebar:has(.snaps:hover) .s1,.quotebar:has(.btn:hover) .s1{transform:rotate(12deg) translateX(8px)}
+  .quotebar:has(.snaps:hover) .s2,.quotebar:has(.btn:hover) .s2{transform:rotate(-10deg) translateX(-6px)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .quotebar.rv:not(.in) .s1,.quotebar.rv:not(.in) .s2{opacity:0;transform:translateY(-46px) rotate(0)}
+  .quotebar.in .s2{transition-delay:.12s}
+  .quotebar.in .phototext .btn{animation:ptglow 1.5s .55s ease-out 1}
+  @keyframes ptglow{35%{box-shadow:0 0 0 4px #BDF0FF,0 0 80px 10px rgba(53,195,240,.95)}}
 }
 </style>
 </head>
@@ -1256,9 +1285,13 @@ html.fx .ride2 .tv{position:absolute;z-index:3;left:0;top:0;width:60px;pointer-e
       </div>
     </div>
     <div class="quotebar rv">
-    <p class="pricenote"><b>Every price above is a starting point.</b> A work van carrying three years of job-site dust and a garaged weekend car are not the same afternoon. Text us one photo and you'll have the exact number before anything is booked &mdash; boats are quoted by the foot, RVs and bikes by the job.</p>
+    <p class="pricenote"><b>Every price above is a <i>starting point.</i></b> A work van carrying three years of job-site dust and a garaged weekend car are not the same afternoon. Text us one photo and you'll have the exact number before anything is booked &mdash; boats are quoted by the foot, RVs and bikes by the job.</p>
+    <a class="snaps" href="sms:4075550142?&amp;body=Hey%20Spot%20On%2C%20what%20would%20it%20cost%20to%20detail%20this%3F" data-phototext aria-hidden="true" tabindex="-1">
+      <span class="s1"><picture><source srcset="photos/spoton-text-rv.webp" type="image/webp"><img src="photos/spoton-text-rv.jpg" width="480" height="420" alt="" loading="lazy"></picture><em>&nbsp;</em></span>
+      <span class="s2"><picture><source srcset="photos/spoton-text-interior.webp" type="image/webp"><img src="photos/spoton-text-interior.jpg" width="480" height="420" alt="" loading="lazy"></picture><em>No judgment.</em></span>
+    </a>
     <div class="phototext">
-      <a href="sms:4075550142?&amp;body=Hey%20Spot%20On%2C%20what%20would%20it%20cost%20to%20detail%20this%3F" class="btn btn-blue" id="photoText"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500A1.500 1.500 0 0 1 4.500 7H7l1.800-2.500h6.400L17 7h2.500A1.500 1.500 0 0 1 21 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.600"/></svg>Text us a photo</span></a>
+      <a href="sms:4075550142?&amp;body=Hey%20Spot%20On%2C%20what%20would%20it%20cost%20to%20detail%20this%3F" class="btn btn-blue" id="photoText" data-phototext><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500A1.500 1.500 0 0 1 4.500 7H7l1.800-2.500h6.400L17 7h2.500A1.500 1.500 0 0 1 21 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.600"/></svg>Text us a photo</span></a>
       <p role="status"><span class="ph">Opens your texts. Add a photo and hit send.</span><span class="pc">From your phone, text it to <b>407-555-0142</b></span></p>
     </div>
     </div>
@@ -1612,14 +1645,14 @@ html.fx .ride2 .tv{position:absolute;z-index:3;left:0;top:0;width:60px;pointer-e
 (function(){
   var b = document.getElementById('photoText');
   if (!b) return;
-  b.addEventListener('click', function(e){
+  document.querySelectorAll('[data-phototext]').forEach(function(l){ l.addEventListener('click', function(e){
     if (!matchMedia('(hover:hover) and (pointer:fine)').matches || !navigator.clipboard) return;
     e.preventDefault();
     var pc = b.parentNode.querySelector('.pc'), num = pc.querySelector('b').textContent;
     navigator.clipboard.writeText(num).then(function(){
       pc.innerHTML = 'Number copied. Text your photo to <b>' + num + '</b>';
     }, function(){});
-  });
+  }); });
 })();
 /* --- sticky bar behaviour --- */
 (function(){
