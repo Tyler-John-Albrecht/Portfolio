@@ -317,6 +317,15 @@ html.fx #start.go h2{color:#fff;-webkit-text-stroke:0;animation:launch .6s cubic
 @keyframes shake{0%,100%{translate:0 0}12%{translate:-3px 2px}25%{translate:3px -2px}37%{translate:-2px -2px}50%{translate:3px 2px}62%{translate:-3px 0}75%{translate:2px 2px}87%{translate:-1px -1px}}
 .laptime{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:46px;font-family:"Barlow Condensed",sans-serif;font-weight:900;text-transform:uppercase;color:#fff;font-size:clamp(30px,6vw,64px);line-height:1}.laptime b{color:#FFA34D;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){#booking-card,#menu,#menu a,#menu .btn{transition-duration:.01s!important;transition-delay:0s!important}}
+/* ── Starting prices and questions ── */
+.head .smp{display:inline-block;margin-top:22px;padding:6px 16px;background:#F2F0EC;color:#060608;font-weight:600;font-size:15px;line-height:1.5}
+.from{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}.from span{color:var(--soft);font-size:16px}.from b{font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:52px;line-height:.9;color:#fff}.best .from b{font-size:64px;color:#FF7A1C}
+#faq{padding:120px 0 130px;background:#060608}#faq .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:start}#faq .head{text-align:left;margin:0}#faq h2{font-size:clamp(2.7rem,4.6vw,5rem)}#faq .hot{white-space:nowrap}
+.qa details{border-top:2px solid #2B2B31}.qa details:last-child{border-bottom:2px solid #2B2B31}.qa details[open]{border-top-color:#FF7A1C}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:14px 0;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:27px;line-height:1.1;text-transform:uppercase}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'';flex:none;width:20px;height:20px;background:linear-gradient(#FF7A1C,#FF7A1C) 50%/100% 4px no-repeat,linear-gradient(#FF7A1C,#FF7A1C) 50%/4px 100% no-repeat;transition:transform .3s var(--out)}.qa details[open] summary::after{transform:rotate(135deg)}
+.qa p{padding:0 40px 28px 0;color:#DEDCD8;font-size:18px;line-height:1.55;max-width:38em}
+@media (max-width:950px){#faq{padding:84px 0 90px}#faq .wrap{grid-template-columns:minmax(0,1fr);gap:32px}#faq h2{font-size:clamp(41px,12.6vw,60px)}.qa summary{font-size:24px;min-height:68px}.qa p{font-size:17px;padding-right:12px}.from b{font-size:42px}.best .from b{font-size:46px}.from{margin-bottom:6px}}
 </style>
 <script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 <style id="wide">
@@ -532,6 +541,7 @@ html.fx .ride2 .odo i{font-style:normal;display:block}html.fx .ride2 .odo span{d
       <div class="label">Choose Your Level</div>
       <h2>WHAT DOES YOUR<br><span class="hot">CAR NEED?</span></h2>
       <p class="sub">Every service is done by hand, with professional-grade products, on Marcus's schedule. No rushing. No shortcuts. He takes pride in every vehicle he touches.</p>
+      <p class="smp">Sample prices. Yours go here.</p>
     </div>
     <div class="rail" id="rail">
       <div class="pkg">
@@ -539,6 +549,7 @@ html.fx .ride2 .odo i{font-style:normal;display:block}html.fx .ride2 .odo span{d
         <div class="in">
           <div class="label dim">Entry Level</div>
           <h3>THE FULL DETAIL</h3>
+          <div class="from"><span>Starts at</span><b>$199</b></div>
           <p>Inside and out. Your vehicle gets a thorough hand wash, deep interior clean, and that showroom finish you forgot it could have.</p>
           <ul>
             <li>Full exterior hand wash &amp; dry</li>
@@ -555,6 +566,7 @@ html.fx .ride2 .odo i{font-style:normal;display:block}html.fx .ride2 .odo span{d
         <div class="in">
           <div class="label">Most Popular</div>
           <h3>STAGE 1 CORRECTION</h3>
+          <div class="from"><span>Starts at</span><b>$449</b></div>
           <p>Marcus's most-booked service. Machine polish removes swirl marks, scratches, and oxidation — your paint looks new again.</p>
           <ul>
             <li>Everything in the Full Detail</li>
@@ -572,6 +584,7 @@ html.fx .ride2 .odo i{font-style:normal;display:block}html.fx .ride2 .odo span{d
         <div class="in">
           <div class="label dim">Maximum Protection</div>
           <h3>CERAMIC COATING</h3>
+          <div class="from"><span>Starts at</span><b>$899</b></div>
           <p>Marcus is a certified ceramic coating specialist. One application protects your paint for years — repels water, UV, and road grime.</p>
           <ul>
             <li>Full decontamination wash &amp; clay bar</li>
@@ -679,6 +692,20 @@ html.fx .ride2 .odo i{font-style:normal;display:block}html.fx .ride2 .odo span{d
   </div>
 </section>
 
+<!-- ═══ QUESTIONS ═══ -->
+<section id="faq" data-label="FAQs">
+  <div class="wrap">
+    <div class="head"><h2>BEFORE YOU<br>HAND OVER <span class="hot">THE KEYS.</span></h2></div>
+    <div class="qa">
+      <details name="faq" open><summary>What does it cost?</summary><p>The Full Detail starts at $199, Stage 1 Correction at $449, and Ceramic Coating at $899. The size of your vehicle and the shape it's in decide the rest. Marcus gives you the price before he starts.</p></details>
+      <details name="faq"><summary>Do I have to bring it to you?</summary><p>No. Drop it at 418 Prestige Row, or text Marcus and he'll set it up at your place.</p></details>
+      <details name="faq"><summary>What will Stage 1 take out?</summary><p>Swirl marks, light scratches and oxidation. If your fingernail catches in a scratch, it's too deep to polish out safely. Marcus will point those out before he starts.</p></details>
+      <details name="faq"><summary>How long will you have my car?</summary><p>Most full details are done the same day. Stage 1 takes a full day. Ceramic takes longer, because the paint gets corrected first and the coating has to cure before it gets wet.</p></details>
+      <details name="faq"><summary>I drive a daily, not an exotic. Is that okay?</summary><p>That's most of what rolls in. Trucks, minivans and work cars get the same hands and the same products as the supercars.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ FINAL CALL ═══ -->
 <section id="start" data-label="Book Your Detail">
   <img class="tail" src="photos/exotic-rear.webp" alt="" loading="lazy" width="1280" height="720">
@@ -731,6 +758,7 @@ port.addEventListener('scroll', ask, {passive:true});
 const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
 const resize = () => { onSize.forEach(f => f()); ask(); };
 addEventListener('resize', resize); addEventListener('load', resize);
+document.querySelectorAll('.qa details').forEach(e => e.addEventListener('toggle', resize));
 
 // ── Sideways: scroll down and this section holds still while you travel across it. ──
 // Built only when motion is on. Inside Studio, and with motion turned off, the page keeps its plain layout.
@@ -1078,7 +1106,8 @@ window.BRECHTLAND_ADVISOR = {
   siteId        : "fast-exotic-detailing",
   endpoint      : "https://script.google.com/macros/s/AKfycbygaRA6kYTeA1LXzhqP75AmcvNSCQAuHsRZx1oRPQd0MU9f9oMykiZXEqXeVbG-5lwC/exec",
   demo          : false,
-  bottomOffsetMobile: 84
+  bottomOffsetMobile: 84,
+  copy          : { price: "The Full Detail starts at $199, Stage 1 Correction at $449, and Ceramic Coating at $899.<br><br>Your vehicle's size and shape decide the rest. Marcus will give you one exact price before anything starts." }
 };
 </script>
 <script>

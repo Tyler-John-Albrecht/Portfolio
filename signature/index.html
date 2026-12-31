@@ -380,6 +380,13 @@ footer{background:#050609;border-top:1px solid rgba(255,255,255,.06)}
   #hishers .duo{height:320px}
   .foot{grid-template-columns:1fr}
 }
+/* ── Questions: red side, blue side ── */
+#faq{background:#07080C}#faq .wrap{display:grid;grid-template-columns:5fr 7fr;gap:70px;align-items:start}
+.qa{display:grid;gap:12px}.qa details{--q:#FF2A45;background:#12141C;border-left:4px solid var(--q)}.qa details:nth-child(even){--q:#2E7CFF}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:68px;padding:14px 24px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:19px;line-height:1.3;color:#F2F3F7}.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'';flex:none;width:16px;height:16px;background:linear-gradient(var(--q),var(--q)) 50%/100% 2.5px no-repeat,linear-gradient(var(--q),var(--q)) 50%/2.5px 100% no-repeat;transition:transform .3s var(--out)}.qa details[open] summary::after{transform:rotate(135deg)}
+.qa p{padding:0 24px 24px;color:#C7CCD6;font-size:17px;line-height:1.6;max-width:38em}
+@media (max-width:899px){#faq .wrap{grid-template-columns:minmax(0,1fr);gap:28px}.qa summary{font-size:18px;padding:14px 18px}.qa p{padding:0 18px 22px;font-size:16.5px}}
 </style>
 <!-- BRECHTLAND-MOBILE-CHROME:START (generated) -->
 <!-- Paints the phone's status-bar strip in the site colour. Without it iOS
@@ -1186,6 +1193,20 @@ html.fx .ride2 .fin .btn{position:absolute;z-index:3;left:50%;translate:-50% 0;b
   </div>
 </section>
 
+<!-- ═══ QUESTIONS ═══ -->
+<section id="faq" class="sect" data-label="FAQs">
+  <div class="wrap">
+    <h2 class="disp rv">Ask it before <span class="grad-rb">you book it.</span></h2>
+    <div class="qa rv">
+      <details name="faq" open><summary>What does it cost?</summary><p>A Signature Wash starts at $89, an interior at $199, paint correction at $299 and ceramic at $599. Size and condition decide the rest, and your quote is locked before we start.</p></details>
+      <details name="faq"><summary>How long will you have my car?</summary><p>A wash or an interior is usually same day. The Revival takes one day in the bay. The Protection takes longer, because a coating has to cure before it gets wet.</p></details>
+      <details name="faq"><summary>Do I need correction before ceramic?</summary><p>Yes, if there are swirls. A coating seals in whatever is under it, so we only put it over corrected paint.</p></details>
+      <details name="faq"><summary>Will every scratch come out?</summary><p>Most will. If your fingernail catches in it, it's too deep to polish safely. Tyler will show you those before he starts.</p></details>
+      <details name="faq"><summary>How fast should I get lovebugs off?</summary><p>Same day if you can. Florida heat bakes them on, and they can etch the clear coat. Ceramic buys you time, because they rinse off a lot easier.</p></details>
+    </div>
+  </div>
+</section>
+
 <!-- ═══ CTA ═══ -->
 <section id="cta" data-label="Final CTA">
   <div class="bg" role="img" aria-label="Snow foam cascading down glossy red bodywork"></div>
@@ -1360,6 +1381,7 @@ const topOf = el => el.getBoundingClientRect().top + port.scrollTop;
 const resize = () => { onSize.forEach(f => f()); ask(); };
 addEventListener('resize', resize);
 addEventListener('load', resize);
+document.querySelectorAll('.qa details').forEach(e => e.addEventListener('toggle', resize));
 
 // ── Sideways: scroll down and this section holds still while you travel across it. ──
 // Built only when motion is on. Inside Studio, and with motion turned off, the page keeps its plain layout.

@@ -436,6 +436,10 @@ footer{background:#1A1D1B;color:#fff;padding:84px 0 0}
 #bkErr{display:none;grid-column:1/-1;color:#c0392b;font-size:13px}
 @media(max-width:560px){#bkForm{grid-template-columns:1fr}}
 @media(max-width:960px){.tiers,.psteps{grid-template-columns:1fr}.gwrap{flex-direction:column;text-align:center;clip-path:none;padding:38px 26px}}
+/* ── Starting prices ── */
+.smp{display:inline-block;margin-top:18px;padding:6px 16px;background:#12150F;color:#fff;font-weight:600;font-size:15px;line-height:1.5;transform:skewX(-10deg)}
+.tier .from{display:flex;align-items:baseline;gap:10px;margin-bottom:20px}.from span{font-size:15px;color:#5A5F5A}.from b{font-family:'Oswald',sans-serif;font-weight:600;font-size:44px;line-height:1;color:#12150F}.pop .from b{font-size:54px;color:#0B8019}
+@media (min-width:1700px){.from b{font-size:56px}.pop .from b{font-size:68px}.from span{font-size:17px}}
 </style>
 <!-- BRECHTLAND-MOBILE-CHROME:START (generated) -->
 <!-- Paints the phone's status-bar strip in the site colour. Without it iOS
@@ -1014,11 +1018,13 @@ html.fx .ride2 .end .btn{position:absolute;left:50%;translate:-50% 0;bottom:calc
     <div class="head">
       <span class="kick rv">Pick your clean</span>
       <h2 class="display rv">Three packages, one standard</h2>
+      <p class="smp">Sample prices. Yours go here.</p>
     </div>
     <div class="tiers">
       <div class="tier rv">
         <h3>The Refresh</h3>
         <div class="tsub">In &amp; out, same day</div>
+        <div class="from"><span>Starts at</span><b>$129</b></div>
         <ul>
           <li>Hand wash &amp; spot-free dry</li>
           <li>Interior vacuum &amp; wipe-down</li>
@@ -1031,6 +1037,7 @@ html.fx .ride2 .end .btn{position:absolute;left:50%;translate:-50% 0;bottom:calc
         <span class="badge">Most Popular</span>
         <h3>The Full Detail</h3>
         <div class="tsub">Our signature detail</div>
+        <div class="from"><span>Starts at</span><b>$279</b></div>
         <ul>
           <li>Everything in The Refresh</li>
           <li>Full-interior deep clean</li>
@@ -1043,6 +1050,7 @@ html.fx .ride2 .end .btn{position:absolute;left:50%;translate:-50% 0;bottom:calc
       <div class="tier rv" style="transition-delay:.16s">
         <h3>The Evergreen</h3>
         <div class="tsub">Protection that stays</div>
+        <div class="from"><span>Starts at</span><b>$899</b></div>
         <ul>
           <li>Everything in The Full Detail</li>
           <li>Machine polish — swirl removal</li>
@@ -2015,7 +2023,8 @@ window.BRECHTLAND_ADVISOR = {
   siteId        : "evergreen-eco-detail",
   endpoint      : "https://script.google.com/macros/s/AKfycbygaRA6kYTeA1LXzhqP75AmcvNSCQAuHsRZx1oRPQd0MU9f9oMykiZXEqXeVbG-5lwC/exec",
   demo          : false,
-  bottomOffsetMobile: 84
+  bottomOffsetMobile: 84,
+  copy          : { price: "The Refresh starts at $129, The Full Detail at $279, and The Evergreen at $899.<br><br>Your vehicle's size and shape decide the rest. Nathan will give you one exact price before anything starts." }
 };
 </script>
 <script>

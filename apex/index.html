@@ -305,6 +305,9 @@ html.fx .ride .rung{position:absolute;left:var(--gt);right:var(--gt);bottom:16px
   html.fx .ride .say2{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:0;left:22px;right:22px;bottom:14px}html.fx .ride h3{align-self:flex-start;font-size:clamp(31px,9vw,52px);margin-bottom:10px}html.fx .ride .say2 p{font-size:17px;margin-bottom:6px}
   html.fx .ride .rung{bottom:calc(var(--sb) + 12px)}
 }
+/* ── Starting prices ── */
+.smp{display:inline-block;margin-top:22px;padding:6px 16px;background:#EDEFF4;color:#0C0D11;font-weight:600;font-size:15px;line-height:1.5;transform:skewX(-12deg)}
+.from{margin-top:22px}.from span{display:block;font-size:16px;color:var(--soft)}.from b{display:block;font-family:'Montserrat',sans-serif;font-weight:900;font-style:italic;font-size:46px;line-height:1.05;letter-spacing:-.03em;color:#fff}.pop .from b{font-size:64px;color:#6CE83C}
 </style>
 <script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 </head>
@@ -449,21 +452,24 @@ html.fx .ride .rung{position:absolute;left:var(--gt);right:var(--gt);bottom:16px
 <!-- ═══ PACKAGES ═══ -->
 <section id="packages" class="packages" data-label="Tint Packages">
   <div class="wrap">
-    <div class="head"><h2>Three packages. <em>Zero guesswork.</em></h2></div>
+    <div class="head"><h2>Three packages. <em>Zero guesswork.</em></h2><p class="smp">Sample prices. Yours go here.</p></div>
     <div class="tiers">
       <div class="tier">
         <h3>Apex Classic</h3><div class="tsub">Privacy and UV</div>
+        <div class="from"><span>Starts at</span><b>$199</b></div>
         <ul><li>Dyed film, full vehicle</li><li>99% UV blocked, protects skin and interior</li><li>Factory look privacy shades</li><li>5 year film warranty</li></ul>
         <button type="button" class="btn line wide" data-book="Not sure — need advice"><span>Get My Quote</span></button>
       </div>
       <div class="tier pop">
         <div class="badge"><span>Most Popular</span></div>
         <h3>Apex Pro Nano</h3><div class="tsub">Heat and privacy</div>
+        <div class="from"><span>Starts at</span><b>$349</b></div>
         <ul><li>Nano carbon film, full vehicle</li><li>80% infrared heat rejection</li><li>99% UV blocked, zero purple fade</li><li>GPS and toll tags work fine</li><li>10 year film warranty</li></ul>
         <button type="button" class="btn wide" data-book="Full vehicle — carbon"><span>Get My Quote</span></button>
       </div>
       <div class="tier">
         <h3>Apex Ceramic Ultra</h3><div class="tsub">Maximum everything</div>
+        <div class="from"><span>Starts at</span><b>$549</b></div>
         <ul><li>Multi layer ceramic, full vehicle</li><li>95% infrared heat rejection</li><li>Windshield strip included</li><li>Lifetime film and labor warranty</li></ul>
         <button type="button" class="btn line wide" data-book="Full vehicle — ceramic"><span>Get My Quote</span></button>
       </div>
@@ -800,7 +806,8 @@ window.BRECHTLAND_ADVISOR = {
   siteId        : "neon-tint-studio",
   endpoint      : "https://script.google.com/macros/s/AKfycbygaRA6kYTeA1LXzhqP75AmcvNSCQAuHsRZx1oRPQd0MU9f9oMykiZXEqXeVbG-5lwC/exec",
   demo          : false,
-  bottomOffsetMobile: 84
+  bottomOffsetMobile: 84,
+  copy          : { price: "Apex Classic starts at $199, Apex Pro Nano at $349, and Apex Ceramic Ultra at $549.<br><br>Your vehicle's size and shape decide the rest. Preston will give you one exact price before anything starts." }
 };
 </script>
 <script>

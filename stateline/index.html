@@ -233,6 +233,18 @@ html:not(.fx) .playbtn{display:none}
   .fx .services{--dh:calc(var(--fh)*.5);--dw:calc(var(--dh)*1.7);--fl:calc(var(--fh)*.6)}.fx .bay{width:calc(var(--dw) + 24px + 270px)}.fx .refl{height:calc(var(--fh)*.2)}.fx .bay .txt{left:calc(var(--dw) + 24px);top:calc(var(--fh)*.1);bottom:auto}.fx .bay h3{font-size:32px}.fx .bay p{font-size:16px;line-height:1.4}.fx .gate h2{font-size:72px}.fx .gate p{font-size:16px;margin-top:10px}.fx .bays .nums{flex-direction:row;align-items:center;justify-content:space-between}.fx .bays .nums b{font-size:88px}
   .fx .log{display:grid;padding:0 var(--gut)}.view{top:60px;border-radius:12px}.fx .step{padding:20px 0 40px}
 }
+/* ── Reviews: every build gets a shop tag, hung on one wire ── */
+.revs{background:#120D0C;padding:60px 0 20px}.revs .smp{display:block;width:max-content;margin-top:12px;padding:5px 13px;border-radius:7px;background:#F2F6FA;color:#120D0C;font-weight:700;font-size:15px;line-height:1.5}
+.slabs{overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.slabs::-webkit-scrollbar{display:none}.slabs.held{cursor:grabbing}.slabs:focus-visible{outline-offset:-3px}
+html:not(.fx) .slabs{touch-action:auto;cursor:auto}.fx .slabs{overflow:hidden}
+.strip{display:flex;width:max-content}.fx .strip{will-change:transform}html:not(.fx) .strip{padding-left:var(--gut)}.stars{display:block;flex:none}
+
+.slabs{position:relative}.strip{padding-top:26px;background:linear-gradient(#8A7B70,#8A7B70) 0 47px/100% 2px no-repeat}
+.rev{position:relative;flex:none;width:400px;min-height:440px;margin-right:22px;padding:58px 30px 28px;display:flex;flex-direction:column;background:#E9DFCF;color:#1C1512;clip-path:polygon(44px 0,calc(100% - 44px) 0,100% 44px,100% 100%,0 100%,0 44px)}
+.hole{position:absolute;left:50%;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:linear-gradient(#8A7B70,#8A7B70) 50% 50%/100% 2px no-repeat #120D0C;box-shadow:0 0 0 5px #C2571A}
+.rev h3{font-size:46px;line-height:.95}.job{display:block;margin-top:6px;padding-bottom:16px;border-bottom:2px solid #1C1512;font-weight:700;font-size:16px;color:#96400E}
+.rev .q{margin:18px 0 10px;font-weight:700;font-size:21px;line-height:1.3}.rev p{line-height:1.5;color:#1C1512}.rev figcaption{margin-top:auto;padding-top:22px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:17px}.rev .stars{color:#C2571A}
+@media (max-width:899px){.revs{padding:10px 0 0}.rev{width:min(82vw,350px);min-height:400px;margin-right:14px;padding:54px 24px 24px}.rev h3{font-size:41px}.rev .q{font-size:20px}}
 </style>
 <script>/* Set before first paint. Off inside Studio. */(function(){var s=false;try{s=!!(window.frameElement&&window.frameElement.id==="preview")}catch(e){}if(!s&&"IntersectionObserver" in window&&!matchMedia("(prefers-reduced-motion:reduce)").matches)document.documentElement.classList.add("fx")})()</script>
 </head>
@@ -353,6 +365,19 @@ html:not(.fx) .playbtn{display:none}
     <div class="step"><img src="photos/state-drive.webp" width="1200" height="675" alt="Finished car outside at sunrise" loading="lazy"><div><span class="when">Month 14</span><h3>You drive it home</h3><p>You get the keys, the full photo record of the build, and your warranty in writing.</p></div></div>
   </div>
   <div class="wrap nums"><div><b>38</b><span>frame-off builds finished</span></div><div><b>6</b><span>national show wins</span></div><div><b>5 years</b><span>workmanship warranty, in writing</span></div></div>
+</section>
+
+<!-- ═══ REVIEWS. Sample words: swap in the client's real reviews and delete the .smp line. ═══ -->
+<section id="reviews" class="revs" data-label="Customer Reviews">
+  <div class="wrap head"><h2>Ask the people who got theirs back.</h2><p>Swipe or drag to read more. <span class="smp">Sample reviews. Yours go here.</span></p></div>
+  <div class="slabs" id="slabs" tabindex="0" role="group" aria-label="Customer reviews"><div class="strip">
+    <figure class="rev"><i class="hole"></i><h3>1969 Charger</h3><span class="job">Frame-off restoration</span><blockquote><p class="q">My dad's car sat for 31 years. We drove it to breakfast.</p><p>He went quiet for about ten miles. That's my whole review.</p></blockquote><figcaption><svg class="stars" viewBox="0 0 120 24" width="110" height="22" role="img" aria-label="5 out of 5 stars" fill="currentColor"><path transform="translate(0)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/></svg><b>Dale H.</b></figcaption></figure>
+    <figure class="rev"><i class="hole"></i><h3>1967 Mustang</h3><span class="job">Restomod</span><blockquote><p class="q">Photos every Friday. They never missed one.</p><p>I live four states away, and I knew what was happening to that car better than I know my own truck.</p></blockquote><figcaption><svg class="stars" viewBox="0 0 120 24" width="110" height="22" role="img" aria-label="5 out of 5 stars" fill="currentColor"><path transform="translate(0)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/></svg><b>Rob K.</b></figcaption></figure>
+    <figure class="rev"><i class="hole"></i><h3>1972 C10</h3><span class="job">Paint and body</span><blockquote><p class="q">They found more rust, and they showed me.</p><p>I got photos and a price that same day. Nobody touched it until I said yes.</p></blockquote><figcaption><svg class="stars" viewBox="0 0 120 24" width="110" height="22" role="img" aria-label="5 out of 5 stars" fill="currentColor"><path transform="translate(0)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/></svg><b>Luis M.</b></figcaption></figure>
+    <figure class="rev"><i class="hole"></i><h3>1970 Chevelle</h3><span class="job">Engine and drivetrain</span><blockquote><p class="q">It hadn't run since I was in high school.</p><p>It fired on the first turn. I just stood there and let it idle.</p></blockquote><figcaption><svg class="stars" viewBox="0 0 120 24" width="110" height="22" role="img" aria-label="5 out of 5 stars" fill="currentColor"><path transform="translate(0)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/></svg><b>Kevin P.</b></figcaption></figure>
+    <figure class="rev"><i class="hole"></i><h3>1957 Bel Air</h3><span class="job">Interior and trim</span><blockquote><p class="q">My wife will actually ride in it now.</p><p>New seats, new headliner, and the original dash still looks original.</p></blockquote><figcaption><svg class="stars" viewBox="0 0 120 24" width="110" height="22" role="img" aria-label="5 out of 5 stars" fill="currentColor"><path transform="translate(0)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/></svg><b>Frank D.</b></figcaption></figure>
+    <figure class="rev"><i class="hole"></i><h3>1965 GTO</h3><span class="job">Frame-off restoration</span><blockquote><p class="q">The budget I signed is the budget I paid.</p><p>Six stages, six prices, all in writing before they pulled the first bolt.</p></blockquote><figcaption><svg class="stars" viewBox="0 0 120 24" width="110" height="22" role="img" aria-label="5 out of 5 stars" fill="currentColor"><path transform="translate(0)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(24)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(48)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(72)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/><path transform="translate(96)" d="M12 2.5l2.9 6.2 6.8.8-5 4.6 1.3 6.7-6-3.4-6 3.4 1.3-6.7-5-4.6 6.8-.8z"/></svg><b>Steve B.</b></figcaption></figure>
+  </div></div>
 </section>
 
 <!-- ═══ QUESTIONS ═══ -->
@@ -596,7 +621,34 @@ if(FX) (function(){ const log = $id('log'); if(!log) return; const st = Array.fr
   onFrame.push(y => { if(!ys.length || y + innerHeight < ys[0] - 400) return; const line = y + innerHeight * (small() ? .66 : .52); let k = 0; ys.forEach((t, i) => { if(t <= line) k = i; }); if(k !== on){ if(on >= 0 && bar.animate) bar.animate([{transform: 'translateX(' + (k > on ? 0 : 100) + '%)', opacity: 1}, {opacity: 1, offset: .92}, {transform: 'translateX(' + (k > on ? 100 : 0) + '%)', opacity: 0}], {duration: 750, easing: 'cubic-bezier(.77,0,.175,1)'}); on = k; st.forEach((s, i) => s.classList.toggle('on', i === k)); im.forEach((n, i) => n.classList.toggle('lit', i <= k)); } });
 })();
 
-if(FX) document.querySelectorAll('.proof .head>*,.process .head>*,.faq h2,.ask-l>*').forEach(el => { el.classList.add('rise'); when(el, () => { el.classList.add('seen'); setTimeout(() => el.classList.remove('rise', 'seen'), 1000); }, .15); });
+// ── Reviews: roll by themselves. Drag or flick them, hover or hold to stop. ──
+if(FX) (function(){
+  const box = $id('slabs'), track = box && box.firstElementChild; if(!track) return;
+  const set = Array.from(track.children), n = set.length; let x = 0, wide = 0, v = 0, on = false, last = 0, held = null, over = false, off = false, go = false, to = null;
+  const copy = () => { if(!n) return; while((track.children.length / n - 1) * wide < innerWidth + 200 || track.children.length < 2 * n) { set.forEach(c => { const d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); track.append(d); }); wide = track.children[n].offsetLeft - set[0].offsetLeft; if(!wide) break; } };
+  const put = () => { if(wide){ while(x <= -wide) x += wide; while(x > 0) x -= wide; } track.style.transform = 'translate3d(' + x.toFixed(2) + 'px,0,0)'; };
+  const size = () => { if(track.children.length > n) wide = track.children[n].offsetLeft - set[0].offsetLeft; copy(); put(); }; onSize.push(size); size();
+  x = parseFloat(getComputedStyle(box.previousElementSibling).paddingLeft) - 40; put();
+  const tick = t => {
+    if(!on) return;
+    const dt = Math.min(48, t - last || 16) / 1000; last = t;
+    if(!held){ if(to !== null){ const s = to * Math.min(1, dt * 7); x += s; to -= s; if(Math.abs(to) < .5) to = null; } else { if(!over && !off) x -= 42 * dt; x += v * dt; v *= Math.pow(.04, dt); if(Math.abs(v) < 8) v = 0; } put(); }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(es => es.forEach(e => { const was = on; on = e.isIntersecting && (go = go || e.intersectionRatio > .55); if(on && !was){ last = 0; requestAnimationFrame(tick); } }), {threshold: [0, .6]}).observe(box);
+  box.addEventListener('pointerenter', e => { if(e.pointerType === 'mouse') over = true; }); box.addEventListener('pointerleave', () => { over = false; if(held && !held.on) held = null; });
+  box.addEventListener('pointerdown', e => { if(e.button || held) return; held = {id: e.pointerId, x: e.clientX, t: performance.now(), on: false}; v = 0; to = null; });
+  box.addEventListener('pointermove', e => { if(!held || e.pointerId !== held.id) return; const now = performance.now(), dx = e.clientX - held.x;
+    if(!held.on){ if(Math.abs(dx) < 5) return; held.on = true; box.classList.add('held'); try{ box.setPointerCapture(e.pointerId); }catch(_){} }
+    x += dx; v = .7 * (dx / Math.max(1, now - held.t) * 1000) + .3 * v; held.x = e.clientX; held.t = now; put(); });
+  const drop = e => { if(!held || e.pointerId !== held.id) return; v = e.type === 'pointerup' && performance.now() - held.t < 90 ? clamp(v, -2600, 2600) : 0; held = null; box.classList.remove('held'); };
+  box.addEventListener('pointerup', drop); box.addEventListener('pointercancel', drop);
+  box.addEventListener('wheel', e => { if(Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return; e.preventDefault(); v = 0; to = null; x -= e.deltaX; put(); }, {passive:false});
+  box.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? -1 : e.key === 'ArrowLeft' ? 1 : 0; if(!d) return; e.preventDefault(); v = 0; to = (to || 0) + d * wide / n; });
+  box.addEventListener('focus', () => { off = box.matches(':focus-visible'); }); box.addEventListener('blur', () => { off = false; });
+})();
+
+if(FX) document.querySelectorAll('.proof .head>*,.process .head>*,.revs .head>*,.faq h2,.ask-l>*').forEach(el => { el.classList.add('rise'); when(el, () => { el.classList.add('seen'); setTimeout(() => el.classList.remove('rise', 'seen'), 1000); }, .15); });
 
 // ── The sun settles as you reach the last section ──
 if(FX) (function(){ const im = document.querySelector('.dawn'); if(!im) return; const c = im.parentNode; let t = 0; onSize.push(() => { t = topOf(c); }); onFrame.push(y => { if(y < t - innerHeight * 1.1 || y > t + innerHeight * 1.5) return; const k = span(y, t - innerHeight, t + innerHeight * .2); im.style.transform = 'translate3d(0,' + ((1 - k) * 9).toFixed(2) + '%,0) scale(' + mix(1.16, 1, k).toFixed(4) + ')'; }); })();
