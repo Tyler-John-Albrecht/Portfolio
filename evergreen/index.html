@@ -503,7 +503,6 @@ a,button,.btn{touch-action:manipulation}
 #hero .bg::after{z-index:1}
 video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 #hero p.lead{font-weight:400}
-#hero .foam,#hero .sponge,#hero .rubhint{display:none}
 
 @media (min-width:821px){#hero .inner{margin-left:max(4%,calc((100% - 1180px)/2))}}
 
@@ -579,8 +578,8 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 #mobileMenu.open a{opacity:1;transform:none;transition:opacity .3s,transform .45s var(--out)}
 #mobileMenu.open a:nth-child(2){transition-delay:.05s}#mobileMenu.open a:nth-child(3){transition-delay:.09s}#mobileMenu.open a:nth-child(4){transition-delay:.125s}#mobileMenu.open a:nth-child(n+5){transition-delay:.155s}
 @media (min-width:961px){#mobileMenu{display:none}}
-#nav::before{content:'';position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,16,13,.82),rgba(12,16,13,.5) 55%,rgba(12,16,13,0));transition:opacity .3s}#nav.scrolled::before,#nav.sudsy::before,#nav.menu::before{opacity:0}
-#nav.menu{background:#1A1D1B}#nav.sudsy{background:rgba(26,29,27,.97)}
+#nav::before{content:'';position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(12,16,13,.82),rgba(12,16,13,.5) 55%,rgba(12,16,13,0));transition:opacity .3s}#nav.scrolled::before,#nav.menu::before{opacity:0}
+#nav.menu{background:#1A1D1B}
 
 /* Booking */
 #bkOverlay{display:flex;opacity:0;visibility:hidden;transition:opacity .22s,visibility 0s .32s}
@@ -667,30 +666,26 @@ video[data-play]{opacity:0;transition:opacity .8s}video[data-play].on{opacity:1}
 }
 
 /* ═══════════════════════════ MOTION ═══════════════════════════ */
-/* 1. The hero is pinned: foam pours over it, gets rubbed off, and pours again to carry you to the before/after. */
-html.wash #hero{height:200svh;min-height:0;display:block;padding:0;pointer-events:none;z-index:3;background:none}
-html.wash #hero .stage{position:sticky;top:0;height:100svh;min-height:0;overflow:hidden;display:flex;align-items:center;padding:80px 0 0;pointer-events:auto;touch-action:pan-y;background:none}
+/* 1. The hero is pinned: the camera leans in on the car, then one slanted green panel crosses and leaves the before/after behind it. */
+html.wash{--run:130svh}
+html.wash #hero{height:calc(100svh + var(--run));min-height:0;display:block;padding:0;pointer-events:none;z-index:3;background:none}
+html.wash #hero .stage{position:sticky;top:0;display:block;height:100svh;min-height:0;overflow:hidden;padding:0;pointer-events:auto;touch-action:pan-y;background:none}
 html.wash #hero .stage.under{pointer-events:none}
-html.wash #hero .stage.under .bg,html.wash #hero .stage.under .inner{visibility:hidden}
 html.wash #hero .stage.gone{visibility:hidden}
-html.wash #hero .foam{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
-html.wash #hero .foam.off{display:none}
-html.wash #hero .sponge{display:block;position:absolute;left:0;top:0;width:104px;height:66px;margin:-33px 0 0 -52px;z-index:5;pointer-events:none;opacity:0;border-radius:14px 14px 10px 10px;
-  background:radial-gradient(circle at 22% 62%,rgba(0,0,0,.2) 0 4px,transparent 5px),radial-gradient(circle at 48% 74%,rgba(0,0,0,.18) 0 5px,transparent 6px),radial-gradient(circle at 74% 58%,rgba(0,0,0,.2) 0 4px,transparent 5px),radial-gradient(circle at 60% 88%,rgba(0,0,0,.16) 0 3px,transparent 4px),linear-gradient(180deg,#15D42E 0 34%,#0E9C20 34%);box-shadow:0 16px 28px rgba(0,0,0,.38),inset 0 2px 0 rgba(255,255,255,.4)}
-html.wash #hero .rubhint{display:flex;align-items:center;gap:10px;position:absolute;z-index:5;left:50%;top:21svh;transform:translate(-50%,10px);padding:13px 20px;border-radius:99px;background:#1A1D1B;color:#fff;font:600 15px 'Inter',sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .3s,transform .5s var(--out);box-shadow:0 12px 30px rgba(0,0,0,.35)}
-html.wash #hero .rubhint.on{opacity:1;transform:translate(-50%,0)}
-html.wash #hero .rubhint i{width:22px;height:22px;border-radius:50%;background:#15D42E;animation:rub 1.1s ease-in-out infinite alternate}
-@keyframes rub{from{transform:translateX(-4px)}to{transform:translateX(9px)}}
-html.wash #hero .gleam{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-100%)}
-html.wash #hero .clean .gleam{animation:gleam 1.1s var(--inout)}
-@keyframes gleam{to{transform:translateX(100%)}}
-html.wash #beforeafter{margin-top:-200svh;padding:0;z-index:1;position:relative;clip-path:none}
-html.wash #beforeafter::after{content:'';display:block;height:100svh}
+html.wash #hero .cut{position:absolute;top:0;bottom:0;left:-14svh;right:-14svh;overflow:hidden;will-change:transform}
+html.wash #hero .view{position:absolute;top:0;bottom:0;left:14svh;right:14svh;display:flex;align-items:center;padding:80px 0 0;will-change:transform}
+html.wash #hero .bg{overflow:hidden}
+html.wash #hero .lens{position:absolute;inset:0;transform-origin:72% 62%;will-change:transform}
+html.wash #hero .slab{position:absolute;z-index:4;top:-2px;bottom:-2px;left:0;width:62%;display:grid;place-items:center;background:#0E9C20;border-left:clamp(12px,1.5vw,28px) solid #15D42E;color:#fff;will-change:transform;transform:translateX(-300vw)}
+html.wash #hero .slab b{font-family:'Oswald',sans-serif;font-weight:700;font-size:11.4vw;line-height:1;letter-spacing:-.01em;text-transform:uppercase;transform:skewX(10deg);white-space:nowrap}
+@media (max-height:500px) and (min-width:821px){#hero p.lead,#hero .ecochips{display:none}}
+html.wash #beforeafter{margin-top:calc(-100svh - var(--run));padding:0;z-index:1;position:relative;clip-path:none}
+html.wash #beforeafter::after{content:'';display:block;height:var(--run)}
 html.wash #beforeafter .pin{position:sticky;top:0;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:88px 0 40px}
 html.wash #beforeafter .pin>.wrap{width:min(1180px,92%)}
 html.wash #advantage{z-index:4;margin-top:-16px}
-@media (min-width:768px){html.wash #hero .rubhint{left:76%;top:50%}html.wash #beforeafter .ba{height:min(56svh,560px)}html.wash #beforeafter .head{margin:0 0 28px}}
-@media (max-width:820px){html.wash #hero .stage{align-items:flex-end;padding:84px 0 26px}}
+@media (min-width:768px){html.wash #beforeafter .ba{height:min(56svh,560px)}html.wash #beforeafter .head{margin:0 0 28px}}
+@media (max-width:820px){html.wash #hero .view{align-items:flex-end;padding:84px 0 26px}html.wash #hero .lens{transform-origin:62% 30%}html.wash #hero .slab{width:88%}html.wash #hero .slab b{font-size:15.6vw}}
 @media (max-width:767px){html.wash #beforeafter .pin{justify-content:flex-start}html.wash #beforeafter .pin>.wrap{width:auto}html.wash #beforeafter .head .sub{display:none}html.wash .ba{height:min(calc(100svh - 270px),520px);min-height:290px}}
 
 /* 2. Headings are squeegeed on. */
@@ -1661,102 +1656,44 @@ void main(){
 }
 
 if(FX){
-  // ── The wash: foam pours over the first screen, a sponge clears the words, you rub off the rest ──
+  // ── The slant: the camera leans in on the car, then one green panel crosses and leaves the before/after behind it ──
   (function(){
     const hero = $id('hero'), next = $id('beforeafter');
     const stage = hero && hero.querySelector('.stage'), pin = next && next.querySelector('.pin');
     const plain = () => { if(squeegee) new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ o.disconnect(); squeegee.show(); } }), {threshold:.5}).observe(squeegee.ba); };
     if(!stage || !pin || hero.nextElementSibling !== next || !squeegee) return plain();
-    const cv = make('foam', 'canvas'), foam = makeFoam(cv);
-    if(!foam) return plain();
     document.documentElement.classList.add('wash');
-    const bg = stage.querySelector('.bg'), vid = bg.querySelector('video'), sponge = make('sponge'), hint = make('rubhint');
-    hint.innerHTML = '<i></i>' + (matchMedia('(hover:hover)').matches ? 'Wipe the foam off' : 'Rub the foam off');
-    bg.append(make('gleam')); stage.append(cv, sponge, hint);
-    let W, H, y = port.scrollTop, on = false, phase = 'wait', t0 = 0, rubbed = new Set(), lastRub = 0, from = null, prev = null, prevK = 0;
-    const size = () => { W = stage.offsetWidth; H = stage.offsetHeight; lead = H; next._lead = H; foam.size(W, H); wake(); };
-    const wide = () => W >= 821;
-    // The sponge works its way down over the words, wherever they sit on this screen.
-    const words = () => { const g = document.createRange(); g.selectNodeContents(stage.querySelector('h1')); return g.getBoundingClientRect().right; };
-    let route = null;
-    const plan = () => {
-      const s = stage.getBoundingClientRect(), b = stage.querySelector('.inner').getBoundingClientRect(), rows = 5, top = b.top - s.top + (wide() ? 0 : 26), bot = b.bottom - s.top + 10, gap = (bot - top) / rows, right = wide() ? words() - s.left - 10 : W * 1.2, left = wide() ? -W * .06 : -W * .2, pts = [];
-      for(let i = 0; i < rows; i++){ const yy = top + gap * (i + .5); pts.push([i % 2 ? right : left, yy - gap * .12], [i % 2 ? left : right, yy + gap * .12]); }
-      route = {pts, r: gap * (wide() ? 1.25 : 1.1)};
+    // The hero sits in a slanted window. The window slides away while the picture inside slides back, so the photo holds still and only its edge moves.
+    const bg = stage.querySelector('.bg'), vid = bg.querySelector('video'), cut = make('cut'), view = make('view'), lens = make('lens'), slab = make('slab');
+    lens.append(...bg.children); bg.append(lens); view.append(...stage.children); cut.append(view); slab.innerHTML = '<b>Evergreen</b>'; stage.append(cut, slab);
+    const LEAN = 'skewX(-10deg)', BACK = 'skewX(10deg)', fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+    let W = 1, H = 1, RUN = 1, PW = 1, X = 1, to = 0, p = -1, on = false;
+    const draw = () => {
+      const k = clamp((p - .3) / .66, 0, 1), s = k * (.55 + .45 * k), x = W + X - (W + PW + X * 2) * s, d = Math.min(0, x + PW / 2 - W - X * 2);
+      lens.style.transform = 'scale(' + (1 + .13 * ease(clamp(p / .7, 0, 1))).toFixed(4) + ')';
+      slab.style.transform = k ? 'translate3d(' + x.toFixed(1) + 'px,0,0) ' + LEAN : '';
+      cut.style.transform = d ? LEAN + ' translate3d(' + d.toFixed(1) + 'px,0,0)' : '';
+      view.style.transform = d ? 'translate3d(' + (-d).toFixed(1) + 'px,0,0) ' + BACK : '';
+      stage.classList.toggle('under', k > .7); stage.classList.toggle('gone', k >= 1);
+      if(p > .9) squeegee.show();
     };
-    const along = k => { const p = route.pts, s = clamp(k, 0, .9999) * (p.length - 1), i = Math.floor(s), f = s - i, a = p[i], b = p[i + 1]; return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
-    // Weight each stroke by its length so the turns are quick and the long pulls take the time.
-    const pace = k => { const n = route.pts.length - 1, long = .92, rows = (n + 1) / 2, turns = rows - 1, one = (1 - 0) / (rows + turns * (1 - long)); let left = k / one, seg = 0; while(seg < n){ const len = seg % 2 ? 1 - long : 1; if(left <= len) return (seg + left / len) / n; left -= len; seg++; } return 1; };
-    const rinse = ms => { if(phase === 'rinse' || phase === 'done') return; phase = 'rinse'; t0 = performance.now(); rinse.ms = ms; hint.classList.remove('on'); sponge.style.opacity = 0; wake(); };
-    const loop = now => {
-      if(!on) return;
-      const t = now - t0; let busy = false;
-      if(phase === 'pour'){ const k = clamp(t / 950, 0, 1); foam.top = -.6; foam.bot = -.35 + 1.55 * (k < .5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2); busy = true; if(k >= 1){ phase = 'mitt'; t0 = now; plan(); prev = along(0); prevK = 0; sponge.style.opacity = 1; } }
-      else if(phase === 'mitt'){
-        const k = clamp(t / 1500, 0, 1), was = prev;
-        for(let i = 1; i <= 6; i++){ const p = along(pace(prevK + (k - prevK) * i / 6)); foam.rub(prev[0], prev[1], p[0], p[1], route.r); prev = p; }
-        prevK = k; const p = prev, tilt = clamp((p[0] - was[0]) * .4, -14, 14); sponge.style.transform = 'translate3d(' + p[0] + 'px,' + p[1] + 'px,0) rotate(' + tilt + 'deg)'; busy = true;
-        if(k >= 1){ phase = 'play'; t0 = now; lastRub = now; sponge.style.opacity = 0; hint.classList.add('on'); }
-      }
-      else if(phase === 'play'){ busy = true; if(now - lastRub > (rubbed.size ? 2600 : 5600)) rinse(1300); }
-      else if(phase === 'rinse'){ const k = clamp(t / rinse.ms, 0, 1); foam.top = -.45 + 1.7 * k * k; busy = true; if(k >= 1){ phase = 'done'; foam.top = foam.bot = -.6; stage.classList.add('clean'); } }
-      const p = clamp(y / H, 0, 1);
-      foam.top2 = -.45 + 1.62 * clamp((p - .52) / .42, 0, 1); foam.bot2 = -.35 + 1.55 * clamp((p - .02) / .46, 0, 1);
-      const show = phase !== 'wait' && phase !== 'done' || (p > .01 && p < .995) || foam.wet;
-      cv.classList.toggle('off', !show); nav.classList.toggle('sudsy', phase === 'pour' || phase === 'mitt' || phase === 'play' || (p > .02 && p < .97));
-      if(show){ foam.pace(now); foam.draw(); }
-      if(busy || foam.wet) requestAnimationFrame(loop); else on = false;
-    };
-    const wake = () => { if(!on){ on = true; requestAnimationFrame(loop); } };
+    // A mouse wheel moves in steps, so ease between them. A thumb is already smooth, so follow it exactly.
+    const loop = () => { const gap = to - p; p = !fine || Math.abs(gap) < .0006 || Math.abs(gap) > .8 ? to : p + gap * .16; draw(); if(p !== to) requestAnimationFrame(loop); else on = false; };
+    const wake = () => { if(!on){ on = true; loop(); } };
+    const size = () => { W = stage.offsetWidth; H = stage.offsetHeight; RUN = Math.max(1, hero.offsetHeight - H); PW = slab.offsetWidth; X = H * .1 + 4; lead = RUN; next._lead = RUN; to = clamp(port.scrollTop / RUN, 0, 1); p = to; draw(); };
     onSize.push(size); size();
+    onFrame.push(v => {
+      const was = to; to = clamp(v / RUN, 0, 1); if(to !== p) wake();
+      if(vid && vid.classList.contains('on')){ if(to >= 1 && was < 1) vid.pause(); else if(to < 1 && was >= 1) vid.play().catch(() => {}); }
+    });
+    // The thin strip of suds that rides the before/after line.
     setTimeout(() => {
       const c = document.createElement('canvas'), f = makeFoam(c), h = squeegee.ba.offsetHeight; if(!f) return;
       f.size(96, h); f.top = -2; f.bot = 2; let s = 5; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
       for(let q = -20; q < h + 20; q += 9) f.rub(-30, q, -30 + 1, q, 62 + rnd() * 46);
       f.dry(); f.draw(); try{ squeegee.ba.querySelector('.suds').style.backgroundImage = 'url(' + c.toDataURL() + ')'; }catch(e){}
       f.end();
-    }, 3200);
-    foam.onlost = () => { phase = 'done'; hint.classList.remove('on'); sponge.style.opacity = 0; };
-    onFrame.push(v => {
-      const p = clamp(v / H, 0, 1), was = y; y = v;
-      if(p > .015 && phase !== 'done' && phase !== 'wait') rinse(650);
-      stage.classList.toggle('under', p >= .5); stage.classList.toggle('gone', p >= .999);
-      if(p > .88) squeegee.show();
-      if(vid && vid.classList.contains('on')){ if(p > .5) vid.pause(); else if(was / H > .5) vid.play().catch(() => {}); }
-      if(was !== v || p < 1) wake();
-    });
-    // Never leave anyone looking at a screen of plain foam: finish the pour for them.
-    let still = 0, fingers = false;
-    const settle = () => { clearTimeout(still); still = setTimeout(() => {
-      const p = port.scrollTop / H; if(fingers || p < .3 || p > .8) return;
-      const a = port.scrollTop, b = p < .38 ? 0 : H, s = performance.now(); let stop = false;
-      ['touchstart','wheel','keydown'].forEach(n => addEventListener(n, () => { stop = true; }, {once:true, passive:true}));
-      const go = t => { if(stop) return; const k = clamp((t - s) / 800, 0, 1); port.scrollTop = a + (b - a) * ease(k); if(k < 1) requestAnimationFrame(go); };
-      requestAnimationFrame(go);
-    }, 380); };
-    port.addEventListener('scroll', settle, {passive:true});
-    addEventListener('touchstart', () => { fingers = true; }, {passive:true});
-    ['touchend','touchcancel'].forEach(n => addEventListener(n, () => { fingers = false; settle(); }, {passive:true}));
-
-    // Rubbing: a thumb on a phone, or just moving the mouse on a computer.
-    const rub = ev => {
-      if(phase !== 'play') return;
-      const b = stage.getBoundingClientRect(), x = ev.clientX - b.left, yy = ev.clientY - b.top;
-      if(from){ foam.rub(from[0], from[1], x, yy, wide() ? 74 : 46); lastRub = performance.now(); hint.classList.remove('on');
-        const x0 = wide() ? .5 : 0, y1 = wide() ? 1 : .5; const cx = (x / W - x0) / (1 - x0), cy = yy / H / y1;
-        if(cx >= 0 && cy <= 1) for(let i = -1; i < 2; i++) for(let j = -1; j < 2; j++){ const gx = Math.floor(cx * 8) + i, gy = Math.floor(cy * 7) + j; if(gx >= 0 && gx < 8 && gy >= 0 && gy < 7) rubbed.add(gx + ',' + gy); }
-        if(rubbed.size > 41) rinse(800);
-      }
-      from = [x, yy];
-    };
-    stage.addEventListener('pointerdown', ev => { from = null; rub(ev); if(from && phase === 'play') foam.rub(from[0], from[1], from[0] + 1, from[1], 46); });
-    stage.addEventListener('pointermove', rub);
-    ['pointerup','pointercancel','pointerleave'].forEach(n => stage.addEventListener(n, () => { from = null; }));
-
-    // Pour as soon as the photo is up. If they arrive further down the page, skip straight past it.
-    const pic = bg.querySelector('img'); let begun = false;
-    const begin = () => { if(begun) return; begun = true; if(port.scrollTop > 30){ phase = 'done'; return; } phase = 'pour'; t0 = performance.now(); wake(); };
-    if(pic && !pic.complete){ pic.addEventListener('load', () => setTimeout(begin, 260)); setTimeout(begin, 1500); } else setTimeout(begin, 320);
+    }, 1200);
   })();
 
   // ── Photos drift a little as you scroll ──
