@@ -392,6 +392,12 @@ footer{background:#0B1F2A;color:#fff;padding:84px 0 0}
 .tier .btn{width:100%;margin-top:auto;justify-content:center}
 .pricenote{text-align:center;max-width:70ch;margin:34px auto 0;font-size:13.5px;color:#5A6670}
 .pricenote b{color:#23303A}
+.phototext{text-align:center;margin-top:24px}
+.phototext .btn svg{width:20px;height:20px;flex-shrink:0}
+.phototext p{margin-top:14px;text-wrap:balance;font-size:15.5px;color:#5A6670}
+.phototext p b{color:#23303A;font-weight:600;white-space:nowrap}
+.phototext .pc{display:none}
+@media (hover:hover) and (pointer:fine){.phototext .pc{display:inline}.phototext .ph{display:none}}
 
 /* 3-step process */
 #process{padding:120px 0}
@@ -1239,6 +1245,10 @@ html.fx .ride2 .tv{position:absolute;z-index:3;left:0;top:0;width:60px;pointer-e
       </div>
     </div>
     <p class="pricenote rv"><b>Every price above is a starting point.</b> A work van carrying three years of job-site dust and a garaged weekend car are not the same afternoon. Text us one photo and you'll have the exact number before anything is booked &mdash; boats are quoted by the foot, RVs and bikes by the job.</p>
+    <div class="phototext rv">
+      <a href="sms:4075550142?&amp;body=Hey%20Spot%20On%2C%20what%20would%20it%20cost%20to%20detail%20this%3F" class="btn btn-blue" id="photoText"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.500A1.500 1.500 0 0 1 4.500 7H7l1.800-2.500h6.400L17 7h2.500A1.500 1.500 0 0 1 21 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-15A1.500 1.500 0 0 1 3 17.500z"/><circle cx="12" cy="13" r="3.600"/></svg>Text us a photo</span></a>
+      <p role="status"><span class="ph">Opens your texts. Add a photo and hit send.</span><span class="pc">From your phone, text it to <b>407-555-0142</b></span></p>
+    </div>
   </div>
 </section>
 
@@ -1585,6 +1595,19 @@ html.fx .ride2 .tv{position:absolute;z-index:3;left:0;top:0;width:60px;pointer-e
   </div>
 </div>
 <script>
+/* --- "Text us a photo": phones open a text; computers can't, so copy the number --- */
+(function(){
+  var b = document.getElementById('photoText');
+  if (!b) return;
+  b.addEventListener('click', function(e){
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches || !navigator.clipboard) return;
+    e.preventDefault();
+    var pc = b.parentNode.querySelector('.pc'), num = pc.querySelector('b').textContent;
+    navigator.clipboard.writeText(num).then(function(){
+      pc.innerHTML = 'Number copied. Text your photo to <b>' + num + '</b>';
+    }, function(){});
+  });
+})();
 /* --- sticky bar behaviour --- */
 (function(){
   var bar = document.getElementById('stickyBar');
